@@ -1,5 +1,9 @@
 # Reprendre Smooth Gloss KRT — branche gloss_only
 
+## 3 décembre 2026 — KRT 0.24.3
+
+Le sous-module KRT passe au tag 0.24.3 sans modification amont ni changement des algorithmes Gloss. La comparaison Linux confirme la parité sur le témoin /A et dans la suite ciblée ; elle ne montre pas de gain de temps sur ce témoin. La recette IPC Windows reste à rejouer. Voir les [preuves et limites](reports/KRT_0243_LINUX.md).
+
 ## 26 novembre 2026 — KRT 0.24.2
 
 La version de développement 0.1.6 utilise le tag KRT 0.24.2. Le parcours IPC, le remplissage des zones, le DRC et le cache après édition ont été vérifiés sur des copies dans KiCad 10.99-6738. Voir les [résultats et les temps IPC et moteur](reports/KRT_0242_KICAD_6738.md).
