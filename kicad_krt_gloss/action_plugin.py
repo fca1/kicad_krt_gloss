@@ -28,7 +28,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss"
+        self.name = "KiCad KRT Gloss V2"
         self.category = "Routing"
         self.description = "Apply the KRT-based final gloss to routed nets"
         self.show_toolbar_button = True
@@ -246,6 +246,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     "excluded_net_ids": KICAD.native_arc_net_ids(board),
                     "seed_segments": seed_segments,
                 }
+                from copy import copy
+                initial_data = copy(pcb_data)
                 if show_progress:
                     from dgloss.execution import GlossSession
                     from .progress_dialog import GlossProgressDialog
@@ -272,6 +274,12 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if not outcome.stats.get("g5_valid", False):
                     print("Track Gloss validation failed; board unchanged.")
                     return False
+                if outcome.stats.get("segment_changes") or outcome.stats.get("via_changes"):
+                    KICAD.check_board(board, initial_data, config, results, outcome)
+                    print(f"KiCad 10 DRC: {outcome.stats['native_drc_ms']:.0f} ms")
+                if not (outcome.stats.get("segment_changes") or outcome.stats.get("via_changes")):
+                    print("Track Gloss V2: no certified copper changes.")
+                    return True
                 removed, added, moved, debug_layer = KICAD.apply_outcome(
                     board, results, outcome)
                 KICAD.refresh()
@@ -281,16 +289,13 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 print("\n=== Track Gloss result ===")
                 print(f"Scope: {scope}")
                 print("Net labels: " + net_labels)
+                print(f"Search {stats.get('search_ms',0):.0f} ms, "
+                      f"KRT final validation {stats.get('final_validation_ms',0):.0f} ms")
                 print(f"Length: {stats.get('before_mm', 0.0):.4f} -> "
                       f"{stats.get('after_mm', 0.0):.4f} mm")
                 print(f"Saved: {stats.get('saved_mm', 0.0):.4f} mm")
-                print("KRT smooth: "
-                      f"{stats.get('before_mm', 0.0):.4f} -> "
-                      f"{stats.get('krt_after_mm', 0.0):.4f} mm "
-                      f"(-{stats.get('krt_baseline_saved_mm', 0.0):.4f} mm)")
-                print("Post-KRT stages: "
-                      f"-{stats.get('post_krt_saved_mm', 0.0):.4f} mm")
                 print(f"Tracks replaced: {removed} -> {added}")
+                print(f"Pad entries aligned: {stats.get('pad_entries_aligned', 0)}")
                 print(f"Vias moved: {moved}")
                 print(f"G4 passes: {stats.get('g4_passes_completed', 0)}")
                 if stats.get("branch_scoped"):

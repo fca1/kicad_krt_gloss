@@ -104,6 +104,8 @@ _EXPORTS = {
     'resolved_name': ('group_routing', 'resolved_name'),
     'routing_defaults': ('routing_defaults', None),
     'segment_to_rect_distance': ('check_drc', 'segment_to_rect_distance'),
+    'generate_segment_sexpr': ('kicad_writer', 'generate_segment_sexpr'),
+    'segment_pad_gap': ('check_drc', 'segment_pad_gap'),
     'segments_intersect': ('geometry_utils', 'segments_intersect'),
     'short_name': ('placement.groups', 'short_name'),
     'smooth_octolinear_chains': ('pcb_modification', 'smooth_octolinear_chains'),

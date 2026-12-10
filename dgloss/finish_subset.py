@@ -1,0 +1,104 @@
+"""Revalidate a partial transaction after the native DRC identifies conflicts."""
+
+from copy import copy
+from .certification import (
+    _g5_grade,
+    _certify_g5_copper,
+    CopperClearanceChange,
+    TopologyChange,
+)
+from .changes import GlossChanges
+from .context import build_gloss_context
+from .krt_api import calculate_route_length
+
+
+def retain_certified_nets(original, config, results, outcome, rejected):
+    delta = outcome.visual_changes
+
+    def keep(row):
+        return row.get("new", row.get("old")).net_id not in rejected
+
+    rejected = set(rejected)
+    before = None
+    while True:
+        changes = GlossChanges(
+            [r for r in delta["segments"] if keep(r)],
+            [r for r in delta["vias"] if keep(r)],
+        )
+        if len(changes.segments) == len(delta["segments"]) and len(changes.vias) == len(
+            delta["vias"]
+        ):
+            return False
+        removed = [r["old"] for r in changes.segments if "old" in r]
+        added = [r["new"] for r in changes.segments if "new" in r]
+        old_vias = [r["old"] for r in changes.vias]
+        new_vias = [r["new"] for r in changes.vias]
+        pcb = copy(original)
+        pcb._plane_fill_models = {}
+        pcb._foreign_seg_arr_cache = None
+        changed = {s.net_id for s in removed + old_vias}
+        context = build_gloss_context(pcb, config, changed)
+        affected = changed | {z.net_id for z in pcb.zones if z.net_id}
+        if before is None:
+            before = {net: _g5_grade(pcb, net) for net in affected}
+        context.apply_replacement(removed, added, old_vias, new_vias)
+        try:
+            with context.clearance_adapter.stable_copper():
+                invalid = {
+                    s.net_id
+                    for s in added
+                    if not context.clearance_adapter.segment_clears(s)
+                }
+                invalid.update(
+                    v.net_id
+                    for v in new_vias
+                    if not context.clearance_adapter.via_clears(v, ignored_via=v)
+                )
+                if invalid:
+                    rejected.update(invalid)
+                    continue
+                _certify_g5_copper(context, before, changes, grade=_g5_grade)
+            break
+        except (CopperClearanceChange, TopologyChange) as exc:
+            if exc.net_id not in changed:
+                raise
+            rejected.add(exc.net_id)
+    outcome.input_strip_segments = removed
+    outcome.input_strip_vias = old_vias
+    outcome.visual_changes = outcome.changes = changes.as_dict()
+    results[:] = (
+        [
+            dict(
+                new_segments=added,
+                new_vias=new_vias,
+                cleanup="track_gloss_v2",
+                track_gloss_changes=changes.as_dict(),
+            )
+        ]
+        if changes
+        else []
+    )
+    saved = calculate_route_length(removed) - calculate_route_length(added)
+    retained_metrics = {
+        n: v for n, v in outcome.stats.get("finish_by_net", {}).items() if n in changed
+    }
+    outcome.stats.update(
+        finish_by_net=retained_metrics,
+        pad_entries_aligned=sum(v[0] for v in retained_metrics.values()),
+        permitted_extension_mm=sum(v[1] for v in retained_metrics.values()),
+        nets_changed=len(changed),
+        segments_removed=len(removed),
+        segments_added=len(added),
+        saved_mm=saved,
+        post_krt_saved_mm=saved,
+        after_mm=outcome.stats["before_mm"] - saved,
+        segment_changes=len(changes.segments),
+        via_changes=len(new_vias),
+        vias_moved=len(new_vias),
+        g5_segments_certified=len(added),
+        g5_vias_certified=len(new_vias),
+        native_drc_rejected_nets=sorted(
+            rejected.union(outcome.stats.get("native_drc_rejected_nets", []))
+        ),
+    )
+    return True

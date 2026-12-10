@@ -8,6 +8,18 @@ from .topology import _connectivity_worse
 from .route_geometry import _octolinear_points
 
 
+class CopperClearanceChange(RuntimeError):
+    def __init__(self, net_id):
+        super().__init__(f"G5 final copper clearance regression on net {net_id}")
+        self.net_id = net_id
+
+
+class TopologyChange(RuntimeError):
+    def __init__(self, net_id):
+        super().__init__(f"G5 topology changed on net {net_id}")
+        self.net_id = net_id
+
+
 def _g5_grade(pcb_data, net_id):
     zones = [zone for zone in (getattr(pcb_data, "zones", None) or [])
              if zone.net_id == net_id]
@@ -53,7 +65,7 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
     for net_id, before in before_grades.items():
         after = grade(context.pcb_data, net_id)
         if _terminal_partition(before) != _terminal_partition(after):
-            raise RuntimeError(f"G5 topology changed on net {net_id}")
+            raise TopologyChange(net_id)
 
     final_segment_ids = {id(segment) for segment in context.pcb_data.segments}
     final_via_ids = {id(via) for via in context.pcb_data.vias}
@@ -71,8 +83,7 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
             preserved_segments += 1
             continue
         if not context.clearance_adapter.segment_clears(segment):
-            raise RuntimeError(
-                f"G5 final copper clearance regression on net {segment.net_id}")
+            raise CopperClearanceChange(segment.net_id)
 
     via_attributes = ("size", "drill", "layers", "net_id", "free", "locked",
                       "tenting_attrs")
@@ -87,8 +98,7 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
             raise RuntimeError(
                 f"G5 moved-via attributes changed on net {via.net_id}")
         if not context.clearance_adapter.via_clears(via, ignored_via=via):
-            raise RuntimeError(
-                f"G5 final via clearance regression on net {via.net_id}")
+            raise CopperClearanceChange(via.net_id)
 
     return {
         "segments_certified": len(segment_ids) - preserved_segments,

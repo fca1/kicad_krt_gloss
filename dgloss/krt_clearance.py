@@ -133,7 +133,8 @@ class KrtClearanceAdapter:
     def __init__(self, pcb_data, config):
         self.pcb = pcb_data
         self.config = config
-        self.clearance = config.clearance
+        self.board_minimum = (getattr(getattr(config, "rules", None), "board_min", {}) or {}).get("min_clearance", 0.0) or 0.0
+        self.clearance = max(config.clearance, self.board_minimum)
         self.net_clearances = getattr(config, "net_clearances", None) or None
         self.track_clearances = getattr(config, "track_clearances", None) or None
         self.npth_clearance = max(self.clearance, NPTH_TO_TRACK_CLEARANCE)
@@ -220,7 +221,7 @@ class KrtClearanceAdapter:
         if self.net_clearances:
             base = max(base, self.net_clearances.get(net_id, base))
         if hasattr(self.config, "layer_clearance"):
-            return self.config.layer_clearance(layer, base)
+            return max(self.board_minimum, self.config.layer_clearance(layer, base))
         return base
 
     def _edge_clears(self, seg, clearance=None):

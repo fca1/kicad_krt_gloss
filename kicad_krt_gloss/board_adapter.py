@@ -131,7 +131,7 @@ def _krt_via_key(via):
             tuple(sorted(via.layers)))
 
 
-def apply_gloss(board, results, outcome):
+def apply_gloss(board, results, outcome, *, preview=False):
     """Apply prevalidated KRT objects to the live board and render overlays."""
     import pcbnew
     from dgloss.krt_api import mm_to_iu
@@ -217,6 +217,9 @@ def apply_gloss(board, results, outcome):
             raise RuntimeError("Partial native removal; use KiCad Undo")
         raise
 
+    if preview:
+        return len(remove), len(created), len(via_moves), None
+
     # Visualisation is optional and must never affect the validated copper.
     debug_layer = None
     try:
@@ -234,3 +237,59 @@ def apply_gloss(board, results, outcome):
         print(f"Track Gloss: debug overlay skipped: {exc}")
     _refill_and_rebuild(board, pcbnew)
     return len(remove), len(created), len(via_moves), debug_layer
+
+
+def check_board(board, pcb_data, config, results, outcome):
+    import pcbnew
+    from copy import copy
+    from .final_drc import certify
+    from dgloss.finish_subset import retain_certified_nets
+
+    path = board.GetFileName()
+    if not path:
+        raise ValueError("Save the board once so KiCad can resolve its project rules")
+    io = pcbnew.PCB_IO_KICAD_SEXPR()
+
+    def before(path):
+        io.SaveBoard(str(path), board)
+
+    def after(source, target):
+        detached = pcbnew.LoadBoard(str(source))
+        nets = detached.GetNetsByName()
+        name_map = {
+            net: nets[name].GetNetCode() for net, name in names.items() if name in nets
+        }
+
+        def translate(obj):
+            mapped = copy(obj)
+            mapped.net_id = name_map[obj.net_id]
+            return mapped
+
+        staged = copy(outcome)
+        staged.input_strip_segments = [
+            translate(s) for s in outcome.input_strip_segments
+        ]
+        staged.changes = {
+            "segments": [],
+            "vias": [
+                {"old": translate(r["old"]), "new": translate(r["new"])}
+                for r in outcome.changes["vias"]
+            ],
+        }
+        staged.visual_changes = {"segments": [], "vias": []}
+        stages = [
+            {"new_segments": [translate(s) for s in r["new_segments"]]} for r in results
+        ]
+        apply_gloss(detached, stages, staged, preview=True)
+        io.SaveBoard(str(target), detached)
+
+    names = {net: obj.name for net, obj in pcb_data.nets.items()}
+    outcome.stats["native_drc_ms"] = certify(
+        path,
+        before,
+        after,
+        names=names,
+        exclude=lambda bad: retain_certified_nets(
+            pcb_data, config, results, outcome, bad
+        ),
+    )

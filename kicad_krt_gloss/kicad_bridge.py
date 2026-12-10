@@ -81,6 +81,11 @@ class KiCadBoardBridge:
         return build_krt_config(board, pcb_data, grid_step, net_ids=net_ids)
 
     @staticmethod
+    def check_board(board, pcb_data, config, results, outcome):
+        from .board_adapter import check_board
+        return check_board(board, pcb_data, config, results, outcome)
+
+    @staticmethod
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)

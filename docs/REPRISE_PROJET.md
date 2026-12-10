@@ -1,3 +1,7 @@
+# Reprendre Track Gloss V2
+
+La branche `v2` cible le plugin natif KiCad 10.0.x. Le nouveau moteur utilise les entrées publiques dans `dgloss/finish_engine.py`. Le paquet préparé a été testé avec KiCad 10.0.8. Voir la [recette V2, ses mesures et ses limites](reports/V2_KICAD10.md). Les sections suivantes retracent le développement antérieur.
+
 # Reprendre Smooth Gloss KRT — branche gloss_only
 
 ## 26 novembre 2026 — KRT 0.24.2

@@ -11,55 +11,39 @@ This KiCad capture uses a medium board and runs Gloss only on the small
 **TrackGloss Changes** on `User.1` are visible together: the solid red routing
 is the result, while the dotted overlay preserves the former path for review.
 
-## Install
+## KiCad 10 installation and use
 
-The **0.1.6** development version uses **IPC** and KRT **0.24.2**. It targets
-KiCad **10.99 / 11** with the live design-rule API. Windows 10.99 is the local
-test platform; Linux and macOS execution has not been validated.
+The V2 branch targets PCB Editor 10.0.x and KRT 0.24.2. The Windows acceptance
+run uses KiCad 10.0.8. The plugin runs inside PCB Editor through its native
+ActionPlugin interface. Copy the contents of the staged `plugins` directory
+into a new `kicad_krt_gloss_v2` directory under the KiCad 10 user scripting
+plugins directory. Reload action plugins and select **KiCad KRT Gloss V2**.
 
-Place the staged plugin contents in the KiCad version's `plugins/` directory,
-enable the KiCad API server, and launch **KRT Gloss** from the PCB toolbar.
-KiCad installs the Python dependencies from `requirements.txt`. Restart PCB
-Editor after installation and first test on a copy of your board. See the
-[IPC installation and limitations](docs/IPC.md).
+**Add / Replace** imports the selected routing into the dialog. **Clear** empties
+the list. With **Use elementary branches** enabled, the dialog remembers the
+branch containing each imported track. Checking a net without a remembered
+branch selects its complete routing. The Log and About tabs, scope filter,
+before/after overlay and selection highlighting remain available.
 
-## Choose the scope
+The engine fits octilinear paths between anchors and ranks them by reversals, sharp
+turns, SMD entry alignment, bend count, clearance near adjacent pads and length. It tests straight and
+diagonal combinations derived from endpoints and pad dimensions. If a whole
+span is obstructed, it can examine subspans between existing bends. The search
+uses a bounded family and may miss legal improvements.
 
-**Check** a net to include it. IPC mode does not highlight nets or branches.
-**Add / Replace** imports the KiCad selection; **Clear** empties the list.
+**Movable vias** permits eligible two-layer joints to move.
+**Stay in corridor** requires a continuous-motion certificate.
+**Repeat Gloss until stable** uses the configured pass count within the shared
+search budget. Grid step still bounds the shortest new segment. KiCad's final
+DRC runs on temporary copies with the project settings, custom rules and zone
+refill. Validation and application time are additional to the search budget.
+The log reports the engine and DRC times separately.
 
-With **Use elementary branches** enabled, importing a selected track remembers
-its full branch, bounded by pads, free ends or junctions. **n EB** means partial
-branch scope; a blank EB cell means the whole net. Without remembered branches,
-checking a net selects the whole net.
+For file-based use, `python gloss.py input.kicad_pcb output.kicad_pcb` writes
+the certified result. `--preview` runs the geometric engine without publishing
+a board. Use the plugin for unsaved routing in the editor.
 
-If nothing is selected in KiCad, the dialog opens with no checked net. The
-Gloss button remains disabled until at least one net is checked.
-
-## Gloss
-
-- **Stay in corridor** requires a continuous admissible movement; it is off
-  by default.
-- **Movable vias** allows eligible unlocked vias to move.
-- **Repeat Gloss until stable** adds passes up to the G4 limit.
-
-The G4 limit is 1–10 additional passes (1 by default). These passes are
-additional to the initial time budget.
-
-Click **Gloss**. No change is normal when no safe improvement exists.
-
-## Review the result
-
-The **Log** tab records the options, net names and result. The plugin also
-adds a **KRT Gloss changes (IPC)** group on a free enabled User layer when one
-is available: old copper is dashed and new copper is solid. This is a visual aid, not a replacement
-for KiCad's visual inspection and DRC.
-
-A known limitation remains in KRT's perpendicular via-sweep crossing check.
-Review moved vias and run KiCad DRC before fabrication; G5 is not a full DRC.
-
-Gloss modifies existing routing only. Locked or protected copper,
-arcs, differential pairs and constrained tracks remain protected.
+[KiCad 10 acceptance results and before/after comparison](docs/reports/V2_KICAD10.md).
 
 ## Author and licence
 
