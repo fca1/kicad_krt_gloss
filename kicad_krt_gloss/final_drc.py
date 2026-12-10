@@ -12,20 +12,21 @@ import tempfile
 from time import perf_counter
 
 
+def finding_key(section, finding):
+    item = dict(finding)
+    item["items"] = sorted(
+        ({k: v for k, v in obj.items() if k != "uuid"} for obj in item["items"]),
+        key=lambda obj: json.dumps(obj, sort_keys=True),
+    )
+    return section, json.dumps(item, sort_keys=True)
+
+
 def findings(report):
-    result = Counter()
-    for section in ("violations", "unconnected_items", "schematic_parity"):
-        for finding in report[section]:
-            item = dict(finding)
-            item["items"] = sorted(
-                (
-                    {k: v for k, v in obj.items() if k != "uuid"}
-                    for obj in item["items"]
-                ),
-                key=lambda obj: json.dumps(obj, sort_keys=True),
-            )
-            result[section, json.dumps(item, sort_keys=True)] += 1
-    return result
+    return Counter(
+        finding_key(section, row)
+        for section in ("violations", "unconnected_items", "schematic_parity")
+        for row in report[section]
+    )
 
 
 def cli_path():
@@ -66,7 +67,7 @@ def run_drc(cli, board):
     return findings(data)
 
 
-def certify(source, save_before, save_after, *, exclude=None, names=None):
+def certify(source, save_before, save_after, *, trials=None, names=None):
     """Retry without implicated nets; each retained board gets full DRC."""
     started = perf_counter()
     source = Path(source).resolve()
@@ -85,29 +86,65 @@ def certify(source, save_before, save_after, *, exclude=None, names=None):
         save_after(boards[0], boards[1])
         with ThreadPoolExecutor(max_workers=2) as pool:
             before, after = pool.map(lambda board: run_drc(cli, board), boards)
-        added = after - before
-        # Dropping one net restores its original copper, which can constrain a
-        # retained neighbour. Permit one more dependency correction. Each
-        # correction must remove newly implicated nets and receives a full DRC.
-        withdrawn = set()
-        for _ in range(2):
-            if not (added and exclude and names):
-                break
-            descriptions = [
-                item["description"]
-                for _, key in added
-                for item in json.loads(key)["items"]
-            ]
-            suspect = {
-                net
-                for net, name in names.items()
-                if any(f"[{name}]" in desc for desc in descriptions)
-            } - withdrawn
-            if not suspect or not exclude(suspect):
-                break
-            withdrawn.update(suspect)
-            save_after(boards[0], boards[1])
-            added = run_drc(cli, boards[1]) - before
+        from .drc_witnesses import residual
+
+        baseline_report = None
+        audit = []
+
+        def counts(delta):
+            totals = Counter()
+            for (_, key), count in delta.items():
+                totals[json.loads(key)["type"]] += count
+            return dict(totals)
+
+        def differences(after):
+            nonlocal baseline_report
+            strict = after - before
+            added = strict
+            if strict:
+                if baseline_report is None:
+                    baseline_report = json.loads(boards[0].with_suffix(".json").read_bytes())
+                proposal = json.loads(boards[1].with_suffix(".json").read_bytes())
+                added = residual(cli, boards, (baseline_report, proposal), (before - after, strict))
+            audit.append({"raw": counts(strict), "equivalent": counts(strict - added),
+                          "unresolved": counts(added)})
+            return added
+
+        added = differences(after)
+        if added and trials and names:
+            def passes(rejected):
+                if not trials.reject(rejected):
+                    return False
+                save_after(boards[0], boards[1])
+                return not differences(run_drc(cli, boards[1]))
+
+            descriptions = [item["description"] for _, key in added
+                            for item in json.loads(key)["items"]]
+            named = {n for n in trials.nets if any(
+                f"[{names[n]}]" in desc for desc in descriptions
+            )}
+            if named and passes(named):
+                added.clear()
+            else:
+                # A finding names its victim, which need not own the changed
+                # copper. Test complementary halves of the withdrawn set.
+                # Every retained nonempty edit set has its own full DRC.
+                group = sorted(trials.nets)
+                certified = None
+                current_certified = False
+                while len(group) > 1:
+                    middle = len(group) // 2
+                    for half in (group[:middle], group[middle:]):
+                        current_certified = passes(set(half))
+                        if current_certified:
+                            certified = group = half
+                            break
+                    else:
+                        break
+                if certified is not None and (current_certified or passes(set(certified))):
+                    added.clear()
+        if trials is not None:
+            trials.outcome.stats["native_drc_comparisons"] = audit
         if added:
             _, sample = next(iter(added))
             raise ValueError(

@@ -1,0 +1,92 @@
+from copy import deepcopy
+
+from kicad_krt_gloss import drc_witnesses as witness
+from kicad_krt_gloss.final_drc import findings
+
+
+def report(rows, section="violations"):
+    data = {"violations": [], "unconnected_items": [], "schematic_parity": []}
+    data[section] = rows
+    return data
+
+
+def compare(boards, a, b):
+    x, y = findings(a), findings(b)
+    return sum(witness.residual("unused", boards, (a, b), (x-y, y-x)).values())
+
+
+def fixed_boards(tmp_path):
+    text = '(kicad_pcb (gr_text "example" (uuid "aaa")) (footprint "U" (pad (uuid "bbb"))))'
+    files = [tmp_path / (name + ".kicad_pcb") for name in ("before", "after")]
+    for path in files:
+        path.write_text(text, encoding="utf-8")
+    return files
+
+
+def test_silk_witness_requires_same_rule_geometry_pair_and_multiplicity(tmp_path):
+    boards = fixed_boards(tmp_path)
+    row = {"type": "silk_overlap", "severity": "warning",
+           "description": "Clearance (rule R clearance 0.1500 mm; actual 0.0525 mm)",
+           "items": [{"uuid": "aaa", "description": "text"}, {"uuid": "bbb", "description": "pad"}]}
+    other = deepcopy(row)
+    other["description"] = row["description"].replace("0.0525", "0.1025")
+    assert compare(boards, report([row]), report([other])) == 0
+    assert compare(boards, report([row]), report([other, other])) == 1
+    changed = dict(other, description=other["description"].replace("0.1500", "0.1700"))
+    assert compare(boards, report([row]), report([changed])) == 1
+    boards[1].write_text(boards[1].read_text().replace("example", "moved"))
+    assert compare(boards, report([row]), report([other])) == 1
+
+
+def test_airwire_requires_same_two_verified_islands(tmp_path, monkeypatch):
+    boards = fixed_boards(tmp_path)
+    for path in boards:
+        path.write_text('(kicad_pcb (via (uuid "aaa")) (segment (uuid "bbb")) (via (uuid "ccc")))')
+    def gap(a, b):
+        return report([{"description": "Missing connection between items", "type": "unconnected_items",
+                        "severity": "error", "items": [{"uuid": uid, "description": uid}
+                                                       for uid in (a, b)]}], "unconnected_items")
+    groups = {"aaa": ["N", ["aaa", "bbb"]], "bbb": ["N", ["aaa", "bbb"]], "ccc": ["N", ["ccc"]]}
+    monkeypatch.setattr(witness, "native_islands", lambda *args: (groups, groups))
+    assert compare(boards, gap("aaa", "ccc"), gap("ccc", "bbb")) == 0
+    changed = dict(groups, bbb=["N", ["bbb"]])
+    monkeypatch.setattr(witness, "native_islands", lambda *args: (groups, changed))
+    assert compare(boards, gap("aaa", "ccc"), gap("ccc", "bbb")) == 1
+
+def test_native_trials_find_foreign_copper_and_check_retained_set(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import json
+    from kicad_krt_gloss import final_drc
+
+    board = tmp_path / "source.kicad_pcb"
+    board.write_text("(kicad_pcb)")
+    issue = {"type": "starved_thermal", "severity": "error", "description": "one spoke",
+             "items": [{"description": "Pad [GND]", "uuid": "aaa"}]}
+
+    class Trials:
+        nets = set(range(1, 9))
+        rejected = set()
+        outcome = SimpleNamespace(stats={})
+
+        def reject(self, nets):
+            self.rejected = set(nets)
+            return True
+
+    trials = Trials()
+    def save(before, after):
+        after.write_text(json.dumps(sorted(trials.nets - trials.rejected)))
+
+    def check(cli, path):
+        bad = path.parent.name == "after" and 7 in json.loads(path.read_text())
+        data = report([issue] if bad else [])
+        path.with_suffix(".json").write_text(json.dumps(data))
+        return final_drc.findings(data)
+
+    monkeypatch.setattr(final_drc, "cli_path", lambda: "unused")
+    monkeypatch.setattr(final_drc, "run_drc", check)
+    names = {net: "GND" if net == 1 else str(net) for net in trials.nets}
+    final_drc.certify(board, lambda p: p.write_text("[]"), save, trials=trials, names=names)
+    assert trials.rejected == {7}
+    log = trials.outcome.stats["native_drc_comparisons"]
+    assert log[0]["unresolved"] == log[1]["unresolved"] == {"starved_thermal": 1}
+    assert log[-1]["unresolved"] == {}

@@ -6,6 +6,12 @@ one place, so the orchestration can be tested without a live editor.
 """
 
 
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
 class KiCadBoardBridge:
     """Adapt native board access without duplicating KRT's responsibilities."""
 
@@ -89,3 +95,50 @@ class KiCadBoardBridge:
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)
+
+
+def islands(board, ids):
+    import pcbnew
+
+    if not pcbnew.GetBuildVersion().startswith("10.0."):
+        return {}
+    pcb = pcbnew.LoadBoard(str(board))
+    pcb.BuildConnectivity()
+    zones = {z.GetNetCode() for z in pcb.Zones()}
+    connectivity = pcb.GetConnectivity()
+    result = {}
+    for item in [*pcb.GetTracks(), *pcb.GetPads()]:
+        uid = item.m_Uuid.AsString()
+        if uid not in ids or item.GetNetCode() in zones:
+            continue
+        members = list(connectivity.GetConnectedItems(item))
+        # Include every pad, via and alternative witness. Segment subdivision
+        # elsewhere in the island may change between the two native boards.
+        witnesses = sorted({uid} | {
+            m.m_Uuid.AsString() for m in members
+            if m.GetClass() in ("PAD", "PCB_VIA") or m.m_Uuid.AsString() in ids
+        })
+        result[uid] = [item.GetNetname(), witnesses]
+    return result
+
+
+def native_islands(cli, boards, ids):
+    if not ids:
+        return {}, {}
+    try:
+        import pcbnew
+    except ImportError:
+        python = Path(cli).with_name("python.exe")
+        if not python.is_file():
+            return {}, {}
+        data = subprocess.run(
+            [str(python), str(Path(__file__).resolve()), *map(str, boards)],
+            input=json.dumps(sorted(ids)), text=True, capture_output=True, check=True,
+        )
+        return json.loads(data.stdout.splitlines()[-1])
+    return [islands(p, ids) for p in boards]
+
+
+if __name__ == "__main__":
+    probes = set(json.load(sys.stdin))
+    print(json.dumps([islands(board, probes) for board in sys.argv[1:]]))

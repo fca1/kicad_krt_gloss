@@ -12,6 +12,28 @@ from .context import build_gloss_context
 from .krt_api import calculate_route_length
 
 
+class NativeTrials:
+    """Every DRC trial starts from the same immutable proposal."""
+
+    def __init__(self, pcb, config, results, outcome):
+        self.pcb, self.config = pcb, config
+        self.results, self.outcome = results, outcome
+        self.proposal = copy(outcome)
+        self.initial_stats = dict(outcome.stats)
+        self.initial_results = list(results)
+        changes = outcome.visual_changes
+        self.nets = {row.get("new", row.get("old")).net_id
+                     for rows in changes.values() for row in rows}
+
+    def reject(self, nets):
+        outcome = self.outcome
+        for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):
+            setattr(outcome, field, getattr(self.proposal, field))
+        outcome.stats = dict(self.initial_stats)
+        self.results[:] = self.initial_results
+        return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets)
+
+
 def retain_certified_nets(original, config, results, outcome, rejected):
     delta = outcome.visual_changes
 

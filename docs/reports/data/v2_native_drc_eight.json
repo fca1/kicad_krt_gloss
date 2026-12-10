@@ -1,0 +1,440 @@
+[
+  {
+    "board": "crazyflie_fpga_deck",
+    "source_sha256": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+    "output_sha256": "f490176e93a7b243a6f4e879096d09cd438b259cab025daab7e9962035b4d871",
+    "previous": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 1054.493999996339,
+      "total_ms": 5660.792,
+      "native_drc_ms": 4530.3,
+      "nets_retained": 16,
+      "saved_mm": 4.57061442900843,
+      "refusal": null,
+      "rejected_nets": [
+        2,
+        4,
+        9,
+        27
+      ],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 1043.8781000120798,
+      "total_ms": 5617.735,
+      "native_drc_ms": 4555.9,
+      "nets_retained": 16,
+      "saved_mm": 4.57061442900843,
+      "refusal": null,
+      "rejected_nets": [
+        2,
+        4,
+        9,
+        27
+      ],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "hole_clearance": 3
+          },
+          "unresolved": {
+            "hole_clearance": 3
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "esp32s3_m2_som",
+    "source_sha256": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+    "output_sha256": "ef367efb822814a57e7caa878895897ef17c61f702627a93d7594d9dc66e29ab",
+    "previous": {
+      "accepted": false,
+      "g5": true,
+      "engine_ms": 679.5284999971045,
+      "total_ms": 5939.619,
+      "native_drc_ms": null,
+      "nets_retained": null,
+      "saved_mm": null,
+      "refusal": "KiCad DRC rejected 8 new or changed findings: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0525 mm)",
+      "rejected_nets": [
+        6,
+        22,
+        30,
+        36,
+        38,
+        40,
+        46,
+        51,
+        57,
+        62
+      ],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 687.9604999994626,
+      "total_ms": 6053.979,
+      "native_drc_ms": 5335.1,
+      "nets_retained": 18,
+      "saved_mm": 1.1374786401181893,
+      "refusal": null,
+      "rejected_nets": [
+        57
+      ],
+      "comparisons": [
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "clearance": 1,
+            "silk_overlap": 8
+          },
+          "unresolved": {
+            "clearance": 1
+          }
+        },
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "silk_overlap": 8
+          },
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {
+          "silk_overlap": 8
+        },
+        "equivalent": {
+          "silk_overlap": 8
+        },
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "framos_csi_adapter",
+    "source_sha256": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+    "output_sha256": "54d3a042ba0ed97f776957278512d35e76784002d127e6417b1641b1f8cc105f",
+    "previous": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 623.3046000124887,
+      "total_ms": 2513.226,
+      "native_drc_ms": 1819.9,
+      "nets_retained": 17,
+      "saved_mm": 10.80357322210972,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 632.4868999945465,
+      "total_ms": 2477.553,
+      "native_drc_ms": 1817.7,
+      "nets_retained": 17,
+      "saved_mm": 10.80357322210972,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "gmsl_deserializer",
+    "source_sha256": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+    "output_sha256": "835b0ff8e569395db24909525932e0f1d8184ce04ad284cb98c15ae0a9e5df21",
+    "previous": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 7665.953499992611,
+      "total_ms": 11271.941,
+      "native_drc_ms": 3519.8,
+      "nets_retained": 58,
+      "saved_mm": 18.25518703596981,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 7635.890599995037,
+      "total_ms": 10478.275,
+      "native_drc_ms": 2821.1,
+      "nets_retained": 58,
+      "saved_mm": 18.25518703596981,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "ict_baseboard",
+    "source_sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+    "output_sha256": "259ee3913546f5b4da7e852e8b62e953ad75e2cc22b2f3e28e001598eac32be0",
+    "previous": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 2416.447399999015,
+      "total_ms": 5110.381,
+      "native_drc_ms": 2613.3,
+      "nets_retained": 67,
+      "saved_mm": 49.34659777939851,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 2452.4829000001773,
+      "total_ms": 5137.644,
+      "native_drc_ms": 2661.0,
+      "nets_retained": 67,
+      "saved_mm": 49.34659777939851,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "mgh80_z80_sbc",
+    "source_sha256": "f73af0dc2cf20f1645a6b418a8fc982af4c318b54178d90a331bef40d926345c",
+    "output_sha256": "1cded6c8c8a8e96c07db17be57ca8d1b1810100bc250d53126d500fd2c0c8980",
+    "previous": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 4352.277800004231,
+      "total_ms": 6486.074,
+      "native_drc_ms": 2048.0,
+      "nets_retained": 58,
+      "saved_mm": 98.17563183744187,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 4260.559499991359,
+      "total_ms": 6457.225,
+      "native_drc_ms": 2152.8,
+      "nets_retained": 58,
+      "saved_mm": 98.17563183744187,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "pocat_comms",
+    "source_sha256": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+    "output_sha256": "cd1eafb469dbe43b9dde1ace31a6781bbeb7c6d46d4312c9e69d08db4ff1c679",
+    "previous": {
+      "accepted": false,
+      "g5": true,
+      "engine_ms": 826.845300005516,
+      "total_ms": 2607.769,
+      "native_drc_ms": null,
+      "nets_retained": null,
+      "saved_mm": null,
+      "refusal": "KiCad DRC rejected 2 new or changed findings: Missing connection between items",
+      "rejected_nets": [],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 850.3167000017129,
+      "total_ms": 2579.896,
+      "native_drc_ms": 1713.4,
+      "nets_retained": 21,
+      "saved_mm": 2.749455798985082,
+      "refusal": null,
+      "rejected_nets": [],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {
+          "unconnected_items": 1
+        },
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "unresolved": {}
+      }
+    ]
+  },
+  {
+    "board": "reaction_wheel_foc",
+    "source_sha256": "140d7964d6f6d67ec60cf4e76112c42cd5ceaf4e28e5b6050ee8a0e472d9a390",
+    "output_sha256": "03785f813aff364c7196e7d5b736de1b9520938f22b3f4c00d6639a69032f56b",
+    "previous": {
+      "accepted": false,
+      "g5": true,
+      "engine_ms": 604.9193000071682,
+      "total_ms": 4064.17,
+      "native_drc_ms": null,
+      "nets_retained": null,
+      "saved_mm": null,
+      "refusal": "KiCad DRC rejected 1 new or changed findings: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
+      "rejected_nets": [
+        1
+      ],
+      "comparisons": null
+    },
+    "revised": {
+      "accepted": true,
+      "g5": true,
+      "engine_ms": 614.8000999965006,
+      "total_ms": 12539.792,
+      "native_drc_ms": 11908.5,
+      "nets_retained": 12,
+      "saved_mm": 10.267927805155722,
+      "refusal": null,
+      "rejected_nets": [
+        2
+      ],
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    "verification": [
+      {
+        "raw": {},
+        "equivalent": {},
+        "unresolved": {}
+      }
+    ]
+  }
+]

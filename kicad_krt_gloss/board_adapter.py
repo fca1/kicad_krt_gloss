@@ -243,7 +243,7 @@ def check_board(board, pcb_data, config, results, outcome):
     import pcbnew
     from copy import copy
     from .final_drc import certify
-    from dgloss.finish_subset import retain_certified_nets
+    from dgloss.finish_subset import NativeTrials
 
     path = board.GetFileName()
     if not path:
@@ -289,7 +289,5 @@ def check_board(board, pcb_data, config, results, outcome):
         before,
         after,
         names=names,
-        exclude=lambda bad: retain_certified_nets(
-            pcb_data, config, results, outcome, bad
-        ),
+        trials=NativeTrials(pcb_data, config, results, outcome),
     )

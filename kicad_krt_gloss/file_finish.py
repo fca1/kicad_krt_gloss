@@ -6,7 +6,7 @@ import re
 import shutil
 import tempfile
 from .final_drc import certify
-from dgloss.finish_subset import retain_certified_nets
+from dgloss.finish_subset import NativeTrials
 from dgloss.krt_api import generate_segment_sexpr
 
 
@@ -111,9 +111,7 @@ def publish(args, original, config, results, outcome):
             lambda p: shutil.copyfile(source, p),
             after,
             names={n: v.name for n, v in original.nets.items()},
-            exclude=lambda bad: retain_certified_nets(
-                original, config, results, outcome, bad
-            ),
+            trials=NativeTrials(original, config, results, outcome),
         )
         for suffix in (".kicad_pro", ".kicad_dru"):
             side = source.with_suffix(suffix)
