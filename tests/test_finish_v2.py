@@ -94,3 +94,46 @@ def test_alignment_cannot_buy_a_new_elbow_at_pad_edge():
             assert (a.end_x - a.start_x) * (b.end_x - b.start_x) + (
                 a.end_y - a.start_y
             ) * (b.end_y - b.start_y) > 0
+
+
+def test_exit_angle_is_measured_at_pad_boundary():
+    from dgloss.finish_geometry import native
+    from dgloss.finish_terminals import exit_error, pad_axis, preserves_exit
+
+    pcb, _ = connector()
+    terminal = pad_axis(pcb.pads_by_net[1], native((8, 6)), "F.Cu")
+    # Both starts are hidden inside the same pad. Only the exposed edges differ.
+    def error(points):
+        return exit_error(tuple(map(native, points)), terminal)
+
+    axial = error([(8, 6), (8.2, 6.2), (10, 6.2)])
+    diagonal = error([(8, 6), (8.2, 6), (9.2, 7)])
+    assert axial == 0
+    assert math.isclose(diagonal, math.sqrt(0.5))
+    assert preserves_exit(diagonal, axial)
+    assert not preserves_exit(axial, diagonal)
+
+
+def test_paste_domain_depends_on_physical_layer_and_protection():
+    from types import SimpleNamespace
+    from dgloss.finish_paste import PasteDomain
+    from dgloss.krt_api import Via
+
+    pcb, _ = connector()
+    pad = pcb.pads_by_net[1][0]
+    pcb.paste_apertures = [SimpleNamespace(
+        source="pad", layer="F.Paste", shape_pad=pad, bounds=(7, 5.6, 9, 6.4)
+    )]
+    domain = PasteDomain(pcb)
+    via = Via(9.1, 6, 0.4, 0.2, ["F.Cu", "B.Cu"], 2)
+    assert not domain.allows(via)
+    via.x = 9.3
+    assert domain.allows(via)
+    via.x = 8
+    via.via_type, via.layers = "buried", ["In1.Cu", "In2.Cu"]
+    assert domain.allows(via)
+    via.via_type = "through"
+    via.tenting_attrs = {"capping": "yes"}
+    assert not domain.allows(via)
+    via.tenting_attrs["filling"] = "yes"
+    assert domain.allows(via)

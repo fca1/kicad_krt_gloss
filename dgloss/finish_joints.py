@@ -8,6 +8,8 @@ import math
 from .board_views import board_views
 from .execution import perf_counter
 from .finish_geometry import native, NM
+from .finish_terminals import exit_error, pad_axis, preserves_exit
+from .finish_paste import PasteDomain
 from .krt_api import point_to_pad_distance, point_to_segment_distance, segment_pad_gap
 from .reduction_motion import MotionCertificate
 from .route_geometry import _segments_for_points, _touches_other_same_net
@@ -111,6 +113,11 @@ def fit_joints(context, net, options, deadline, history):
             for s in outside
         ):
             continue
+        terminals = [
+            pad_axis(pads, anchor, track.layer) if options.optimize_pad_approaches else None
+            for track, anchor in legs
+        ]
+        prior_exits = [exit_error((a, origin), t) for a, t in zip(anchors, terminals)]
         old_length = sum(math.dist(a, origin) for a in anchors)
         positions = set(intersections(anchors[0], anchors[1]))
 
@@ -148,11 +155,20 @@ def fit_joints(context, net, options, deadline, history):
                         break
             if worse_turn:
                 continue
+            if not all(
+                preserves_exit(error, exit_error((a, pos), terminal))
+                for a, terminal, error in zip(anchors, terminals, prior_exits)
+            ):
+                continue
             target = pos[0] / NM, pos[1] / NM
             moved = None
             if via:
                 moved = copy(via)
                 moved.x, moved.y = target
+                if not hasattr(context, "paste_domain"):
+                    context.paste_domain = PasteDomain(pcb)
+                if not context.paste_domain.allows(moved):
+                    continue
                 if not context.clearance_adapter.via_clears(moved, ignored_via=via):
                     continue
                 if any(

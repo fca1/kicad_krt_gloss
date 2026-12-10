@@ -110,6 +110,9 @@ _EXPORTS = {
     'short_name': ('placement.groups', 'short_name'),
     'smooth_octolinear_chains': ('pcb_modification', 'smooth_octolinear_chains'),
     'suggest_component_refs': ('net_queries', 'suggest_component_refs'),
+    'via_on_layer': ('geometry_utils', 'via_on_layer'),
+    'via_paste_penetration': ('paste_apertures', 'via_paste_penetration'),
+    'fab_notes': ('fab_notes', None),
     'via_copper_layers': ('connectivity', 'via_copper_layers'),
     'write_routed_output': ('output_writer', 'write_routed_output'),
 }

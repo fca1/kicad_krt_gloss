@@ -7,36 +7,12 @@ from .board_views import board_views
 from .chain_topology import _simple_chains
 from .corridor import stays_in_corridor
 from .execution import perf_counter
+from .finish_terminals import exit_error, pad_axis, preserves_exit
 from .finish_geometry import NM, native, quality, shortest_forms, simplify, length
 from .krt_api import point_to_pad_distance, segment_pad_gap
 from .route_geometry import _segments_for_points, _touches_other_same_net
 from .same_net_index import SameNetSegments
 from .topology import ReplacementGuard
-
-
-def pad_axis(pads, point, layer):
-    for pad in pads:
-        if (
-            layer not in pad.layers
-            and "*.Cu" not in pad.layers
-            or max(abs(point[0] / NM - pad.global_x), abs(point[1] / NM - pad.global_y))
-            > (pad.size_x + pad.size_y) / 2
-            or point_to_pad_distance(point[0] / NM, point[1] / NM, pad) > 1e-8
-            or pad.drill
-            or pad.shape not in ("rect", "roundrect", "oval")
-            or abs(pad.size_x - pad.size_y) < 1e-6
-        ):
-            continue
-        angle = math.radians(getattr(pad, "rect_rotation", 0))
-        if pad.size_y > pad.size_x:
-            angle += math.pi / 2
-        return (
-            (math.cos(angle), math.sin(angle)),
-            max(pad.size_x, pad.size_y) * NM / 2,
-            min(pad.size_x, pad.size_y) * NM / 2,
-            pad,
-        )
-    return None
 
 
 def fit_chain(context, chain, net, options, deadline):
@@ -122,21 +98,14 @@ def fit_chain(context, chain, net, options, deadline):
             )
 
         @lru_cache(maxsize=None)
+        def exits(path):
+            return exit_error(path, terminals[0]), exit_error(path[::-1], terminals[1])
+
+        @lru_cache(maxsize=None)
         def score(path):
             combined = simplify(left + path + right)
             _, reversals, sharp, bends, distance = quality(combined, (None, None))
-            misses = quality(path, axes)[0]
-            for terminal, a, b in zip(
-                terminals, (path[0], path[-1]), (path[1], path[-2])
-            ):
-                if (
-                    terminal
-                    and math.dist(a, b) < terminal[1] + lead_margin
-                    and len(path) > 2
-                ):
-                    axis = terminal[0]
-                    if abs((b[0] - a[0]) * axis[1] - (b[1] - a[1]) * axis[0]) < 0.01:
-                        misses += 1
+            misses = sum(error is not None and error > 1e-9 for error in exits(path))
             # Compare the exposed approach near the pad to neighbouring pads.
             # Once there is a spare trace width, more empty space adds no benefit.
             reserve = chain.width
@@ -192,6 +161,8 @@ def fit_chain(context, chain, net, options, deadline):
                     forms.add(path if i == 0 else path[::-1])
         routes = sorted(forms, key=lambda route: (score(route), route))
         for route in routes:
+            if not all(preserves_exit(a, b) for a, b in zip(exits(original), exits(route))):
+                continue
             candidate_score = score(route)
             if (
                 candidate_score[2] < baseline[2]

@@ -383,3 +383,4 @@ natif. Ces derniers contrôles n'exercent pas de carte ; les recettes sur carte
 restent celles du rapport de coexistence. Recette interactive et DRC complet
 restent non consignés ; aucune validation Linux/macOS ni soumission au catalogue
 PCM officiel n'est impliquée. Redémarrer complètement KiCad après mise à jour.
+La recette complémentaire sur huit cartes et les contraintes géométriques de sortie de pad et de déplacement des vias sont consignées dans [le rapport V2](reports/V2_KICAD10.md). Cinq de ces huit cartes obtiennent une sortie validée par le DRC natif de KiCad 10.0.8.

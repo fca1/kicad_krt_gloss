@@ -33,3 +33,26 @@ Chaque fichier publié a subi un second DRC indépendant avec `kicad-cli pcb drc
 97 tests ciblés passent. Cinq essais du paquet préparé avec le Python et le dialogue wx de KiCad 10.0.8 passent sur une carte détachée. Ils couvrent une branche, plusieurs branches, le net entier, les branches désactivées et la promotion d’une sélection complète. Ils vérifient également Ajouter / Remplacer / Effacer, le filtre, le surlignage, les colonnes, l’overlay et la conservation des objets hors sélection. Un clic sur la barre d’outils dans un éditeur utilisateur ouvert ne fait pas partie de cette recette.
 
 Le paquet de cette recette se trouve dans `dist/v2-kicad10/unpacked/plugins`. Les comparaisons avant/après, les fichiers de carte publiés et les journaux de la campagne locale se trouvent dans `.build/v2-pack0`. La commande de préparation est `python package_pcm.py --stage-only --output-dir DESTINATION` avec une destination neuve.
+
+## Campagne du 10 décembre 2026 sur les contraintes de finition
+
+La condition d’admissibilité est vérifiée séparément à chaque extrémité de tronçon ou de branche de jonction reconnue comme pad SMD allongé, lorsque l’option d’approche est active. La mesure est le sinus de l’angle aigu entre le grand axe du pad et le premier segment sortant de son cuivre. Aucun mouvement accepté ne peut augmenter cette mesure à une extrémité évaluée (tolérance numérique de 1e-9). Un segment entièrement intérieur au pad ne fournit pas de tangente visible. Les positions proposées restent celles de la famille octolinéaire bornée décrite plus haut.
+
+Les positions de vias mobiles sont filtrées par les ouvertures de pâte sur les faces atteintes par le via. Le moteur indexe les boîtes englobantes fixes, puis utilise la pénétration et la protection effective de KRT. Un recouvrement supérieur au seuil numérique KRT de 1 nm exige que le remplissage et le capotage soient déclarés. Cette contrainte physique s’applique indépendamment du net de l’ouverture.
+
+Comparaison au moteur de `4f75fc9`. Quatre cartes KRT moyennes et quatre complexes. Même configuration que PACK0, tous les nets routés admissibles, temps moteur G5 inclus, hors chargement et DRC KiCad. Une exécution chronométrée par carte et version. L’audit indépendant suit les connexions univoques depuis le centre des pads, y compris les segments cachés dans leur cuivre.
+
+| Carte du corpus KRT | Sorties comparables | Sorties redressées | Coudes retirés avant → après | Temps moteur avant → après (s) |
+|---|---:|---:|---:|---:|
+| set22/esp32s3_m2_som | 134 | 1 | 34 → 31 | 0.741 → 0.711 |
+| set22/reaction_wheel_foc | 94 | 1 | 18 → 16 | 0.662 → 0.635 |
+| set24/pocat_comms | 94 | 0 | 35 → 30 | 0.861 → 0.856 |
+| set26/framos_csi_adapter | 50 | 0 | 77 → 77 | 0.63 → 0.646 |
+| set22/crazyflie_fpga_deck | 131 | 3 | 23 → 23 | 1.03 → 1.054 |
+| set23/mgh80_z80_sbc | 0 | 0 | 210 → 210 | 3.726 → 3.712 |
+| set26/ict_baseboard | 331 | 15 | 105 → 86 | 2.463 → 2.142 |
+| set27/gmsl_deserializer | 161 | 1 | 96 → 95 | 9.488 → 7.843 |
+
+Les huit résultats passent G5. Parmi les 995 sorties comparables, aucune sortie initialement axiale ne perd son alignement. La MGH80 ne contribue pas à la mesure des sorties SMD. Les deux nouveaux vias sous pâte précédemment observés sur Crazyflie disparaissent, vias mobiles activés. Les huit cartes sources ont conservé leur empreinte.
+
+Lors du passage distinct par la commande de publication, KiCad 10.0.8 valide Framos, Crazyflie, MGH80, ICT et GMSL après vérification différentielle et retrait éventuel des nets refusés. Trois sorties sont refusées. Le rejeu de la V2 précédente refuse les mêmes cartes. PoCat présente une connexion manquante, Reaction Wheel un thermique incomplet. Pour ESP32, le dernier contrôle rapporte huit constats nouveaux ou modifiés contre trois lors du rejeu précédent, avec une clearance de sérigraphie parmi les constats. Le décompte peut varier entre exécutions. Aucune conclusion de fabrication ne peut être tirée pour ces trois sorties. La campagne mesure les propositions du moteur et la certification des sorties séparément.
