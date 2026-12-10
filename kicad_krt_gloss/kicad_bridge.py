@@ -36,7 +36,9 @@ class KiCadBoardBridge:
     def build_pcb_data(board):
         """Delegate native-board import to KRT through the dgloss façade."""
         from dgloss.krt_api import build_pcb_data_from_board
-        return build_pcb_data_from_board(board)
+        data = build_pcb_data_from_board(board)
+        data.gloss_live_fills = list(_live_fill_rings(board))
+        return data
 
     @staticmethod
     def selected_net_ids(board):
@@ -95,6 +97,26 @@ class KiCadBoardBridge:
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)
+
+
+def _live_fill_rings(board):
+    """Detach polygon coordinates before the background gloss worker starts."""
+    import pcbnew
+
+    def ring(chain):
+        return [(p.x / 1e6, p.y / 1e6) for p in chain.CPoints()]
+
+    for zone in board.Zones():
+        if zone.GetIsRuleArea() or zone.IsTeardropArea():
+            continue
+        for lid in zone.GetLayerSet().Seq():
+            if not pcbnew.IsCopperLayer(lid) or not zone.HasFilledPolysForLayer(lid):
+                continue
+            polygons = zone.GetFilledPolysList(lid)
+            for i in range(polygons.OutlineCount()):
+                yield (zone.m_Uuid.AsString(), pcbnew.LayerName(lid),
+                       ring(polygons.COutline(i)),
+                       [ring(polygons.CHole(i, j)) for j in range(polygons.HoleCount(i))])
 
 
 def islands(board, ids):

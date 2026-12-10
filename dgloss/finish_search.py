@@ -207,6 +207,8 @@ def fit_chain(context, chain, net, options, deadline):
                 for s in new
             ):
                 continue
+            if not context.thermal_contacts.allows(new):
+                continue
             with context.clearance_adapter.stable_copper():
                 if not context.clearance_adapter.connector_clears(new):
                     continue

@@ -202,6 +202,8 @@ def fit_joints(context, net, options, deadline, history):
                 and point_to_pad_distance(s.start_x, s.start_y, p) > s.width / 2
             ):
                 continue
+            if not context.thermal_contacts.allows(added, moved):
+                continue
             if not context.clearance_adapter.connector_clears(added):
                 continue
             if options.stay_in_corridor and not MotionCertificate().certify(

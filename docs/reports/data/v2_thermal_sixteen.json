@@ -1,0 +1,1259 @@
+[
+  {
+    "board": "set22/esp32s3_m2_som",
+    "source_sha256": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 64,
+      "processed": 64,
+      "engine_s": 0.691,
+      "total_s": 6.083,
+      "comparisons": [
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "clearance": 1,
+            "silk_overlap": 8
+          },
+          "unresolved": {
+            "clearance": 1
+          }
+        },
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "silk_overlap": 8
+          },
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 18,
+      "saved_mm": 1.1375,
+      "segments_removed": 26,
+      "bends_removed": 30,
+      "sharp_removed": 1,
+      "comparable_exits": 134,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "ab19eb7f839297d88010f7bcc969f756eaccf8115c3aa4a365502cce1923881f"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 64,
+      "processed": 64,
+      "engine_s": 0.694,
+      "total_s": 6.094,
+      "comparisons": [
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "clearance": 1,
+            "silk_overlap": 8
+          },
+          "unresolved": {
+            "clearance": 1
+          }
+        },
+        {
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "raw": {
+            "silk_overlap": 8
+          },
+          "unresolved": {}
+        }
+      ],
+      "patches": 0,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 18,
+      "saved_mm": 1.1375,
+      "segments_removed": 26,
+      "bends_removed": 30,
+      "sharp_removed": 1,
+      "comparable_exits": 134,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "735d4aa38d6dea6aa5c1704313a6772d0d2854bdb9e940d3b8932454d930c1e4"
+    },
+    "verification": {
+      "seconds": 2.758,
+      "comparisons": [
+        {
+          "raw": {
+            "silk_overlap": 8
+          },
+          "equivalent": {
+            "silk_overlap": 8
+          },
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set22/reaction_wheel_foc",
+    "source_sha256": "140d7964d6f6d67ec60cf4e76112c42cd5ceaf4e28e5b6050ee8a0e472d9a390",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 46,
+      "processed": 46,
+      "engine_s": 0.614,
+      "total_s": 12.743,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "starved_thermal": 1
+          },
+          "unresolved": {
+            "starved_thermal": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 12,
+      "saved_mm": 10.2679,
+      "segments_removed": 17,
+      "bends_removed": 18,
+      "sharp_removed": 2,
+      "comparable_exits": 94,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "ea8d5bf1b3e664a364fd52422cc60e76579753d6ab91beb11a25c179744d579e"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 46,
+      "processed": 46,
+      "engine_s": 0.647,
+      "total_s": 2.391,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 46,
+      "rejected_candidates": 83,
+      "error": null,
+      "nets_changed": 13,
+      "saved_mm": 11.6797,
+      "segments_removed": 14,
+      "bends_removed": 15,
+      "sharp_removed": 2,
+      "comparable_exits": 94,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "ab1ee29e868e5564041bd144602ffd1fb110e4a1378bb4fbb4b9774641616a4e"
+    },
+    "verification": {
+      "seconds": 1.778,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set24/pocat_comms",
+    "source_sha256": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 69,
+      "processed": 69,
+      "engine_s": 0.841,
+      "total_s": 2.847,
+      "comparisons": [
+        {
+          "equivalent": {
+            "unconnected_items": 2
+          },
+          "raw": {
+            "unconnected_items": 2
+          },
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 21,
+      "saved_mm": 2.7495,
+      "segments_removed": 29,
+      "bends_removed": 30,
+      "sharp_removed": 10,
+      "comparable_exits": 94,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "41c0cfe6d73eaf4e8f2201078cc0961f1c15e2ebd68bb9c6e6d4f2c834b036ff"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 69,
+      "processed": 69,
+      "engine_s": 0.855,
+      "total_s": 2.898,
+      "comparisons": [
+        {
+          "equivalent": {
+            "unconnected_items": 2
+          },
+          "raw": {
+            "unconnected_items": 2
+          },
+          "unresolved": {}
+        }
+      ],
+      "patches": 0,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 21,
+      "saved_mm": 2.7495,
+      "segments_removed": 29,
+      "bends_removed": 30,
+      "sharp_removed": 10,
+      "comparable_exits": 94,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "68e7bef8f445f5cedc43e0a6250a5f507ebfb4f861dd4a33816d72d26d3d35c0"
+    },
+    "verification": {
+      "seconds": 2.004,
+      "comparisons": [
+        {
+          "raw": {
+            "unconnected_items": 1
+          },
+          "equivalent": {
+            "unconnected_items": 1
+          },
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set26/framos_csi_adapter",
+    "source_sha256": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 43,
+      "processed": 43,
+      "engine_s": 0.634,
+      "total_s": 2.46,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 10.8036,
+      "segments_removed": 72,
+      "bends_removed": 77,
+      "sharp_removed": 1,
+      "comparable_exits": 50,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "2b5c2b8033bac3982027ad6d123af6e4cc819d665903f8f2efadb6e0522bd58e"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 43,
+      "processed": 43,
+      "engine_s": 0.639,
+      "total_s": 2.5,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 0,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 10.8036,
+      "segments_removed": 72,
+      "bends_removed": 77,
+      "sharp_removed": 1,
+      "comparable_exits": 50,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "00c67a450d1bff3ba41aad19713393bc778df2d5558bccc3c891cc981dd1f3d3"
+    },
+    "verification": {
+      "seconds": 1.856,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set22/crazyflie_fpga_deck",
+    "source_sha256": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 62,
+      "processed": 62,
+      "engine_s": 1.046,
+      "total_s": 5.724,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "hole_clearance": 3
+          },
+          "unresolved": {
+            "hole_clearance": 3
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 16,
+      "saved_mm": 4.5706,
+      "segments_removed": 11,
+      "bends_removed": 12,
+      "sharp_removed": 1,
+      "comparable_exits": 131,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "98e1adef229e34a7a14e7550f0839a775486579fc38082da10a3a75fd33b8cbe"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 62,
+      "processed": 62,
+      "engine_s": 1.097,
+      "total_s": 5.681,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "hole_clearance": 3
+          },
+          "unresolved": {
+            "hole_clearance": 3
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 11,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 16,
+      "saved_mm": 4.5706,
+      "segments_removed": 11,
+      "bends_removed": 12,
+      "sharp_removed": 1,
+      "comparable_exits": 131,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "8c8aa19d821aee3a4ee3c629a889c8b2cb0693c0492be4b451d748ba75158b9c"
+    },
+    "verification": {
+      "seconds": 2.309,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set23/mgh80_z80_sbc",
+    "source_sha256": "f73af0dc2cf20f1645a6b418a8fc982af4c318b54178d90a331bef40d926345c",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 84,
+      "processed": 84,
+      "engine_s": 4.27,
+      "total_s": 6.398,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 58,
+      "saved_mm": 98.1756,
+      "segments_removed": 210,
+      "bends_removed": 210,
+      "sharp_removed": 2,
+      "comparable_exits": 0,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "946258871c616f777747d8dcc317a9bbbb27862b2ed79f24ada89be82523dda0"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 84,
+      "processed": 84,
+      "engine_s": 3.865,
+      "total_s": 6.003,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 214,
+      "rejected_candidates": 303,
+      "error": null,
+      "nets_changed": 58,
+      "saved_mm": 92.8086,
+      "segments_removed": 199,
+      "bends_removed": 200,
+      "sharp_removed": 2,
+      "comparable_exits": 0,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "7c1b2b2dc84abd72785870fd658f10e62caccf80248f424918f29de7bc97cbad"
+    },
+    "verification": {
+      "seconds": 2.05,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set26/ict_baseboard",
+    "source_sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 139,
+      "processed": 139,
+      "engine_s": 2.453,
+      "total_s": 5.199,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 67,
+      "saved_mm": 49.3466,
+      "segments_removed": 104,
+      "bends_removed": 86,
+      "sharp_removed": -1,
+      "comparable_exits": 331,
+      "axial_lost": 0,
+      "axial_gained": 15,
+      "output_sha256": "12d521bd2902835bca9f6d76db90f20edf22c0001c388fe32507a17557fbbc2a"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 139,
+      "processed": 139,
+      "engine_s": 2.653,
+      "total_s": 5.324,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 42,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 67,
+      "saved_mm": 49.3466,
+      "segments_removed": 104,
+      "bends_removed": 86,
+      "sharp_removed": -1,
+      "comparable_exits": 331,
+      "axial_lost": 0,
+      "axial_gained": 15,
+      "output_sha256": "b1643a5cd02ba5b98af402dfa4f9bb70dbe0a5f696fe71675a0822f9f8cef7d7"
+    },
+    "verification": {
+      "seconds": 2.486,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set27/gmsl_deserializer",
+    "source_sha256": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 106,
+      "processed": 106,
+      "engine_s": 9.015,
+      "total_s": 11.881,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 58,
+      "saved_mm": 18.2552,
+      "segments_removed": 86,
+      "bends_removed": 95,
+      "sharp_removed": 3,
+      "comparable_exits": 161,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "0e60da7644407c9002120fe55b91fc4bfa6f68fe0e24a9e132b24d02f0c9f03f"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 106,
+      "processed": 106,
+      "engine_s": 9.579,
+      "total_s": 12.47,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 41,
+      "rejected_candidates": 14,
+      "error": null,
+      "nets_changed": 58,
+      "saved_mm": 18.2552,
+      "segments_removed": 86,
+      "bends_removed": 95,
+      "sharp_removed": 3,
+      "comparable_exits": 161,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "d4bdd3abdd3c94df3dd8b28f4d91b74430af4ee1b30453c08c1466ebdad0cea0"
+    },
+    "verification": {
+      "seconds": 2.749,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set28/act_probe_2ghz",
+    "source_sha256": "4efdbddf4c99f700011b8dcaf7e7d24383a41f2840d71617453d16bb817d986f",
+    "before": {
+      "accepted": false,
+      "g5": true,
+      "scope": 23,
+      "processed": 23,
+      "engine_s": 1.111,
+      "total_s": 8.38,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 22
+          },
+          "unresolved": {
+            "solder_mask_bridge": 22
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 35
+          },
+          "unresolved": {
+            "solder_mask_bridge": 35
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 157
+          },
+          "unresolved": {
+            "solder_mask_bridge": 157
+          }
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": "KiCad DRC rejected 22 new or changed findings: Front solder mask aperture bridges items with different nets"
+    },
+    "after": {
+      "accepted": false,
+      "g5": true,
+      "scope": 23,
+      "processed": 23,
+      "engine_s": 1.183,
+      "total_s": 8.607,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 2
+          },
+          "unresolved": {
+            "solder_mask_bridge": 2
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 1
+          },
+          "unresolved": {
+            "solder_mask_bridge": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {
+            "solder_mask_bridge": 28
+          },
+          "unresolved": {
+            "solder_mask_bridge": 28
+          }
+        }
+      ],
+      "patches": 44,
+      "rejected_candidates": 6,
+      "error": "KiCad DRC rejected 2 new or changed findings: Front solder mask aperture bridges items with different nets"
+    },
+    "verification": null
+  },
+  {
+    "board": "set28/storm_tracker",
+    "source_sha256": "158575972c14ffe093e8860877e13810f976d14b254ba37497d873494850a571",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 45,
+      "processed": 45,
+      "engine_s": 1.273,
+      "total_s": 7.4,
+      "comparisons": [
+        {
+          "equivalent": {
+            "unconnected_items": 1
+          },
+          "raw": {
+            "unconnected_items": 1
+          },
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 12,
+      "saved_mm": 0.0749,
+      "segments_removed": 21,
+      "bends_removed": 22,
+      "sharp_removed": 0,
+      "comparable_exits": 114,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "baea94dbf76c772219e8ca6c3f36835857d5e676699f4e2284e50eac89d625a3"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 45,
+      "processed": 45,
+      "engine_s": 1.293,
+      "total_s": 6.99,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 107,
+      "rejected_candidates": 126,
+      "error": null,
+      "nets_changed": 12,
+      "saved_mm": 0.0749,
+      "segments_removed": 21,
+      "bends_removed": 22,
+      "sharp_removed": 0,
+      "comparable_exits": 114,
+      "axial_lost": 0,
+      "axial_gained": 0,
+      "output_sha256": "2be9065cf0bc16917fb208b602c40d52c5f5b5f16e294db53fab2d61332105d8"
+    },
+    "verification": {
+      "seconds": 6.186,
+      "comparisons": [
+        {
+          "raw": {
+            "unconnected_items": 1
+          },
+          "equivalent": {
+            "unconnected_items": 1
+          },
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set26/ir_irradiance_probe",
+    "source_sha256": "438dcff4e9a8fbf9a14f48c15598597b1c5893ddd56d645d7a7051559566923b",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 26,
+      "processed": 26,
+      "engine_s": 0.341,
+      "total_s": 2.431,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 11,
+      "saved_mm": 1.3554,
+      "segments_removed": 7,
+      "bends_removed": 8,
+      "sharp_removed": 2,
+      "comparable_exits": 52,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "73de236c28f72ac3c6c3b18dc6f609f3bceec296dd7043c831cd308f30b011fb"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 26,
+      "processed": 26,
+      "engine_s": 0.412,
+      "total_s": 2.517,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 43,
+      "rejected_candidates": 24,
+      "error": null,
+      "nets_changed": 10,
+      "saved_mm": 1.3554,
+      "segments_removed": 8,
+      "bends_removed": 9,
+      "sharp_removed": 2,
+      "comparable_exits": 52,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "7c27cb48a7ee8c8ccf91a4a2041f6167d4f74a70a267b495c07c09cf3ba38e26"
+    },
+    "verification": {
+      "seconds": 2.046,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set27/jetson_agx_csi_adapter",
+    "source_sha256": "28f465749777e96f1c639e1ef5619bb0f63e372debff158f124f08363bd2a653",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 59,
+      "processed": 59,
+      "engine_s": 4.777,
+      "total_s": 9.992,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "shorting_items": 1
+          },
+          "unresolved": {
+            "shorting_items": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 8.257,
+      "segments_removed": 17,
+      "bends_removed": 20,
+      "sharp_removed": 6,
+      "comparable_exits": 100,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "fb7c9fbef5cf54b1f33d92affa4a5abd3eebc76af62d3a8ccd36793fae381347"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 59,
+      "processed": 59,
+      "engine_s": 2.512,
+      "total_s": 8.152,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "shorting_items": 1
+          },
+          "unresolved": {
+            "shorting_items": 1
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 44,
+      "rejected_candidates": 42,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 8.257,
+      "segments_removed": 17,
+      "bends_removed": 20,
+      "sharp_removed": 6,
+      "comparable_exits": 100,
+      "axial_lost": 0,
+      "axial_gained": 1,
+      "output_sha256": "99e72b15b39bc6912a4b1f61ced55408703a7580971ba0a7cc5c6b7f1ea941db"
+    },
+    "verification": {
+      "seconds": 2.322,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set28/agri_smart_switch",
+    "source_sha256": "faeb82444af806cd9bb41d34315d7a76850cb3058c75ab8f35344a421551c66d",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 144,
+      "processed": 144,
+      "engine_s": 27.874,
+      "total_s": 50.301,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "track_dangling": 2
+          },
+          "unresolved": {
+            "track_dangling": 2
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 79,
+      "saved_mm": 82.6221,
+      "segments_removed": 304,
+      "bends_removed": 248,
+      "sharp_removed": -1,
+      "comparable_exits": 383,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "19b68e6bfd053cb5f65f433cf4be60b5396e749898cc9374dca77c2e96392746"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 144,
+      "processed": 144,
+      "engine_s": 37.341,
+      "total_s": 63.831,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {
+            "track_dangling": 2
+          },
+          "unresolved": {
+            "track_dangling": 2
+          }
+        },
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 73,
+      "rejected_candidates": 85,
+      "error": null,
+      "nets_changed": 79,
+      "saved_mm": 82.6221,
+      "segments_removed": 304,
+      "bends_removed": 248,
+      "sharp_removed": -1,
+      "comparable_exits": 383,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "6128e4d18de8f235b6fb766f66ac423b197fb5b4dd9ee74fc1157f9583f12e5b"
+    },
+    "verification": {
+      "seconds": 2.382,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set27/usbc_power_adapter",
+    "source_sha256": "f2ca55189e62f4f2638b7bde1058085ea6ab8bce9f7d846ca6946c1174d9c0e3",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 57,
+      "processed": 57,
+      "engine_s": 1.149,
+      "total_s": 3.317,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 3.7824,
+      "segments_removed": 30,
+      "bends_removed": 31,
+      "sharp_removed": 0,
+      "comparable_exits": 141,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "21904286d86e47de343257a9e7d0858f7f85125b88b54c2ac1812ff617ecd604"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 57,
+      "processed": 57,
+      "engine_s": 1.277,
+      "total_s": 3.483,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 0,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 17,
+      "saved_mm": 3.7824,
+      "segments_removed": 30,
+      "bends_removed": 31,
+      "sharp_removed": 0,
+      "comparable_exits": 141,
+      "axial_lost": 0,
+      "axial_gained": 2,
+      "output_sha256": "18e3d861f7a67f1ba435a5d5ed64fe8bdbd151e3b0788f136b92bbc18aac06e1"
+    },
+    "verification": {
+      "seconds": 2.002,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set26/job_ict_bottom",
+    "source_sha256": "c7906d7ec2beb47d4509ccdd4f8a41f4a5bcf3fb38990458f25955abe183131b",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 65,
+      "processed": 65,
+      "engine_s": 0.986,
+      "total_s": 3.889,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 33,
+      "saved_mm": 16.0765,
+      "segments_removed": 42,
+      "bends_removed": 41,
+      "sharp_removed": 0,
+      "comparable_exits": 93,
+      "axial_lost": 0,
+      "axial_gained": 4,
+      "output_sha256": "3382cb04bbdcd2f41198137eb128e186e9b73dde8eb23124d0e068ee1ea3a408"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 65,
+      "processed": 65,
+      "engine_s": 1.106,
+      "total_s": 3.994,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 99,
+      "rejected_candidates": 130,
+      "error": null,
+      "nets_changed": 26,
+      "saved_mm": 11.891,
+      "segments_removed": 33,
+      "bends_removed": 32,
+      "sharp_removed": 0,
+      "comparable_exits": 93,
+      "axial_lost": 0,
+      "axial_gained": 4,
+      "output_sha256": "5c9d31aaacbef0e46695e8e36ed00943862485c40a9375e5cb507996b87f557b"
+    },
+    "verification": {
+      "seconds": 2.798,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  },
+  {
+    "board": "set27/video_latency_probe",
+    "source_sha256": "8d1f6501232d602b45a5828487ed4744b93f60dd543c210d5d6d3d0ed6ce4ae3",
+    "before": {
+      "accepted": true,
+      "g5": true,
+      "scope": 56,
+      "processed": 56,
+      "engine_s": 7.379,
+      "total_s": 9.97,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": null,
+      "rejected_candidates": null,
+      "error": null,
+      "nets_changed": 30,
+      "saved_mm": 5.1874,
+      "segments_removed": 51,
+      "bends_removed": 58,
+      "sharp_removed": 0,
+      "comparable_exits": 185,
+      "axial_lost": 0,
+      "axial_gained": 8,
+      "output_sha256": "b6e89b1ae8b0b64b89eddd4b70cc13149ad4cac7e1f037362fe15ca30ed8a346"
+    },
+    "after": {
+      "accepted": true,
+      "g5": true,
+      "scope": 56,
+      "processed": 56,
+      "engine_s": 6.773,
+      "total_s": 9.212,
+      "comparisons": [
+        {
+          "equivalent": {},
+          "raw": {},
+          "unresolved": {}
+        }
+      ],
+      "patches": 8,
+      "rejected_candidates": 0,
+      "error": null,
+      "nets_changed": 30,
+      "saved_mm": 5.1874,
+      "segments_removed": 51,
+      "bends_removed": 58,
+      "sharp_removed": 0,
+      "comparable_exits": 185,
+      "axial_lost": 0,
+      "axial_gained": 8,
+      "output_sha256": "e2fd6e40c703494d581520a8b52253b1fdb84b1d9cffb311ff256315f59f33c3"
+    },
+    "verification": {
+      "seconds": 2.325,
+      "comparisons": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  }
+]

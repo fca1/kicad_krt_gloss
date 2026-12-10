@@ -16,6 +16,7 @@ from .config import GlossConfig
 from .context import build_gloss_context, resolve_gloss_scope
 from .execution import GlossCancelled, perf_counter
 from .finish_joints import fit_joints
+from .finish_thermals import ThermalContacts
 from .finish_search import fit_tracks
 from .krt_api import calculate_route_length
 from .outcome_geometry import _final_visual_changes
@@ -74,6 +75,7 @@ def run_post_smooth_gloss(
             exclusion_reasons=reasons,
             editable_segment_ids=editable,
         )
+        context.thermal_contacts = ThermalContacts(pcb_data, context.clearance_adapter)
         before = calculate_route_length([s for s in original if s.net_id in nets])
         context.finish_pad_gain = 0
         context.finish_extra_mm = 0.0
@@ -176,6 +178,8 @@ def run_post_smooth_gloss(
         elapsed = (perf_counter() - started) * 1000
         stats = dict(
             engine="V2",
+            thermal_contact_patches=context.thermal_contacts.count,
+            thermal_candidates_rejected=context.thermal_contacts.rejected,
             g5_valid=True,
             config=options.as_dict(),
             nets_processed=len(visited),
