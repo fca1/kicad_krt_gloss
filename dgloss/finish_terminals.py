@@ -1,7 +1,8 @@
 """Boundary conditions for an exposed track at an elongated SMD terminal."""
 
+from collections import defaultdict
 import math
-from .finish_geometry import NM
+from .finish_geometry import NM, native
 from .krt_api import point_to_pad_distance
 
 
@@ -44,3 +45,45 @@ def exit_error(path, terminal):
 
 def preserves_exit(before, after):
     return before is None or (after is not None and after <= before + 1e-9)
+
+
+def visible_entries(segments, pads):
+    """Trace each unambiguous centre connection through copper inside the pad."""
+    graph = defaultdict(list)
+    for seg in segments:
+        if seg.graphic:
+            continue
+        a, b = native((seg.start_x, seg.start_y)), native((seg.end_x, seg.end_y))
+        if a != b:
+            graph[seg.layer, a].append(b)
+            graph[seg.layer, b].append(a)
+    result = {}
+    for pad in pads:
+        center = native((pad.global_x, pad.global_y))
+        for layer in pad.layers:
+            if (layer, center) not in graph:
+                continue
+            terminal = pad_axis((pad,), center, layer)
+            if terminal is None:
+                continue
+            visited = {center}
+            point = center
+            while True:
+                following = [p for p in graph[layer, point] if p not in visited]
+                if len(following) != 1:
+                    break
+                end = following[0]
+                if point_to_pad_distance(end[0] / NM, end[1] / NM, pad) > 1e-6:
+                    result[id(pad), layer] = exit_error((point, end), terminal)
+                    break
+                visited.add(end)
+                point = end
+    return result
+
+
+def entries_allow(pads, current, proposed):
+    before = visible_entries(current, pads)
+    if not before:
+        return True
+    after = visible_entries(proposed, pads)
+    return all(preserves_exit(error, after.get(key)) for key, error in before.items())

@@ -6,6 +6,7 @@ from .topology import terminal_partition
 from .zone_models import reset_copper_models
 from .branches import elementary_branch_segment_ids
 from .certification import (
+    CopperClearanceChange,
     TopologyChange,
     _certify_g5_copper,
     _g5_grade,
@@ -18,6 +19,10 @@ from .execution import GlossCancelled, perf_counter
 from .finish_joints import fit_joints
 from .finish_thermals import ThermalContacts
 from .finish_search import fit_tracks
+from .finish_terminals import visible_entries
+from .board_views import board_views
+from .finish_tighten import tighten_tracks
+from .finish_refine import refine_spans
 from .krt_api import calculate_route_length
 from .outcome_geometry import _final_visual_changes
 from .transaction import GlossOutcome, _result_snapshot, _restore
@@ -75,7 +80,8 @@ def run_post_smooth_gloss(
             exclusion_reasons=reasons,
             editable_segment_ids=editable,
         )
-        context.thermal_contacts = ThermalContacts(pcb_data, context.clearance_adapter)
+        thermals = ThermalContacts(pcb_data, context.clearance_adapter)
+        context.thermal_contacts = thermals
         before = calculate_route_length([s for s in original if s.net_id in nets])
         context.finish_pad_gain = 0
         context.finish_extra_mm = 0.0
@@ -94,68 +100,148 @@ def run_post_smooth_gloss(
         counts = Counter(s.net_id for s in original)
         nets = sorted(nets, key=lambda net: (counts[net], net))
         extra = 0
-        for iteration in range(
-            1 + (options.g4_max_passes if options.repeat_until_stable else 0)
-        ):
-            touched = False
-            if perf_counter() >= deadline:
-                break
-            for net in nets:
+        # Complete the pad-entry and junction pass over the board before a
+        # difficult branch can consume the remaining shortening budget.
+        for polish in (False, True):
+            for iteration in range(
+                1 + (options.g4_max_passes if options.repeat_until_stable else 0)
+            ):
+                touched = False
                 if perf_counter() >= deadline:
                     break
-                visited.add(net)
-                last = pcb_data.segments
-                prior_metrics = context.finish_pad_gain, context.finish_extra_mm
-                last_vias = pcb_data.vias
-                history_len = len(history.vias)
-                editable_before = (
-                    set(context.editable_segment_ids) if context.branch_scoped else None
-                )
-                fit_joints(context, net, options, deadline, history)
-                fit_tracks(context, net, options, deadline)
-                if pcb_data.segments is not last:
-                    if (
-                        _zone_watch is not None
-                        and terminal_partition(_g5_grade(pcb_data, _zone_watch))
-                        != watch_partition
-                    ):
-                        pcb_data.segments, pcb_data.vias = last, last_vias
-                        pcb_data._gloss_reference_grades = {}
-                        pcb_data._foreign_seg_arr_cache = None
-                        reset_copper_models(pcb_data)
-                        context.editable_segment_ids = editable_before
-                        context.finish_pad_gain, context.finish_extra_mm = prior_metrics
-                        del history.vias[history_len:]
-                        continue
-                    context.refresh_net_obstacles(net)
-                    aligns, extra_mm = per_net_metrics.get(net, (0, 0.0))
-                    per_net_metrics[net] = (
-                        aligns + context.finish_pad_gain - prior_metrics[0],
-                        extra_mm + context.finish_extra_mm - prior_metrics[1],
+                for index, net in enumerate(nets):
+                    if perf_counter() >= deadline:
+                        break
+                    visited.add(net)
+                    last = pcb_data.segments
+                    prior_metrics = context.finish_pad_gain, context.finish_extra_mm
+                    last_vias = pcb_data.vias
+                    history_len = len(history.vias)
+                    editable_before = (
+                        set(context.editable_segment_ids)
+                        if context.branch_scoped
+                        else None
                     )
-                    changed.add(net)
-                    touched = True
-            if iteration and perf_counter() < deadline:
-                extra += 1
-            if not touched:
-                break
+                    if polish:
+                        # Preserve time for the rest of the board. Unused shares
+                        # carry forward and a lone branch receives the remainder.
+                        now = perf_counter()
+                        net_deadline = now + (deadline - now) / (len(nets) - index)
+                        tighten_tracks(context, net, options, net_deadline)
+                        refine_spans(context, net, options, net_deadline, history)
+                        if pcb_data.segments is not last:
+                            fit_joints(context, net, options, net_deadline, history)
+                            fit_tracks(context, net, options, net_deadline)
+                    else:
+                        fit_joints(context, net, options, deadline, history)
+                        fit_tracks(context, net, options, deadline)
+                    if pcb_data.segments is not last:
+                        if (
+                            _zone_watch is not None
+                            and terminal_partition(_g5_grade(pcb_data, _zone_watch))
+                            != watch_partition
+                        ):
+                            pcb_data.segments, pcb_data.vias = last, last_vias
+                            pcb_data._gloss_reference_grades = {}
+                            pcb_data._foreign_seg_arr_cache = None
+                            reset_copper_models(pcb_data)
+                            context.editable_segment_ids = editable_before
+                            context.finish_pad_gain, context.finish_extra_mm = (
+                                prior_metrics
+                            )
+                            del history.vias[history_len:]
+                            continue
+                        context.refresh_net_obstacles(net)
+                        aligns, extra_mm = per_net_metrics.get(net, (0, 0.0))
+                        per_net_metrics[net] = (
+                            aligns + context.finish_pad_gain - prior_metrics[0],
+                            extra_mm + context.finish_extra_mm - prior_metrics[1],
+                        )
+                        changed.add(net)
+                        touched = True
+                if not polish and iteration and perf_counter() < deadline:
+                    extra += 1
+                if not touched:
+                    break
         search_finished = perf_counter()
         expired = search_finished >= deadline
         delta = _final_visual_changes(original, original_vias, pcb_data, history)
+        rejected = set()
         if delta:
             affected = changed | {z.net_id for z in pcb_data.zones if z.net_id}
             baseline = {net: _g5_grade(initial, net) for net in affected}
-            _validate_final(
-                context,
-                {},
-                calculate_route_length(original) + context.finish_extra_mm,
-                delta,
-                grade=_g5_grade,
-            )
-            with context.clearance_adapter.stable_copper():
-                certificate = _certify_g5_copper(
-                    context, baseline, delta, grade=_g5_grade
-                )
+            # A change in one zone can invalidate otherwise independent nets.
+            # Certify subsets of the existing proposal without restarting search.
+            proposal = delta
+            retained = set(changed)
+            pad_priority = {}
+            while True:
+                try:
+                    _validate_final(
+                        context,
+                        {},
+                        calculate_route_length(original) + context.finish_extra_mm,
+                        delta,
+                        grade=_g5_grade,
+                    )
+                    with context.clearance_adapter.stable_copper():
+                        certificate = _certify_g5_copper(
+                            context, baseline, delta, grade=_g5_grade
+                        )
+                    break
+                except (TopologyChange, CopperClearanceChange) as exc:
+                    if editable is not None or len(retained) < 2:
+                        raise
+                    if exc.net_id in retained:
+                        rejected.add(exc.net_id)
+                        retained.remove(exc.net_id)
+                    else:
+                        if not pad_priority:
+                            for net in retained:
+                                pads = pcb_data.pads_by_net.get(net, ())
+                                before_entries = visible_entries(
+                                    [s for s in original if s.net_id == net], pads
+                                )
+                                after_entries = visible_entries(
+                                    board_views(pcb_data).segments(net), pads
+                                )
+                                pad_priority[net] = sum(
+                                    angle - after_entries.get(key, angle)
+                                    for key, angle in before_entries.items()
+                                )
+                        ordered = sorted(
+                            retained, key=lambda n: (-pad_priority[n], counts[n], n)
+                        )
+                        retained = set(ordered[: (len(ordered) + 1) // 2])
+                        rejected.update(changed - retained)
+                    pcb_data.segments, pcb_data.vias = original, original_vias
+                    reset_copper_models(pcb_data)
+                    pcb_data._foreign_seg_arr_cache = None
+                    context = build_gloss_context(pcb_data, config, nets)
+                    context.thermal_contacts = thermals
+                    segments = [
+                        r
+                        for r in proposal.segments
+                        if r.get("new", r.get("old")).net_id in retained
+                    ]
+                    vias = [r for r in proposal.vias if r["old"].net_id in retained]
+                    delta = GlossChanges(segments, vias)
+                    context.apply_replacement(
+                        [r["old"] for r in segments if "old" in r],
+                        [r["new"] for r in segments if "new" in r],
+                        [r["old"] for r in vias],
+                        [r["new"] for r in vias],
+                    )
+                    context.finish_extra_mm = sum(
+                        per_net_metrics[n][1] for n in retained
+                    )
+                    context.finish_pad_gain = sum(
+                        per_net_metrics[n][0] for n in retained
+                    )
+            changed = retained
+            per_net_metrics = {
+                n: v for n, v in per_net_metrics.items() if n in retained
+            }
         else:
             certificate = {"segments_certified": 0, "vias_certified": 0}
         removed = [r["old"] for r in delta.segments if "old" in r]
@@ -181,6 +267,7 @@ def run_post_smooth_gloss(
             thermal_contact_patches=context.thermal_contacts.count,
             thermal_candidates_rejected=context.thermal_contacts.rejected,
             g5_valid=True,
+            g5_rejected_nets=sorted(rejected),
             config=options.as_dict(),
             nets_processed=len(visited),
             nets_in_scope=len(nets),

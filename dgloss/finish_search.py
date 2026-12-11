@@ -7,7 +7,7 @@ from .board_views import board_views
 from .chain_topology import _simple_chains
 from .corridor import stays_in_corridor
 from .execution import perf_counter
-from .finish_terminals import exit_error, pad_axis, preserves_exit
+from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
 from .finish_geometry import NM, native, quality, shortest_forms, simplify, length
 from .krt_api import point_to_pad_distance, segment_pad_gap
 from .route_geometry import _segments_for_points, _touches_other_same_net
@@ -29,8 +29,6 @@ def fit_chain(context, chain, net, options, deadline):
     while stack and perf_counter() < deadline:
         lo, hi = stack.pop()
         first, last = indices[compact[lo]], indices[compact[hi]]
-        if last - first < 2:
-            continue
         source = chain.segments[first:last]
         if any(getattr(s, "held_by", "") or getattr(s, "sense", "") for s in source):
             continue
@@ -40,6 +38,8 @@ def fit_chain(context, chain, net, options, deadline):
             for p in (original[0], original[-1])
         )
         axes = tuple(t[0] if t else None for t in terminals)
+        if last - first == 1 and not any(terminals):
+            continue
         # Anchor contacts can split chains at width transitions and at pads.
         # Grade the physical turn across that boundary using current neighbours.
         current = views.segments(net)
@@ -105,7 +105,8 @@ def fit_chain(context, chain, net, options, deadline):
         def score(path):
             combined = simplify(left + path + right)
             _, reversals, sharp, bends, distance = quality(combined, (None, None))
-            misses = sum(error is not None and error > 1e-9 for error in exits(path))
+            errors = tuple(error for error in exits(path) if error is not None)
+            alignment = (sum(error > 1e-9 for error in errors), round(sum(errors), 9))
             # Compare the exposed approach near the pad to neighbouring pads.
             # Once there is a spare trace width, more empty space adds no benefit.
             reserve = chain.width
@@ -126,49 +127,66 @@ def fit_chain(context, chain, net, options, deadline):
                         reserve,
                         gap - max(clearance, getattr(other, "local_clearance", 0.0)),
                     )
-            return reversals, sharp, misses, bends, -round(reserve * NM), distance
+            return reversals, sharp, alignment, bends, -round(reserve * NM), distance
 
         baseline = score(original)
         forms = set(shortest_forms(original[0], original[-1]))
         # An axial lead must extend beyond the pad by at least the track width
         # and the required clearance before its first bend.
         allowance = 0
+        axial_leads = [[], []]
         for i, terminal in enumerate(terminals):
-            if not terminal or baseline[2] == 0:
+            if not terminal or baseline[2][0] == 0:
                 continue
             axis, half_length, half_width, _pad = terminal
             endpoint, other = (
                 (original[0], original[-1]) if i == 0 else (original[-1], original[0])
             )
-            direction = tuple(
-                round(v * (1 if max(map(abs, axis)) > 0.9 else math.sqrt(2)))
-                for v in axis
+            # A rotated footprint may have no exactly axial octilinear edge.
+            # Use the closest legal direction and grade its actual exit angle.
+            unit_step = round(math.atan2(axis[1], axis[0]) / (math.pi / 4))
+            direction = (
+                round(math.cos(unit_step * math.pi / 4)),
+                round(math.sin(unit_step * math.pi / 4)),
             )
             norm = math.hypot(*direction)
-            if not norm or abs(direction[0] * axis[1] - direction[1] * axis[0]) > 1e-6:
-                continue
             allowance = max(allowance, half_width)
-            step = math.ceil((half_length + lead_margin) / norm)
-            for sign in (-1, 1):
-                lead = tuple(x + sign * step * d for x, d in zip(endpoint, direction))
-                if (
-                    sum((l - e) * (o - e) for l, e, o in zip(lead, endpoint, other))
-                    <= 0
-                ):
+            for margin in (lead_margin, context.coord.grid_step * NM):
+                step = math.ceil((half_length + margin) / norm)
+                projection = sum(
+                    (o - e) * d for e, o, d in zip(endpoint, other, direction)
+                )
+                if projection == 0:
                     continue
+                sign = 1 if projection > 0 else -1
+                lead = tuple(x + sign * step * d for x, d in zip(endpoint, direction))
+                if lead in axial_leads[i]:
+                    continue
+                axial_leads[i].append(lead)
                 for tail in shortest_forms(lead, other):
                     path = simplify((endpoint,) + tail)
                     forms.add(path if i == 0 else path[::-1])
+        # A lead at just one end can force an oblique entry at the other.
+        # Join the exposed axial leads directly, retaining both pad centres.
+        for first_lead in axial_leads[0]:
+            for last_lead in axial_leads[1]:
+                if first_lead == last_lead:
+                    continue
+                for middle in shortest_forms(first_lead, last_lead):
+                    forms.add(simplify((original[0],) + middle + (original[-1],)))
         routes = sorted(forms, key=lambda route: (score(route), route))
         for route in routes:
-            if not all(preserves_exit(a, b) for a, b in zip(exits(original), exits(route))):
+            if not all(
+                preserves_exit(a, b) for a, b in zip(exits(original), exits(route))
+            ):
                 continue
             candidate_score = score(route)
             if (
                 candidate_score[2] < baseline[2]
                 and candidate_score[3] > baseline[3]
                 and candidate_score[:2] >= baseline[:2]
-                and not (all(terminals) and candidate_score[2] == 0)
+                and candidate_score[1] > 0
+                and not (all(terminals) and candidate_score[2][0] == 0)
             ):
                 continue
             excess = length(route) - length(original)
@@ -218,8 +236,10 @@ def fit_chain(context, chain, net, options, deadline):
                     continue
             if not ReplacementGuard(pcb, net, current, vias)(source, new):
                 continue
+            if not entries_allow(pads, current, outside_segments + new):
+                continue
             context.apply_replacement(source, new)
-            context.finish_pad_gain += baseline[2] - candidate_score[2]
+            context.finish_pad_gain += baseline[2][0] - candidate_score[2][0]
             context.finish_extra_mm += max(0.0, excess / NM)
             break
         else:
@@ -229,7 +249,12 @@ def fit_chain(context, chain, net, options, deadline):
 
 
 def fit_tracks(context, net, options, deadline):
-    for chain in _simple_chains(context.pcb_data, net, context.editable_segment_ids):
+    for chain in _simple_chains(
+        context.pcb_data,
+        net,
+        context.editable_segment_ids,
+        include_single=options.optimize_pad_approaches,
+    ):
         if perf_counter() >= deadline:
             return
         fit_chain(context, chain, net, options, deadline)

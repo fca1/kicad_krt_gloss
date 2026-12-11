@@ -137,3 +137,68 @@ def test_paste_domain_depends_on_physical_layer_and_protection():
     assert not domain.allows(via)
     via.tenting_attrs["filling"] = "yes"
     assert domain.allows(via)
+
+
+def test_single_selected_diagonal_is_refit_at_its_smd_pad():
+    from dgloss.finish_terminals import visible_entries
+
+    pcb, config = connector()
+    seed = Segment(4, 2, 8, 6, 0.2, "F.Cu", 1)
+    other = Segment(1, 1, 2, 1, 0.2, "F.Cu", 2)
+    pcb.segments = [seed, other]
+    pad = pcb.pads_by_net[1][0]
+    pad.size_x, pad.size_y = 1.0, 0.8
+    key = id(pad), "F.Cu"
+    assert math.isclose(visible_entries([seed], [pad])[key], math.sqrt(0.5))
+    outcome = run_final_gloss(
+        [],
+        pcb,
+        config,
+        GlossConfig(budget_seconds=2),
+        net_ids=[1],
+        seed_segments=[seed],
+    )
+    assert outcome.stats["g5_valid"]
+    assert outcome.stats["elementary_branches"] == 1
+    assert outcome.stats["pad_entries_aligned"] == 1
+    assert other in pcb.segments
+    assert visible_entries([s for s in pcb.segments if s.net_id == 1], [pad])[key] == 0
+
+
+def test_span_shortening_cannot_hide_a_worse_exit_across_a_pad_stub():
+    from dgloss.finish_terminals import entries_allow
+
+    pcb, _ = connector()
+    pad = pcb.pads_by_net[1][0]
+    stub = Segment(8, 6, 8.2, 6.2, 0.2, "F.Cu", 1)
+    axial = Segment(8.2, 6.2, 10, 6.2, 0.2, "F.Cu", 1)
+    oblique = Segment(8.2, 6.2, 10, 8, 0.2, "F.Cu", 1)
+    assert not entries_allow([pad], [stub, axial], [stub, oblique])
+    assert entries_allow([pad], [stub, oblique], [stub, axial])
+
+
+def test_multi_net_certificate_can_retain_only_the_unaffected_finish(monkeypatch):
+    from dgloss import finish_engine
+    from dgloss.certification import TopologyChange
+
+    pcb, config = connector()
+    originals = [
+        Segment(2, 5, 4, 5, 0.2, "F.Cu", 2),
+        Segment(4, 5, 8, 9, 0.2, "F.Cu", 2),
+    ]
+    pcb.segments.extend(originals)
+    pcb.pads_by_net[2] = [
+        Pad("J2", "1", 8, 9, 0, 0, 2, 0.8, "rect", ["F.Cu"], 2, "other")
+    ]
+    certify = finish_engine._certify_g5_copper
+
+    def reject_second_net(context, baseline, delta, *, grade):
+        if any(row["new"].net_id == 2 for row in delta.segments if "new" in row):
+            raise TopologyChange(2)
+        return certify(context, baseline, delta, grade=grade)
+
+    monkeypatch.setattr(finish_engine, "_certify_g5_copper", reject_second_net)
+    stats = run(pcb, config)
+    assert stats["g5_rejected_nets"] == [2]
+    assert stats["nets_changed"] == stats["pad_entries_aligned"] == 1
+    assert [s for s in pcb.segments if s.net_id == 2] == originals

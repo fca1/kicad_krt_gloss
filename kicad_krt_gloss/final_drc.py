@@ -143,6 +143,23 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
                         break
                 if certified is not None and (current_certified or passes(set(certified))):
                     added.clear()
+            if not added and trials.outcome.stats.get("native_drc_rejected_nets"):
+                from dgloss.certification import CopperClearanceChange, TopologyChange
+
+                withdrawn = set(trials.outcome.stats.get("native_drc_rejected_nets", []))
+                last_trial_passed = True
+                for net in trials.improved_pad_nets(withdrawn):
+                    candidate = withdrawn - {net}
+                    if not candidate:
+                        continue  # The complete proposal has already failed.
+                    try:
+                        last_trial_passed = passes(candidate)
+                    except (CopperClearanceChange, TopologyChange):
+                        last_trial_passed = False
+                    if last_trial_passed:
+                        withdrawn = set(trials.outcome.stats["native_drc_rejected_nets"])
+                if not last_trial_passed and not passes(withdrawn):
+                    raise ValueError("KiCad DRC could not reproduce the retained pad corrections")
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
         if added:

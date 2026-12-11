@@ -8,7 +8,7 @@ import math
 from .board_views import board_views
 from .execution import perf_counter
 from .finish_geometry import native, NM
-from .finish_terminals import exit_error, pad_axis, preserves_exit
+from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
 from .finish_paste import PasteDomain
 from .krt_api import point_to_pad_distance, point_to_segment_distance, segment_pad_gap
 from .reduction_motion import MotionCertificate
@@ -135,15 +135,20 @@ def fit_joints(context, net, options, deadline, history):
             ):
                 continue
             if any(
-                not any(cross(sub(a, pos), d) == 0 for d in DIRECTIONS)
-                or math.dist(a, pos) < context.coord.grid_step * NM
+                (
+                    not any(cross(sub(a, pos), d) == 0 for d in DIRECTIONS)
+                    or math.dist(a, pos) < context.coord.grid_step * NM
+                )
                 for a in anchors
+                if not (via and a == pos)
             ):
                 continue
             # Compare the turn at each fixed neighbouring track, including its
             # direction beyond the fit. A via move must not create a new elbow.
             worse_turn = False
             for track, anchor in legs:
+                if via and anchor == pos:
+                    continue
                 for adjacent, far in groups.get(anchor, ()):
                     if adjacent is track or adjacent.layer != track.layer:
                         continue
@@ -156,7 +161,8 @@ def fit_joints(context, net, options, deadline, history):
             if worse_turn:
                 continue
             if not all(
-                preserves_exit(error, exit_error((a, pos), terminal))
+                (via is not None and a == pos)
+                or preserves_exit(error, exit_error((a, pos), terminal))
                 for a, terminal, error in zip(anchors, terminals, prior_exits)
             ):
                 continue
@@ -177,6 +183,13 @@ def fit_joints(context, net, options, deadline, history):
                     )
                     <= (via.size + s.width) / 2
                     for s in outside
+                    if not any(
+                        anchor == pos
+                        and track.layer == s.layer
+                        and pos
+                        in (native((s.start_x, s.start_y)), native((s.end_x, s.end_y)))
+                        for track, anchor in legs
+                    )
                 ):
                     continue
             paths = []
@@ -202,9 +215,11 @@ def fit_joints(context, net, options, deadline, history):
                 and point_to_pad_distance(s.start_x, s.start_y, p) > s.width / 2
             ):
                 continue
+            if not entries_allow(pads, views.segments(net), outside + added):
+                continue
             if not context.thermal_contacts.allows(added, moved):
                 continue
-            if not context.clearance_adapter.connector_clears(added):
+            if added and not context.clearance_adapter.connector_clears(added):
                 continue
             if options.stay_in_corridor and not MotionCertificate().certify(
                 context, paths, via, moved, deadline

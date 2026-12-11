@@ -25,6 +25,25 @@ class NativeTrials:
         self.nets = {row.get("new", row.get("old")).net_id
                      for rows in changes.values() for row in rows}
 
+    def improved_pad_nets(self, excluded):
+        """Rank withdrawn nets by the visible pad improvement in their proposal."""
+        from .finish_terminals import visible_entries
+
+        segments = self.proposal.visual_changes["segments"]
+        removed = {id(r["old"]) for r in segments if "old" in r}
+        priority = []
+        for net in excluded:
+            before = [s for s in self.pcb.segments if s.net_id == net]
+            after = [s for s in before if id(s) not in removed]
+            after.extend(r["new"] for r in segments if "new" in r and r["new"].net_id == net)
+            pads = self.pcb.pads_by_net.get(net, ())
+            original = visible_entries(before, pads)
+            candidate = visible_entries(after, pads)
+            gain = sum(error - candidate.get(key, error) for key, error in original.items())
+            if gain > 1e-9:
+                priority.append((-gain, net))
+        return [net for _, net in sorted(priority)]
+
     def reject(self, nets):
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):

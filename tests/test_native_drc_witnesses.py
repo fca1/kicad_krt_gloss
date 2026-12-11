@@ -90,3 +90,48 @@ def test_native_trials_find_foreign_copper_and_check_retained_set(tmp_path, monk
     log = trials.outcome.stats["native_drc_comparisons"]
     assert log[0]["unresolved"] == log[1]["unresolved"] == {"starved_thermal": 1}
     assert log[-1]["unresolved"] == {}
+
+
+def test_named_nets_with_safe_pad_corrections_are_readmitted(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+    from kicad_krt_gloss import final_drc
+
+    board = tmp_path / "source.kicad_pcb"
+    board.write_text("(kicad_pcb)")
+    issue = {"type": "clearance", "severity": "error", "description": "clearance",
+             "items": [{"description": "Track [A]", "uuid": "aaa"},
+                       {"description": "Track [B]", "uuid": "bbb"}]}
+
+    class Trials:
+        nets = {1, 2, 3}
+        rejected = set()
+        outcome = SimpleNamespace(stats={})
+
+        def reject(self, nets):
+            self.rejected = set(nets)
+            self.outcome.stats["native_drc_rejected_nets"] = sorted(nets)
+            return True
+
+        def improved_pad_nets(self, excluded):
+            assert excluded == {1, 2}
+            return [1, 2]
+
+    trials = Trials()
+
+    def save(source, after):
+        after.write_text(json.dumps(sorted(trials.nets - trials.rejected)))
+
+    def check(cli, path):
+        data = report([issue] if 2 in json.loads(path.read_text()) else [])
+        path.with_suffix(".json").write_text(json.dumps(data))
+        return final_drc.findings(data)
+
+    from kicad_krt_gloss.runtime import configure_krt_runtime
+    configure_krt_runtime()
+    monkeypatch.setattr(final_drc, "cli_path", lambda: "unused")
+    monkeypatch.setattr(final_drc, "run_drc", check)
+    final_drc.certify(board, lambda path: path.write_text("[]"), save, trials=trials,
+                      names={1: "A", 2: "B", 3: "C"})
+    assert trials.rejected == {2}
+    assert trials.outcome.stats["native_drc_comparisons"][-1]["unresolved"] == {}
