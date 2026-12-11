@@ -28,6 +28,85 @@ from .outcome_geometry import _final_visual_changes
 from .transaction import GlossOutcome, _result_snapshot, _restore
 
 
+def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_net_metrics):
+    """Certify the candidate and keep a certified subset on a multi-net board."""
+    pcb_data, config = context.pcb_data, context.config
+    original, original_vias = initial.segments, initial.vias
+    thermals = context.thermal_contacts
+    editable = context.editable_segment_ids
+    rejected = set()
+    # A change in one zone can invalidate otherwise independent nets.
+    # Certify subsets of the existing proposal without restarting search.
+    proposal = delta
+    retained = set(changed)
+    counts = Counter(s.net_id for s in original)
+    pad_priority = {}
+    while True:
+        try:
+            _validate_final(
+                context,
+                {},
+                calculate_route_length(original) + context.finish_extra_mm,
+                delta,
+                grade=_g5_grade,
+            )
+            with context.clearance_adapter.stable_copper():
+                certificate = _certify_g5_copper(
+                    context, baseline, delta, grade=_g5_grade
+                )
+            break
+        except (TopologyChange, CopperClearanceChange) as exc:
+            if editable is not None or len(retained) < 2:
+                raise
+            if exc.net_id in retained:
+                rejected.add(exc.net_id)
+                retained.remove(exc.net_id)
+            else:
+                if not pad_priority:
+                    for net in retained:
+                        pads = pcb_data.pads_by_net.get(net, ())
+                        before_entries = visible_entries(
+                            [s for s in original if s.net_id == net], pads
+                        )
+                        after_entries = visible_entries(
+                            board_views(pcb_data).segments(net), pads
+                        )
+                        pad_priority[net] = sum(
+                            angle - after_entries.get(key, angle)
+                            for key, angle in before_entries.items()
+                        )
+                ordered = sorted(
+                    retained, key=lambda n: (-pad_priority[n], counts[n], n)
+                )
+                retained = set(ordered[: (len(ordered) + 1) // 2])
+                rejected.update(changed - retained)
+            pcb_data.segments, pcb_data.vias = original, original_vias
+            reset_copper_models(pcb_data)
+            pcb_data._foreign_seg_arr_cache = None
+            context = build_gloss_context(pcb_data, config, nets)
+            context.thermal_contacts = thermals
+            segments = [
+                r
+                for r in proposal.segments
+                if r.get("new", r.get("old")).net_id in retained
+            ]
+            vias = [r for r in proposal.vias if r["old"].net_id in retained]
+            delta = GlossChanges(segments, vias)
+            context.apply_replacement(
+                [r["old"] for r in segments if "old" in r],
+                [r["new"] for r in segments if "new" in r],
+                [r["old"] for r in vias],
+                [r["new"] for r in vias],
+            )
+            context.finish_extra_mm = sum(
+                per_net_metrics.get(n, (0, 0))[1] for n in retained
+            )
+            context.finish_pad_gain = sum(
+                per_net_metrics.get(n, (0, 0))[0] for n in retained
+            )
+    return context, delta, certificate, rejected
+
+
 def run_final_gloss(results, pcb_data, config, gloss_config=None, **scope):
     return run_post_smooth_gloss(results, pcb_data, config, gloss_config, **scope)
 
@@ -170,74 +249,9 @@ def run_post_smooth_gloss(
         if delta:
             affected = changed | {z.net_id for z in pcb_data.zones if z.net_id}
             baseline = {net: _g5_grade(initial, net) for net in affected}
-            # A change in one zone can invalidate otherwise independent nets.
-            # Certify subsets of the existing proposal without restarting search.
-            proposal = delta
-            retained = set(changed)
-            pad_priority = {}
-            while True:
-                try:
-                    _validate_final(
-                        context,
-                        {},
-                        calculate_route_length(original) + context.finish_extra_mm,
-                        delta,
-                        grade=_g5_grade,
-                    )
-                    with context.clearance_adapter.stable_copper():
-                        certificate = _certify_g5_copper(
-                            context, baseline, delta, grade=_g5_grade
-                        )
-                    break
-                except (TopologyChange, CopperClearanceChange) as exc:
-                    if editable is not None or len(retained) < 2:
-                        raise
-                    if exc.net_id in retained:
-                        rejected.add(exc.net_id)
-                        retained.remove(exc.net_id)
-                    else:
-                        if not pad_priority:
-                            for net in retained:
-                                pads = pcb_data.pads_by_net.get(net, ())
-                                before_entries = visible_entries(
-                                    [s for s in original if s.net_id == net], pads
-                                )
-                                after_entries = visible_entries(
-                                    board_views(pcb_data).segments(net), pads
-                                )
-                                pad_priority[net] = sum(
-                                    angle - after_entries.get(key, angle)
-                                    for key, angle in before_entries.items()
-                                )
-                        ordered = sorted(
-                            retained, key=lambda n: (-pad_priority[n], counts[n], n)
-                        )
-                        retained = set(ordered[: (len(ordered) + 1) // 2])
-                        rejected.update(changed - retained)
-                    pcb_data.segments, pcb_data.vias = original, original_vias
-                    reset_copper_models(pcb_data)
-                    pcb_data._foreign_seg_arr_cache = None
-                    context = build_gloss_context(pcb_data, config, nets)
-                    context.thermal_contacts = thermals
-                    segments = [
-                        r
-                        for r in proposal.segments
-                        if r.get("new", r.get("old")).net_id in retained
-                    ]
-                    vias = [r for r in proposal.vias if r["old"].net_id in retained]
-                    delta = GlossChanges(segments, vias)
-                    context.apply_replacement(
-                        [r["old"] for r in segments if "old" in r],
-                        [r["new"] for r in segments if "new" in r],
-                        [r["old"] for r in vias],
-                        [r["new"] for r in vias],
-                    )
-                    context.finish_extra_mm = sum(
-                        per_net_metrics[n][1] for n in retained
-                    )
-                    context.finish_pad_gain = sum(
-                        per_net_metrics[n][0] for n in retained
-                    )
+            context, delta, certificate, rejected = certify_finished_nets(
+                context, nets, initial, baseline, delta, changed, per_net_metrics)
+            retained = changed - rejected
             changed = retained
             per_net_metrics = {
                 n: v for n, v in per_net_metrics.items() if n in retained

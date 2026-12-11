@@ -1,0 +1,829 @@
+[
+  {
+    "board": "set22/esp32s3_m2_som",
+    "compared": 134,
+    "changes": [
+      [
+        "C21.2 B.Cu Earth",
+        90.0,
+        45.0
+      ],
+      [
+        "C25.1 F.Cu /CHIP_PU",
+        90.0,
+        45.0
+      ],
+      [
+        "C6.2 B.Cu Earth",
+        90.0,
+        45.0
+      ],
+      [
+        "RST1.1 F.Cu Earth",
+        90.0,
+        45.0
+      ],
+      [
+        "U4.8 F.Cu VDD_SPI",
+        90.0,
+        45.0
+      ]
+    ],
+    "missing": [],
+    "added": [
+      "J1.A1 B.Cu Earth",
+      "J1.A9 B.Cu VBUS",
+      "J1.B12 B.Cu Earth",
+      "J1.B4 B.Cu VBUS"
+    ],
+    "off_axis": 41,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "C14.1 B.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "C6.2 B.Cu Earth",
+        0.0,
+        45.0
+      ],
+      [
+        "LED1.2 F.Cu Earth",
+        0.0,
+        45.0
+      ],
+      [
+        "LED1.4 F.Cu +3V3",
+        45.0,
+        90.0
+      ],
+      [
+        "R1.2 B.Cu Earth",
+        0.0,
+        45.0
+      ],
+      [
+        "U2.5 B.Cu Net-(U2-FB)",
+        45.0,
+        90.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {
+          "silk_overlap": 7
+        },
+        "raw": {
+          "clearance": 1,
+          "silk_overlap": 7
+        },
+        "unresolved": {
+          "clearance": 1
+        }
+      },
+      {
+        "equivalent": {
+          "silk_overlap": 7
+        },
+        "raw": {
+          "silk_overlap": 7
+        },
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [
+      57
+    ],
+    "saved_mm": 15.15107814256777,
+    "search_ms": 7128.709399985382,
+    "final_validation_ms": 406.44000002066605,
+    "drc_ms": 6998.4
+  },
+  {
+    "board": "set22/reaction_wheel_foc",
+    "compared": 94,
+    "changes": [
+      [
+        "D2.2 F.Cu +5V",
+        90.0,
+        45.0
+      ],
+      [
+        "U2.13 F.Cu /SPI1_SCK",
+        45.0,
+        0.0
+      ]
+    ],
+    "missing": [],
+    "added": [
+      "U4.14 F.Cu /PA9",
+      "U5.2 F.Cu GND",
+      "U6.6 F.Cu Net-(U6-VBST)"
+    ],
+    "off_axis": 32,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "C17.1 F.Cu Net-(U4-CP)",
+        0.0,
+        45.0
+      ],
+      [
+        "C18.2 F.Cu Net-(U5-Vref)",
+        0.0,
+        45.0
+      ],
+      [
+        "C19.1 F.Cu Net-(U6-VBST)",
+        0.0,
+        45.0
+      ],
+      [
+        "C19.2 F.Cu Net-(U6-SW)",
+        0.0,
+        45.0
+      ],
+      [
+        "D1.2 F.Cu VBAT",
+        0.0,
+        45.0
+      ],
+      [
+        "D2.2 F.Cu +5V",
+        0.0,
+        45.0
+      ],
+      [
+        "U2.12 F.Cu /SPI1_CS",
+        45.0,
+        90.0
+      ],
+      [
+        "U4.7 F.Cu VBAT",
+        0.0,
+        45.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [],
+    "saved_mm": 27.0968,
+    "search_ms": 3755.7583000161685,
+    "final_validation_ms": 306.4340999990236,
+    "drc_ms": 2773.8
+  },
+  {
+    "board": "set24/pocat_comms",
+    "compared": 94,
+    "changes": [
+      [
+        "R6.1 B.Cu Net-(R6-Pad1)",
+        90.0,
+        45.0
+      ],
+      [
+        "R6.2 B.Cu GND",
+        90.0,
+        45.0
+      ]
+    ],
+    "missing": [],
+    "added": [],
+    "off_axis": 26,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "R4.1 F.Cu VCC",
+        0.0,
+        90.0
+      ],
+      [
+        "U2.13 F.Cu DIO1",
+        0.0,
+        45.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 2
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 2
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 2
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 2
+        },
+        "raw": {
+          "unconnected_items": 2
+        },
+        "unresolved": {}
+      },
+      {
+        "equivalent": {},
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "raw": {
+          "unconnected_items": 1
+        },
+        "unresolved": {}
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 1
+        },
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 2
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {
+          "unconnected_items": 2
+        },
+        "raw": {
+          "unconnected_items": 2
+        },
+        "unresolved": {}
+      },
+      {
+        "equivalent": {},
+        "raw": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        },
+        "unresolved": {
+          "starved_thermal": 1,
+          "unconnected_items": 1
+        }
+      },
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      },
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [
+      78
+    ],
+    "saved_mm": 13.311468711591203,
+    "search_ms": 5293.94719999982,
+    "final_validation_ms": 546.4918999932706,
+    "drc_ms": 30799.5
+  },
+  {
+    "board": "set26/framos_csi_adapter",
+    "compared": 50,
+    "changes": [],
+    "missing": [],
+    "added": [],
+    "off_axis": 20,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "L1.1 F.Cu Net-(U2-SW)",
+        45.0,
+        90.0
+      ],
+      [
+        "U1.8 F.Cu CAM_SCL_3V3",
+        45.0,
+        90.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [],
+    "saved_mm": 25.6373,
+    "search_ms": 20015.785299998242,
+    "final_validation_ms": 445.1196999871172,
+    "drc_ms": 3345.5
+  },
+  {
+    "board": "set22/crazyflie_fpga_deck",
+    "compared": 131,
+    "changes": [
+      [
+        "R16.2 F.Cu /NCS",
+        45.0,
+        0.0
+      ],
+      [
+        "R17.2 F.Cu /TDI",
+        45.0,
+        0.0
+      ],
+      [
+        "R22.1 F.Cu /LED_1",
+        90.0,
+        45.0
+      ],
+      [
+        "R23.1 F.Cu /LED_2",
+        90.0,
+        45.0
+      ]
+    ],
+    "missing": [],
+    "added": [
+      "U3.5 F.Cu /SIO0"
+    ],
+    "off_axis": 65,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "C10.2 B.Cu GND",
+        45.0,
+        90.0
+      ],
+      [
+        "C32.1 F.Cu VBUS",
+        0.0,
+        45.0
+      ],
+      [
+        "R11.2 F.Cu +1V0",
+        0.0,
+        45.0
+      ],
+      [
+        "R16.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "R18.2 F.Cu /En_1V",
+        0.0,
+        45.0
+      ],
+      [
+        "R20.2 F.Cu /En_1V8",
+        0.0,
+        45.0
+      ],
+      [
+        "R23.1 F.Cu /LED_2",
+        0.0,
+        45.0
+      ],
+      [
+        "R25.2 B.Cu /SIO3",
+        0.0,
+        45.0
+      ],
+      [
+        "R27.2 F.Cu /PUSH_BUTTON",
+        0.0,
+        45.0
+      ],
+      [
+        "R7.1 F.Cu +3V3",
+        0.0,
+        90.0
+      ],
+      [
+        "R8.2 F.Cu /PROGR_LED",
+        0.0,
+        45.0
+      ],
+      [
+        "U2.10 F.Cu /DEFDCDC1",
+        45.0,
+        90.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {
+          "hole_clearance": 13
+        },
+        "unresolved": {
+          "hole_clearance": 13
+        }
+      },
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      },
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [
+      1,
+      2,
+      4,
+      8,
+      9,
+      14,
+      15,
+      22,
+      25,
+      28,
+      80,
+      81
+    ],
+    "saved_mm": 17.94116639415452,
+    "search_ms": 9516.567900020164,
+    "final_validation_ms": 490.2585999807343,
+    "drc_ms": 9053.5
+  },
+  {
+    "board": "set23/mgh80_z80_sbc",
+    "compared": 0,
+    "changes": [],
+    "missing": [],
+    "added": [],
+    "off_axis": 0,
+    "less_well_aligned_than_corrected_v2": [],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [],
+    "saved_mm": 239.3211,
+    "search_ms": 20002.7945000038,
+    "final_validation_ms": 1994.83730000793,
+    "drc_ms": 2769.0
+  },
+  {
+    "board": "set26/ict_baseboard",
+    "compared": 331,
+    "changes": [
+      [
+        "D1.1 F.Cu Net-(D1-C)",
+        90.0,
+        45.0
+      ],
+      [
+        "FB1.1 B.Cu +3V3",
+        90.0,
+        0.0
+      ],
+      [
+        "R1.2 F.Cu +5V_USB",
+        90.0,
+        45.0
+      ],
+      [
+        "R45.2 F.Cu /Power/SoM_VDD_MODE2",
+        90.0,
+        45.0
+      ],
+      [
+        "R6.1 F.Cu Net-(J1-CC_{2})",
+        90.0,
+        45.0
+      ],
+      [
+        "R69.1 F.Cu +5V_USB",
+        90.0,
+        45.0
+      ],
+      [
+        "Y1.3 F.Cu /FTDI/OSCI",
+        90.0,
+        45.0
+      ]
+    ],
+    "missing": [],
+    "added": [
+      "J3.4 F.Cu /I2C MUX/I2C1.SCL",
+      "Q2.2 F.Cu Net-(Q2-S)",
+      "U2.4 F.Cu /BTB connectors/GPIO_23",
+      "U4.2 F.Cu /BTB connectors/GPIO_01",
+      "U4.3 F.Cu /BTB connectors/GPIO_02",
+      "U7.3 F.Cu /ADC A/ADC2"
+    ],
+    "off_axis": 110,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "C19.1 B.Cu +3V3",
+        45.0,
+        90.0
+      ],
+      [
+        "C27.1 F.Cu /Power/SoM_VDD_PHASE",
+        0.0,
+        45.0
+      ],
+      [
+        "C39.1 B.Cu +3V3",
+        45.0,
+        90.0
+      ],
+      [
+        "C51.1 B.Cu +3V3",
+        45.0,
+        90.0
+      ],
+      [
+        "D1.1 F.Cu Net-(D1-C)",
+        0.0,
+        45.0
+      ],
+      [
+        "D10.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D10.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D11.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D11.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D13.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D13.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D6.2 F.Cu /GPIO_4",
+        0.0,
+        45.0
+      ],
+      [
+        "D7.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D7.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D8.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D8.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D9.1 F.Cu +3V3",
+        0.0,
+        45.0
+      ],
+      [
+        "D9.2 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "R3.1 F.Cu /FTDI/REF",
+        0.0,
+        45.0
+      ],
+      [
+        "R43.2 F.Cu VDD",
+        45.0,
+        90.0
+      ],
+      [
+        "R51.1 F.Cu GND",
+        45.0,
+        90.0
+      ],
+      [
+        "Y1.3 F.Cu /FTDI/OSCI",
+        0.0,
+        45.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [],
+    "drc_rejected": [],
+    "saved_mm": 245.7543,
+    "search_ms": 20005.67690000753,
+    "final_validation_ms": 1644.8545000166632,
+    "drc_ms": 3551.4
+  },
+  {
+    "board": "set27/gmsl_deserializer",
+    "compared": 161,
+    "changes": [
+      [
+        "D6.1 F.Cu GND",
+        90.0,
+        45.0
+      ],
+      [
+        "Q1.3 F.Cu /Power/FFC_5V_EN",
+        90.0,
+        45.0
+      ]
+    ],
+    "missing": [],
+    "added": [
+      "C19.2 F.Cu /Power/SW_1V8",
+      "C20.2 F.Cu /Power/SW_1V2",
+      "C56.2 F.Cu /Deserializer/X1",
+      "R16.2 F.Cu Net-(Q1-G)",
+      "R24.2 F.Cu Net-(L5-Pad2)",
+      "R25.2 F.Cu Net-(L10-Pad1)",
+      "R26.2 F.Cu Net-(L11-Pad1)",
+      "R27.2 F.Cu Net-(L12-Pad1)",
+      "R34.2 F.Cu /Power/FFC_5V_EN",
+      "U5.2 F.Cu /Power/SW_1V2",
+      "U6.3 F.Cu /Power/FFC_5V_FLG",
+      "U7.14 F.Cu /Connectors/MFP5"
+    ],
+    "off_axis": 61,
+    "less_well_aligned_than_corrected_v2": [
+      [
+        "C53.1 B.Cu GND",
+        45.0,
+        90.0
+      ],
+      [
+        "D14.2 F.Cu Net-(D14-A)",
+        0.0,
+        45.0
+      ],
+      [
+        "D3.1 F.Cu /Power/OUT_12V",
+        45.0,
+        90.0
+      ],
+      [
+        "D6.1 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "D7.1 F.Cu GND",
+        0.0,
+        45.0
+      ],
+      [
+        "L19.1 F.Cu /Power/SW_1V2",
+        45.0,
+        90.0
+      ],
+      [
+        "Q1.2 F.Cu GND",
+        45.0,
+        90.0
+      ],
+      [
+        "U7.29 F.Cu /Connectors/SCL",
+        0.0,
+        90.0
+      ],
+      [
+        "U8.5 F.Cu Net-(U8-A_{1})",
+        45.0,
+        90.0
+      ]
+    ],
+    "native_drc": [
+      {
+        "equivalent": {},
+        "raw": {},
+        "unresolved": {}
+      }
+    ],
+    "g5_rejected": [
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      26,
+      27,
+      28,
+      29,
+      44,
+      45,
+      50,
+      51,
+      52,
+      53,
+      54,
+      66,
+      67,
+      80,
+      81,
+      82,
+      83,
+      84,
+      86,
+      87,
+      88,
+      92,
+      96,
+      113,
+      118,
+      121,
+      123,
+      132,
+      133,
+      134,
+      143,
+      146
+    ],
+    "drc_rejected": [],
+    "saved_mm": 5.71,
+    "search_ms": 20023.75489997212,
+    "final_validation_ms": 5665.430200024275,
+    "drc_ms": 5122.4
+  }
+]

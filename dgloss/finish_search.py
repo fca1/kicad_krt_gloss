@@ -15,7 +15,7 @@ from .same_net_index import SameNetSegments
 from .topology import ReplacementGuard
 
 
-def fit_chain(context, chain, net, options, deadline):
+def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
     pcb = context.pcb_data
     views = board_views(pcb)
     pads = pcb.pads_by_net.get(net, ())
@@ -37,6 +37,8 @@ def fit_chain(context, chain, net, options, deadline):
             pad_axis(pads, p, chain.layer) if options.optimize_pad_approaches else None
             for p in (original[0], original[-1])
         )
+        if entries_only and not any(terminals):
+            continue
         axes = tuple(t[0] if t else None for t in terminals)
         if last - first == 1 and not any(terminals):
             continue
@@ -181,6 +183,14 @@ def fit_chain(context, chain, net, options, deadline):
             ):
                 continue
             candidate_score = score(route)
+            # When polishing a 0.1.6 reduction, keep its length and its
+            # bend count, including turns across the fixed span boundaries.
+            if entries_only and (
+                candidate_score[2] >= baseline[2]
+                or candidate_score[3] > baseline[3]
+                or length(route) > length(original) + 0.01
+            ):
+                continue
             if (
                 candidate_score[2] < baseline[2]
                 and candidate_score[3] > baseline[3]
@@ -248,7 +258,7 @@ def fit_chain(context, chain, net, options, deadline):
                 stack.extend(((mid, hi), (lo, mid)))
 
 
-def fit_tracks(context, net, options, deadline):
+def fit_tracks(context, net, options, deadline, *, entries_only=False):
     for chain in _simple_chains(
         context.pcb_data,
         net,
@@ -257,4 +267,4 @@ def fit_tracks(context, net, options, deadline):
     ):
         if perf_counter() >= deadline:
             return
-        fit_chain(context, chain, net, options, deadline)
+        fit_chain(context, chain, net, options, deadline, entries_only=entries_only)

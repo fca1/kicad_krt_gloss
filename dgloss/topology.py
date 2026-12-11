@@ -49,6 +49,26 @@ def reference_connectivity(pcb_data, net_id, segments, vias):
     return grade
 
 
+class ZoneGuard:
+    """Check a foreign filled zone on candidates after a final topology conflict."""
+
+    def __init__(self, pcb, zone_net):
+        from .certification import _g5_grade
+        self.zone = zone_net
+        self.partition = terminal_partition(_g5_grade(pcb, zone_net))
+
+    def allows(self, pcb, net, segments, vias):
+        from copy import copy
+        from .certification import _g5_grade
+
+        trial = copy(pcb)
+        trial.segments = [s for s in pcb.segments if s.net_id != net] + list(segments)
+        trial.vias = [v for v in pcb.vias if v.net_id != net] + list(vias)
+        trial._plane_fill_models = {}
+        trial._foreign_seg_arr_cache = None
+        return terminal_partition(_g5_grade(trial, self.zone)) == self.partition
+
+
 class ReplacementGuard:
     """Compute the baseline only if a geometrically valid contender reaches us."""
 
@@ -73,8 +93,17 @@ class ReplacementGuard:
         if (self.last_trial is not None and len(trial) == len(self.last_trial) and
                 all(first is second for first, second in zip(trial, self.last_trial))):
             return self.last_result
+        from .board_views import board_views
+        from .finish_terminals import entries_allow
+        thermals = getattr(board_views(self.pcb_data), "finish_thermals", None)
+        if thermals and (not thermals.allows(added) or
+                         not entries_allow(pads, self.segments, trial)):
+            return False
         after = check_local_connectivity(
             self.net_id, trial, self.vias, pads, [], pcb_data=self.pcb_data)
+        watch = getattr(board_views(self.pcb_data), "zone_guard", None)
+        if watch and not watch.allows(self.pcb_data, self.net_id, trial, self.vias):
+            return False
         self.last_trial = trial  # retain objects, preventing identity reuse
         self.last_result = not _connectivity_worse(self.before, after)
         return self.last_result

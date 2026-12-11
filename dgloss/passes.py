@@ -17,8 +17,7 @@ def _collect(target, source, pass_index=1):
 
 def run_multinet_passes(context, gloss_config, net_ids, results,
                         deadline, run_g3_5, *, initial_gain=None):
-    """Run bounded additional passes, independently of the initial time budget."""
-    deadline = float("inf")
+    """Run additional passes within the shared search deadline."""
     pcb_data = context.pcb_data
     base_order = sorted(set(net_ids).intersection(context.net_ids))
     changes = GlossChanges()

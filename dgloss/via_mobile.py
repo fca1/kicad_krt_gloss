@@ -250,6 +250,20 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                     pcb_data=context.pcb_data)
                 if _connectivity_worse(before_grade, after_grade):
                     continue
+                if hasattr(context, "thermal_contacts"):
+                    from .finish_paste import PasteDomain
+                    from .finish_terminals import entries_allow
+                    if not hasattr(context, "paste_domain"):
+                        context.paste_domain = PasteDomain(context.pcb_data)
+                    if (not context.paste_domain.allows(moved_via)
+                            or not context.thermal_contacts.allows(candidate, moved_via)
+                            or not entries_allow(context.pcb_data.pads_by_net.get(net_id, ()),
+                                                 net_segments, outside + candidate)):
+                        continue
+                watch = getattr(context, "zone_guard", None)
+                if watch and not watch.allows(context.pcb_data, net_id, outside + candidate,
+                                              other_vias + [moved_via]):
+                    continue
                 best = score, moved_via, candidate
             if best is None:
                 continue

@@ -202,3 +202,34 @@ def test_multi_net_certificate_can_retain_only_the_unaffected_finish(monkeypatch
     assert stats["g5_rejected_nets"] == [2]
     assert stats["nets_changed"] == stats["pad_entries_aligned"] == 1
     assert [s for s in pcb.segments if s.net_id == 2] == originals
+
+
+def test_public_gloss_aligns_an_smd_without_spending_length_or_bends():
+    from dgloss import run_final_gloss as run_public
+    from dgloss.finish_refine import turns
+    from dgloss.finish_terminals import visible_entries
+
+    pcb, config = connector()
+    pads = pcb.pads_by_net[1]
+    before = turns(pcb.segments, [], pads)
+    result = run_public([], pcb, config, GlossConfig(budget_seconds=2),
+                        seed_segments=[pcb.segments[0]])
+    assert result.stats["g5_valid"]
+    assert abs(result.stats["saved_mm"]) < 1e-8
+    assert turns(pcb.segments, [], pads) == before
+    assert visible_entries(pcb.segments, pads)[id(pads[0]), "F.Cu"] == 0
+
+
+def test_public_gloss_keeps_a_single_diagonal_when_an_axial_entry_needs_two_bends():
+    from dgloss import run_final_gloss as run_public
+
+    pcb, config = connector()
+    seed = Segment(4, 2, 8, 6, 0.2, "F.Cu", 1)
+    pcb.segments = [seed]
+    pad = pcb.pads_by_net[1][0]
+    pad.size_x, pad.size_y = 1.0, 0.8
+    result = run_public([], pcb, config, GlossConfig(budget_seconds=2),
+                        seed_segments=[seed])
+    assert result.stats["g5_valid"]
+    assert result.stats["elementary_branches"] == 1
+    assert pcb.segments == [seed]
