@@ -317,6 +317,23 @@ def _shortest_path(edges, points, excluded, prepared=None):
     return selected
 
 
+def _split_connectors(a, b, layer, width, net, step):
+    """Split either shortest support across both ends, retaining exact anchors."""
+    for pair in _candidate_segments(a, b, layer, width, net):
+        if len(pair) != 2:
+            continue
+        dx, dy = pair[0].end_x - a[0], pair[0].end_y - a[1]
+        span = math.hypot(dx, dy)
+        if span < 2 * step or calculate_route_length(pair[1:]) < step:
+            continue
+        for weight in (.5, .25, .75):
+            if min(weight, 1-weight) * span < step:
+                continue
+            p = a[0] + weight*dx, a[1] + weight*dy
+            q = b[0] - (1-weight)*dx, b[1] - (1-weight)*dy
+            yield _segments_for_points([a, p, q, b], layer, width, net)
+
+
 @stable_copper_search
 def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                             net_segments, net_vias, deadline=None,
@@ -324,9 +341,50 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                             stay_in_corridor=False, accept_replacement=None):
     """Shortest valid path through a chain's ordered vertices (DAG dynamic program)."""
     n = len(chain.segments)
+    min_gain = context.coord.grid_step
+    # A monotone octilinear path cannot beat the octile metric. Bound the
+    # whole search before building the same-net index or probing KRT.
+    prefix = [0.0]
+    for s in chain.segments:
+        prefix.append(prefix[-1] + calculate_route_length([s]))
+    def lower_bound(a, b):
+        x, y = abs(b[0]-a[0]), abs(b[1]-a[1])
+        return max(x, y) + (math.sqrt(2) - 1) * min(x, y)
+
+    start, end = chain.points[0], chain.points[-1]
+    slack = 1e-6 * max(n, prefix[-1])
+    possible = prefix[-1] - lower_bound(start, end)
+    simplify_optimal = (objective == "shorter" and include_canonical and not stay_in_corridor
+                        and n > 2 and abs(possible) <= 1e-9
+                        and getattr(context, "certify_whole_board", False)
+                        and not _octolinear_points(start, end))
+    if objective == "shorter" and possible < min_gain - slack and not simplify_optimal:
+        return None
+    if objective == "fewer_segments" and n <= 2:
+        return None
     span_ids = {id(seg) for seg in chain.segments}
     from .same_net_index import SameNetSegments
     outside = SameNetSegments(seg for seg in net_segments if id(seg) not in span_ids)
+    # A direct connector or a split along its two supports is octile-optimal.
+    # Keep the general search for blocked or electrically unsafe candidates.
+    if (objective == "shorter" and include_canonical and not stay_in_corridor
+            and (possible > min_gain + slack or simplify_optimal)):
+        from itertools import chain as concatenate
+        for candidate in concatenate(
+                _candidate_segments(start, end, chain.layer, chain.width, net_id),
+                _split_connectors(start, end, chain.layer, chain.width, net_id, min_gain)):
+            if deadline is not None and perf_counter() >= deadline:
+                return None
+            if simplify_optimal and (len(candidate) >= n or
+                                     abs(prefix[-1] - calculate_route_length(candidate)) > 1e-9):
+                continue
+            if (_candidate_geometry_valid(context, candidate)
+                    and not _touches_other_same_net(candidate, outside, net_vias, (start, end))
+                    and context.clearance_adapter.connector_clears(candidate)
+                    and (not accept_replacement or accept_replacement(chain.segments, candidate))):
+                return list(chain.segments), candidate
+        if simplify_optimal:
+            return None
     edges = defaultdict(list)
 
     # Keeping an original edge is always a valid option.
@@ -334,7 +392,6 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
         edges[i].append((i + 1, [seg], False,
                          calculate_route_length([seg]), None))
 
-    min_gain = context.coord.grid_step
     next_edge_id = 0
     next_family_id = 0
     family_edges = {}
@@ -349,12 +406,19 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
         for j in range(i + 2, n + 1):
             if deadline is not None and perf_counter() >= deadline:
                 break
-            old_length = calculate_route_length(chain.segments[i:j])
+            if objective == "fewer_segments" and j == i + 2:
+                continue
+            old_length = prefix[j] - prefix[i]
             families = []
             if include_canonical:
                 families.append(("canonical", _candidate_segments(
                     chain.points[i], chain.points[j], chain.layer,
                     chain.width, net_id)))
+                if (objective == "shorter" and (i == 0 or j == n) and j-i >= 3
+                        and old_length > lower_bound(chain.points[i], chain.points[j]) + slack):
+                    families.append(("split", _split_connectors(
+                        chain.points[i], chain.points[j], chain.layer, chain.width,
+                        net_id, min_gain)))
             if objective == "shorter" and stay_in_corridor:
                 # Try progressively longer connectors when the shortest one
                 # cannot be reached. A failed deformation is not a barrier
@@ -509,6 +573,7 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
     added_all = []
     per_net = []
     totals = {"nets_changed": 0, "segments_removed": 0,
+              "early_equal_removed": 0, "early_equal_added": 0,
               "segments_added": 0, "saved_mm": 0.0,
               "algorithm_ms": 0.0, "per_net": per_net}
     for net_id in net_ids:
@@ -575,8 +640,10 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
             if objective == "fewer_segments":
                 if abs(gain) > 1e-9 or len(trial) >= len(current):
                     continue
-            elif use_local and abs(gain) <= 1e-7 and len(added) < len(removed):
-                pass
+            elif abs(gain) <= (1e-7 if use_local else 1e-9) and len(added) < len(removed):
+                if not use_local:
+                    totals["early_equal_removed"] += len(removed)
+                    totals["early_equal_added"] += len(added)
             elif gain <= (1e-7 if use_local else context.coord.grid_step):
                 continue
             context.apply_replacement(removed, added)

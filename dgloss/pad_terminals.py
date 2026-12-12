@@ -11,7 +11,7 @@ from .krt_clearance import stable_copper_search
 from .same_net_index import SameNetSegments
 from dgloss.krt_api import point_to_pad_distance
 from dgloss.krt_api import calculate_route_length
-from dgloss.krt_api import pos_key, FP_EPS_MM
+from dgloss.krt_api import pos_key, FP_EPS_MM, SpatialIndex
 
 from .algorithm import (_candidate_clearance)
 from .route_geometry import (_connector_families, _edge_directions, _right_angle, _touches_other_same_net)
@@ -41,9 +41,16 @@ def _walk_terminal_chain(pcb_data, net_id, pad):
                     if segment.net_id == net_id and
                     not getattr(segment, "graphic", False)]
     contacts = []
+    rx, ry = SpatialIndex._pad_half_extents(pad)
     for segment in net_segments:
+        margin = segment.width / 2 + 2e-6
+        if (min(abs(segment.start_x - pad.global_x), abs(segment.end_x - pad.global_x)) > rx + margin
+                or min(abs(segment.start_y - pad.global_y), abs(segment.end_y - pad.global_y)) > ry + margin):
+            continue
         for point in _endpoint_in_pad(segment, pad):
             contacts.append((segment, point))
+    if not contacts:
+        return None
     # Count independent entries, not endpoints: a short terminal segment can
     # lie entirely inside the pad and share its next joint with the exit leg.
     total_incidence = defaultdict(int)
@@ -220,12 +227,10 @@ def optimize_pad_terminals(context, results, deadline=None, *, net_ids,
             if not context.segments_editable(chain):
                 continue
             removed_ids = {id(segment) for segment in chain}
-            current = [segment for segment in context.pcb_data.segments
-                       if segment.net_id == net_id]
+            current = board_views(context.pcb_data).segments(net_id)
             outside = [segment for segment in current
                        if id(segment) not in removed_ids]
-            net_vias = [via for via in context.pcb_data.vias
-                        if via.net_id == net_id]
+            net_vias = board_views(context.pcb_data).vias(net_id)
             cache = getattr(context, "search_cache", None)
             cache_key = None
             if cache is not None:

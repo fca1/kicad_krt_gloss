@@ -67,6 +67,29 @@ def run_drc(cli, board):
     return findings(data)
 
 
+def certify_finish(source, baseline, candidate):
+    """Compare one immutable candidate against both detached references.
+
+    All three directories already have the same project basename and rules.
+    Keep the raw reports for KiCad's physical witness reconciliation.
+    """
+    from .drc_witnesses import residual
+    started = perf_counter()
+    cli = cli_path()
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        initial, previous, after = pool.map(
+            lambda path: run_drc(cli, path), (source, baseline, candidate))
+    for path, before in ((baseline, previous), (source, initial)):
+        strict = after - before
+        if strict:
+            boards = [path, candidate]
+            reports = tuple(json.loads(p.with_suffix(".json").read_bytes()) for p in boards)
+            added = residual(cli, boards, reports, (before - after, strict))
+            if added:
+                raise ValueError(f"KiCad DRC rejected {sum(added.values())} new or changed findings")
+    return round((perf_counter() - started) * 1000, 1)
+
+
 def certify(source, save_before, save_after, *, trials=None, names=None):
     """Retry without implicated nets; each retained board gets full DRC."""
     started = perf_counter()

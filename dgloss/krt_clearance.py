@@ -143,6 +143,7 @@ class KrtClearanceAdapter:
         self.edge_rings, self.edge_outer, self.edge_cutouts = \
             board_edge_geometry(pcb_data.board_info, rect_ring=True)
         self._rect = _rectangle_bounds(self.edge_rings, self.edge_outer, self.edge_cutouts)
+        self._edge_radius = lru_cache(maxsize=4096)(self._interior_radius)
         self.board_bounds = pcb_data.board_info.board_bounds
         self.keepouts = self._collect_keepouts()
         self.via_keepouts = self._collect_keepouts(for_vias=True)
@@ -224,6 +225,13 @@ class KrtClearanceAdapter:
             return max(self.board_minimum, self.config.layer_clearance(layer, base))
         return base
 
+    def _interior_radius(self, x, y):
+        if not _point_on_board(x, y, self.edge_outer, self.edge_cutouts):
+            return 0.0
+        # The probe contains its centre, so KRT's distance from this short
+        # segment to any ring is a lower bound on the centre's clearance.
+        return _segment_to_rings_distance(x - .01, y, x + .01, y, self.edge_rings)
+
     def _edge_clears(self, seg, clearance=None):
         required = (self.edge_clearance if clearance is None else clearance) + seg.width / 2.0 - FP_EPS_MM
         if self._rect and required >= 0:
@@ -238,6 +246,15 @@ class KrtClearanceAdapter:
                 return True
         endpoints = ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y))
         if self.edge_rings:
+            if not self._rect and required >= 0:
+                # The whole capsule lies in a single convex interior disc
+                # if both ends, including the margin, fit strictly inside.
+                x = 4 * round((seg.start_x + seg.end_x) / 8)
+                y = 4 * round((seg.start_y + seg.end_y) / 8)
+                radius = self._edge_radius(x, y)
+                if all(math.hypot(u-x, v-y) + required + 1e-6 < radius
+                       for u, v in endpoints):
+                    return True
             return (all(_point_on_board(x, y, self.edge_outer, self.edge_cutouts)
                         for x, y in endpoints) and
                     _segment_to_rings_distance(

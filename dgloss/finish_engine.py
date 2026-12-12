@@ -28,6 +28,33 @@ from .outcome_geometry import _final_visual_changes
 from .transaction import GlossOutcome, _result_snapshot, _restore
 
 
+def _isolate_zone_edit(initial, proposed, retained, witness, baseline, deadline):
+    """Bisect a passing/failing pair. Only a fresh full G5 can accept a subset."""
+    ids = sorted(retained)
+    lo, hi = 0, len(ids)
+    expected = terminal_partition(baseline[witness])
+    while hi - lo > 1:
+        if perf_counter() >= deadline:
+            return None
+        mid = (lo + hi) // 2
+        selected = set(ids[:mid])
+        trial = copy(initial)
+        trial._gloss_views = trial._foreign_seg_arr_cache = None
+        trial._plane_fill_models = {}
+        trial.segments = ([s for s in initial.segments if s.net_id not in selected] +
+                          [s for s in proposed.segments if s.net_id in selected])
+        trial.vias = ([v for v in initial.vias if v.net_id not in selected] +
+                      [v for v in proposed.vias if v.net_id in selected])
+        try:
+            if terminal_partition(_g5_grade(trial, witness)) == expected:
+                lo = mid
+            else:
+                hi = mid
+        finally:
+            reset_copper_models(trial)
+    return ids[lo]
+
+
 def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_net_metrics):
     """Certify the candidate and keep a certified subset on a multi-net board."""
     pcb_data, config = context.pcb_data, context.config
@@ -41,6 +68,7 @@ def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_
     retained = set(changed)
     counts = Counter(s.net_id for s in original)
     pad_priority = {}
+    isolation_deadline = None
     while True:
         try:
             _validate_final(
@@ -58,9 +86,19 @@ def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_
         except (TopologyChange, CopperClearanceChange) as exc:
             if editable is not None or len(retained) < 2:
                 raise
-            if exc.net_id in retained:
-                rejected.add(exc.net_id)
-                retained.remove(exc.net_id)
+            reject = exc.net_id if exc.net_id in retained else None
+            if (isinstance(exc, TopologyChange) and exc.net_id in baseline
+                    and len(retained) >= 3
+                    and any(z.net_id == exc.net_id for z in pcb_data.zones)):
+                if isolation_deadline is None:
+                    isolation_deadline = perf_counter() + 2.0
+                culprit = _isolate_zone_edit(initial, pcb_data, retained, exc.net_id,
+                                             baseline, isolation_deadline)
+                if culprit is not None:
+                    reject = culprit
+            if reject is not None:
+                rejected.add(reject)
+                retained.remove(reject)
             else:
                 if not pad_priority:
                     for net in retained:
@@ -180,7 +218,15 @@ def run_post_smooth_gloss(
             else None
         )
         counts = Counter(s.net_id for s in original)
-        nets = sorted(nets, key=lambda net: (counts[net], net))
+        search_nets = nets
+        if smd_only:
+            # A second pass can only improve a measurable non-axial exit.
+            # Revisit a net only if its own geometry changed in this pass.
+            search_nets = [n for n in nets if any(
+                e > 1e-9 for e in visible_entries(
+                    board_views(pcb_data).segments(n), pcb_data.pads_by_net.get(n, ())
+                ).values())]
+        search_nets = sorted(search_nets, key=lambda net: (counts[net], net))
         extra = 0
         # Complete the pad-entry and junction pass over the board before a
         # difficult branch can consume the remaining shortening budget.
@@ -191,7 +237,9 @@ def run_post_smooth_gloss(
                 touched = False
                 if perf_counter() >= deadline:
                     break
-                for index, net in enumerate(nets):
+                for index, net in enumerate(search_nets):
+                    if smd_only and iteration and net not in changed:
+                        continue
                     if perf_counter() >= deadline:
                         break
                     visited.add(net)
@@ -207,7 +255,7 @@ def run_post_smooth_gloss(
                     if smd_only:
                         from .splice_search import search_tracks
                         now = perf_counter()
-                        share = now + (deadline - now) / (len(nets) - index)
+                        share = now + (deadline - now) / (len(search_nets) - index)
                         search_tracks(context, net, options, share, smd_only=True)
                     elif polish:
                         # Preserve time for the rest of the board. Unused shares

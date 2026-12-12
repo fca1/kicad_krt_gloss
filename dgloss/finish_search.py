@@ -22,7 +22,7 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
     points = tuple(map(native, chain.points))
     # Bound recursion by physical bends. Retain the indices of native segments.
     compact = simplify(points)
-    if len(set(points)) != len(points) or len(compact) < 2:
+    if len(set(points)) != len(points) or len(compact) < 2 or (entries_only and len(compact) == 2):
         return
     indices = {point: index for index, point in enumerate(points)}
     stack = [(0, len(compact) - 1)]
@@ -38,6 +38,11 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             for p in (original[0], original[-1])
         )
         if entries_only and not any(terminals):
+            continue
+        if entries_only and not any(
+            (exit_error(route, terminal) or 0) > 1e-9
+            for route, terminal in zip((original, original[::-1]), terminals)
+        ):
             continue
         axes = tuple(t[0] if t else None for t in terminals)
         if last - first == 1 and not any(terminals):
@@ -263,7 +268,7 @@ def fit_tracks(context, net, options, deadline, *, entries_only=False):
         context.pcb_data,
         net,
         context.editable_segment_ids,
-        include_single=options.optimize_pad_approaches,
+        include_single=options.optimize_pad_approaches and not entries_only,
     ):
         if perf_counter() >= deadline:
             return

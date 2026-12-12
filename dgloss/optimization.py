@@ -52,8 +52,8 @@ def run_optimization_pass(results, context, selected, net_ids, deadline, *, oper
     run_net_ids = [net_id for net_id in net_ids
                    if net_id in context.net_ids]
     before_length = calculate_route_length(pcb_data.segments)
-    before_grades = {net_id: operations.grade(pcb_data, net_id)
-                     for net_id in run_net_ids}
+    before_grades = {} if getattr(context, "certify_whole_board", False) else {
+        net_id: operations.grade(pcb_data, net_id) for net_id in run_net_ids}
     changes = GlossChanges()
     stage_stats = GlossStats(
         budget_seconds=max(0.0, deadline - perf_counter()), emit=emit_log)
@@ -221,6 +221,7 @@ def run_optimization_pass(results, context, selected, net_ids, deadline, *, oper
         context, before_grades, before_length, changes)
     changed_net_ids = {row["net_id"] for row in g3.get("per_net", [])
                        if row.get("saved_mm", 0.0) > 0.0}
+    changed_net_ids.update(row["old"].net_id for row in g3_changes.segments if "old" in row)
     for row in (via, pad, node, refine):
         changed_net_ids.update(row["net_ids_changed"])
     changed_net_ids.update(

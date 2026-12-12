@@ -412,6 +412,17 @@ def test_g3_krt_adapter_allows_own_terminal_pad():
 
 
 def test_g3_uses_certified_chamfer_when_canonical_bends_are_blocked():
+    # Keep exercising the historical chamfer fallback independently.
+    with patch("dgloss.algorithm._split_connectors", return_value=()), \
+            patch("dgloss.splice_search.search_tracks"):
+        _check_blocked_canonical(False)
+
+
+def test_g3_reaches_octile_minimum_between_two_blocked_canonical_bends():
+    _check_blocked_canonical(True)
+
+
+def _check_blocked_canonical(split):
     pcb, config, original = _blocked_canonical_board()
     before = calculate_route_length(original)
     results = []
@@ -427,7 +438,10 @@ def test_g3_uses_certified_chamfer_when_canonical_bends_are_blocked():
     assert abs(diagonals[0].end_x - diagonals[0].start_x) > 1.0
     chamfer_step = result[0].end_x - result[0].start_x
     # The contact refinement may improve the old 0.8 mm grid solution.
-    assert config.grid_step <= chamfer_step <= .8 + 1e-9
+    if split:
+        assert math.isclose(after, 2 + 5 * math.sqrt(2), abs_tol=1e-9)
+    else:
+        assert config.grid_step <= chamfer_step <= .8 + 1e-9
     assert build_gloss_context(pcb, config).clearance_adapter.connector_clears(result)
     assert outcome.stats['g5_valid']
     assert outcome.stats["nets_changed"] == 1

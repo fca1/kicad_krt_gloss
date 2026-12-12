@@ -1,3 +1,9 @@
+## 12 décembre 2026 — V3.1
+
+Branche locale `codex/V3.1` issue de V3 (`a45ad45`), même KRT `626719338`. La recherche teste directement les chemins octilinéaires minimaux, reprend les nets modifiés par G4 et cible la finition sur les sorties SMD mesurables encore obliques. G5 peut isoler une modification qui affecte une zone avant de revalider le sous-ensemble. Conserver les deux comparaisons DRC de finition.
+
+Sur huit cartes, huit résultats acceptés contre trois avec la 0.1.6. Sur les trois réussites communes, le temps cumulé baisse de 17 % mais la réduction de longueur et de coudes reste inférieure. Voir le [protocole, les résultats et les limites](reports/V31_2026_12_12.md). Le plugin installé reste inchangé.
+
 ## 12 décembre 2026 — V3 et KRT 0.24.18
 
 Sur `codex/V3`, le moteur 0.1.6 enrichi et la finition native utilisent KRT `626719338` et le binaire Rust 0.24.18. Une entrée SMD décentrée est mesurable si un seul segment sort du cuivre du pad sur cette couche. Les comparaisons historiques limitées au centre ont donc un périmètre différent. Voir la [recette V3 et ses limites](reports/V3_KRT_02418.md).

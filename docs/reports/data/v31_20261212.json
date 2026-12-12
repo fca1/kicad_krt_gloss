@@ -1,0 +1,569 @@
+[
+  {
+    "board": "chart_plotter_hat",
+    "sha256": {
+      ".kicad_pcb": "e5c8a670216dddc3e3e5e28555eecb3543b1515e7aebbff1785cb5998a1e8598",
+      ".kicad_pro": "c3d9933ccf0c8cb41867325f39f9f5755dcb4dd801e7f2abfc3cacbe28303903"
+    },
+    "reference": {
+      "engine": 7.926,
+      "total": 8.6221,
+      "native_ms": null,
+      "error": "KiCad DRC rejected 1 new or changed findings: Missing connection between items",
+      "gate": "DRC",
+      "geometry": {
+        "source": {
+          "sha256": "d4f4b9a144cc5a972fa4c95ef77a0918c2643aff3c2c83fdbcb683bf24ab5c37",
+          "mm": 2053.8242122774286,
+          "segments": 659,
+          "bends": 422,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "bd4403dd3164d9cc2b878487babc1fbfbc4cc2d17e605e05b5e562fa9b2aed80",
+          "mm": 1982.665033705285,
+          "segments": 542,
+          "bends": 309,
+          "sharp": 3
+        },
+        "saved_mm": 71.159179,
+        "bends_removed": 113,
+        "sharp_removed": -1,
+        "comparable": 106,
+        "improved": 4,
+        "axial_gained": 3,
+        "degraded": 9,
+        "lost": [
+          "D2.2 F.Cu +5V",
+          "JP2.3 F.Cu A5{slash}SCL",
+          "R5.2 F.Cu Net-(D4-K)",
+          "U1.19 F.Cu A6",
+          "U1.22 F.Cu A7",
+          "U1.29 F.Cu RESET"
+        ],
+        "added": []
+      }
+    },
+    "v31": {
+      "engine": 5.1308,
+      "total": 8.1054,
+      "native_ms": 2337.0,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "d4f4b9a144cc5a972fa4c95ef77a0918c2643aff3c2c83fdbcb683bf24ab5c37",
+          "mm": 2053.8242122774286,
+          "segments": 659,
+          "bends": 422,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "cf0dd97e2940c0ce09f631f1a869fa33506864429e73fc4571bb793121598af7",
+          "mm": 2006.4279565871755,
+          "segments": 566,
+          "bends": 331,
+          "sharp": 1
+        },
+        "saved_mm": 47.396256,
+        "bends_removed": 91,
+        "sharp_removed": 1,
+        "comparable": 112,
+        "improved": 3,
+        "axial_gained": 3,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "environment_sensor",
+    "sha256": {
+      ".kicad_pcb": "493b0ee9eb319d68ea5c16f3ffa0dfcabeb585e1d0c35b6c45223b357ea2febc",
+      ".kicad_pro": "006d824ed344dc60ba74d3e0b4df4d326a3d444e3b5fdbfaa0c51b7ade59d9d0"
+    },
+    "reference": {
+      "engine": 6.7418,
+      "total": 8.1874,
+      "native_ms": null,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "649ad74617caa4be2abf8c971ba42e3d981465cb84d4a622d12b2f09f018d290",
+          "mm": 1000.4021359344612,
+          "segments": 863,
+          "bends": 613,
+          "sharp": 23
+        },
+        "output": {
+          "sha256": "f37fabac77f89d0c62554989497597e5969137a70393204c9fce52fa200aae50",
+          "mm": 974.6625609478536,
+          "segments": 728,
+          "bends": 499,
+          "sharp": 21
+        },
+        "saved_mm": 25.739575,
+        "bends_removed": 114,
+        "sharp_removed": 2,
+        "comparable": 174,
+        "improved": 7,
+        "axial_gained": 0,
+        "degraded": 10,
+        "lost": [
+          "U4.5 F.Cu I2C_1_SDA"
+        ],
+        "added": [
+          "C27.2 F.Cu +3V3",
+          "U4.7 F.Cu /FRAM_WP"
+        ]
+      }
+    },
+    "v31": {
+      "engine": 6.1627,
+      "total": 10.1051,
+      "native_ms": 2589.0,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "649ad74617caa4be2abf8c971ba42e3d981465cb84d4a622d12b2f09f018d290",
+          "mm": 1000.4021359344612,
+          "segments": 863,
+          "bends": 613,
+          "sharp": 23
+        },
+        "output": {
+          "sha256": "1102c99e2184816f2623d1c4fc3290fd445f8d5962f5884c620f1bd38cfccfb2",
+          "mm": 980.3668223729696,
+          "segments": 746,
+          "bends": 510,
+          "sharp": 21
+        },
+        "saved_mm": 20.035314,
+        "bends_removed": 103,
+        "sharp_removed": 2,
+        "comparable": 175,
+        "improved": 14,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "crazyflie_fpga_deck",
+    "sha256": {
+      ".kicad_pcb": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+      ".kicad_pro": "6d34575d0be8328e372eaca921e2c61abc840cf42c5136f06000cf76c9926ec9"
+    },
+    "reference": {
+      "engine": 7.6088,
+      "total": 8.1994,
+      "native_ms": null,
+      "error": "KiCad DRC rejected 13 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1500 mm)",
+      "gate": "DRC",
+      "geometry": {
+        "source": {
+          "sha256": "aace8e439882b53340940949a890ceb00ca5ef512642d066616a299e25fa1876",
+          "mm": 1327.7304365781163,
+          "segments": 1082,
+          "bends": 450,
+          "sharp": 8
+        },
+        "output": {
+          "sha256": "598f11b1c3fb58436001f964fdeba3861e29d7d3d5ad61c80d7d3d340983f2c2",
+          "mm": 1294.2005479555742,
+          "segments": 996,
+          "bends": 398,
+          "sharp": 6
+        },
+        "saved_mm": 33.529889,
+        "bends_removed": 52,
+        "sharp_removed": 2,
+        "comparable": 144,
+        "improved": 2,
+        "axial_gained": 0,
+        "degraded": 5,
+        "lost": [
+          "R7.1 F.Cu +3V3",
+          "U2.30 F.Cu /SCLK_PWR"
+        ],
+        "added": [
+          "J1.3 F.Cu /TX1",
+          "J2.3 F.Cu /SCK"
+        ]
+      }
+    },
+    "v31": {
+      "engine": 7.7655,
+      "total": 15.5186,
+      "native_ms": 7088.8,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "69fdf6ae1daf05e1e651f05a2845e28034483ed59e3f1528c6b97dac10a96aa1",
+          "mm": 1327.7304365781163,
+          "segments": 1082,
+          "bends": 450,
+          "sharp": 8
+        },
+        "output": {
+          "sha256": "e9ed522e9f5d6253f92757de22c61d816eb6e20fc60837e7dd824eb08eb72f49",
+          "mm": 1311.0430416834058,
+          "segments": 1050,
+          "bends": 420,
+          "sharp": 7
+        },
+        "saved_mm": 16.687395,
+        "bends_removed": 30,
+        "sharp_removed": 1,
+        "comparable": 146,
+        "improved": 4,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "framos_csi_adapter",
+    "sha256": {
+      ".kicad_pcb": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+      ".kicad_pro": "9e5b7b7db96e68c769705bf03e497a8255c1efb1e156ebf870f9e2b73af5a4ef"
+    },
+    "reference": {
+      "engine": 44.6657,
+      "total": 45.5375,
+      "native_ms": null,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "04fbb7d759168bf8d5338e1a4228a05fa2e30c6f12672c0d08166a68cb437341",
+          "mm": 578.5176610855386,
+          "segments": 1905,
+          "bends": 1766,
+          "sharp": 26
+        },
+        "output": {
+          "sha256": "99c8ab1ab9105cb03089b63113bf7282dd81949cd4946c5af19d335bef98a5a6",
+          "mm": 544.6857056393173,
+          "segments": 1779,
+          "bends": 1642,
+          "sharp": 25
+        },
+        "saved_mm": 33.831955,
+        "bends_removed": 124,
+        "sharp_removed": 1,
+        "comparable": 111,
+        "improved": 3,
+        "axial_gained": 0,
+        "degraded": 7,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v31": {
+      "engine": 21.1525,
+      "total": 28.3574,
+      "native_ms": 4123.299999999999,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "b5a15bfabec922cf0bed4b1d9a3011d5c790cf1d079f07a3161fe6b80de696f0",
+          "mm": 578.5176610855386,
+          "segments": 1905,
+          "bends": 1766,
+          "sharp": 26
+        },
+        "output": {
+          "sha256": "1339533a250d9b61e49b48bc2f5560ed68c64ccfd9be0abc588404161ae4f17e",
+          "mm": 553.8326956114669,
+          "segments": 1869,
+          "bends": 1730,
+          "sharp": 25
+        },
+        "saved_mm": 24.684965,
+        "bends_removed": 36,
+        "sharp_removed": 1,
+        "comparable": 111,
+        "improved": 3,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "ict_baseboard",
+    "sha256": {
+      ".kicad_pcb": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+      ".kicad_pro": "1265ee70c087c5b497e631bd31ae57fd6a2ca9cb171db81dbf19f7aff084f01b"
+    },
+    "reference": {
+      "engine": 20.9117,
+      "total": 23.0148,
+      "native_ms": null,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "3e73bbdea1754e04c63e41ebb3c5daf2f8dc8028477ed47b7ff7b5d1f3173b00",
+          "mm": 4205.779434822686,
+          "segments": 1672,
+          "bends": 847,
+          "sharp": 9
+        },
+        "output": {
+          "sha256": "77faf9b2cee36178dfa092df50243c6393fb490e928169941cb4009a444a2982",
+          "mm": 3944.772155250023,
+          "segments": 1433,
+          "bends": 664,
+          "sharp": 13
+        },
+        "saved_mm": 261.00728,
+        "bends_removed": 183,
+        "sharp_removed": -4,
+        "comparable": 408,
+        "improved": 9,
+        "axial_gained": 2,
+        "degraded": 55,
+        "lost": [],
+        "added": [
+          "C11.1 F.Cu +3V3"
+        ]
+      }
+    },
+    "v31": {
+      "engine": 20.3479,
+      "total": 25.3824,
+      "native_ms": 3011.4,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "3e73bbdea1754e04c63e41ebb3c5daf2f8dc8028477ed47b7ff7b5d1f3173b00",
+          "mm": 4205.779434822686,
+          "segments": 1672,
+          "bends": 847,
+          "sharp": 9
+        },
+        "output": {
+          "sha256": "14fb21d8cc89ddccf269a0bd995702b3512905996fe066bfd8f0444b0f293127",
+          "mm": 3957.764380996209,
+          "segments": 1474,
+          "bends": 704,
+          "sharp": 9
+        },
+        "saved_mm": 248.015054,
+        "bends_removed": 143,
+        "sharp_removed": 0,
+        "comparable": 408,
+        "improved": 20,
+        "axial_gained": 13,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "azukar_fpga",
+    "sha256": {
+      ".kicad_pcb": "8534f62e77e04c7169aa2f3ffaee795f1da493b7d1de4813620cde6f770d13fe",
+      ".kicad_pro": "14b6f9588dcd4eede566ebe761e81b577ebe0f4d089ab242eac2e93ffef4bdf5"
+    },
+    "reference": {
+      "engine": 45.888480399997206,
+      "error": "G3.5 connectivity regression on net 4",
+      "gate": "G3.5",
+      "total": null
+    },
+    "v31": {
+      "engine": 32.8427,
+      "total": 70.026,
+      "native_ms": 20491.5,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "0f506db21a8189d19d18e9fa410dd91bdcb8c7b2140bb79987a16cee71f33a94",
+          "mm": 5249.396987150232,
+          "segments": 1813,
+          "bends": 1148,
+          "sharp": 6
+        },
+        "output": {
+          "sha256": "5ad10eb298b164c8b5a9099317558df11f23e4e0107a32d9afa46a0941644db2",
+          "mm": 5184.258182808317,
+          "segments": 1691,
+          "bends": 1031,
+          "sharp": 6
+        },
+        "saved_mm": 65.138804,
+        "bends_removed": 117,
+        "sharp_removed": 0,
+        "comparable": 305,
+        "improved": 10,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "tildagon_base",
+    "sha256": {
+      ".kicad_pcb": "d751d4b1aa20c047496b231f3f0bd5041d5e3c936fafa7fca779883d09777e91",
+      ".kicad_pro": "45e22ccb27fff9709aec4b0abe5522c300bb3dc12b8e16791535704c1c8a4410"
+    },
+    "reference": {
+      "engine": 62.1136,
+      "total": 64.2658,
+      "native_ms": null,
+      "error": "KiCad DRC rejected 17 new or changed findings: Front solder mask aperture bridges items with different nets",
+      "gate": "DRC",
+      "geometry": {
+        "source": {
+          "sha256": "8f9fed993b0b95f6d8646a1ffd1c81e392286dbb54c11664d608a1edce8751d2",
+          "mm": 7375.598858247685,
+          "segments": 4651,
+          "bends": 3487,
+          "sharp": 27
+        },
+        "output": {
+          "sha256": "fd00a9e2dfa20231611fbecbbb9bfe3b197b29461ecb947a7ab073fdf0ecfc6c",
+          "mm": 7264.107349211499,
+          "segments": 4090,
+          "bends": 2978,
+          "sharp": 18
+        },
+        "saved_mm": 111.491509,
+        "bends_removed": 509,
+        "sharp_removed": 9,
+        "comparable": 597,
+        "improved": 3,
+        "axial_gained": 0,
+        "degraded": 27,
+        "lost": [
+          "U13.4 F.Cu /SFPs/F_LSEN",
+          "U51.4 F.Cu /VBUS_SW"
+        ],
+        "added": [
+          "U33.5 F.Cu 3V3_SYS"
+        ]
+      }
+    },
+    "v31": {
+      "engine": 22.9817,
+      "total": 50.3274,
+      "native_ms": 18359.0,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "8f9fed993b0b95f6d8646a1ffd1c81e392286dbb54c11664d608a1edce8751d2",
+          "mm": 7375.598858247685,
+          "segments": 4651,
+          "bends": 3487,
+          "sharp": 27
+        },
+        "output": {
+          "sha256": "0871759d2c294c3f0e136657f4512013406141f53cdd08a8ecbaa987e88cfd0e",
+          "mm": 7325.659717215299,
+          "segments": 4508,
+          "bends": 3339,
+          "sharp": 21
+        },
+        "saved_mm": 49.939141,
+        "bends_removed": 148,
+        "sharp_removed": 6,
+        "comparable": 599,
+        "improved": 14,
+        "axial_gained": 5,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "mgh80_z80_sbc",
+    "sha256": {
+      ".kicad_pcb": "f73af0dc2cf20f1645a6b418a8fc982af4c318b54178d90a331bef40d926345c",
+      ".kicad_pro": "b1e71d460aa4d8fbad32e9ebdb8434329ebe2af5548510fedada13a4ce3ac2ed"
+    },
+    "reference": {
+      "engine": 34.6897,
+      "total": 35.3366,
+      "native_ms": null,
+      "error": "KiCad DRC rejected 1 new or changed findings: Via is not connected or connected on only one layer",
+      "gate": "DRC",
+      "geometry": {
+        "source": {
+          "sha256": "a760fe181e67dc6d753a8a0a4f94e6d2580f2031e07cd0941e9713871cb8234a",
+          "mm": 6445.905135697812,
+          "segments": 1465,
+          "bends": 1187,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "33cfa0dbfc28b64a1e596c2e13858d6d0e5e6a0144bc8b9571e66e81f577edba",
+          "mm": 6108.843018584016,
+          "segments": 1091,
+          "bends": 828,
+          "sharp": 5
+        },
+        "saved_mm": 337.062117,
+        "bends_removed": 359,
+        "sharp_removed": -2,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v31": {
+      "engine": 22.1424,
+      "total": 24.955,
+      "native_ms": 2174.7,
+      "error": null,
+      "gate": "OK",
+      "geometry": {
+        "source": {
+          "sha256": "a760fe181e67dc6d753a8a0a4f94e6d2580f2031e07cd0941e9713871cb8234a",
+          "mm": 6445.905135697812,
+          "segments": 1465,
+          "bends": 1187,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "7fd5b702212392e801ebfdb2f5dc2311fee6ae2ac658bae3bd34623e14206d0c",
+          "mm": 6154.490241335295,
+          "segments": 1224,
+          "bends": 943,
+          "sharp": 1
+        },
+        "saved_mm": 291.414894,
+        "bends_removed": 244,
+        "sharp_removed": 2,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  }
+]

@@ -8,7 +8,7 @@ from .corridor import stays_in_corridor
 from .execution import perf_counter
 from .finish_refine import turns
 from .finish_geometry import NM, length, native, quality, shortest_forms, simplify
-from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
+from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit, visible_entries
 from .krt_api import SpatialIndex, point_to_pad_distance, segment_pad_gap
 from .route_geometry import (
     _octolinear_points,
@@ -97,12 +97,13 @@ def splice_paths(path, terminals, margin, deadline):
                 yield simplify(path[:first] + route + path[last + 1 :])
 
 
-def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
+def improve_chain(context, net, chain, options, deadline, *, smd_only=False, polish=False,
+                  targets=None):
     pcb = context.pcb_data
     path = simplify(tuple(map(native, chain.points)))
     # Fixed endpoints: any change of direction on a straight line costs
     # length. Only the length-preserving finish can discard it outright.
-    if smd_only and len(path) == 2:
+    if (smd_only or polish) and len(path) == 2:
         return
     if (
         len(path) < 2
@@ -122,10 +123,19 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
         return exit_error(route, terminals[0]), exit_error(route[::-1], terminals[1])
 
     original_errors = errors(path)
+    if targets is not None and not any(
+        t and (id(t[3]), chain.layer) in targets for t in terminals
+    ):
+        return
     if smd_only and not any(e is not None and e > 1e-9 for e in original_errors):
         return
     original_quality = quality(path, (None, None))
     original_length = length(path)
+    if polish:
+        dx, dy = sorted(abs(b-a) for a, b in zip(path[0], path[-1]))
+        if (original_length <= dy + (math.sqrt(2)-1)*dx + .01
+                and len(path) <= 3 and not any(e and e > 1e-9 for e in original_errors)):
+            return
     margin = (
         max(
             context.clearance_adapter._effective_clearance(net, chain.layer),
@@ -138,12 +148,16 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
     for route in set(
         splice_paths(path, terminals, (margin, context.coord.grid_step * NM), deadline)
     ):
+        if perf_counter() >= deadline:
+            return
         if route == path or len(set(route)) != len(route):
             continue
         if any(math.dist(a, b) < min_edge for a, b in zip(route, route[1:])):
             continue
         _, reverse, sharp, bends, distance = quality(route, (None, None))
         _, old_reverse, old_sharp, old_bends, old_distance = original_quality
+        if polish and (bends > old_bends or length(route) > original_length + .001):
+            continue
         if reverse > old_reverse or sharp > old_sharp:
             continue
         candidate_errors = errors(route)
@@ -210,8 +224,13 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
                 context, chain.points, new, deadline
             ):
                 continue
-        if smd_only and turns(outside + new, vias, pads)[1] > turns(current, vias, pads)[1]:
+        if (smd_only or polish) and any(
+                b > a for a, b in zip(turns(current, vias, pads), turns(outside + new, vias, pads))):
             continue
+        if targets is not None:
+            after = visible_entries(outside + new, pads)
+            if not any(after.get(key, error) < error - 1e-9 for key, error in targets.items()):
+                continue
         if not guard(chain.segments, new) or not entries_allow(
             pads, current, outside + new
         ):
@@ -225,7 +244,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
         return
 
 
-def search_tracks(context, net, options, deadline, *, smd_only=False):
+def search_tracks(context, net, options, deadline, *, smd_only=False, polish=False):
     if smd_only and (not options.optimize_pad_approaches
                      or not context.pcb_data.pads_by_net.get(net)):
         return
@@ -233,9 +252,18 @@ def search_tracks(context, net, options, deadline, *, smd_only=False):
         context.pcb_data,
         net,
         context.editable_segment_ids,
-        include_single=options.optimize_pad_approaches and not smd_only,
+        include_single=options.optimize_pad_approaches and not (smd_only or polish),
     )
+    revision = targets = None
     for chain in chains:
         if perf_counter() >= deadline:
             return
-        improve_chain(context, net, chain, options, deadline, smd_only=smd_only)
+        if smd_only and revision is not context.pcb_data.segments:
+            revision = context.pcb_data.segments
+            entries = visible_entries(board_views(context.pcb_data).segments(net),
+                                      context.pcb_data.pads_by_net[net])
+            targets = {key: error for key, error in entries.items() if error > 1e-9}
+            if not targets:
+                return
+        improve_chain(context, net, chain, options, deadline, smd_only=smd_only,
+                      polish=polish, targets=targets)

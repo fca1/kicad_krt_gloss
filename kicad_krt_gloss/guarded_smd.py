@@ -6,7 +6,7 @@ import shutil
 import tempfile
 
 from .board_adapter import render_native_outcome
-from .final_drc import certify
+from .final_drc import certify_finish
 from dgloss.branches import elementary_branch_segment_ids
 from dgloss.changes import GlossChanges
 from dgloss.finish_engine import run_final_gloss
@@ -42,14 +42,6 @@ def _after_v1(initial, baseline):
     data._gloss_views = None
     data._gloss_reference_grades = {}
     return data, added, via_edits
-
-
-def _certify_pair(project, before, after):
-    return certify(
-        project,
-        lambda p: shutil.copyfile(before, p),
-        lambda _, p: shutil.copyfile(after, p),
-    )
 
 
 def finish(
@@ -135,8 +127,7 @@ def finish(
             print("SMD finish: serialized geometry guard retained V1.")
             return results, baseline
         try:
-            elapsed = _certify_pair(project, v1, candidate)
-            elapsed += _certify_pair(project, source, candidate)
+            elapsed = certify_finish(source, v1, candidate)
         except ValueError as exc:
             print(f"SMD finish: native DRC retained V1 ({exc}).")
             return results, baseline

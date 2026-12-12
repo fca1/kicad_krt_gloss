@@ -36,6 +36,7 @@ _EXPORTS = {
     'Segment': ('kicad_parser', 'Segment'),
     'SpatialIndex': ('check_drc', 'SpatialIndex'),
     'UnionFind': ('geometry_utils', 'UnionFind'),
+    'component_labels': ('grid_router', 'component_labels'),
     '_FOREIGN_PAD_WINDOW': ('single_ended_routing', '_FOREIGN_PAD_WINDOW'),
     '_foreign_seg_arrays': ('single_ended_routing', '_foreign_seg_arrays'),
     '_foreign_pad_arrays': ('single_ended_routing', '_foreign_pad_arrays'),

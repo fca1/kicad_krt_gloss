@@ -127,8 +127,10 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         before_length = calculate_route_length([
             segment for segment in pcb_data.segments
             if segment.net_id in scope_net_ids])
-        before_grades = {net_id: _grade(pcb_data, net_id)
-                         for net_id in scope_net_ids}
+        # Whole-board G5 grades the actual delta and all zone owners below.
+        # Only a branch or single-net run consumes the local pre-pass grades.
+        before_grades = {} if context.certify_whole_board else {
+            net_id: _grade(pcb_data, net_id) for net_id in scope_net_ids}
         original = copy(pcb_data)
         original._plane_fill_models = {}
         original._foreign_seg_arr_cache = None
@@ -167,6 +169,8 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                                ("equal", equal), ("merge", merge)):
             for key, value in g4.get("operation_totals", {}).get(name, {}).items():
                 counters[key] = counters.get(key, 0) + value
+        equal["segments_removed"] += g3.get("early_equal_removed", 0)
+        equal["segments_added"] += g3.get("early_equal_added", 0)
         merge_totals = g4.get("operation_totals", {}).get("merge_summary", {})
         merged_count += merge_totals.get("merged_count", 0)
         merged_nets += merge_totals.get("merged_nets", 0)
@@ -179,15 +183,34 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             changes=g4["transformations"], saved_mm=g4["saved_mm"],
             elapsed_ms=g4["algorithm_ms"], label="multi-net transformations")
 
+        # A late via move or an equal-length rewrite can expose a shorter
+        # connector on a net already visited by G4. Reopen just those nets.
+        if g4["net_ids_changed"] and perf_counter() < deadline:
+            _, _, reopened, summary = shorten_routes(
+                context, results, deadline=deadline,
+                net_ids=sorted(g4["net_ids_changed"]), stage="G4 local",
+                stay_in_corridor=selected.stay_in_corridor)
+            changes.segments.extend(reopened.segments)
+            equal["segments_removed"] += summary["early_equal_removed"]
+            equal["segments_added"] += summary["early_equal_added"]
+            gloss_stats.record("G4 local", changes=summary["nets_changed"],
+                               saved_mm=summary["saved_mm"], elapsed_ms=summary["algorithm_ms"],
+                               label="nets improved")
+
         pad_nets = set()
         finish_by_net = {}
         if selected.optimize_pad_approaches:
-            for net in scope_net_ids:
+            from .splice_search import search_tracks
+            for index, net in enumerate(scope_net_ids):
                 if perf_counter() >= deadline:
                     break
                 prior = pcb_data.segments
                 gain, extension = context.finish_pad_gain, context.finish_extra_mm
                 fit_tracks(context, net, selected, deadline, entries_only=True)
+                now = perf_counter()
+                if now < deadline:
+                    share = now + (deadline - now) / (len(scope_net_ids) - index)
+                    search_tracks(context, net, selected, share, polish=True)
                 if pcb_data.segments is not prior:
                     pad_nets.add(net)
                     context.refresh_net_obstacles(net)

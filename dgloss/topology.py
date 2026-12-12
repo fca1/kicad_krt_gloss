@@ -10,6 +10,24 @@ def terminal_partition(grade):
     graph = grade.get("graph") or {}
     groups = {}
     if graph:
+        edges = graph.get("edges", ())
+        if graph.get("num_points") and len(edges) >= 128:
+            # Use KRT's Rust connectivity kernel for dense integer graphs.
+            # Preserve terminal identities independently of the chosen root.
+            import numpy as np
+            from .krt_api import component_labels
+            items = [((kind, index), point)
+                     for kind, key in (("pad", "pad_index_repr"), ("zone", "zone_index_repr"))
+                     for index, point in (graph.get(key) or {}).items()]
+            if not items:
+                return frozenset()
+            labels = component_labels(
+                graph["num_points"], np.asarray(edges, dtype=np.int64),
+                np.empty(0, dtype=np.int64),
+                np.asarray([point for _, point in items], dtype=np.int64))
+            for (identity, _), label in zip(items, labels, strict=True):
+                groups.setdefault(int(label), set()).add(identity)
+            return frozenset(frozenset(group) for group in groups.values())
         union = UnionFind()
         for first, second in graph.get("edges", ()):
             union.union(first, second)
@@ -79,6 +97,7 @@ class ReplacementGuard:
         self.vias = vias
         self.before = None
         self.before_entries = None
+        self.before_sharp = None
         self.last_trial = None
         self.last_result = None
 
@@ -96,6 +115,13 @@ class ReplacementGuard:
         thermals = getattr(board_views(self.pcb_data), "finish_thermals", None)
         if thermals:
             if not thermals.allows(added):
+                return False
+            # A shortcut can be smooth by itself and still create a right
+            # angle at a retained stub. Include the two fixed neighbours.
+            from .finish_refine import turns
+            if self.before_sharp is None:
+                self.before_sharp = turns(self.segments, self.vias, pads)[0]
+            if turns(trial, self.vias, pads)[0] > self.before_sharp:
                 return False
             if pads and self.before_entries is None:
                 self.before_entries = visible_entries(self.segments, pads)
