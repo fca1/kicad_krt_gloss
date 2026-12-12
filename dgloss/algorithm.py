@@ -265,63 +265,67 @@ def _candidate_geometry_valid(context, segments):
         for segment in segments)
 
 
-def _shortest_path(edges, points, excluded, prepared=None):
-    """Select the best G3 DAG path, ignoring exact-KRT rejected edges."""
-    # The caller may reuse this preparation only for this immutable graph.
-    # Exact rejections change ``excluded``, never the edge geometry or order.
+def _insert_label(front, cost, parent, step):
+    """Prune only interchangeable prefixes with identical continuation rules."""
+    distance, bends, records = cost
+    for other, _, _ in front:
+        if other[0] <= distance + 1e-12 and other[1] <= bends and (
+                other[0] < distance - 1e-12 or other[1:] <= (bends, records)):
+            return
+    front[:] = [label for label in front if not (
+        distance <= label[0][0] + 1e-12 and bends <= label[0][1] and
+        (distance < label[0][0] - 1e-12 or (bends, records) <= label[0][1:]))]
+    front.append((cost, parent, step))
+
+
+def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0.):
+    """Keep the length/bend Pareto front at each incoming direction."""
     if prepared is None:
         prepared = {}
     n = len(points) - 1
     best = [dict() for _ in range(n + 1)]
-    previous = {}
-    best[0][(None, False)] = (0.0, 0, 0)
+    best[0][(None, False)] = [((0., 0, 0), None, None)]
     for i in range(n):
         if not best[i]:
             continue
         if i not in prepared:
             prepared[i] = [(edge, _edge_directions(edge[1], points[i], points[edge[0]]))
                            for edge in sorted(edges[i], key=lambda item: (item[0], item[3]))]
-        for state, cost in list(best[i].items()):
-            prior_direction, prior_changed = state
-            for edge, (first_direction, last_direction) in prepared[i]:
+        for (prior, modified), labels in best[i].items():
+            for edge, (first, last) in prepared[i]:
                 j, candidate, changed, length, edge_id = edge
                 if edge_id in excluded:
                     continue
-                if (prior_direction is not None and
-                        _right_angle(prior_direction, first_direction) and
-                        (prior_changed or changed)):
+                if (prior is not None and _right_angle(prior, first)
+                        and (modified or changed)):
                     continue
-                next_state = (last_direction, changed)
-                # Count the turn at the join too. A collinear join does not
-                # become a bend just because it has two segment records.
-                turns = len(candidate) - 1 + int(
-                    prior_direction is not None and prior_direction != first_direction)
-                score = (cost[0] + length, cost[1] + turns, cost[2] + len(candidate))
-                current_score = best[j].get(next_state)
-                better = (current_score is None or
-                          score[0] < current_score[0] - 1e-12 or
-                          (abs(score[0] - current_score[0]) <= 1e-12 and
-                           score[1:] < current_score[1:]))
-                if better:
-                    best[j][next_state] = score
-                    previous[(j, next_state)] = (i, state, edge)
-
+                turns = len(candidate) - 1 + int(prior is not None and prior != first)
+                front = best[j].setdefault((last, changed), [])
+                for label in labels:
+                    distance, bends, records = label[0]
+                    _insert_label(front, (distance + length, bends + turns,
+                                          records + len(candidate)), label, (i, edge))
     if not best[n]:
         return []
+    choices = [label for front in best[n].values() for label in front]
+    shortest = min(label[0][0] for label in choices)
+    # Spend only a fraction of this chain's saving. Recompute the bound
+    # after each exact KRT rejection, never against a blocked route.
+    allowance = 0.
+    if tradeoff:
+        original = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+        allowance = tradeoff * max(0., original - shortest)
+    chosen = min((label for label in choices
+                  if label[0][0] <= shortest + allowance + 1e-12),
+                 key=lambda label: (label[0][1], round(label[0][0], 12), label[0][2]))
     selected = []
-    cursor = n
-    state = min(best[n], key=lambda item: (
-        round(best[n][item][0], 12), best[n][item][1:]))
-    while cursor:
-        i, prior_state, edge = previous[(cursor, state)]
-        selected.append((i, edge))
-        cursor = i
-        state = prior_state
-    selected.reverse()
-    return selected
+    while chosen[2] is not None:
+        selected.append(chosen[2])
+        chosen = chosen[1]
+    return selected[::-1]
 
 
-def _split_connectors(a, b, layer, width, net, step):
+def _split_connectors(a, b, layer, width, net, step, guides=()):
     """Split either shortest support across both ends, retaining exact anchors."""
     for pair in _candidate_segments(a, b, layer, width, net):
         if len(pair) != 2:
@@ -330,7 +334,15 @@ def _split_connectors(a, b, layer, width, net, step):
         span = math.hypot(dx, dy)
         if span < 2 * step or calculate_route_length(pair[1:]) < step:
             continue
-        for weight in (.5, .25, .75):
+        # Translate the middle leg through existing vertices. Both bends
+        # slide together and the outer legs keep their total length.
+        vx, vy = b[0] - pair[0].end_x, b[1] - pair[0].end_y
+        det = dx * vy - dy * vx
+        weights = dict.fromkeys((.5, .25, .75))
+        if det:
+            for x, y in guides:
+                weights[((x - a[0]) * vy - (y - a[1]) * vx) / det] = None
+        for weight in weights:
             if min(weight, 1-weight) * span < step:
                 continue
             p = a[0] + weight*dx, a[1] + weight*dy
@@ -375,7 +387,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
         from itertools import chain as concatenate
         for candidate in concatenate(
                 _candidate_segments(start, end, chain.layer, chain.width, net_id),
-                _split_connectors(start, end, chain.layer, chain.width, net_id, min_gain)):
+                _split_connectors(start, end, chain.layer, chain.width, net_id, min_gain,
+                                  chain.points[1:-1] if compact and n > 3 else ())):
             if deadline is not None and perf_counter() >= deadline:
                 return None
             if simplify_optimal and (len(candidate) >= n or
@@ -444,9 +457,7 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
             for _source, family in families:
                 if deadline is not None and perf_counter() >= deadline:
                     break
-                family_id = next_family_id
-                next_family_id += 1
-                family_edges[family_id] = []
+                family_id = None
                 for candidate in family:
                     if deadline is not None and perf_counter() >= deadline:
                         break
@@ -471,6 +482,12 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                     next_edge_id += 1
                     edges[i].append(
                         (j, candidate, True, new_length, edge_id))
+                    # The two shortest forms can have different directions
+                    # at BOTH joins. Neither dominates before composition.
+                    if family_id is None or (compact and _source in ("canonical", "split")):
+                        family_id = next_family_id
+                        next_family_id += 1
+                        family_edges[family_id] = []
                     family_edges[family_id].append(edge_id)
                     edge_families[edge_id] = family_id
                     edge_candidates[edge_id] = candidate
@@ -487,7 +504,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     while True:
         if deadline is not None and perf_counter() >= deadline:
             return None
-        selected = _shortest_path(edges, chain.points, excluded, prepared_paths)
+        selected = _shortest_path(edges, chain.points, excluded, prepared_paths,
+                                  tradeoff=.02 if compact else 0.)
         if not selected:
             return None
         changed_selection = False

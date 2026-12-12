@@ -44,6 +44,72 @@ class NativeTrials:
                 priority.append((-gain, net))
         return [net for _, net in sorted(priority)]
 
+    def nearby_subsets(self, findings):
+        """Look for foreign edits nearest to the witnesses, including old copper."""
+        import json
+        from .krt_api import point_to_segment_distance
+        from math import hypot
+        delta = self.proposal.visual_changes
+        by_net = {}
+        for rows in delta.values():
+            for row in rows:
+                for key in ("old", "new"):
+                    if key in row:
+                        obj = row[key]
+                        by_net.setdefault(obj.net_id, []).append(obj)
+
+        def gap(obj, x, y):
+            if hasattr(obj, "start_x"):
+                return point_to_segment_distance(x, y, obj.start_x, obj.start_y,
+                                                 obj.end_x, obj.end_y) - obj.width / 2
+            return hypot(x - obj.x, y - obj.y) - obj.size / 2
+
+        points = {(item['pos']['x'], item['pos']['y'])
+                  for _, key in findings for item in json.loads(key)["items"] if "pos" in item}
+        # Cap the distance work on dense reports. This affects recovery
+        # only, never the number of findings compared in the final DRC.
+        if not points or len(points) > 64:
+            return
+        orders = [sorted(by_net, key=lambda n: min(gap(obj, x, y) for obj in by_net[n]))
+                  for x, y in sorted(points)]
+        last = set()
+        for limit in (1, 2):
+            excluded = {n for order in orders for n in order[:limit]}
+            if last != excluded and excluded < self.nets:
+                yield excluded
+            last = excluded
+
+    def compact_subsets(self, implicated):
+        """Rank fixed-via, zone-free edits for a last partial recovery."""
+        from .finish_refine import turns
+
+        changes = self.proposal.visual_changes
+        excluded = set(implicated)
+        excluded.update(r["old"].net_id for r in changes["vias"])
+        excluded.update(z.net_id for z in self.pcb.zones)
+        removed = {id(r["old"]) for r in changes["segments"] if "old" in r}
+        ranked = []
+        for net in self.nets - excluded:
+            old = [s for s in self.pcb.segments if s.net_id == net]
+            new = [s for s in old if id(s) not in removed]
+            new.extend(r["new"] for r in changes["segments"]
+                       if "new" in r and r["new"].net_id == net)
+            vias = [v for v in self.pcb.vias if v.net_id == net]
+            pads = self.pcb.pads_by_net.get(net, ())
+            gain = calculate_route_length(old) - calculate_route_length(new)
+            bends = turns(old, vias, pads)[1] - turns(new, vias, pads)[1]
+            if gain >= -1e-9 and bends > 0:
+                ranked.append((-bends, -gain, net))
+        keep = [n for _, _, n in sorted(ranked)]
+        # Bound the extra full-board validations and avoid the empty edit.
+        for _ in range(3):
+            rejected = self.nets.difference(keep)
+            if keep and rejected and rejected != implicated:
+                yield rejected
+            if len(keep) <= 1:
+                break
+            keep = keep[:len(keep) // 2]
+
     def reject(self, nets):
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):

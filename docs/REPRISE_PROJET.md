@@ -1,3 +1,9 @@
+## 12 décembre 2026 — V3.3
+
+Branche locale `codex/V3.3` issue de `codex/V3.2` au commit `4c4c669`. La recherche garde les chemins non dominés en longueur et en nombre de coudes. Hors corridor en carte entière, la sélection peut consacrer jusqu’à 2 % du gain de longueur de la chaîne à sa simplification. Les raccords de pads tiennent compte de la piste conservée. Le repli après échec des deux moitiés recherche un sous-ensemble revalidé par KRT et KiCad.
+
+Seize nouvelles cartes, trois essais par version. La V3.3 valide 41 essais sur 48 contre 32 et retire 4,5 % de coudes supplémentaires sur les dix cartes toujours acceptées. Le temps sous charge augmente. Vérifier la copie sauvegardée, notamment sur Ember HE où les contrôles interne et externe ont divergé. Voir le [bilan V3.3 et les limites](reports/V33_2026_12_12.md) et le [programme de reproduction](../tools/benchmark_pareto.py). KRT et le plugin installé restent inchangés.
+
 ## 12 décembre 2026 — V3.2
 
 La branche locale `codex/V3.2` part de `codex/V3.1` conservée à `65a0304`. À longueur identique, la recherche privilégie les raccords comportant moins de changements de direction. En carte entière hors corridor, elle partage le temps entre les nets, ordonne les recherches selon le nombre de zones et admet les simplifications qui économisent moins d’un pas de grille. KRT et les validations restent inchangés.

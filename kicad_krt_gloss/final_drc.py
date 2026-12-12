@@ -166,7 +166,22 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
                         break
                 if certified is not None and (current_certified or passes(set(certified))):
                     added.clear()
-            if not added and trials.outcome.stats.get("native_drc_rejected_nets"):
+            if added:
+                # Both halves can contain independent conflicts. Keep a
+                # smaller productive set only after fresh G5 and native DRC.
+                from dgloss.certification import CopperClearanceChange, TopologyChange
+                from itertools import chain
+                for excluded in chain(trials.nearby_subsets(added),
+                                      trials.compact_subsets(named)):
+                    if excluded == named:
+                        continue
+                    try:
+                        if passes(excluded) and trials.outcome.stats["nets_changed"]:
+                            added.clear()
+                            break
+                    except (CopperClearanceChange, TopologyChange):
+                        continue
+            elif trials.outcome.stats.get("native_drc_rejected_nets"):
                 from dgloss.certification import CopperClearanceChange, TopologyChange
 
                 withdrawn = set(trials.outcome.stats.get("native_drc_rejected_nets", []))

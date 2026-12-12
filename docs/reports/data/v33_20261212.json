@@ -1,0 +1,4454 @@
+[
+  {
+    "board": "hifi_dsp_board",
+    "group": "dev",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set20.json",
+    "repo": "duanestorey/hifi-amp",
+    "url": "https://raw.githubusercontent.com/duanestorey/hifi-amp/841aeb00e9e7067fc8cfde586f4289c4707987b7/pcbs/_final_proto/dsp/1.1-raw/dsp.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "0f27359f2a695d57800e7b9aa5a3a4dfbb6fac9b668bca205832a4ea6a46e6aa",
+      ".kicad_pro": "19af0ee5e33a68d4eda95caf0b9d2c13609b0b1309f420130325d739fe9d2cef"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 4.2616,
+        "total": 13.313,
+        "external": 2.3887,
+        "native_ms": 8362.2,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "ed90113e48064909a957a0d59862f60760b9fc801dd39b2e3828e38edce862aa",
+            "mm": 2259.5243420937895,
+            "segments": 762,
+            "bends": 368,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 151,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 4.7157,
+        "total": 8.264,
+        "external": 2.3732,
+        "native_ms": 2778.2,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "3c9d7714e5e8870ccd2b7f9b554a07125b60647859fa01528616cdf12cbf1081",
+            "mm": 2259.5243420937895,
+            "segments": 762,
+            "bends": 368,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 151,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 4.0585,
+        "total": 7.1826,
+        "external": 5.3273,
+        "native_ms": 2481.8,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "9c2222b9318fdf8ddaeb2780258bae53e5aedc960150198c4ef5f0b57154b284",
+            "mm": 2259.5243420937895,
+            "segments": 762,
+            "bends": 368,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 151,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 5.9425,
+        "total": 13.4443,
+        "external": 5.6162,
+        "native_ms": 6516.6,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "aadced60ae619996d0584f302a1fa7fbd5af07ae1c9857ec1039ee7146d2d5ec",
+            "mm": 2259.5243420937895,
+            "segments": 760,
+            "bends": 367,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 152,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 6.1356,
+        "total": 9.9746,
+        "external": 3.0158,
+        "native_ms": 3052.2,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "9b402cd57380db1ee7ebcea7e19bdc9c2abc2bfebf2a2333adcfaeab258cf5f9",
+            "mm": 2259.5243420937895,
+            "segments": 760,
+            "bends": 367,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 152,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 5.4907,
+        "total": 13.6106,
+        "external": 6.7453,
+        "native_ms": 7227.3,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "b80b047a33a266aea73ea3180fbd36e9ce9dee7c53f73155cb1287fdcb5828ee",
+            "mm": 2259.5243420937895,
+            "segments": 760,
+            "bends": 367,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 152,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 151,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 4.6038
+      },
+      "a": {
+        "bends_removed": 151,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 4.3605
+      },
+      "joins": {
+        "bends_removed": 151,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 4.9652
+      },
+      "b": {
+        "bends_removed": 152,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 6.1131
+      },
+      "zero": {
+        "bends_removed": 152,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 4.5965
+      },
+      "c": {
+        "bends_removed": 152,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 5.2143
+      },
+      "ten": {
+        "bends_removed": 152,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 4.7527
+      },
+      "interval": {
+        "bends_removed": 152,
+        "saved_mm": 63.81388,
+        "improved": 8,
+        "degraded": 0,
+        "engine": 5.8744
+      }
+    },
+    "serial": {
+      "V32": {
+        "error": null,
+        "engine": 3.8965,
+        "total": 6.7505,
+        "external": 2.0851,
+        "native_ms": 2213.8,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "766b97a5ebbfe68cdbc0dc8b086519e15e815613ebb984b738dcf9be890f4650",
+            "mm": 2259.5243420937895,
+            "segments": 762,
+            "bends": 368,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 151,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      "V33": {
+        "error": null,
+        "engine": 4.3563,
+        "total": 7.1514,
+        "external": 2.0684,
+        "native_ms": 2167.2,
+        "geometry": {
+          "source": {
+            "sha256": "94fbb09aee1db63ff640c15ac2c1f33425105a0ec608a499cb7059940a2f112c",
+            "mm": 2323.3382225289174,
+            "segments": 917,
+            "bends": 519,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "34dabab73fd4a556f1a7da086478a4fea0be73910085a329b30f6f619c089fc6",
+            "mm": 2259.5243420937895,
+            "segments": 760,
+            "bends": 367,
+            "sharp": 1
+          },
+          "saved_mm": 63.81388,
+          "bends_removed": 152,
+          "sharp_removed": 8,
+          "comparable": 135,
+          "improved": 8,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    }
+  },
+  {
+    "board": "bancouver40",
+    "group": "dev",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "ChrisChrisLoLo/bancouver40",
+    "url": "https://raw.githubusercontent.com/ChrisChrisLoLo/bancouver40/b9a88e8baf94ae8b576237f77e54837a84a96bfa/pcb/bancouver40_cfx/bancouver40_cfx.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a3a570fe173d4bca844fc99ec3c1a2e3af8395129cd1e6a66265967bc81c6f9f",
+      ".kicad_pro": "6c95f1a90cdce508674fe42fa174a29c27e40927853e235a21bdf3ef864b7d99"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 2.6514,
+        "total": 17.6733,
+        "external": 1.8097,
+        "native_ms": 13939.699999999999,
+        "geometry": {
+          "source": {
+            "sha256": "8949938aac6fa0b84407f7d62e4a2441d68bc143ed76e2dd9c526f4e4021e4c8",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "e68372e1e07618cf9ca7f6ccd184b415490d52d4393b3367d7f423f7b14699db",
+            "mm": 2566.44119863185,
+            "segments": 711,
+            "bends": 424,
+            "sharp": 9
+          },
+          "saved_mm": 11.260112,
+          "bends_removed": 15,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 3.3317,
+        "total": 12.289,
+        "external": 2.7527,
+        "native_ms": 7875.9,
+        "geometry": {
+          "source": {
+            "sha256": "55d61f001a594eb656d920f7122032c6df7e22615194967dab838c158e49330e",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "937b5e61805d21b52b6b6762eb88874e4e4df89bd02f7424656b74e033216e14",
+            "mm": 2566.4411986318496,
+            "segments": 711,
+            "bends": 424,
+            "sharp": 9
+          },
+          "saved_mm": 11.260112,
+          "bends_removed": 15,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 3.012,
+        "total": 10.9965,
+        "external": 1.9412,
+        "native_ms": 6994.5,
+        "geometry": {
+          "source": {
+            "sha256": "3d708cfbd850fd8cd866e9e5e5fcb00ad09b86e8ada8076d1beaafe23c41fd58",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "937fe7ef876463919d9c46e09edb1a24b39f7311a54b25fc420633aabf372726",
+            "mm": 2566.441198631849,
+            "segments": 711,
+            "bends": 424,
+            "sharp": 9
+          },
+          "saved_mm": 11.260112,
+          "bends_removed": 15,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 3.5905,
+        "total": 18.7331,
+        "external": 4.1601,
+        "native_ms": 13843.7,
+        "geometry": {
+          "source": {
+            "sha256": "4164346dff17f5f732cc958a907e2198e22d8cb88d456c653758c41d8a933701",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "777bd8606b5717de4d1db2c78751fde45a31e8de5bd5e2eb4ad9b9cfd3f4f267",
+            "mm": 2566.4204887381334,
+            "segments": 709,
+            "bends": 422,
+            "sharp": 9
+          },
+          "saved_mm": 11.280822,
+          "bends_removed": 17,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 3.6738,
+        "total": 20.8719,
+        "external": 2.8223,
+        "native_ms": 16040.900000000001,
+        "geometry": {
+          "source": {
+            "sha256": "d7f7a620a40bad90b44b92921511046bf3adbda854c8f6e8bff523e5db687540",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "3ebc40ba8926bc86f5605d99ee718e10abef33234b72067b24fb557e8506ff8f",
+            "mm": 2566.420488738134,
+            "segments": 709,
+            "bends": 422,
+            "sharp": 9
+          },
+          "saved_mm": 11.280822,
+          "bends_removed": 17,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 3.5501,
+        "total": 16.0581,
+        "external": 4.7358,
+        "native_ms": 11127.1,
+        "geometry": {
+          "source": {
+            "sha256": "9f39b71570d4c5b5ae29c10c7526e323986579f91b8bcc1af780a029ce474815",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "8655829612793b8edf6cc1bdc5cf81b2720e24d2e639289103ad96f8acd14a10",
+            "mm": 2566.420488738134,
+            "segments": 709,
+            "bends": 422,
+            "sharp": 9
+          },
+          "saved_mm": 11.280822,
+          "bends_removed": 17,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 31,
+        "saved_mm": 26.757895,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 2.9072
+      },
+      "a": {
+        "bends_removed": 31,
+        "saved_mm": 26.757895,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 2.9041
+      },
+      "joins": {
+        "bends_removed": 31,
+        "saved_mm": 26.757895,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 3.0199
+      },
+      "b": {
+        "bends_removed": 35,
+        "saved_mm": 26.778605,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 3.4438
+      },
+      "zero": {
+        "bends_removed": 36,
+        "saved_mm": 26.778605,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 2.8047
+      },
+      "c": {
+        "bends_removed": 36,
+        "saved_mm": 26.778605,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 3.2809
+      },
+      "ten": {
+        "bends_removed": 36,
+        "saved_mm": 26.778605,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 2.8933
+      },
+      "interval": {
+        "bends_removed": 36,
+        "saved_mm": 26.778605,
+        "improved": 3,
+        "degraded": 0,
+        "engine": 3.5561
+      }
+    },
+    "serial": {
+      "V32": {
+        "error": "KiCad DRC rejected 57 new or changed findings: Footprint 'D_SOD-323' does not match copy in library 'Diode_SMD'",
+        "engine": 2.5984,
+        "total": 8.7326,
+        "external": 1.4052,
+        "native_ms": 5188.9,
+        "geometry": {
+          "source": {
+            "sha256": "6474b58520996aa1f5ff1452270112d96467e1ae6a9683c60144901975cb51c3",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "e16f398e4740a5529a362caba0ab02b773f16c6f49a89e7fe447b74b5f2a5eb2",
+            "mm": 2566.44119863185,
+            "segments": 711,
+            "bends": 424,
+            "sharp": 9
+          },
+          "saved_mm": 11.260112,
+          "bends_removed": 15,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      "V33": {
+        "error": null,
+        "engine": 2.7072,
+        "total": 8.8258,
+        "external": 1.5977,
+        "native_ms": 5144.6,
+        "geometry": {
+          "source": {
+            "sha256": "e6f39550005e53d63eb20035c5895eb592a0615f224dab659f4a4165adc7d76f",
+            "mm": 2577.7013110353623,
+            "segments": 727,
+            "bends": 439,
+            "sharp": 10
+          },
+          "output": {
+            "sha256": "924c314c542747c38841dd03bb01b07197602e53fccb7f85a496f4025401126f",
+            "mm": 2566.420488738134,
+            "segments": 709,
+            "bends": 422,
+            "sharp": 9
+          },
+          "saved_mm": 11.280822,
+          "bends_removed": 17,
+          "sharp_removed": 1,
+          "comparable": 135,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    }
+  },
+  {
+    "board": "usmu_smu",
+    "group": "dev",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "joeltroughton/uSMU",
+    "url": "https://raw.githubusercontent.com/joeltroughton/uSMU/55f7b38086b7e48568e5cbac961094a712fd2b4f/Hardware/Version%2010r1/uSMU_v10.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "dfc7ab50a23e39f52cddf18144566f2e9acc6b662c04fd5ef98323db0769cdf6",
+      ".kicad_pro": "5b99cb86d8e93637ec2efa8a582abdeabfd1260eaa340de925e7246eb83a3ade"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 7.2897,
+        "total": 35.9632,
+        "external": 2.88,
+        "native_ms": 25119.1,
+        "geometry": {
+          "source": {
+            "sha256": "82027e73f507a59775dad71dfacf4ea446229a50f97ab8581515c1b2a6adfc51",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "6ce7c7829d934a6e3b25a53a6093cef426f3f4fa3464a004f5ff2c3e777c9a10",
+            "mm": 1792.7834501543812,
+            "segments": 926,
+            "bends": 494,
+            "sharp": 2
+          },
+          "saved_mm": 19.604943,
+          "bends_removed": 76,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 8.1388,
+        "total": 36.2699,
+        "external": 5.9448,
+        "native_ms": 24159.6,
+        "geometry": {
+          "source": {
+            "sha256": "c34ce9f88ee8741a28fc1bda5351ccf6f5cfc8f19ddba260433601262f705543",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "b53f46250e55f19758405bd63cc672599ad8c9542981637ff38c8622b7db50a2",
+            "mm": 1792.7834501543812,
+            "segments": 926,
+            "bends": 494,
+            "sharp": 2
+          },
+          "saved_mm": 19.604943,
+          "bends_removed": 76,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 7.0961,
+        "total": 36.8553,
+        "external": 3.4912,
+        "native_ms": 25842.4,
+        "geometry": {
+          "source": {
+            "sha256": "98033bceb7e7219090b1b4f81a619944e42243b9533199b872823d04b82d19ae",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "c1ff08484a1156082578ffe1c615a720787fe072dcecc9ffe016a59d03000b0c",
+            "mm": 1792.7834501543807,
+            "segments": 926,
+            "bends": 494,
+            "sharp": 2
+          },
+          "saved_mm": 19.604943,
+          "bends_removed": 76,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 8.8461,
+        "total": 65.8591,
+        "external": 6.5104,
+        "native_ms": 52248.0,
+        "geometry": {
+          "source": {
+            "sha256": "6459a9251542fb845f6cb69f4660fd4d8f224334c4522f16f5290e51be4b1507",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "d3fc015edfec9c96ed7e52f79a621ad662e43186a2d870a300c2b39e602180d0",
+            "mm": 1792.673615197326,
+            "segments": 916,
+            "bends": 485,
+            "sharp": 2
+          },
+          "saved_mm": 19.714778,
+          "bends_removed": 85,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 9.0801,
+        "total": 44.1344,
+        "external": 4.5965,
+        "native_ms": 30601.800000000003,
+        "geometry": {
+          "source": {
+            "sha256": "6ed659d4d499ab9511bfa9e91748731e73f248285d52d2f6384ba2f8f41f5333",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "0dec4ea33fa7cb35cd8d9f7e478fd56dbf8ef8b9ea014a1d47f22437d0de906b",
+            "mm": 1792.6736151973255,
+            "segments": 916,
+            "bends": 485,
+            "sharp": 2
+          },
+          "saved_mm": 19.714778,
+          "bends_removed": 85,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 9.0619,
+        "total": 49.8248,
+        "external": 4.4666,
+        "native_ms": 35957.0,
+        "geometry": {
+          "source": {
+            "sha256": "dce41494524f423a7244f979b42ae2356db8a37d3e363f182c2c4fea0662c648",
+            "mm": 1812.388393091408,
+            "segments": 1010,
+            "bends": 570,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "25eb1e3c1cfff25def04989f5c80265d7cbf2245cc81abcd16f6ea60bc52a08e",
+            "mm": 1792.673615197326,
+            "segments": 916,
+            "bends": 485,
+            "sharp": 2
+          },
+          "saved_mm": 19.714778,
+          "bends_removed": 85,
+          "sharp_removed": 2,
+          "comparable": 245,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 81,
+        "saved_mm": 22.100303,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 7.0768
+      },
+      "a": {
+        "bends_removed": 81,
+        "saved_mm": 22.100303,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 7.1447
+      },
+      "joins": {
+        "bends_removed": 81,
+        "saved_mm": 22.100303,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 7.5216
+      },
+      "b": {
+        "bends_removed": 89,
+        "saved_mm": 22.210138,
+        "improved": 11,
+        "degraded": 0,
+        "engine": 9.0139
+      },
+      "zero": {
+        "bends_removed": 92,
+        "saved_mm": 22.210138,
+        "improved": 12,
+        "degraded": 0,
+        "engine": 6.7896
+      },
+      "c": {
+        "bends_removed": 92,
+        "saved_mm": 22.210138,
+        "improved": 12,
+        "degraded": 0,
+        "engine": 7.6162
+      },
+      "ten": {
+        "bends_removed": 92,
+        "saved_mm": 22.210138,
+        "improved": 12,
+        "degraded": 0,
+        "engine": 7.1065
+      },
+      "interval": {
+        "bends_removed": 92,
+        "saved_mm": 22.210138,
+        "improved": 12,
+        "degraded": 0,
+        "engine": 8.3455
+      }
+    }
+  },
+  {
+    "board": "video_latency_probe",
+    "group": "dev",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/video-latency-testing-probe",
+    "url": "https://raw.githubusercontent.com/antmicro/video-latency-testing-probe/11b064b07e9aaab68bd64044f42839bb530be62c/video-latency-testing-probe.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "8d1f6501232d602b45a5828487ed4744b93f60dd543c210d5d6d3d0ed6ce4ae3",
+      ".kicad_pro": "5e56f0aac1107855a3afe1dd72343dbd11e008714430e23a38cc9eb9eabf37e0",
+      ".kicad_dru": "34ecba80d630899b5354a1c4f45746757416eefe5df70ec6a8f470ba1112d014"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 21.8605,
+        "total": 27.0393,
+        "external": 2.8406,
+        "native_ms": 3056.4,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "f2960813120291aecdae74ac24783b8db27b37b46ad696b2d0b991b1505b5f1a",
+            "mm": 683.3714204057924,
+            "segments": 1658,
+            "bends": 1347,
+            "sharp": 3
+          },
+          "saved_mm": 16.56307,
+          "bends_removed": 78,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 19,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 23.9372,
+        "total": 30.3742,
+        "external": 2.872,
+        "native_ms": 3653.9,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "256e3bbd06c4f2b28413b5edfc8bcf575530150bc7f8caaa16b84957467edb42",
+            "mm": 683.3714204057928,
+            "segments": 1658,
+            "bends": 1347,
+            "sharp": 3
+          },
+          "saved_mm": 16.56307,
+          "bends_removed": 78,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 19,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 21.6045,
+        "total": 27.705,
+        "external": 4.6688,
+        "native_ms": 3504.3,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "50e1ac61d19ff1dea3d0e76327f026108f31c36d71a92713e96902e80c192ad0",
+            "mm": 683.3714204057924,
+            "segments": 1658,
+            "bends": 1347,
+            "sharp": 3
+          },
+          "saved_mm": 16.56307,
+          "bends_removed": 78,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 19,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 27.6631,
+        "total": 40.4889,
+        "external": 11.9639,
+        "native_ms": 9913.2,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "f66e1c7d74c33391426a1f29d0334f762bd12ec18ea4ddd6077531aa0edbfa74",
+            "mm": 683.1333735766688,
+            "segments": 1647,
+            "bends": 1341,
+            "sharp": 3
+          },
+          "saved_mm": 16.801117,
+          "bends_removed": 84,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 18,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 29.4255,
+        "total": 35.4608,
+        "external": 3.1774,
+        "native_ms": 3281.1,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "8ab938c062cacdb8b82812e4bdcbdb5f87d9479dacc752c1f03d62f24445c500",
+            "mm": 683.133373576669,
+            "segments": 1647,
+            "bends": 1341,
+            "sharp": 3
+          },
+          "saved_mm": 16.801117,
+          "bends_removed": 84,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 18,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 28.5734,
+        "total": 34.5675,
+        "external": 5.1653,
+        "native_ms": 3418.9,
+        "geometry": {
+          "source": {
+            "sha256": "62d069ec4f4759c6be38b6fc17ba5e461c2f96d85d36a30fbac98b196f1be173",
+            "mm": 699.9344903018645,
+            "segments": 1748,
+            "bends": 1425,
+            "sharp": 4
+          },
+          "output": {
+            "sha256": "c535b250fced3198368c7d375da0025e3a9d1340c590240123b5f8992ea11502",
+            "mm": 683.133373576669,
+            "segments": 1647,
+            "bends": 1341,
+            "sharp": 3
+          },
+          "saved_mm": 16.801117,
+          "bends_removed": 84,
+          "sharp_removed": 1,
+          "comparable": 204,
+          "improved": 18,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "C18.2 B.Cu +1V1"
+          ]
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 78,
+        "saved_mm": 16.56307,
+        "improved": 19,
+        "degraded": 0,
+        "engine": 21.3263
+      },
+      "a": {
+        "bends_removed": 78,
+        "saved_mm": 16.56307,
+        "improved": 19,
+        "degraded": 0,
+        "engine": 24.2789
+      },
+      "joins": {
+        "bends_removed": 78,
+        "saved_mm": 16.56307,
+        "improved": 19,
+        "degraded": 0,
+        "engine": 21.3433
+      },
+      "b": {
+        "bends_removed": 80,
+        "saved_mm": 16.801117,
+        "improved": 17,
+        "degraded": 0,
+        "engine": 25.5732
+      },
+      "zero": {
+        "bends_removed": 84,
+        "saved_mm": 16.801117,
+        "improved": 18,
+        "degraded": 0,
+        "engine": 24.7052
+      },
+      "c": {
+        "bends_removed": 84,
+        "saved_mm": 16.801117,
+        "improved": 18,
+        "degraded": 0,
+        "engine": 21.8826
+      },
+      "ten": {
+        "bends_removed": 84,
+        "saved_mm": 16.801117,
+        "improved": 18,
+        "degraded": 0,
+        "engine": 25.4758
+      },
+      "interval": {
+        "bends_removed": 84,
+        "saved_mm": 16.801117,
+        "improved": 18,
+        "degraded": 0,
+        "engine": 26.1424
+      }
+    }
+  },
+  {
+    "board": "pocat_comms",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set24.json",
+    "repo": "nanosatlab/pocat-hw",
+    "url": "https://raw.githubusercontent.com/nanosatlab/pocat-hw/e308f8fc042ad7da6a4d92850bd33aaf30e11811/pq_obc_comms/pq_obc_comms_old/pq_obc_comms_old.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+      ".kicad_pro": "8bf9596933fed4da921581fbdfef5fad2f1c537abeb4515f2d474977e7747671"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 3 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "elapsed": 14.231692000001203
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 3 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "elapsed": 13.518152999982703
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 3 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "elapsed": 13.357980900036637
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 6.2565,
+        "total": 40.7901,
+        "external": 8.9139,
+        "native_ms": 34032.2,
+        "geometry": {
+          "source": {
+            "sha256": "08cf0ca018be10c1d98dac8a5654e5e0d178277f03732a59c4a4f3a50769b06f",
+            "mm": 1183.7785726142258,
+            "segments": 643,
+            "bends": 412,
+            "sharp": 17
+          },
+          "output": {
+            "sha256": "9578e9b12772b8063d97910f101acc12027accb854197a0105248fd08376ee1a",
+            "mm": 1176.7526023222542,
+            "segments": 620,
+            "bends": 389,
+            "sharp": 14
+          },
+          "saved_mm": 7.02597,
+          "bends_removed": 23,
+          "sharp_removed": 3,
+          "comparable": 122,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 6.1463,
+        "total": 28.7128,
+        "external": 2.3143,
+        "native_ms": 22154.5,
+        "geometry": {
+          "source": {
+            "sha256": "f782ea2a706f5af657bde31808a226783003007e6b6310d76f586cc1fcba2487",
+            "mm": 1183.7785726142258,
+            "segments": 643,
+            "bends": 412,
+            "sharp": 17
+          },
+          "output": {
+            "sha256": "3bab648b2618fac0948df84993feeb30cdf774489abe0366ce552b7c37b052bb",
+            "mm": 1176.752602322254,
+            "segments": 620,
+            "bends": 389,
+            "sharp": 14
+          },
+          "saved_mm": 7.02597,
+          "bends_removed": 23,
+          "sharp_removed": 3,
+          "comparable": 122,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 6.2767,
+        "total": 33.1285,
+        "external": 3.4129,
+        "native_ms": 26434.0,
+        "geometry": {
+          "source": {
+            "sha256": "4a479de0fe897544c64d49b8470ad55c7b5b574379bafed69d2ec3e2071b1ca1",
+            "mm": 1183.7785726142258,
+            "segments": 643,
+            "bends": 412,
+            "sharp": 17
+          },
+          "output": {
+            "sha256": "0b3bec6428b3a1ecc6df13f50920545d53fea2b091a96efa767f0516e447ea96",
+            "mm": 1176.752602322254,
+            "segments": 620,
+            "bends": 389,
+            "sharp": 14
+          },
+          "saved_mm": 7.02597,
+          "bends_removed": 23,
+          "sharp_removed": 3,
+          "comparable": 122,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "ember_he",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set21.json",
+    "repo": "kenyoshizoe/ember",
+    "url": "https://raw.githubusercontent.com/kenyoshizoe/ember/063625cf3a4794bf2b82024fb74ba5fd1ac2ebfb/pcb/ember/ember.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "59230b11c95ef87060f98004478200a86e4583ed7dc57387288bfb7d6a3be078",
+      ".kicad_pro": "79a0c66f6fc39e59df1abd5d9e0a72ad2d4d86a0c29fbcddcd1527e98d58c7c7"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 2 new or changed findings: Tracks crossing",
+        "elapsed": 42.93902290001279
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 2 new or changed findings: Tracks crossing",
+        "elapsed": 36.162313400011044
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 2 new or changed findings: Tracks crossing",
+        "elapsed": 40.12949149997439
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 21.1889,
+        "total": 63.7145,
+        "external": 7.9291,
+        "native_ms": 37570.6,
+        "geometry": {
+          "source": {
+            "sha256": "59230b11c95ef87060f98004478200a86e4583ed7dc57387288bfb7d6a3be078",
+            "mm": 4017.7418071237885,
+            "segments": 1018,
+            "bends": 598,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "df3d1cc4831643ad3e4c75e3245807c34e6fefcace736aac4b211b6ca5d7a87e",
+            "mm": 4007.422091871137,
+            "segments": 1007,
+            "bends": 588,
+            "sharp": 3
+          },
+          "saved_mm": 10.319715,
+          "bends_removed": 10,
+          "sharp_removed": 0,
+          "comparable": 231,
+          "improved": 35,
+          "axial_gained": 5,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 1 new or changed findings: Tracks crossing",
+        "engine": 21.1451,
+        "total": 51.9073,
+        "external": 4.3507,
+        "native_ms": 21076.2,
+        "geometry": {
+          "source": {
+            "sha256": "59230b11c95ef87060f98004478200a86e4583ed7dc57387288bfb7d6a3be078",
+            "mm": 4017.7418071237885,
+            "segments": 1018,
+            "bends": 598,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "d21eb299d25a613246cfa7588d352089bcf0d315c321f9f91031010fefce3a94",
+            "mm": 4004.9540032507475,
+            "segments": 997,
+            "bends": 579,
+            "sharp": 3
+          },
+          "saved_mm": 12.787804,
+          "bends_removed": 19,
+          "sharp_removed": 0,
+          "comparable": 231,
+          "improved": 4,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 20.996,
+        "total": 72.1721,
+        "external": 7.1871,
+        "native_ms": 46712.7,
+        "geometry": {
+          "source": {
+            "sha256": "59230b11c95ef87060f98004478200a86e4583ed7dc57387288bfb7d6a3be078",
+            "mm": 4017.7418071237885,
+            "segments": 1018,
+            "bends": 598,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "586993696e46f08a2164b75be10ff805d4a21632f66ad6e6f77f97b115500ce6",
+            "mm": 4007.4220918711353,
+            "segments": 1007,
+            "bends": 588,
+            "sharp": 3
+          },
+          "saved_mm": 10.319715,
+          "bends_removed": 10,
+          "sharp_removed": 0,
+          "comparable": 231,
+          "improved": 35,
+          "axial_gained": 5,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "icev_wireless",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set16.json",
+    "repo": "ICE-V-Wireless/ICE-V-Wireless",
+    "url": "https://raw.githubusercontent.com/ICE-V-Wireless/ICE-V-Wireless/9ff0a49469d5d867b611627952633463633badb4/Hardware/esp32c3_fpga.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a6c81038a7522886408599a8ad6a29b92e962d7aee32170abfc35a8eea159e58",
+      ".kicad_pro": "b162e4272f9a33174f3cabe8eecd5d10c61092f0d4d9e585ab05c1bee0cd813c"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 9.0788,
+        "total": 13.193,
+        "external": 2.5509,
+        "native_ms": 3515.1,
+        "geometry": {
+          "source": {
+            "sha256": "8c091a3aa7180d09136df8af7513e4f590581bdcee500b896db6165afff304ff",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "9fc30fd079791f330391588d672dde2997762bd5b60571bea4297cb6d5dee40d",
+            "mm": 1819.161868121433,
+            "segments": 837,
+            "bends": 506,
+            "sharp": 3
+          },
+          "saved_mm": 90.15441,
+          "bends_removed": 94,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 66 new or changed findings: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+        "engine": 10.3975,
+        "total": 13.6864,
+        "external": 2.0458,
+        "native_ms": 2675.5,
+        "geometry": {
+          "source": {
+            "sha256": "b8c34c8120767f48f87f37617b38505ce9f5e167407165a6ea6973d40069acc0",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "56d94bea58a11b2822e73bec2cc5339668cf0587360c25475052e61112575005",
+            "mm": 1819.161868121433,
+            "segments": 837,
+            "bends": 506,
+            "sharp": 3
+          },
+          "saved_mm": 90.15441,
+          "bends_removed": 94,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 9.2942,
+        "total": 16.0163,
+        "external": 2.8148,
+        "native_ms": 6149.7,
+        "geometry": {
+          "source": {
+            "sha256": "46927f803f699e1c23d22a1e94d4d77aff7c011ec99d19fe1dd95f250f54f3c4",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "2e8a2a4c7fe7971a9cf90f9479bb03b7aafa47b45fbc18158142995f3e226dcf",
+            "mm": 1819.1618681214334,
+            "segments": 837,
+            "bends": 506,
+            "sharp": 3
+          },
+          "saved_mm": 90.15441,
+          "bends_removed": 94,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 11.3811,
+        "total": 16.0062,
+        "external": 11.6824,
+        "native_ms": 3929.6,
+        "geometry": {
+          "source": {
+            "sha256": "a380fa84049a94004559168bcea2033c97b23026ee4192ff6cebfa10185bc203",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "c76446090285564e5fda5a39d2cb52fcb4c9749abfd5c90c10a889569065ae99",
+            "mm": 1818.9885477350738,
+            "segments": 825,
+            "bends": 494,
+            "sharp": 3
+          },
+          "saved_mm": 90.32773,
+          "bends_removed": 106,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 11.8032,
+        "total": 15.9144,
+        "external": 2.6415,
+        "native_ms": 3503.6,
+        "geometry": {
+          "source": {
+            "sha256": "37f75b6b16503c93464700d56839d6ce70876ecf08457e99f3dfd2b32c0e7538",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "d1518a4d720a61bf9c4eff637b96ee3327e1e9b6acbd9104a2403d38de9c0d2c",
+            "mm": 1818.9885477350733,
+            "segments": 825,
+            "bends": 494,
+            "sharp": 3
+          },
+          "saved_mm": 90.32773,
+          "bends_removed": 106,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 12.1554,
+        "total": 16.9783,
+        "external": 3.6867,
+        "native_ms": 4122.1,
+        "geometry": {
+          "source": {
+            "sha256": "f75050ae1e466075f7f5de2a02d79a0720c50b0dd7f1ed4d59e604ddd33c0a1d",
+            "mm": 1909.316277961481,
+            "segments": 936,
+            "bends": 600,
+            "sharp": 2
+          },
+          "output": {
+            "sha256": "8d55307ef34f67612a6feb084adcfd1dbab7560746774941c1895967d452af57",
+            "mm": 1818.9885477350742,
+            "segments": 825,
+            "bends": 494,
+            "sharp": 3
+          },
+          "saved_mm": 90.32773,
+          "bends_removed": 106,
+          "sharp_removed": -1,
+          "comparable": 243,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "nascom_eprom_80bus",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set23.json",
+    "repo": "codesqueak/EPROM_Card",
+    "url": "https://raw.githubusercontent.com/codesqueak/EPROM_Card/dfb8a674e2897479aab17d956dff47495f1089c6/kicad/80bus.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "4c3ff03fe1f0465481273d768ff2617cff87e7d2f17b4f8362c06f93dea925d2",
+      ".kicad_pro": "11001c7d528621af1303081fd46ff1f0f15e7dc8b8b9a3b526ea735bcfe4b6fb"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 7.5604,
+        "total": 13.1742,
+        "external": 2.2129,
+        "native_ms": 5312.0,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "bfa67be66b4cdb1ea02af2120ba4cd31b623a377c5a0ea24802e2878594eac28",
+            "mm": 14729.597149568106,
+            "segments": 1211,
+            "bends": 598,
+            "sharp": 5
+          },
+          "saved_mm": 139.421137,
+          "bends_removed": 88,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 8.0806,
+        "total": 11.915,
+        "external": 1.8471,
+        "native_ms": 3538.5,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "77c5f3d84416c3ac62927b3057e33cb857f6d34b109969d63eb723dc26264c48",
+            "mm": 14729.59714956811,
+            "segments": 1211,
+            "bends": 598,
+            "sharp": 5
+          },
+          "saved_mm": 139.421137,
+          "bends_removed": 88,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 8.2885,
+        "total": 13.9587,
+        "external": 2.3173,
+        "native_ms": 5373.4,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "870ade2e0957d9a51510f891e956ac4494c9ce7db80d990d17c83657db33b2fa",
+            "mm": 14729.59714956811,
+            "segments": 1211,
+            "bends": 598,
+            "sharp": 5
+          },
+          "saved_mm": 139.421137,
+          "bends_removed": 88,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 9.7112,
+        "total": 16.0374,
+        "external": 3.9964,
+        "native_ms": 5968.1,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "3c660e474ac5aa0a9e1ca3e90ccddeb01d3bf52e0898952cef29262e3efb0e3d",
+            "mm": 14729.6575412209,
+            "segments": 1209,
+            "bends": 596,
+            "sharp": 5
+          },
+          "saved_mm": 139.360745,
+          "bends_removed": 90,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 9.3136,
+        "total": 15.1748,
+        "external": 2.4888,
+        "native_ms": 5499.9,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "cea2fbd944bd55180926292343f90e14be4604b5adf35a68322962fb00c21b27",
+            "mm": 14729.657541220897,
+            "segments": 1209,
+            "bends": 596,
+            "sharp": 5
+          },
+          "saved_mm": 139.360745,
+          "bends_removed": 90,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 10.1503,
+        "total": 17.8097,
+        "external": 2.7916,
+        "native_ms": 7264.8,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "b927e5fcc310b8102921340bb0e0921af4311d528b446e1e05b13cd1a402a487",
+            "mm": 14729.657541220897,
+            "segments": 1209,
+            "bends": 596,
+            "sharp": 5
+          },
+          "saved_mm": 139.360745,
+          "bends_removed": 90,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "serial": {
+      "V32": {
+        "error": null,
+        "engine": 7.0103,
+        "total": 10.746,
+        "external": 1.7058,
+        "native_ms": 3465.8,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "5301705608e8e96e3c1e738f1179fdb04414bd46caad5d5c28b9d36b38a59138",
+            "mm": 14729.597149568113,
+            "segments": 1211,
+            "bends": 598,
+            "sharp": 5
+          },
+          "saved_mm": 139.421137,
+          "bends_removed": 88,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      "V33": {
+        "error": null,
+        "engine": 7.1259,
+        "total": 10.7595,
+        "external": 1.6435,
+        "native_ms": 3364.5,
+        "geometry": {
+          "source": {
+            "sha256": "611222fc5d61ad2468dd50e38ca8b85e1e2ac9c7178b68919428ad9098e537da",
+            "mm": 14869.018286595237,
+            "segments": 1300,
+            "bends": 686,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "0c082257f57b24a63e66188345f05b044a2713b249aaec207ced4acfeed321c4",
+            "mm": 14729.6575412209,
+            "segments": 1209,
+            "bends": 596,
+            "sharp": 5
+          },
+          "saved_mm": 139.360745,
+          "bends_removed": 90,
+          "sharp_removed": 4,
+          "comparable": 51,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    }
+  },
+  {
+    "board": "faderbank_16nx",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "16n-faderbank/16nx",
+    "url": "https://raw.githubusercontent.com/16n-faderbank/16nx/ca7de2233011407fdd791839d711547bf41d33d3/16nx.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "614764dbd81caf830e8317221806e6efd420684a516c0b2d5bc07908a1d8f660",
+      ".kicad_pro": "45e78cbf006154428cc07df52c792567ac79ee456278b31aee9ab502c69642f2"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 15.2639,
+        "total": 30.3007,
+        "external": 4.3786,
+        "native_ms": 12573.3,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "fc0504c378961684de52f60155541fb982a102510f24aef5333a7d12192a4147",
+            "mm": 7240.497663021959,
+            "segments": 1028,
+            "bends": 599,
+            "sharp": 4
+          },
+          "saved_mm": 270.330253,
+          "bends_removed": 195,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 15.0191,
+        "total": 30.1765,
+        "external": 2.4954,
+        "native_ms": 12468.0,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "b2075f2b65accbdb2678cc1018cf73d44bd909d37c1008008e4e5ef37bfb24a4",
+            "mm": 7240.516302632268,
+            "segments": 1028,
+            "bends": 599,
+            "sharp": 4
+          },
+          "saved_mm": 270.311614,
+          "bends_removed": 195,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 16.5829,
+        "total": 34.2217,
+        "external": 3.3466,
+        "native_ms": 14737.8,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "29ae7821b361c6193395fbed6347c118fcf121eed9eee5b05095d5fceaf0b260",
+            "mm": 7240.49766302196,
+            "segments": 1028,
+            "bends": 599,
+            "sharp": 4
+          },
+          "saved_mm": 270.330253,
+          "bends_removed": 195,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 18.5573,
+        "total": 51.6619,
+        "external": 5.4477,
+        "native_ms": 29786.6,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "d94c91729542160d5a4f958052d530fb990d76b227bad3da0e4638428e60e6a4",
+            "mm": 7244.7586459588265,
+            "segments": 1024,
+            "bends": 599,
+            "sharp": 4
+          },
+          "saved_mm": 266.06927,
+          "bends_removed": 195,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 19.2868,
+        "total": 39.7988,
+        "external": 4.3931,
+        "native_ms": 17056.7,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "02081f33e19112e75aa392cd2a6961a010bbfeac166018b5f447e82566bfc3bb",
+            "mm": 7244.758645958826,
+            "segments": 1024,
+            "bends": 599,
+            "sharp": 4
+          },
+          "saved_mm": 266.06927,
+          "bends_removed": 195,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 19.9724,
+        "total": 44.0761,
+        "external": 6.4858,
+        "native_ms": 20348.3,
+        "geometry": {
+          "source": {
+            "sha256": "d7af48896841bc7fabcd04d47bfd455e0eb7b00bbbac588b04b00bda2792bba4",
+            "mm": 7510.827916181934,
+            "segments": 1244,
+            "bends": 794,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "acc5d0599e3afb2de28f1b26edfd8e0f4f63c4cb4e415802d6b08525f2a2e472",
+            "mm": 7240.625893937832,
+            "segments": 1021,
+            "bends": 596,
+            "sharp": 4
+          },
+          "saved_mm": 270.202022,
+          "bends_removed": 198,
+          "sharp_removed": 5,
+          "comparable": 296,
+          "improved": 9,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "arty_mpw_tester",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/arty-mpw-tester",
+    "url": "https://raw.githubusercontent.com/antmicro/arty-mpw-tester/4e1af76727a2077ab2b6bf035545f8eb39345561/arty-mpw-tester.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "41948f6e51062cc6308f8d8e273f7170bfe1269d92be4b413b7a863cbac42c99",
+      ".kicad_pro": "b4b1439e0057ff21eac3e239fa6604646672d230d60d4daf02fb2f1c4b6094cf"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 17.1667,
+        "total": 63.2552,
+        "external": 3.9407,
+        "native_ms": 35681.5,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "e6a07f00485b00f1871bcd74e72325b19e29811f379a2be8278fe3f49818ae31",
+            "mm": 2946.367602629848,
+            "segments": 1260,
+            "bends": 783,
+            "sharp": 17
+          },
+          "saved_mm": 126.340326,
+          "bends_removed": 187,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 16.3174,
+        "total": 50.7428,
+        "external": 4.272,
+        "native_ms": 24388.100000000002,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "147899a7b502a794b6ea1f8072a8b7b863d9a7fce52a361d354255f1bc1e7a7b",
+            "mm": 2934.277504807589,
+            "segments": 1251,
+            "bends": 777,
+            "sharp": 17
+          },
+          "saved_mm": 138.430423,
+          "bends_removed": 193,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 17.4833,
+        "total": 55.9105,
+        "external": 6.0304,
+        "native_ms": 27676.0,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "9382af23b71385ab21631648a9771db438d59f232a1e5585cc05726f6849bbe2",
+            "mm": 2934.2755048075887,
+            "segments": 1251,
+            "bends": 777,
+            "sharp": 17
+          },
+          "saved_mm": 138.432423,
+          "bends_removed": 193,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 19.6547,
+        "total": 94.87,
+        "external": 4.8427,
+        "native_ms": 62862.899999999994,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "f233226137b7dffc3144a4c4a1076b2875884df5c7a4fdc5def8bb8fbeabfa72",
+            "mm": 2938.8854452225933,
+            "segments": 1241,
+            "bends": 767,
+            "sharp": 17
+          },
+          "saved_mm": 133.822483,
+          "bends_removed": 203,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 20.3252,
+        "total": 66.3673,
+        "external": 4.5766,
+        "native_ms": 35154.2,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "c965c9d87b40ebf2e4d3a53b6596b2472f33e0a8ddb5bc0d89124a96e159f799",
+            "mm": 2937.2504130554435,
+            "segments": 1238,
+            "bends": 765,
+            "sharp": 17
+          },
+          "saved_mm": 135.457515,
+          "bends_removed": 205,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 20.1759,
+        "total": 67.2992,
+        "external": 6.6859,
+        "native_ms": 36248.1,
+        "geometry": {
+          "source": {
+            "sha256": "9319bd08d72e4416592a70bee3f659f082d117108a046a9168e4f3f2604e9962",
+            "mm": 3072.707928157245,
+            "segments": 1456,
+            "bends": 970,
+            "sharp": 24
+          },
+          "output": {
+            "sha256": "8b5680649a71b9fda046250567e1f791f87bde3cad2b33d04e684c16b296270a",
+            "mm": 2938.40252128018,
+            "segments": 1239,
+            "bends": 767,
+            "sharp": 17
+          },
+          "saved_mm": 134.305407,
+          "bends_removed": 203,
+          "sharp_removed": 7,
+          "comparable": 229,
+          "improved": 22,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "healthypi_sensor",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set24.json",
+    "repo": "Protocentral/healthypi-move-hw",
+    "url": "https://raw.githubusercontent.com/Protocentral/healthypi-move-hw/8bc0880dbed28735136d28958e514f9414d77ae8/pcbs/sensor%20board/kicad_pc_healthypi_move_sensor_v9/pc_healthypi_move_sensor_v9.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "1f79516638fd2f88af185c157b13f46502035a8797e74b8d91d0d252a15d7e53",
+      ".kicad_pro": "b01171660acb11f817c91cc9b59a6c740b65a1f53d54d5712b869e869c20b776"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 74 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 23.0276417999994
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 57 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 21.243937799998093
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 64 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 23.56049579998944
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 55 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 66.73981470003491
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 67 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 47.16575310000917
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 55 new or changed findings: Annular width (board setup constraints min annular width 0.0706 mm; actual 0.0500 mm)",
+        "elapsed": 54.81117499998072
+      }
+    ]
+  },
+  {
+    "board": "gmsl_deserializer",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/gmsl-deserializer",
+    "url": "https://raw.githubusercontent.com/antmicro/gmsl-deserializer/43d9aad97bb4ee6b41d31b778ddc4b8d0eceaa63/gmsl-deserializer.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+      ".kicad_pro": "f2bdae84b017ad83052f27f376db36fe776f373c24fb8b3760de74f689c279a2"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 39.783,
+        "total": 65.9633,
+        "external": 4.8529,
+        "native_ms": 9629.6,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "742ebbe96dfff36c1aef2611f522544218d3cdae18e0b71bd738d53e398c0139",
+            "mm": 3263.8297328107315,
+            "segments": 7678,
+            "bends": 7076,
+            "sharp": 65
+          },
+          "saved_mm": 18.348991,
+          "bends_removed": 73,
+          "sharp_removed": 4,
+          "comparable": 377,
+          "improved": 52,
+          "axial_gained": 15,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 35.1416,
+        "total": 58.4797,
+        "external": 3.751,
+        "native_ms": 9409.5,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "4be8217372d5dd6099ac2678a33b3e7762da61b2428cd2b4f2e73e9bd8c1ce3a",
+            "mm": 3263.8297328107315,
+            "segments": 7678,
+            "bends": 7076,
+            "sharp": 65
+          },
+          "saved_mm": 18.348991,
+          "bends_removed": 73,
+          "sharp_removed": 4,
+          "comparable": 377,
+          "improved": 52,
+          "axial_gained": 15,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 41.2566,
+        "total": 72.5464,
+        "external": 3.9747,
+        "native_ms": 14099.099999999999,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "9f937837e11ac9288d0e9e0ab1031559cc22a1e1e6e68574206ba5ef004d3ba2",
+            "mm": 3263.8297328107305,
+            "segments": 7678,
+            "bends": 7076,
+            "sharp": 65
+          },
+          "saved_mm": 18.348991,
+          "bends_removed": 73,
+          "sharp_removed": 4,
+          "comparable": 377,
+          "improved": 52,
+          "axial_gained": 15,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 45.4461,
+        "total": 76.7906,
+        "external": 7.4366,
+        "native_ms": 12833.6,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "19e6c050ec54f8c9da0aa3bfac856114a89669c0c6a7336c440c2abe2768f461",
+            "mm": 3264.392595916837,
+            "segments": 7677,
+            "bends": 7074,
+            "sharp": 64
+          },
+          "saved_mm": 17.786128,
+          "bends_removed": 75,
+          "sharp_removed": 5,
+          "comparable": 377,
+          "improved": 52,
+          "axial_gained": 14,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 43.2581,
+        "total": 77.6555,
+        "external": 3.4189,
+        "native_ms": 16956.9,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "38d31444bb989004671613cc74006737721435f475534e3dfce13ab3fb19c5f1",
+            "mm": 3264.231404141426,
+            "segments": 7677,
+            "bends": 7074,
+            "sharp": 65
+          },
+          "saved_mm": 17.94732,
+          "bends_removed": 75,
+          "sharp_removed": 4,
+          "comparable": 377,
+          "improved": 53,
+          "axial_gained": 15,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 42.394,
+        "total": 64.694,
+        "external": 3.5721,
+        "native_ms": 7726.6,
+        "geometry": {
+          "source": {
+            "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+            "mm": 3282.178723886493,
+            "segments": 7753,
+            "bends": 7149,
+            "sharp": 69
+          },
+          "output": {
+            "sha256": "0a3291e274e0634cfadebbce1289b6ee4fb24f19ea59fe80443d0dfbcdfe0a4a",
+            "mm": 3263.72222051391,
+            "segments": 7673,
+            "bends": 7071,
+            "sharp": 65
+          },
+          "saved_mm": 18.456503,
+          "bends_removed": 78,
+          "sharp_removed": 4,
+          "comparable": 377,
+          "improved": 53,
+          "axial_gained": 15,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "eez_aux_ps",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set18.json",
+    "repo": "eez-open/modular-psu",
+    "url": "https://raw.githubusercontent.com/eez-open/modular-psu/3b2ae13a8081537ccfd7d1fc6fb3ea0bf78ebf32/aux-ps/EDA%20files/KiCad/EEZ%20DIB%20AUX-PS.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "225b19122f4008a47a2ada3e6f0570b7e4185a2fa2ee4988ceba75ddc2aa12e4",
+      ".kicad_pro": "4b066eab3ae63deaea77dd1a91353504ee0d7e992fba992aadba643cf4d4ad0e"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 9.5972,
+        "total": 14.4815,
+        "external": 2.0186,
+        "native_ms": 4518.3,
+        "geometry": {
+          "source": {
+            "sha256": "377f4c2b5d8edbd077392f9762659008b5a45621598642f6d05d8fa568a35942",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "ee86a27570047db8381388b9aaf6652245faccfa0ced8b1ef80f4121eb4e2cc4",
+            "mm": 3666.814646439969,
+            "segments": 691,
+            "bends": 389,
+            "sharp": 10
+          },
+          "saved_mm": 71.155206,
+          "bends_removed": 68,
+          "sharp_removed": 2,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 8.6667,
+        "total": 13.8772,
+        "external": 2.2892,
+        "native_ms": 4866.2,
+        "geometry": {
+          "source": {
+            "sha256": "834d9fc81135888c6eaa3c0b67edf26a9a83b7216042476575b0a7d726a1e8c4",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "d0415e1f36e20497e57a6ac451f082caa59a1da5bd9fb64be478cc25fccfdf02",
+            "mm": 3666.8146464399692,
+            "segments": 691,
+            "bends": 389,
+            "sharp": 10
+          },
+          "saved_mm": 71.155206,
+          "bends_removed": 68,
+          "sharp_removed": 2,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 9.4557,
+        "total": 16.518,
+        "external": 2.2182,
+        "native_ms": 6708.9,
+        "geometry": {
+          "source": {
+            "sha256": "e6e74429acdb18e1b3bde7922153fcc48da2d2aebff4a9aa35a0ade890162174",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "ea7a8a06de1e3777a2163641e42fa0cebea9f74c87f90ae5751a0a96f36cb032",
+            "mm": 3666.814646439969,
+            "segments": 691,
+            "bends": 389,
+            "sharp": 10
+          },
+          "saved_mm": 71.155206,
+          "bends_removed": 68,
+          "sharp_removed": 2,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 11.6901,
+        "total": 21.0396,
+        "external": 2.5851,
+        "native_ms": 8864.6,
+        "geometry": {
+          "source": {
+            "sha256": "a46b6bc3cb920e15d9ef27bd933123d6228bf09618705754199cb8627f76707b",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "b5a96328a76660a19c8d7758fe26b32261b75ff8f56003b54160706129fc220a",
+            "mm": 3666.5583992426746,
+            "segments": 685,
+            "bends": 384,
+            "sharp": 9
+          },
+          "saved_mm": 71.411454,
+          "bends_removed": 73,
+          "sharp_removed": 3,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 10.1904,
+        "total": 15.2172,
+        "external": 2.0165,
+        "native_ms": 4660.2,
+        "geometry": {
+          "source": {
+            "sha256": "536a14425e033a381448a76c2044b9fa4264947cfff2bf70b7f3e30d2af02772",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "d45666f09b31dc0eda599ed979663fa928224731613bcd6a0d231e05068a6107",
+            "mm": 3666.51497547984,
+            "segments": 685,
+            "bends": 384,
+            "sharp": 9
+          },
+          "saved_mm": 71.454877,
+          "bends_removed": 73,
+          "sharp_removed": 3,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 9.5074,
+        "total": 17.8861,
+        "external": 5.2621,
+        "native_ms": 8013.1,
+        "geometry": {
+          "source": {
+            "sha256": "7dfb091435573d01f89c585503b9c3d17f55daad449727fdf61b281c09fae6b9",
+            "mm": 3737.9698527786877,
+            "segments": 767,
+            "bends": 457,
+            "sharp": 12
+          },
+          "output": {
+            "sha256": "5ca4d90e35c280b8a0fbb6e8cde441b2e53afb0e4e6e3286ac4020159e9bee31",
+            "mm": 3666.5583992426737,
+            "segments": 685,
+            "bends": 384,
+            "sharp": 9
+          },
+          "saved_mm": 71.411454,
+          "bends_removed": 73,
+          "sharp_removed": 3,
+          "comparable": 87,
+          "improved": 1,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "arctyx_nano",
+    "group": "blind",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set18.json",
+    "repo": "Keyaan-07/Arctyx-Nano",
+    "url": "https://raw.githubusercontent.com/Keyaan-07/Arctyx-Nano/77724fd69078bed4917518318fadf31f050432c9/hardware_Arctyx-Nano/hardware_Arctyx-Nano.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "574648cb1d43bdf9c2475b6b94d5369875dd19ded425c615add68d476ea5f670",
+      ".kicad_pro": "95c7b5896b6d141f6b84e578712678edeb657af83a835dedb3ea84b5bb5e5c85"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 10.4322,
+        "total": 13.4587,
+        "external": 2.3208,
+        "native_ms": 2360.8,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "10b419b3360350e6421dafb2f38d335be5052601d73ae16292ab3c1c88dfbdf6",
+            "mm": 1196.6123691530174,
+            "segments": 799,
+            "bends": 519,
+            "sharp": 3
+          },
+          "saved_mm": 11.79992,
+          "bends_removed": 92,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 8.6803,
+        "total": 12.0189,
+        "external": 2.0394,
+        "native_ms": 2781.6,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "43e67f5a543c3ea0613686cee29e739cac0583956888c7ee188da50a01946dad",
+            "mm": 1196.6123691530179,
+            "segments": 799,
+            "bends": 519,
+            "sharp": 3
+          },
+          "saved_mm": 11.79992,
+          "bends_removed": 92,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 10.3614,
+        "total": 14.8497,
+        "external": 3.9999,
+        "native_ms": 3756.5,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "4b93f962c1caf14a5c63b8f79bea885d8ff39088afbbd611d5199435881a2686",
+            "mm": 1196.6123691530174,
+            "segments": 799,
+            "bends": 519,
+            "sharp": 3
+          },
+          "saved_mm": 11.79992,
+          "bends_removed": 92,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 12.6668,
+        "total": 17.2834,
+        "external": 4.291,
+        "native_ms": 3831.3,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "16d1fbcae54491f07ef02c9623f2069adc38bc981ecf3df99293621b9ba6a76c",
+            "mm": 1196.3811244202893,
+            "segments": 787,
+            "bends": 510,
+            "sharp": 3
+          },
+          "saved_mm": 12.031165,
+          "bends_removed": 101,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 11.3647,
+        "total": 14.5121,
+        "external": 3.0842,
+        "native_ms": 2523.4,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "4b168b4149c27c74b480155ba3b20a26af76b691772b89a251e1f17727dd2cd0",
+            "mm": 1196.3811244202889,
+            "segments": 787,
+            "bends": 510,
+            "sharp": 3
+          },
+          "saved_mm": 12.031165,
+          "bends_removed": 101,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 12.5925,
+        "total": 15.8127,
+        "external": 2.1559,
+        "native_ms": 2494.8,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "5554784dd5b641bd8d9d8bcc5347a825a0046ea6815008f70c6900930aebe0b2",
+            "mm": 1196.3811244202893,
+            "segments": 787,
+            "bends": 510,
+            "sharp": 3
+          },
+          "saved_mm": 12.031165,
+          "bends_removed": 101,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      }
+    ],
+    "serial": {
+      "V32": {
+        "error": null,
+        "engine": 8.5959,
+        "total": 11.0772,
+        "external": 1.86,
+        "native_ms": 1941.5,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "8d288ed8047c4573ddbb258f0e16a2945341d7330fceb2db1ed8c03b4267c89d",
+            "mm": 1196.6123691530174,
+            "segments": 799,
+            "bends": 519,
+            "sharp": 3
+          },
+          "saved_mm": 11.79992,
+          "bends_removed": 92,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      },
+      "V33": {
+        "error": null,
+        "engine": 9.3509,
+        "total": 11.8528,
+        "external": 1.8401,
+        "native_ms": 1926.8,
+        "geometry": {
+          "source": {
+            "sha256": "6834dc4471d660121d9ca7a073e5f2f0aaefe2555ac46bf1d0ba0eacc51c5922",
+            "mm": 1208.4122894062878,
+            "segments": 899,
+            "bends": 611,
+            "sharp": 5
+          },
+          "output": {
+            "sha256": "7b953997c02b018cdbaf4a79aed9e803ad4386ccdef5a5c4e0ce2b4b47d71188",
+            "mm": 1196.3811244202893,
+            "segments": 787,
+            "bends": 510,
+            "sharp": 3
+          },
+          "saved_mm": 12.031165,
+          "bends_removed": 101,
+          "sharp_removed": 2,
+          "comparable": 203,
+          "improved": 5,
+          "axial_gained": 4,
+          "degraded": 0,
+          "lost": [],
+          "added": [
+            "U1.23 F.Cu /BUS3"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "board": "ethercat_ax58100",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set16.json",
+    "repo": "MetalMusings/MyOwnEtherCATDevice",
+    "url": "https://raw.githubusercontent.com/MetalMusings/MyOwnEtherCATDevice/e26d411d61cde3880bc2278e43873020c76053df/Cards/EaserCAT-3000-Digital-Stepper-Analog-Encoder-Frequency/Kicad/Ax58100-stm32-ethercat.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "5d0bb27b491b56839769dbb415a84aef36c513b9284a718a844ba3dd82a5ceb9",
+      ".kicad_pro": "0ffed802634051bcfdba99c0efb1cfcdd57715a36bc337b4a36040da382a6c46"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 27 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 35.62068700004602
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 27 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 36.585285099979956
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 27 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 43.93328159995144
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 26 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 63.894777600013185
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 26 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 63.25261710002087
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 27 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+        "elapsed": 50.68808120000176
+      }
+    ]
+  },
+  {
+    "board": "astrouniboard",
+    "group": "blind",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "xlazam01/AstroUniBoard",
+    "url": "https://raw.githubusercontent.com/xlazam01/AstroUniBoard/5b5c39a1aeb6521b8d397b48f4b21cc07eba8f14/HW/astrouniboard.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "2cdd49ae32bd7c6c291afec64ad053597126f9f177bba90387d59749333a8a2c",
+      ".kicad_pro": "3c8fd55c3886ddcecd8d2aeca4530b1bf0174caffb09aa15dcddb6800561228d"
+    },
+    "V32": [
+      {
+        "run": 1,
+        "error": "KiCad DRC rejected 7 new or changed findings: Via is not connected or connected on only one layer",
+        "elapsed": 30.18364980001934
+      },
+      {
+        "run": 2,
+        "error": "KiCad DRC rejected 7 new or changed findings: Via is not connected or connected on only one layer",
+        "elapsed": 28.979031399998348
+      },
+      {
+        "run": 3,
+        "error": "KiCad DRC rejected 7 new or changed findings: Via is not connected or connected on only one layer",
+        "elapsed": 39.69896329997573
+      }
+    ],
+    "V33": [
+      {
+        "run": 1,
+        "error": null,
+        "engine": 17.3762,
+        "total": 56.0588,
+        "external": 2.8674,
+        "native_ms": 31876.5,
+        "geometry": {
+          "source": {
+            "sha256": "2dd2b5a4fb1b3647903b1c4198dd1043c9a84d33b8aa95f319f906f2da258dd9",
+            "mm": 1327.0283072087473,
+            "segments": 1540,
+            "bends": 1172,
+            "sharp": 34
+          },
+          "output": {
+            "sha256": "b786697bcb1acec5543b0f287f025a794d65769b33822ab1ec2d20e1804c89f5",
+            "mm": 1316.784455045689,
+            "segments": 1413,
+            "bends": 1048,
+            "sharp": 24
+          },
+          "saved_mm": 10.243852,
+          "bends_removed": 124,
+          "sharp_removed": 10,
+          "comparable": 182,
+          "improved": 4,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 2,
+        "error": null,
+        "engine": 17.7442,
+        "total": 51.5641,
+        "external": 3.3549,
+        "native_ms": 26824.2,
+        "geometry": {
+          "source": {
+            "sha256": "2dd2b5a4fb1b3647903b1c4198dd1043c9a84d33b8aa95f319f906f2da258dd9",
+            "mm": 1327.0283072087473,
+            "segments": 1540,
+            "bends": 1172,
+            "sharp": 34
+          },
+          "output": {
+            "sha256": "6fe8f069ade4d755ddb5c49845c8a4ec66358ef604d693a99fdc70752c4846c6",
+            "mm": 1316.7844550456894,
+            "segments": 1413,
+            "bends": 1048,
+            "sharp": 24
+          },
+          "saved_mm": 10.243852,
+          "bends_removed": 124,
+          "sharp_removed": 10,
+          "comparable": 182,
+          "improved": 4,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      },
+      {
+        "run": 3,
+        "error": null,
+        "engine": 14.7146,
+        "total": 41.9394,
+        "external": 3.471,
+        "native_ms": 21065.5,
+        "geometry": {
+          "source": {
+            "sha256": "2dd2b5a4fb1b3647903b1c4198dd1043c9a84d33b8aa95f319f906f2da258dd9",
+            "mm": 1327.0283072087473,
+            "segments": 1540,
+            "bends": 1172,
+            "sharp": 34
+          },
+          "output": {
+            "sha256": "28a76adcdb4dc836eb13ecabe26832f5bdd622b6d67fff5e41dc98c448915789",
+            "mm": 1316.7844550456894,
+            "segments": 1413,
+            "bends": 1048,
+            "sharp": 24
+          },
+          "saved_mm": 10.243852,
+          "bends_removed": 124,
+          "sharp_removed": 10,
+          "comparable": 182,
+          "improved": 4,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "agri_smart_switch",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set28.json",
+    "repo": "hwidvorakinfo/Smart_agricultural_switch",
+    "url": "https://raw.githubusercontent.com/hwidvorakinfo/Smart_agricultural_switch/4eb480a9785fb6fbfab80dd40cd9ff5f6802feed/Agriculture_smart_switch.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "faeb82444af806cd9bb41d34315d7a76850cb3058c75ab8f35344a421551c66d",
+      ".kicad_pro": "4c0d96ecadce9eef7fc7d7633dc4de93b1b6df46676f3f6e1c54b8b21f270645"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 89.4759,
+        "total": 242.7015,
+        "external": 2.4914,
+        "native_ms": 75189.40000000001,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "2b70d37347918ed0ce83028b9f6c83c7accb3ab4757e0e61172933584ebbdd8a",
+            "mm": 5112.310772234543,
+            "segments": 2183,
+            "bends": 1518,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "5364b920b5d2c5565f95244d16b037a7d2863ea7018cc595e98b6f753638a8f4",
+            "mm": 5031.614969802867,
+            "segments": 2008,
+            "bends": 1365,
+            "sharp": 1
+          },
+          "saved_mm": 80.695802,
+          "bends_removed": 153,
+          "sharp_removed": 2,
+          "comparable": 385,
+          "improved": 14,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 109.5632,
+        "total": 314.639,
+        "external": 3.7664,
+        "native_ms": 104200.70000000001,
+        "geometry": {
+          "source": {
+            "sha256": "2b70d37347918ed0ce83028b9f6c83c7accb3ab4757e0e61172933584ebbdd8a",
+            "mm": 5112.310772234543,
+            "segments": 2183,
+            "bends": 1518,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "d6588a928f8df9d2392b5e220560e6a1185b6f92b310dd6f7a93e263e7a86ce5",
+            "mm": 5065.689099945278,
+            "segments": 2073,
+            "bends": 1422,
+            "sharp": 1
+          },
+          "saved_mm": 46.621672,
+          "bends_removed": 96,
+          "sharp_removed": 2,
+          "comparable": 385,
+          "improved": 15,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "icebreaker_v10e",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "icebreaker-fpga/icebreaker",
+    "url": "https://raw.githubusercontent.com/icebreaker-fpga/icebreaker/14349026699c0e8b32cd28cccb1272d028ff8ca4/hardware/v1.0e/icebreaker.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "099b778c061d184700e1ee118be2a47a6e7b096818200b1fe0fcbac4b022ba4f",
+      ".kicad_pro": "f94532a7cdd57c767b7076faa2349a9bcca745e716e02449a0944437be677b90"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "error": "ValueError: KiCad DRC rejected 11 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2086 mm)",
+        "geometry": null,
+        "total": null
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 14.4544,
+        "total": 85.2865,
+        "external": 11.1449,
+        "native_ms": 60190.8,
+        "geometry": {
+          "source": {
+            "sha256": "a6e7d300198e754c032520897bbc680c66af9056ba8170da64803b21342ae4b5",
+            "mm": 2020.3098769772753,
+            "segments": 1394,
+            "bends": 912,
+            "sharp": 6
+          },
+          "output": {
+            "sha256": "d2635a60dd836e65f0c2af0ead3544006ac4c627744efda546762dc43d9d8e78",
+            "mm": 1988.7842495385007,
+            "segments": 1246,
+            "bends": 828,
+            "sharp": 5
+          },
+          "saved_mm": 31.525627,
+          "bends_removed": 84,
+          "sharp_removed": 1,
+          "comparable": 254,
+          "improved": 4,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "muons_sipm_v2",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "myhumankit/Detecteur_de_muons",
+    "url": "https://raw.githubusercontent.com/myhumankit/Detecteur_de_muons/799666f66a1440ea90b033cbffc32b0421eb1bfd/PCB%20files/Muons_V2_OK_Fichier_Prod/Muons_SIPM_V2.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "1261a4702b34374ce98ef9fe3614faa14032c5cffa9b6663034d39bc06fdce67",
+      ".kicad_pro": "640f38480793a6d3c75fb52b20599b5b195084269a914a6b2ca43a3cfb5985ad"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "error": "ValueError: KiCad DRC rejected 5 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "geometry": null,
+        "total": null
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 20.6672,
+        "total": 126.9544,
+        "external": 4.6583,
+        "native_ms": 97264.9,
+        "geometry": {
+          "source": {
+            "sha256": "981f1337088cef466947e27276446cdedf3c531f7fc48b00469766169389f312",
+            "mm": 3467.418183315619,
+            "segments": 1101,
+            "bends": 733,
+            "sharp": 28
+          },
+          "output": {
+            "sha256": "c3a1c6f8125e8602bfba275d013feaa4f0667e7e721be738e509a3595cc46097",
+            "mm": 3419.9724118987565,
+            "segments": 1027,
+            "bends": 661,
+            "sharp": 28
+          },
+          "saved_mm": 47.445771,
+          "bends_removed": 72,
+          "sharp_removed": 0,
+          "comparable": 66,
+          "improved": 5,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "sdi_fiber_adapter",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/sdi-fiber-adapter",
+    "url": "https://raw.githubusercontent.com/antmicro/sdi-fiber-adapter/91b30d85a4293386e5f2a0f9c740bb5dc089fb7f/sdi-fiber-adapter.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "6211b74896799c87c2286333ef89d0580885630af414fcad440200b63926b6a8",
+      ".kicad_pro": "98b7a63c766017ff966181c2bc8b796db96652c5497c4257a7360d13492b34fc",
+      ".kicad_dru": "1fbc6837335de560ffe69b9b3d45b6d34fd6de6a25bd1066cd035b37946bedcf"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "error": "G5 final copper clearance regression on net 18",
+        "geometry": null,
+        "total": null,
+        "engine": 32.59392509999452
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 47.8515,
+        "total": 69.1974,
+        "external": 7.1175,
+        "native_ms": 9084.8,
+        "geometry": {
+          "source": {
+            "sha256": "82fc3987a9e65aa9d4b77cfc2281154c21426ca74577a5ddc1c9c12b964e4f46",
+            "mm": 1870.4437834170549,
+            "segments": 1506,
+            "bends": 944,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "adc1467c75080d2c74a7a267be3224bbdb7649e7286f1767945ba29fa4a34071",
+            "mm": 1870.3255853655214,
+            "segments": 1502,
+            "bends": 939,
+            "sharp": 3
+          },
+          "saved_mm": 0.118198,
+          "bends_removed": 5,
+          "sharp_removed": 0,
+          "comparable": 303,
+          "improved": 6,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "audio_latency_tester",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/audio-latency-tester-board",
+    "url": "https://raw.githubusercontent.com/antmicro/audio-latency-tester-board/f397a7083bdb5a395a05ff679f1f21fceeeb6aa2/audio-latency-tester-board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "f928b386ac5daaac7bfdebf6bd8402fdce009903f17f99b0655512e37b513d2d",
+      ".kicad_pro": "7ab7b72e29f140ddb32b7a0c2074a6e3e3c672463584e8759e9fb514f8ee2d05",
+      ".kicad_dru": "2139b5445b0bb88f7513be03a9b6f9698699b25cfb5d282e9c0f46505d5bfcc0"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 19.6035,
+        "total": 45.1473,
+        "external": 3.4074,
+        "native_ms": 14224.5,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "d51d5aadc819e913bd368a538d4cad24991ffb9ac19d59217d97eb9759c08a16",
+            "mm": 2254.5942305865897,
+            "segments": 4662,
+            "bends": 3899,
+            "sharp": 29
+          },
+          "output": {
+            "sha256": "ee3af86f91f47f026517cfe7c3dbee04baed601e25831f2e8d40b0196cd62bf6",
+            "mm": 2218.2658536289778,
+            "segments": 4475,
+            "bends": 3737,
+            "sharp": 29
+          },
+          "saved_mm": 36.328377,
+          "bends_removed": 162,
+          "sharp_removed": 0,
+          "comparable": 521,
+          "improved": 24,
+          "axial_gained": 9,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 25.265,
+        "total": 66.8574,
+        "external": 4.4099,
+        "native_ms": 26728.6,
+        "geometry": {
+          "source": {
+            "sha256": "0e05cea815274b27fe5bac62567be967a71b4d2109d9991bf80f4cec8aa9c945",
+            "mm": 2254.5942305865897,
+            "segments": 4662,
+            "bends": 3899,
+            "sharp": 29
+          },
+          "output": {
+            "sha256": "bc69c04841eceaa174b646b660ff5832a5aef243a4108dacccbb04726b33a822",
+            "mm": 2222.0993247134134,
+            "segments": 4448,
+            "bends": 3714,
+            "sharp": 28
+          },
+          "saved_mm": 32.494906,
+          "bends_removed": 185,
+          "sharp_removed": 1,
+          "comparable": 521,
+          "improved": 27,
+          "axial_gained": 12,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 167,
+        "saved_mm": 37.907369,
+        "improved": 22,
+        "degraded": 0,
+        "engine": 21.4951
+      },
+      "a": {
+        "bends_removed": 167,
+        "saved_mm": 37.834145,
+        "improved": 22,
+        "degraded": 0,
+        "engine": 23.919
+      },
+      "b": {
+        "bends_removed": 200,
+        "saved_mm": 38.610831,
+        "improved": 28,
+        "degraded": 0,
+        "engine": 24.8538
+      },
+      "zero": {
+        "bends_removed": 201,
+        "saved_mm": 38.418033,
+        "improved": 26,
+        "degraded": 0,
+        "engine": 23.7713
+      },
+      "c": {
+        "bends_removed": 202,
+        "saved_mm": 38.687047,
+        "improved": 29,
+        "degraded": 0,
+        "engine": 23.0691
+      },
+      "ten": {
+        "bends_removed": 195,
+        "saved_mm": 35.151849,
+        "improved": 25,
+        "degraded": 0,
+        "engine": 24.5223
+      },
+      "interval": {
+        "bends_removed": 195,
+        "saved_mm": 34.866381,
+        "improved": 25,
+        "degraded": 0,
+        "engine": 25.2714
+      }
+    }
+  },
+  {
+    "board": "ice4pi",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "lightside-instruments/ice4pi",
+    "url": "https://raw.githubusercontent.com/lightside-instruments/ice4pi/19b4026f86c9adfa05d2df901c72a6a1797ecb1a/ice4pi.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "9cd694e401bba611884322200bfd6f0576a1fcc27c26bb85e2f6a6a111bf3fb6",
+      ".kicad_pro": "7f7cdd0d0bac6c1dc863df9857f097d8b401e33d7fe4a43b8e7af097821b4fda"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 7.3723,
+        "total": 35.5492,
+        "external": 2.2383,
+        "native_ms": 27439.5,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "49b677813c241d6b6341779f9610e0ae63ec4cabf54155083b7618ef71758b35",
+            "mm": 1222.5326160879,
+            "segments": 785,
+            "bends": 510,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "b3d6a5ddffa7509d0f2f20b609045c12aeeac727662ea19a0b2efd0335c41654",
+            "mm": 1183.919568660611,
+            "segments": 625,
+            "bends": 385,
+            "sharp": 1
+          },
+          "saved_mm": 38.613047,
+          "bends_removed": 125,
+          "sharp_removed": 8,
+          "comparable": 136,
+          "improved": 7,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 10.5764,
+        "total": 33.7826,
+        "external": 5.9997,
+        "native_ms": 22279.7,
+        "geometry": {
+          "source": {
+            "sha256": "49b677813c241d6b6341779f9610e0ae63ec4cabf54155083b7618ef71758b35",
+            "mm": 1222.5326160879,
+            "segments": 785,
+            "bends": 510,
+            "sharp": 9
+          },
+          "output": {
+            "sha256": "9c0eea86c17787b9b7d613f4c0a5ed5e09f94749214a46e72ef036e3b4ac6cde",
+            "mm": 1184.3282837929364,
+            "segments": 622,
+            "bends": 382,
+            "sharp": 1
+          },
+          "saved_mm": 38.204332,
+          "bends_removed": 128,
+          "sharp_removed": 8,
+          "comparable": 136,
+          "improved": 9,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "apple2e_mmu",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set23.json",
+    "repo": "frozen-signal/Apple_IIe_MMU_3V3",
+    "url": "https://raw.githubusercontent.com/frozen-signal/Apple_IIe_MMU_3V3/4a32c553c75b0ac9166ea41c98f23740115d1b94/MMU_3V3.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a8ffb2f09bf8db90a16bb9a18b62a6a87a8a7e7d49eeed7d71983954655f5909",
+      ".kicad_pro": "3bcc3fbe28a90baadab128735c21f2b84d9aad09a383e44c7629962caede476a"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 15.7995,
+        "total": 18.389,
+        "external": 1.923,
+        "native_ms": 2041.7,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "1f17feb73dbe3bf905f9957483304a5055a39720cd5d3470bda7905d2b0cd4ba",
+            "mm": 1639.1156794356439,
+            "segments": 1232,
+            "bends": 866,
+            "sharp": 6
+          },
+          "output": {
+            "sha256": "bcffca7a8efa62646556aba29ef44b6f85727d437d1d89625306d66bc30b0b1d",
+            "mm": 1612.5004768598671,
+            "segments": 1082,
+            "bends": 722,
+            "sharp": 4
+          },
+          "saved_mm": 26.615203,
+          "bends_removed": 144,
+          "sharp_removed": 2,
+          "comparable": 121,
+          "improved": 9,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 22.5821,
+        "total": 27.9311,
+        "external": 4.3901,
+        "native_ms": 4685.8,
+        "geometry": {
+          "source": {
+            "sha256": "1f17feb73dbe3bf905f9957483304a5055a39720cd5d3470bda7905d2b0cd4ba",
+            "mm": 1639.1156794356439,
+            "segments": 1232,
+            "bends": 866,
+            "sharp": 6
+          },
+          "output": {
+            "sha256": "816b4c1ccafca33986a3d5cb32619d225f75718f28751dec62d7c54fa6114f3c",
+            "mm": 1612.2279281138767,
+            "segments": 1065,
+            "bends": 710,
+            "sharp": 4
+          },
+          "saved_mm": 26.887751,
+          "bends_removed": 156,
+          "sharp_removed": 2,
+          "comparable": 121,
+          "improved": 10,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "probes": {
+      "base": {
+        "bends_removed": 144,
+        "saved_mm": 26.615203,
+        "improved": 9,
+        "degraded": 0,
+        "engine": 17.1368
+      },
+      "a": {
+        "bends_removed": 144,
+        "saved_mm": 26.676514,
+        "improved": 9,
+        "degraded": 0,
+        "engine": 19.5733
+      },
+      "b": {
+        "bends_removed": 151,
+        "saved_mm": 26.887751,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 20.291
+      },
+      "zero": {
+        "bends_removed": 156,
+        "saved_mm": 26.826439,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 20.2834
+      },
+      "c": {
+        "bends_removed": 156,
+        "saved_mm": 26.887751,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 18.8233
+      },
+      "ten": {
+        "bends_removed": 156,
+        "saved_mm": 26.887751,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 20.8331
+      },
+      "interval": {
+        "bends_removed": 156,
+        "saved_mm": 26.887751,
+        "improved": 10,
+        "degraded": 0,
+        "engine": 22.32
+      }
+    }
+  },
+  {
+    "board": "ftdi_debug_toolkit",
+    "group": "prior",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/ftdi-toolkit",
+    "url": "https://raw.githubusercontent.com/antmicro/ftdi-toolkit/993230d6af79fde8b9ec67a7ef3d67587345d53c/debug-toolkit.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a0d17cbb461158ee473fd4208d3bbf3f8b315dc43927d38538f60e97044c6deb",
+      ".kicad_pro": "307bf7e0e3236d664c09bce5a8807a2a1df795c6f7f27b90c52c71144ceddf32"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 11.0923,
+        "total": 31.3222,
+        "external": 2.6645,
+        "native_ms": 15190.0,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "197e3d8ce0d3a48a2bba386b7b3bed1967f7f6f5b5d18e8755bb00ccbdfa4195",
+            "mm": 1430.8895206129528,
+            "segments": 1410,
+            "bends": 936,
+            "sharp": 18
+          },
+          "output": {
+            "sha256": "0caf48793c32aa3439c8e307f9f7c9243c4ef8a53e37cb47502a9bf9ee0e4a51",
+            "mm": 1405.0883756925496,
+            "segments": 1308,
+            "bends": 840,
+            "sharp": 13
+          },
+          "saved_mm": 25.801145,
+          "bends_removed": 96,
+          "sharp_removed": 5,
+          "comparable": 310,
+          "improved": 22,
+          "axial_gained": 9,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 15.0804,
+        "total": 46.3782,
+        "external": 6.571,
+        "native_ms": 25736.399999999998,
+        "geometry": {
+          "source": {
+            "sha256": "50f2594e3de212d7dc386933f4de86667033e936fe92c31003fabff5626d2eb6",
+            "mm": 1430.8895206129528,
+            "segments": 1410,
+            "bends": 936,
+            "sharp": 18
+          },
+          "output": {
+            "sha256": "a3c79082dbbb119258c1f17a8d0dd3aa64fccb68d21f30ce18a38ad885720ce5",
+            "mm": 1404.995419568013,
+            "segments": 1303,
+            "bends": 835,
+            "sharp": 13
+          },
+          "saved_mm": 25.894101,
+          "bends_removed": 101,
+          "sharp_removed": 5,
+          "comparable": 310,
+          "improved": 22,
+          "axial_gained": 9,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "ov9281_dual_cam",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/ov9281-camera-board",
+    "url": "https://raw.githubusercontent.com/antmicro/ov9281-camera-board/ea69666fa06f66a0691e50eebff9356cc2a08e32/ov9281-dual-camera-board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "9a73c217474afa28fb8cb29f26af0eab4f69481db1f7559e9a1aa26540d7f382",
+      ".kicad_pro": "992e5e003403bc8230a9a5f0fd572a4a4f3634ca73f2fa6040554b9e243e34c4"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 6.5295,
+        "total": 29.439,
+        "external": 2.7845,
+        "native_ms": 19405.2,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "a9eaf080ad9063c8866a23ff86fa9ee1415c6e7ad48687130c2dd4cc501ad00a",
+            "mm": 1910.5767015288063,
+            "segments": 2516,
+            "bends": 2158,
+            "sharp": 20
+          },
+          "output": {
+            "sha256": "248d5c6c30b2d1b1125c9dfea73acfb392d75eb4dda8ab11e14010df805a9a0d",
+            "mm": 1887.7533459640829,
+            "segments": 2454,
+            "bends": 2103,
+            "sharp": 18
+          },
+          "saved_mm": 22.823356,
+          "bends_removed": 55,
+          "sharp_removed": 2,
+          "comparable": 141,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 9.8504,
+        "total": 45.8532,
+        "external": 3.3736,
+        "native_ms": 31554.100000000002,
+        "geometry": {
+          "source": {
+            "sha256": "a9eaf080ad9063c8866a23ff86fa9ee1415c6e7ad48687130c2dd4cc501ad00a",
+            "mm": 1910.5767015288063,
+            "segments": 2516,
+            "bends": 2158,
+            "sharp": 20
+          },
+          "output": {
+            "sha256": "e421c05d4a1e97dc26b54993ea73db835899155ccd5ebf93fc382a65f657dd5e",
+            "mm": 1887.7533459640829,
+            "segments": 2449,
+            "bends": 2098,
+            "sharp": 18
+          },
+          "saved_mm": 22.823356,
+          "bends_removed": 60,
+          "sharp_removed": 2,
+          "comparable": 141,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "om_flexgrid_rigid",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set24.json",
+    "repo": "Open-Muscle/OpenMuscle-FlexGrid",
+    "url": "https://raw.githubusercontent.com/Open-Muscle/OpenMuscle-FlexGrid/3c8abc415348aade4c3e5356cc8347291b0549c5/KiCad/OM-FlexGrid%20V4/OM-FlexGrid-Rigid-PCB/OM-FlexGrid-Rigid-PCB.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "e4039062c4ede74c51b600bcb862d41b4fc7d3441b6ae44c7788b0311909af4c",
+      ".kicad_pro": "a0b03242094b5b1a3f50ef3cd9fc93e622f150368e2cea51d4be25d2be4652bb"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 9.0231,
+        "total": 11.4412,
+        "external": 1.8101,
+        "native_ms": 1854.8,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "f338448d0c6edd65693cda7c1520db00748387ab6ae18ad1100f65dde51a1c3b",
+            "mm": 1842.440540637755,
+            "segments": 952,
+            "bends": 724,
+            "sharp": 25
+          },
+          "output": {
+            "sha256": "4b942ad90d8a3fc619d89692d958e3a5dc0046972863f145c16c20cf53078d8b",
+            "mm": 1795.6094313131216,
+            "segments": 788,
+            "bends": 561,
+            "sharp": 4
+          },
+          "saved_mm": 46.831109,
+          "bends_removed": 163,
+          "sharp_removed": 21,
+          "comparable": 167,
+          "improved": 10,
+          "axial_gained": 5,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 10.1743,
+        "total": 12.7733,
+        "external": 2.0855,
+        "native_ms": 1979.4,
+        "geometry": {
+          "source": {
+            "sha256": "f338448d0c6edd65693cda7c1520db00748387ab6ae18ad1100f65dde51a1c3b",
+            "mm": 1842.440540637755,
+            "segments": 952,
+            "bends": 724,
+            "sharp": 25
+          },
+          "output": {
+            "sha256": "b57278b4aeecaf0a940a7f91c4de23bd5de2373baec4188300be981e0e594358",
+            "mm": 1793.915150094986,
+            "segments": 782,
+            "bends": 556,
+            "sharp": 4
+          },
+          "saved_mm": 48.525391,
+          "bends_removed": 168,
+          "sharp_removed": 21,
+          "comparable": 167,
+          "improved": 10,
+          "axial_gained": 5,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "job_storage_exp",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/job-storage-expansion",
+    "url": "https://raw.githubusercontent.com/antmicro/job-storage-expansion/ff4f6849db5f23e5d651a9c7f5dddf0064ad2851/jetson-orin-baseboard-storage-expansion.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "e4d4e9c1ad49af05a2027e78112fbeed79c4802f272f7aa4f69c3e253db8b349",
+      ".kicad_pro": "93528f8402f5439dfbdeaf53949f192d59dd1c3e69fdcd4e3c58fd8dccafe4af"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 21.9948,
+        "total": 62.9247,
+        "external": 3.293,
+        "native_ms": 31393.5,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "fe666ce01c5914b5fbe682a2333854746210eb84de58ce01bf5dc56699260741",
+            "mm": 2081.307488477087,
+            "segments": 3501,
+            "bends": 3020,
+            "sharp": 28
+          },
+          "output": {
+            "sha256": "13faf7498ceffe967e9cbfde7ce5e22f8a2e43270dc1c4e451d8d666f718d9f0",
+            "mm": 2044.6852149848357,
+            "segments": 3388,
+            "bends": 2921,
+            "sharp": 26
+          },
+          "saved_mm": 36.622273,
+          "bends_removed": 99,
+          "sharp_removed": 2,
+          "comparable": 230,
+          "improved": 11,
+          "axial_gained": 6,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 24.2158,
+        "total": 68.8776,
+        "external": 2.4564,
+        "native_ms": 35152.0,
+        "geometry": {
+          "source": {
+            "sha256": "fe666ce01c5914b5fbe682a2333854746210eb84de58ce01bf5dc56699260741",
+            "mm": 2081.307488477087,
+            "segments": 3501,
+            "bends": 3020,
+            "sharp": 28
+          },
+          "output": {
+            "sha256": "bd5b434bebd275570e62a7de2c5f880e10cdd0f5d1f091885dbe523df6124253",
+            "mm": 2045.385994258896,
+            "segments": 3366,
+            "bends": 2902,
+            "sharp": 26
+          },
+          "saved_mm": 35.921494,
+          "bends_removed": 118,
+          "sharp_removed": 2,
+          "comparable": 230,
+          "improved": 14,
+          "axial_gained": 9,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "esp32s3_m2_som",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "ItsNotDaan/KiCad_ESP32S3_M.2_Board",
+    "url": "https://raw.githubusercontent.com/ItsNotDaan/KiCad_ESP32S3_M.2_Board/f9ba01039121d707391e1c456a31b37ed2b37190/ESP32S3_M.2_Board/ESP32S3_M.2_Board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+      ".kicad_pro": "ecead2b1dbdbd36899fa0d231e027d9282454fe8d644221e4244fd3294758218",
+      ".kicad_dru": "f7d67a8c4a85972676ef086a2df884ce8d1e92fed50be599e098d705ebbc6927"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 5.5283,
+        "total": 22.244,
+        "external": 2.7639,
+        "native_ms": 15368.9,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+            "mm": 1447.3174945321475,
+            "segments": 860,
+            "bends": 600,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "4026050f31221881b9881c188bb20e66a97d30489dc6cac69304d9065aef25c9",
+            "mm": 1429.9359391213454,
+            "segments": 819,
+            "bends": 562,
+            "sharp": 2
+          },
+          "saved_mm": 17.381555,
+          "bends_removed": 38,
+          "sharp_removed": 1,
+          "comparable": 216,
+          "improved": 8,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 7.2102,
+        "total": 27.5675,
+        "external": 3.5373,
+        "native_ms": 18839.0,
+        "geometry": {
+          "source": {
+            "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+            "mm": 1447.3174945321475,
+            "segments": 860,
+            "bends": 600,
+            "sharp": 3
+          },
+          "output": {
+            "sha256": "e8929005bda6d9cc3289a2296a97e53e840890c640cc224ccc8742fdc64b96bd",
+            "mm": 1429.622948833029,
+            "segments": 801,
+            "bends": 546,
+            "sharp": 2
+          },
+          "saved_mm": 17.694546,
+          "bends_removed": 54,
+          "sharp_removed": 1,
+          "comparable": 216,
+          "improved": 7,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  },
+  {
+    "board": "framos_csi_adapter",
+    "group": "prior",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/framos-csi-adapter",
+    "url": "https://raw.githubusercontent.com/antmicro/framos-csi-adapter/a3b1b745f8a63ae113e31ff3ed1c460edc266ea1/framos-csi-adapter.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+      ".kicad_pro": "9e5b7b7db96e68c769705bf03e497a8255c1efb1e156ebf870f9e2b73af5a4ef"
+    },
+    "V32": [
+      {
+        "run": "prior",
+        "engine": 7.34,
+        "total": 11.2248,
+        "external": 2.0194,
+        "native_ms": 2912.4,
+        "error": null,
+        "geometry": {
+          "source": {
+            "sha256": "654e440790a8bc91b7d82f3cdb2ab60a32e8432134de6d7173bcbbc5239fa287",
+            "mm": 578.5176610855386,
+            "segments": 1905,
+            "bends": 1766,
+            "sharp": 26
+          },
+          "output": {
+            "sha256": "63a70fe7f21a5020e0f108290f2bbcc4c1c343a4042cd2f4af5961fa3671b761",
+            "mm": 547.9041890563255,
+            "segments": 1801,
+            "bends": 1665,
+            "sharp": 24
+          },
+          "saved_mm": 30.613472,
+          "bends_removed": 101,
+          "sharp_removed": 2,
+          "comparable": 111,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ],
+    "V33": [
+      {
+        "run": "prior",
+        "error": null,
+        "engine": 9.9803,
+        "total": 13.0204,
+        "external": 1.8827,
+        "native_ms": 2111.9,
+        "geometry": {
+          "source": {
+            "sha256": "5436a1ed1381f90e7ed674317c63150dd8744d3efa040f865b16e4748db4ebd2",
+            "mm": 578.5176610855386,
+            "segments": 1905,
+            "bends": 1766,
+            "sharp": 26
+          },
+          "output": {
+            "sha256": "2f979bbc55dbb89b03d3621e2f909bf24add0114d7c59b2e9b3f63f3a06da4f4",
+            "mm": 545.2549521956446,
+            "segments": 1771,
+            "bends": 1635,
+            "sharp": 23
+          },
+          "saved_mm": 33.262709,
+          "bends_removed": 131,
+          "sharp_removed": 3,
+          "comparable": 111,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": [],
+          "added": []
+        }
+      }
+    ]
+  }
+]
