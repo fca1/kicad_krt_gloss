@@ -94,6 +94,16 @@ class KiCadBoardBridge:
         return check_board(board, pcb_data, config, results, outcome)
 
     @staticmethod
+    def has_copper_delta(results, outcome):
+        from .board_adapter import _copper_delta
+        return bool(_copper_delta(results, outcome))
+
+    def clear_overlay(self, board):
+        from .gloss_visualization import add_changes_to_board
+        add_changes_to_board(board, {})
+        self.refresh()
+
+    @staticmethod
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)

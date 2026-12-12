@@ -34,13 +34,14 @@ class GlossSettingsDialog(wx.Dialog):
                  initial_log="", on_import_scope=None,
                  on_net_selection_changed=None):
         super().__init__(
-            parent, title="KiCad KRT Gloss",
+            parent, title="KiCad KRT Gloss V3.3.1",
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.STAY_ON_TOP)
         values = dict(values or {})
         if "move_vias" not in values and "enable_g3_1" in values:
             values["move_vias"] = values["enable_g3_1"]
         values = dict(DEFAULTS, **values)
         self._on_gloss_callback = on_gloss
+        self.gloss_running = False
         self._on_import_scope_callback = on_import_scope
         self._selected_count = selected_count
         self._on_net_selection_changed = on_net_selection_changed
@@ -404,7 +405,7 @@ class GlossSettingsDialog(wx.Dialog):
     def _sync_net_selection(self):
         names = self.scope_net_panel.get_selected_nets()
         self.selected_net_label.SetLabel(f"Selected Nets: {len(names)}")
-        self.gloss_button.Enable(bool(names))
+        self.gloss_button.Enable(bool(names) and not self.gloss_running)
         self.controls["repeat_until_stable"].Enable(len(names) > 1)
         self.g4_max_passes.Enable(len(names) > 1)
         if self._on_net_selection_changed is not None:
@@ -486,6 +487,8 @@ class GlossSettingsDialog(wx.Dialog):
                 break
 
     def _on_gloss(self, _event):
+        if self.gloss_running:
+            return
         self._show_action_tab("Gloss")
         names = self.scope_net_panel.get_selected_nets()
         if not names:
@@ -493,14 +496,14 @@ class GlossSettingsDialog(wx.Dialog):
         if self._on_gloss_callback is None:
             self.EndModal(wx.ID_OK)
             return
+        self.gloss_running = True
         self.gloss_button.Disable()
         try:
-            completed = self._on_gloss_callback(
-                self.values(), names, self.append_log)
-            if completed:
-                self._show_action_tab("Log")
+            self._on_gloss_callback(self.values(), names, self.append_log)
+            self._show_action_tab("Log")
         finally:
-            self.gloss_button.Enable()
+            self.gloss_running = False
+            self.gloss_button.Enable(bool(self.scope_net_panel.get_selected_nets()))
 
 
     def append_log(self, text):

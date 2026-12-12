@@ -1,6 +1,6 @@
 """Thin pcbnew boundary around KRT data and dgloss structured changes."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 
 POSITION_DECIMALS = 6
@@ -131,6 +131,39 @@ def _krt_via_key(via):
             tuple(sorted(via.layers)))
 
 
+def _copper_delta(results, outcome):
+    """Signed multiset of changes at the precision actually written by KiCad."""
+    from dgloss.krt_api import mm_to_iu
+
+    def mm(value):
+        return mm_to_iu(value) / 1e6
+
+    delta = Counter()
+    for segment in {id(s): s for s in outcome.input_strip_segments}.values():
+        delta[_segment_key(segment)] -= 1
+    for result in results:
+        for s in result.get("new_segments") or ():
+            ends = frozenset(((mm(s.start_x), mm(s.start_y)), (mm(s.end_x), mm(s.end_y))))
+            delta[ends, s.layer, int(s.net_id), mm(s.width)] += 1
+    for move in outcome.changes.get("vias", ()):
+        old, new = move["old"], move["new"]
+        key = _krt_via_key(old)
+        delta[(mm(old.x), mm(old.y)) + key[2:]] -= 1
+        delta[(mm(new.x), mm(new.y)) + key[2:]] += 1
+    return {key: count for key, count in delta.items() if count}
+
+
+def _verify_copper(board, pcbnew, expected):
+    for item in board.GetTracks():
+        if item.Type() == pcbnew.PCB_TRACE_T:
+            expected[_native_segment_key(board, pcbnew, item)] -= 1
+        elif item.Type() == pcbnew.PCB_VIA_T:
+            expected[_native_via_key(board, pcbnew, item)] -= 1
+    if any(expected.values()):
+        raise RuntimeError("Le cuivre relu dans KiCad diffère du résultat validé. "
+                           "Vérifier la carte avant de continuer.")
+
+
 def apply_gloss(board, results, outcome, *, preview=False):
     """Apply prevalidated KRT objects to the live board and render overlays."""
     import pcbnew
@@ -141,11 +174,18 @@ def apply_gloss(board, results, outcome, *, preview=False):
 
     tracks = defaultdict(list)
     vias = {}
+    expected = Counter()
     for item in board.GetTracks():
         if item.Type() == pcbnew.PCB_TRACE_T:
-            tracks[_native_segment_key(board, pcbnew, item)].append(item)
+            key = _native_segment_key(board, pcbnew, item)
+            tracks[key].append(item)
         elif item.Type() == pcbnew.PCB_VIA_T:
-            vias[_native_via_key(board, pcbnew, item)] = item
+            key = _native_via_key(board, pcbnew, item)
+            vias[key] = item
+        else:
+            continue
+        expected[key] += 1
+    expected.update(_copper_delta(results, outcome))
 
     remove = []
     seen_segments = set()
@@ -218,6 +258,7 @@ def apply_gloss(board, results, outcome, *, preview=False):
         raise
 
     if preview:
+        _verify_copper(board, pcbnew, expected)
         return len(remove), len(created), len(via_moves), None
 
     # Visualisation is optional and must never affect the validated copper.
@@ -236,6 +277,7 @@ def apply_gloss(board, results, outcome, *, preview=False):
     except Exception as exc:
         print(f"Track Gloss: debug overlay skipped: {exc}")
     _refill_and_rebuild(board, pcbnew)
+    _verify_copper(board, pcbnew, expected)
     return len(remove), len(created), len(via_moves), debug_layer
 
 

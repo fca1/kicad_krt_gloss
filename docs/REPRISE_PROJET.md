@@ -1,3 +1,17 @@
+## 12 décembre 2026 — V3.3.1 dans KiCad 10
+
+Branche locale `codex/V3.3.1` issue de `codex/V3.3` (`1dc7230`). L’installation locale de la V3.3.1 reprend le dossier et les imports privés de la V3.3, sauvegardée hors des répertoires de plugins. La 0.1.6 reste séparée. Ne pas remplacer ces deux installations par deux copies portant les mêmes noms de modules Python.
+
+Fenêtre ouverte, un clic sur la barre d’outils avec une nouvelle sélection remplace la sélection mémorisée. Un net déclenche le calcul, plusieurs nets mettent la liste à jour et sans sélection la fenêtre revient au premier plan. Le bouton interne continue de traiter la liste cochée. Toutes les pistes de tous les nets éligibles sans restriction de branche passent par la validation globale. Une branche partielle ou périmée ne donne jamais implicitement accès au net entier.
+
+Sur la V3.3, le clic avec fenêtre ouverte ne faisait que la relever. Les 44 nets cochés étaient ensuite convertis en 504 segments de départ, désactivant le traitement global. Trois essais successifs ont échoué sur la connectivité de GND avec une géométrie inchangée. Le journal de refus restait masqué et l’ancien dessin visible. L’instantané RAG de `main` (`d00651a`, `kicad_krt_gloss/action_plugin.py` lignes 40–115 et `branch_selection_prototype.py` lignes 217–287) documente la logique historique. Le diagnostic a été reproduit avec le code de la V3.3 installée.
+
+La V3.3.1 distingue la proposition G5 du cuivre appliqué. Elle vérifie les segments droits et les vias relus après application, y compris les doublons, et efface le dessin Gloss précédent en cas de refus ou d’absence de changement. Une modification ultérieure reste possible après un premier passage réussi.
+
+Essai sous Python KiCad 10.0.8 sur une copie de la carte enregistrée, avec fenêtres masquées et appels aux gestionnaires de clic. Deux pistes successives puis cinq traitements globaux ont donné 2 702,2105 → 2 699,0856 → 2 696,4228 → 2 688,9413 → 2 687,7321 → 2 681,9709 mm. Les deux derniers essais n’ont conservé aucun changement supplémentaire et les 15 dessins initiaux sont restés seuls. Le DRC différentiel indépendant a accepté la copie finale. Ce test ne couvre pas la gestion de l’annulation par la fenêtre principale de KiCad.
+
+527 tests ciblés réussis, dont 11 nouveaux. Sur copies isolées, mêmes sept échecs de suite complète avant et après correction, avec 754 puis 765 succès et un échec attendu. Ils concernent la partition Rust, les frontières des adaptateurs, les exports KRT et quatre assertions de présentation ou d’interface.
+
 ## 12 décembre 2026 — V3.3
 
 Branche locale `codex/V3.3` issue de `codex/V3.2` au commit `4c4c669`. La recherche garde les chemins non dominés en longueur et en nombre de coudes. Hors corridor en carte entière, la sélection peut consacrer jusqu’à 2 % du gain de longueur de la chaîne à sa simplification. Les raccords de pads tiennent compte de la piste conservée. Le repli après échec des deux moitiés recherche un sous-ensemble revalidé par KRT et KiCad.

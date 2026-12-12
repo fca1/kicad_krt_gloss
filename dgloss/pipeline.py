@@ -346,7 +346,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         if _emit_log:
             copper_delta = (f"-{total_saved:.4f}" if total_saved >= 0.0 else
                             f"+{-total_saved:.4f}")
-            print(f"Track Gloss final: {len(context.net_ids)} nets processed, "
+            print(f"Track Gloss G5 proposal: {len(context.net_ids)} nets processed, "
                   f"{len(changed_net_ids)} changed, {copper_delta} mm, "
                   f"{elapsed_ms:.1f} ms")
         # Native adapters consume the final copper, including pad edits and

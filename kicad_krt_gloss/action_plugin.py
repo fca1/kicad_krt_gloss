@@ -28,9 +28,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss - V1 + SMD"
+        self.name = "KiCad KRT Gloss V3.3.1"
         self.category = "Routing"
-        self.description = "Apply enriched V1 routing reductions and gain-preserving SMD finishing"
+        self.description = "V3.3.1 - Pareto track simplification and SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")
@@ -38,20 +38,24 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
             self.dark_icon_file_name = dark
 
     def Run(self):
-        active_dialog = getattr(self, "_settings_dialog", None)
-        if active_dialog is not None:
-            try:
-                if active_dialog.IsShown():
-                    active_dialog.Raise()
-                    return
-            except (AttributeError, RuntimeError):
-                self._settings_dialog = None
         board = KICAD.active_board()
         if board is None:
             wx.MessageBox("No PCB board is open.", "KiCad KRT Gloss",
                           wx.OK | wx.ICON_WARNING)
             return
         net_ids = KICAD.selected_net_ids(board)
+        active_dialog = getattr(self, "_settings_dialog", None)
+        if active_dialog is not None:
+            try:
+                visible = active_dialog.IsShown()
+            except RuntimeError:  # wx already destroyed the window
+                visible = False
+            if visible:
+                active_dialog.Raise()
+                if net_ids and not active_dialog.gloss_running:
+                    active_dialog.run_native_selection(board, net_ids)
+                return
+            self._settings_dialog = None
         parent = wx.GetTopLevelWindows()[0] if wx.GetTopLevelWindows() else None
         values = dict(self.__class__._settings)
         if len(net_ids) != 1:
@@ -272,10 +276,17 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     outcome = run_final_gloss(
                         results, pcb_data, config, gloss_config, **run_kwargs)
                 if not outcome.stats.get("g5_valid", False):
-                    print("Track Gloss validation failed; board unchanged.")
+                    reason = outcome.stats.get("error", "G5")
+                    self._unchanged(board, append_log,
+                                    f"Gloss refusé, cuivre inchangé. {reason}", rejected=True)
                     return False
-                if outcome.stats.get("segment_changes") or outcome.stats.get("via_changes"):
-                    KICAD.check_board(board, initial_data, config, results, outcome)
+                if KICAD.has_copper_delta(results, outcome):
+                    try:
+                        KICAD.check_board(board, initial_data, config, results, outcome)
+                    except ValueError as exc:
+                        self._unchanged(board, append_log,
+                                        f"Gloss refusé, cuivre inchangé. {exc}", rejected=True)
+                        return False
                     print(f"KiCad 10 DRC: {outcome.stats['native_drc_ms']:.0f} ms")
                 try:
                     from .guarded_smd import finish
@@ -286,16 +297,29 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     # the native gate and still owns the original result lists.
                     print("SMD finish interrupted. Retaining the certified V1 result.")
                     print(traceback.format_exc())
-                if not (outcome.stats.get("segment_changes") or outcome.stats.get("via_changes")):
-                    print("Track Gloss V2: no certified copper changes.")
+                stats = outcome.stats
+                rejected = set(stats.get("g5_rejected_nets", ()))
+                rejected.update(stats.get("native_drc_rejected_nets", ()))
+                if rejected:
+                    labels = sorted(initial_data.nets[n].name for n in rejected
+                                    if n in initial_data.nets)
+                    print("Nets écartés par la validation : " + ", ".join(labels))
+                if not KICAD.has_copper_delta(results, outcome):
+                    if rejected:
+                        self._unchanged(board, append_log,
+                                        "Aucune optimisation supplémentaire validée. Cuivre inchangé.",
+                                        rejected=True)
+                        return False
+                    self._unchanged(board, append_log,
+                                    "Aucune optimisation supplémentaire trouvée. Cuivre inchangé.")
                     return True
                 removed, added, moved, debug_layer = KICAD.apply_outcome(
                     board, results, outcome)
                 KICAD.refresh()
                 scope = (f"{len(net_ids)} selected net(s)"
                          if net_ids else "all routed nets")
-                stats = outcome.stats
                 print("\n=== Track Gloss result ===")
+                print("Gloss appliqué. Cuivre vérifié dans KiCad.")
                 print(f"Scope: {scope}")
                 print("Net labels: " + net_labels)
                 print(f"Search {stats.get('search_ms',0):.0f} ms, "
@@ -327,3 +351,14 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 self.__class__._last_log = captured.getvalue()
             if busy_cursor_started and wx.IsBusy():
                 wx.EndBusyCursor()
+
+    @staticmethod
+    def _unchanged(board, append_log, message, *, rejected=False):
+        try:
+            KICAD.clear_overlay(board)
+        except Exception as exc:
+            print(f"Impossible d’effacer le dessin du dernier passage. {exc}")
+        print(message)
+        if append_log is None:
+            wx.MessageBox(message, "KiCad KRT Gloss",
+                          wx.OK | (wx.ICON_WARNING if rejected else wx.ICON_INFORMATION))
