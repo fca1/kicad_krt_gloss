@@ -233,3 +233,33 @@ def test_public_gloss_keeps_a_single_diagonal_when_an_axial_entry_needs_two_bend
     assert result.stats["g5_valid"]
     assert result.stats["elementary_branches"] == 1
     assert pcb.segments == [seed]
+
+def test_smd_finish_honours_the_surviving_v1_branch_and_preserves_copper():
+    pcb, config = connector()
+    original = list(pcb.segments)
+    # Both segments are needed to realign the entry at equal length.
+    selected = {id(original[1])}
+    outcome = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2),
+                              editable_ids=selected, smd_only=True)
+    assert outcome.stats["g5_valid"] and pcb.segments == original
+    outcome = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2),
+                              editable_ids={id(s) for s in original}, smd_only=True)
+    assert outcome.stats["g5_valid"] and outcome.stats["pad_entries_aligned"] == 1
+    assert len(pcb.segments) == len(original) and abs(outcome.stats["saved_mm"]) < 1e-9
+
+def test_smd_restarts_on_native_v1_coordinates_without_mutating_its_fallback():
+    from copy import copy
+    from types import SimpleNamespace
+    from kicad_krt_gloss.guarded_smd import _after_v1
+
+    pcb, _ = connector()
+    original = pcb.segments[0]
+    replacement = copy(original)
+    replacement.end_x += 0.0000003
+    outcome = SimpleNamespace(visual_changes={
+        "segments": [{"old": original}, {"new": replacement}], "vias": []})
+    data, added, via_edits = _after_v1(pcb, outcome)
+    assert added[0].end_x == original.end_x
+    assert data.segments[-1] is added[0]
+    assert replacement.end_x > original.end_x and pcb.segments[0] is original
+    assert via_edits == []

@@ -125,6 +125,8 @@ def run_post_smooth_gloss(
     krt_ms=0.0,
     _emit_log=True,
     krt_smooth_complete=False,
+    smd_only=False,
+    editable_ids=None,
     _zone_watch=None,
     _started=None,
 ):
@@ -138,7 +140,7 @@ def run_post_smooth_gloss(
     snapshots = _result_snapshot(results)
     prior = list(krt_strips or ())
     try:
-        editable = None
+        editable = editable_ids
         branches = 0
         if seed_segments:
             seeds = {s.net_id for s in seed_segments}
@@ -181,7 +183,7 @@ def run_post_smooth_gloss(
         extra = 0
         # Complete the pad-entry and junction pass over the board before a
         # difficult branch can consume the remaining shortening budget.
-        for polish in (False, True):
+        for polish in ((False,) if smd_only else (False, True)):
             for iteration in range(
                 1 + (options.g4_max_passes if options.repeat_until_stable else 0)
             ):
@@ -201,7 +203,12 @@ def run_post_smooth_gloss(
                         if context.branch_scoped
                         else None
                     )
-                    if polish:
+                    if smd_only:
+                        from .splice_search import search_tracks
+                        now = perf_counter()
+                        share = now + (deadline - now) / (len(nets) - index)
+                        search_tracks(context, net, options, share, smd_only=True)
+                    elif polish:
                         # Preserve time for the rest of the board. Unused shares
                         # carry forward and a lone branch receives the remainder.
                         now = perf_counter()
@@ -342,6 +349,8 @@ def run_post_smooth_gloss(
                 krt_stats=krt_stats,
                 krt_ms=krt_ms,
                 _emit_log=_emit_log,
+                smd_only=smd_only,
+                editable_ids=editable_ids,
                 _zone_watch=exc.net_id,
                 _started=started,
             )

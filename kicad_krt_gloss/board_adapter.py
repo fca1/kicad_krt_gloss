@@ -92,7 +92,7 @@ def _native_segment_key(board, pcbnew, track):
          round(_mm(pcbnew, track.GetStart().y), POSITION_DECIMALS))
     b = (round(_mm(pcbnew, track.GetEnd().x), POSITION_DECIMALS),
          round(_mm(pcbnew, track.GetEnd().y), POSITION_DECIMALS))
-    return (frozenset((a, b)), board.GetLayerName(track.GetLayer()),
+    return (frozenset((a, b)), pcbnew.LayerName(track.GetLayer()),
             int(track.GetNetCode()),
             round(_mm(pcbnew, track.GetWidth()), POSITION_DECIMALS))
 
@@ -113,8 +113,8 @@ def _native_via_key(board, pcbnew, via):
         diameter = via.GetFrontWidth()
     except Exception:
         diameter = via.GetWidth()  # Compatibility with older native bindings.
-    layers = tuple(sorted((board.GetLayerName(via.TopLayer()),
-                           board.GetLayerName(via.BottomLayer()))))
+    layers = tuple(sorted((pcbnew.LayerName(via.TopLayer()),
+                           pcbnew.LayerName(via.BottomLayer()))))
     return (round(_mm(pcbnew, via.GetPosition().x), POSITION_DECIMALS),
             round(_mm(pcbnew, via.GetPosition().y), POSITION_DECIMALS),
             int(via.GetNetCode()),
@@ -239,9 +239,42 @@ def apply_gloss(board, results, outcome, *, preview=False):
     return len(remove), len(created), len(via_moves), debug_layer
 
 
-def check_board(board, pcb_data, config, results, outcome):
+def render_native_outcome(source, target, names, results, outcome):
     import pcbnew
     from copy import copy
+    io = pcbnew.PCB_IO_KICAD_SEXPR()
+    detached = pcbnew.LoadBoard(str(source))
+    nets = detached.GetNetsByName()
+    name_map = {
+        net: nets[name].GetNetCode() for net, name in names.items() if name in nets
+    }
+
+    def translate(obj):
+        mapped = copy(obj)
+        mapped.net_id = name_map[obj.net_id]
+        return mapped
+
+    staged = copy(outcome)
+    staged.input_strip_segments = [
+        translate(s) for s in outcome.input_strip_segments
+    ]
+    staged.changes = {
+        "segments": [],
+        "vias": [
+            {"old": translate(r["old"]), "new": translate(r["new"])}
+            for r in outcome.changes["vias"]
+        ],
+    }
+    staged.visual_changes = {"segments": [], "vias": []}
+    stages = [
+        {"new_segments": [translate(s) for s in r["new_segments"]]} for r in results
+    ]
+    apply_gloss(detached, stages, staged, preview=True)
+    io.SaveBoard(str(target), detached)
+
+
+def check_board(board, pcb_data, config, results, outcome):
+    import pcbnew
     from .final_drc import certify
     from dgloss.finish_subset import NativeTrials
 
@@ -254,34 +287,7 @@ def check_board(board, pcb_data, config, results, outcome):
         io.SaveBoard(str(path), board)
 
     def after(source, target):
-        detached = pcbnew.LoadBoard(str(source))
-        nets = detached.GetNetsByName()
-        name_map = {
-            net: nets[name].GetNetCode() for net, name in names.items() if name in nets
-        }
-
-        def translate(obj):
-            mapped = copy(obj)
-            mapped.net_id = name_map[obj.net_id]
-            return mapped
-
-        staged = copy(outcome)
-        staged.input_strip_segments = [
-            translate(s) for s in outcome.input_strip_segments
-        ]
-        staged.changes = {
-            "segments": [],
-            "vias": [
-                {"old": translate(r["old"]), "new": translate(r["new"])}
-                for r in outcome.changes["vias"]
-            ],
-        }
-        staged.visual_changes = {"segments": [], "vias": []}
-        stages = [
-            {"new_segments": [translate(s) for s in r["new_segments"]]} for r in results
-        ]
-        apply_gloss(detached, stages, staged, preview=True)
-        io.SaveBoard(str(target), detached)
+        render_native_outcome(source, target, names, results, outcome)
 
     names = {net: obj.name for net, obj in pcb_data.nets.items()}
     outcome.stats["native_drc_ms"] = certify(

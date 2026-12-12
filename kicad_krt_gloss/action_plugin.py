@@ -28,9 +28,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss V2"
+        self.name = "KiCad KRT Gloss - V1 + SMD"
         self.category = "Routing"
-        self.description = "Apply the KRT-based final gloss to routed nets"
+        self.description = "Apply enriched V1 routing reductions and gain-preserving SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")
@@ -277,6 +277,15 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if outcome.stats.get("segment_changes") or outcome.stats.get("via_changes"):
                     KICAD.check_board(board, initial_data, config, results, outcome)
                     print(f"KiCad 10 DRC: {outcome.stats['native_drc_ms']:.0f} ms")
+                try:
+                    from .guarded_smd import finish
+                    results, outcome = finish(board, initial_data, config, gloss_config,
+                                              results, outcome, **run_kwargs)
+                except Exception:
+                    # Only the optional, detached pass failed. V1 already passed
+                    # the native gate and still owns the original result lists.
+                    print("SMD finish interrupted. Retaining the certified V1 result.")
+                    print(traceback.format_exc())
                 if not (outcome.stats.get("segment_changes") or outcome.stats.get("via_changes")):
                     print("Track Gloss V2: no certified copper changes.")
                     return True

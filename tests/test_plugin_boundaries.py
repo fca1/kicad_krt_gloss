@@ -250,13 +250,13 @@ def test_selected_straight_track_maps_to_its_krt_segment_seed():
 
     track = Track(7)
     board = types.SimpleNamespace(
-        GetTracks=lambda: [track], GetLayerName=lambda _layer: "F.Cu")
+        GetTracks=lambda: [track], GetLayerName=lambda _layer: "Custom outer layer")
     segment = types.SimpleNamespace(
         start_x=3.0, start_y=4.0, end_x=1.0, end_y=2.0,
         layer="F.Cu", net_id=7, width=0.2, graphic=False)
     pcb_data = types.SimpleNamespace(segments=[segment])
 
-    with patch.dict(sys.modules, {"pcbnew": types.SimpleNamespace(ToMM=float)}):
+    with patch.dict(sys.modules, {"pcbnew": types.SimpleNamespace(ToMM=float, LayerName=lambda layer: "F.Cu")}):
         assert selected_seed_segments(board, pcb_data) == [segment]
 
 
@@ -744,8 +744,8 @@ def test_rule_installation_retains_live_table_after_file_channels():
 
 
 def test_native_keys_distinguish_width_and_via_geometry():
-    pcbnew = types.SimpleNamespace(ToMM=float)
-    board = types.SimpleNamespace(GetLayerName=lambda layer: layer)
+    pcbnew = types.SimpleNamespace(ToMM=float, LayerName=lambda layer: layer)
+    board = types.SimpleNamespace(GetLayerName=lambda layer: "Renamed copper")
 
     class Track:
         def __init__(self, width): self.width = width

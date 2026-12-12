@@ -1,3 +1,7 @@
+## 12 décembre 2026 — Action native V1 enrichie + finition SMD
+
+Dans KiCad 10.0.8, lancer **KiCad KRT Gloss - V1 + SMD**. La sélection existante détermine les branches ou les nets traités. La finition repart du cuivre retenu après le DRC de la V1 enrichie, aux coordonnées natives de KiCad. Elle doit améliorer au moins une entrée SMD et conserver la longueur, les coudes et les entrées déjà obtenus. Le plugin applique le résultat une seule fois à la carte ouverte. En cas de rejet de la finition, il applique la V1 validée. Voir le [bilan sur les huit cartes et le chronométrage](reports/PLUGIN_SMD_2026_12_12.md).
+
 # Reprendre Track Gloss V2
 
 La branche `v2` cible le plugin natif KiCad 10.0.x. Le nouveau moteur utilise les entrées publiques dans `dgloss/finish_engine.py`. Le paquet préparé a été testé avec KiCad 10.0.8. Voir la [recette V2, ses mesures et ses limites](reports/V2_KICAD10.md). Les sections suivantes retracent le développement antérieur.
