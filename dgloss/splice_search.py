@@ -9,7 +9,7 @@ from .execution import perf_counter
 from .finish_refine import turns
 from .finish_geometry import NM, length, native, quality, shortest_forms, simplify
 from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
-from .krt_api import point_to_pad_distance, segment_pad_gap
+from .krt_api import SpatialIndex, point_to_pad_distance, segment_pad_gap
 from .route_geometry import (
     _octolinear_points,
     _segments_for_points,
@@ -17,6 +17,24 @@ from .route_geometry import (
 )
 from .same_net_index import SameNetSegments
 from .topology import ReplacementGuard
+
+
+def expanded_pad(pad, radius):
+    """Use KRT's rotated and polygon-aware bounds, with 1 nm extra slack."""
+    dx, dy = SpatialIndex._pad_half_extents(pad)
+    dx += radius + 1e-6
+    dy += radius + 1e-6
+    return (pad.global_x - dx, pad.global_x + dx,
+            pad.global_y - dy, pad.global_y + dy, pad)
+
+
+def touches_pad(segment, bounds):
+    x, y, u, v = segment.start_x, segment.start_y, segment.end_x, segment.end_y
+    left, right = sorted((x, u))
+    top, bottom = sorted((y, v))
+    return any(lo <= right and hi >= left and upper <= bottom and lower >= top
+               and segment_pad_gap(x, y, u, v, pad) <= segment.width / 2
+               for lo, hi, upper, lower, pad in bounds)
 
 
 def terminal_paths(start, end, terminal, margin):
@@ -82,6 +100,10 @@ def splice_paths(path, terminals, margin, deadline):
 def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
     pcb = context.pcb_data
     path = simplify(tuple(map(native, chain.points)))
+    # Fixed endpoints: any change of direction on a straight line costs
+    # length. Only the length-preserving finish can discard it outright.
+    if smd_only and len(path) == 2:
+        return
     if (
         len(path) < 2
         or len(set(path)) != len(path)
@@ -103,6 +125,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
     if smd_only and not any(e is not None and e > 1e-9 for e in original_errors):
         return
     original_quality = quality(path, (None, None))
+    original_length = length(path)
     margin = (
         max(
             context.clearance_adapter._effective_clearance(net, chain.layer),
@@ -133,7 +156,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
             for a, b in zip(original_errors, candidate_errors)
             if a is not None and b is not None
         )
-        if smd_only and (angle_gain <= 1e-9 or length(route) > length(path) + 1e-3):
+        if smd_only and (angle_gain <= 1e-9 or length(route) > original_length + 1e-3):
             continue
         # A visible improvement may spend at most half the pad's short side.
         allowance = (
@@ -162,7 +185,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
     guard = ReplacementGuard(pcb, net, current, vias)
     anchors = (chain.points[0], chain.points[-1])
     other_pads = [
-        p
+        expanded_pad(p, chain.width / 2)
         for p in pads
         if (chain.layer in p.layers or "*.Cu" in p.layers)
         and all(point_to_pad_distance(*end, p) > chain.width / 2 for end in anchors)
@@ -175,10 +198,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
             continue
         new = _segments_for_points(coords, chain.layer, chain.width, net)
         if _touches_other_same_net(new, neighbours, vias, anchors) or any(
-            segment_pad_gap(s.start_x, s.start_y, s.end_x, s.end_y, p)
-            <= chain.width / 2
-            for s in new
-            for p in other_pads
+            touches_pad(s, other_pads) for s in new
         ):
             continue
         if not context.thermal_contacts.allows(new):
@@ -197,7 +217,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
         ):
             continue
         context.apply_replacement(chain.segments, new)
-        context.finish_extra_mm += max(0.0, length(route) - length(path)) / NM
+        context.finish_extra_mm += max(0.0, length(route) - original_length) / NM
         context.finish_pad_gain += sum(
             a is not None and a > 1e-9 and b is not None and b <= 1e-9
             for a, b in zip(original_errors, errors(route))
@@ -206,11 +226,14 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False):
 
 
 def search_tracks(context, net, options, deadline, *, smd_only=False):
+    if smd_only and (not options.optimize_pad_approaches
+                     or not context.pcb_data.pads_by_net.get(net)):
+        return
     chains = _simple_chains(
         context.pcb_data,
         net,
         context.editable_segment_ids,
-        include_single=options.optimize_pad_approaches,
+        include_single=options.optimize_pad_approaches and not smd_only,
     )
     for chain in chains:
         if perf_counter() >= deadline:

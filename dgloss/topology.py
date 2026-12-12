@@ -78,15 +78,13 @@ class ReplacementGuard:
         self.segments = segments
         self.vias = vias
         self.before = None
+        self.before_entries = None
         self.last_trial = None
         self.last_result = None
 
     def __call__(self, removed, added):
 
         pads = self.pcb_data.pads_by_net.get(self.net_id, [])
-        if self.before is None:
-            self.before = reference_connectivity(
-                self.pcb_data, self.net_id, self.segments, self.vias)
         removed_ids = {id(segment) for segment in removed}
         trial = [segment for segment in self.segments
                  if id(segment) not in removed_ids] + added
@@ -94,11 +92,18 @@ class ReplacementGuard:
                 all(first is second for first, second in zip(trial, self.last_trial))):
             return self.last_result
         from .board_views import board_views
-        from .finish_terminals import entries_allow
+        from .finish_terminals import entries_allow, visible_entries
         thermals = getattr(board_views(self.pcb_data), "finish_thermals", None)
-        if thermals and (not thermals.allows(added) or
-                         not entries_allow(pads, self.segments, trial)):
-            return False
+        if thermals:
+            if not thermals.allows(added):
+                return False
+            if pads and self.before_entries is None:
+                self.before_entries = visible_entries(self.segments, pads)
+            if not entries_allow(pads, self.segments, trial, before=self.before_entries):
+                return False
+        if self.before is None:
+            self.before = reference_connectivity(
+                self.pcb_data, self.net_id, self.segments, self.vias)
         after = check_local_connectivity(
             self.net_id, trial, self.vias, pads, [], pcb_data=self.pcb_data)
         watch = getattr(board_views(self.pcb_data), "zone_guard", None)

@@ -1,3 +1,7 @@
+## 12 décembre 2026 — V3 et KRT 0.24.18
+
+Sur `codex/V3`, le moteur 0.1.6 enrichi et la finition native utilisent KRT `626719338` et le binaire Rust 0.24.18. Une entrée SMD décentrée est mesurable si un seul segment sort du cuivre du pad sur cette couche. Les comparaisons historiques limitées au centre ont donc un périmètre différent. Voir la [recette V3 et ses limites](reports/V3_KRT_02418.md).
+
 ## 12 décembre 2026 — Action native V1 enrichie + finition SMD
 
 Dans KiCad 10.0.8, lancer **KiCad KRT Gloss - V1 + SMD**. La sélection existante détermine les branches ou les nets traités. La finition repart du cuivre retenu après le DRC de la V1 enrichie, aux coordonnées natives de KiCad. Elle doit améliorer au moins une entrée SMD et conserver la longueur, les coudes et les entrées déjà obtenus. Le plugin applique le résultat une seule fois à la carte ouverte. En cas de rejet de la finition, il applique la V1 validée. Voir le [bilan sur les huit cartes et le chronométrage](reports/PLUGIN_SMD_2026_12_12.md).

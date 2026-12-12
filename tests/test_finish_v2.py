@@ -263,3 +263,71 @@ def test_smd_restarts_on_native_v1_coordinates_without_mutating_its_fallback():
     assert data.segments[-1] is added[0]
     assert replacement.end_x > original.end_x and pcb.segments[0] is original
     assert via_edits == []
+
+
+def test_exit_on_first_nanometre_agrees_with_serialized_measurement(monkeypatch):
+    from pathlib import Path
+    from dgloss import smd_metrics
+    from dgloss.finish_terminals import exit_error, pad_axis, visible_entries
+
+    pcb, _ = connector()
+    pad = pcb.pads_by_net[1][0]
+    pad.global_x = pad.global_y = 0
+    pad.layers = ["*.Cu"]
+    monkeypatch.setattr(smd_metrics, "parse_kicad_pcb", lambda _: pcb)
+    terminal = pad_axis([pad], (0, 0), "F.Cu")
+    for nm, degrees in ((1, 45), (2, 0)):
+        x = 1_000_000 + nm
+        path = [(0, 0), (x, 0), (x + 1_000_000, 1_000_000)]
+        pcb.segments = [
+            Segment(a / 1e6, b / 1e6, c / 1e6, d / 1e6, .2, "F.Cu", 1)
+            for (a, b), (c, d) in zip(path, path[1:])
+        ]
+        error = exit_error(path, terminal)
+        assert math.isclose(error, math.sin(math.radians(degrees)))
+        assert visible_entries(pcb.segments, [pad]) == {(id(pad), "F.Cu"): error}
+        assert list(smd_metrics.measure(Path(__file__))[1].values()) == [degrees]
+
+
+def test_smd_pad_bounds_match_exact_krt_for_rotated_and_custom_copper():
+    from dgloss.splice_search import expanded_pad, touches_pad
+    from dgloss.krt_api import segment_pad_gap
+
+    pcb, _ = connector()
+    pad = pcb.pads_by_net[1][0]
+    pad.rect_rotation = 45
+    for polygons in ([], [[(5, 5), (6, 5), (6, 6), (5, 6)]]):
+        pad.polygons = polygons
+        for width in (.1, .4):
+            bounds = [expanded_pad(pad, width / 2)]
+            for step in range(81):
+                y = 4 + step * .05
+                segment = Segment(4, y, 10, y, width, "F.Cu", 1)
+                exact = segment_pad_gap(4, y, 10, y, pad) <= width / 2
+                assert touches_pad(segment, bounds) == exact
+
+
+def test_off_center_exit_is_protected_but_two_exits_are_ambiguous():
+    from dgloss.finish_terminals import visible_entries, entries_allow
+
+    pcb, _ = connector()
+    pads = pcb.pads_by_net[1]
+    axial = Segment(8, 6.005, 10, 6.005, .2, "F.Cu", 1)
+    diagonal = Segment(8, 6.005, 10, 8.005, .2, "F.Cu", 1)
+    assert visible_entries([axial], pads) == {(id(pads[0]), "F.Cu"): 0}
+    assert not entries_allow(pads, [axial], [diagonal])
+    assert not visible_entries([axial, diagonal], pads)
+    assert not entries_allow(pads, [axial], [axial, diagonal])
+
+
+def test_smd_only_skips_fragmented_straight_line(monkeypatch):
+    from dgloss import splice_search
+
+    pcb, config = connector()
+    pcb.segments = [Segment(i, i-2, i+2, i, .2, "F.Cu", 1) for i in (4, 6)]
+    original = geometry(pcb)
+    def unexpected(*args):
+        raise AssertionError("straight line has no shorter alternative")
+    monkeypatch.setattr(splice_search, "splice_paths", unexpected)
+    result = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2), smd_only=True)
+    assert result.stats["g5_valid"] and geometry(pcb) == original

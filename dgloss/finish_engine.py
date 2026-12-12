@@ -171,6 +171,7 @@ def run_post_smooth_gloss(
         visited = set()
         per_net_metrics = {}
         initial = copy(pcb_data)
+        initial._gloss_views = None
         initial._plane_fill_models = {}
         initial._foreign_seg_arr_cache = None
         watch_partition = (
@@ -263,6 +264,17 @@ def run_post_smooth_gloss(
             per_net_metrics = {
                 n: v for n, v in per_net_metrics.items() if n in retained
             }
+            if smd_only:
+                # Count final, measurable pad exits once, even if several
+                # chains on a branched pad changed during the search.
+                for net in retained:
+                    pads = pcb_data.pads_by_net.get(net, ())
+                    start = visible_entries(board_views(initial).segments(net), pads)
+                    end = visible_entries(board_views(pcb_data).segments(net), pads)
+                    aligned = sum(error > 1e-9 and end.get(key, 1) <= 1e-9
+                                  for key, error in start.items())
+                    per_net_metrics[net] = aligned, per_net_metrics[net][1]
+                context.finish_pad_gain = sum(v[0] for v in per_net_metrics.values())
         else:
             certificate = {"segments_certified": 0, "vias_certified": 0}
         removed = [r["old"] for r in delta.segments if "old" in r]

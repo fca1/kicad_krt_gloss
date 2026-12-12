@@ -3,18 +3,21 @@
 from collections import defaultdict
 import hashlib
 import math
-from dgloss.krt_api import parse_kicad_pcb, point_to_pad_distance
+from dgloss.krt_api import parse_kicad_pcb
+from .finish_terminals import visible_entries
 
 
 def measure(path):
     pcb = parse_kicad_pcb(str(path))
     graph = defaultdict(list)
     distance = 0.0
+    by_net = defaultdict(list)
     tracks = 0
     for segment in pcb.segments:
         if segment.graphic:
             continue
         tracks += 1
+        by_net[segment.net_id].append(segment)
         a = (round(segment.start_x, 6), round(segment.start_y, 6))
         b = (round(segment.end_x, 6), round(segment.end_y, 6))
         distance += math.dist(a, b)
@@ -28,39 +31,11 @@ def measure(path):
         for pad in pads:
             center = round(pad.global_x, 6), round(pad.global_y, 6)
             stops.add((net, center))
-            if (
-                pad.drill
-                or abs(pad.size_x - pad.size_y) < 1e-6
-                or pad.shape not in ("rect", "roundrect", "oval")
-            ):
-                continue
-            axis = math.radians(pad.rect_rotation) + (
-                math.pi / 2 if pad.size_y > pad.size_x else 0
-            )
-            for layer in pcb.board_info.copper_layers:
-                if layer not in pad.layers and "*.Cu" not in pad.layers:
-                    continue
-                point = center
-                visited = set()
-                while point not in visited:
-                    visited.add(point)
-                    next_points = [
-                        p
-                        for p in graph.get((net, layer, point), ())
-                        if p not in visited
-                    ]
-                    if len(next_points) != 1:
-                        break
-                    end = next_points[0]
-                    if point_to_pad_distance(*end, pad) > 1e-6:
-                        dx, dy = end[0] - point[0], end[1] - point[1]
-                        sine = abs(
-                            dx * math.sin(axis) - dy * math.cos(axis)
-                        ) / math.hypot(dx, dy)
-                        key = f"{pad.component_ref}.{pad.pad_number} {layer} {pcb.nets[net].name}"
-                        exits[key] = round(math.degrees(math.asin(min(1, sine))), 2)
-                        break
-                    point = end
+        by_id = {id(pad): pad for pad in pads}
+        for (identity, layer), sine in visible_entries(by_net[net], pads).items():
+            pad = by_id[identity]
+            key = f"{pad.component_ref}.{pad.pad_number} {layer} {pcb.nets[net].name}"
+            exits[key] = round(math.degrees(math.asin(min(1, sine))), 2)
     bends = sharp = 0
     for (net, _, point), ends in graph.items():
         if len(ends) != 2 or (net, point) in stops:
