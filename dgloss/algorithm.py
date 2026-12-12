@@ -274,7 +274,7 @@ def _shortest_path(edges, points, excluded, prepared=None):
     n = len(points) - 1
     best = [dict() for _ in range(n + 1)]
     previous = {}
-    best[0][(None, False)] = (0.0, 0)
+    best[0][(None, False)] = (0.0, 0, 0)
     for i in range(n):
         if not best[i]:
             continue
@@ -292,12 +292,16 @@ def _shortest_path(edges, points, excluded, prepared=None):
                         (prior_changed or changed)):
                     continue
                 next_state = (last_direction, changed)
-                score = (cost[0] + length, cost[1] + len(candidate))
+                # Count the turn at the join too. A collinear join does not
+                # become a bend just because it has two segment records.
+                turns = len(candidate) - 1 + int(
+                    prior_direction is not None and prior_direction != first_direction)
+                score = (cost[0] + length, cost[1] + turns, cost[2] + len(candidate))
                 current_score = best[j].get(next_state)
                 better = (current_score is None or
                           score[0] < current_score[0] - 1e-12 or
                           (abs(score[0] - current_score[0]) <= 1e-12 and
-                           score[1] < current_score[1]))
+                           score[1:] < current_score[1:]))
                 if better:
                     best[j][next_state] = score
                     previous[(j, next_state)] = (i, state, edge)
@@ -307,7 +311,7 @@ def _shortest_path(edges, points, excluded, prepared=None):
     selected = []
     cursor = n
     state = min(best[n], key=lambda item: (
-        round(best[n][item][0], 12), best[n][item][1]))
+        round(best[n][item][0], 12), best[n][item][1:]))
     while cursor:
         i, prior_state, edge = previous[(cursor, state)]
         selected.append((i, edge))
@@ -354,10 +358,9 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     start, end = chain.points[0], chain.points[-1]
     slack = 1e-6 * max(n, prefix[-1])
     possible = prefix[-1] - lower_bound(start, end)
-    simplify_optimal = (objective == "shorter" and include_canonical and not stay_in_corridor
-                        and n > 2 and abs(possible) <= 1e-9
-                        and getattr(context, "certify_whole_board", False)
-                        and not _octolinear_points(start, end))
+    compact = (objective == "shorter" and include_canonical and not stay_in_corridor
+               and getattr(context, "certify_whole_board", False))
+    simplify_optimal = compact and n >= 2 and -1e-9 <= possible <= min_gain + slack
     if objective == "shorter" and possible < min_gain - slack and not simplify_optimal:
         return None
     if objective == "fewer_segments" and n <= 2:
@@ -376,14 +379,14 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
             if deadline is not None and perf_counter() >= deadline:
                 return None
             if simplify_optimal and (len(candidate) >= n or
-                                     abs(prefix[-1] - calculate_route_length(candidate)) > 1e-9):
+                                     calculate_route_length(candidate) > prefix[-1] + 1e-9):
                 continue
             if (_candidate_geometry_valid(context, candidate)
                     and not _touches_other_same_net(candidate, outside, net_vias, (start, end))
                     and context.clearance_adapter.connector_clears(candidate)
                     and (not accept_replacement or accept_replacement(chain.segments, candidate))):
                 return list(chain.segments), candidate
-        if simplify_optimal:
+        if simplify_optimal and n <= 3:
             return None
     edges = defaultdict(list)
 
@@ -427,7 +430,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                                 _chamfer_candidate_families(
                                     chain.points[i], chain.points[j], chain.layer,
                                     chain.width, net_id, context.coord.grid_step))
-            if objective == "shorter":
+            if objective == "shorter" and (not compact or
+                    old_length > lower_bound(chain.points[i], chain.points[j]) + slack):
                 families.append(("chamfer_exact", _adaptive_chamfer_candidates(
                     context, foreign_obstacles, chain.points[i], chain.points[j],
                     chain.layer, chain.width, net_id, old_length, deadline)))
@@ -452,7 +456,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                         if (len(candidate) == 1 or abs(gain) > 1e-9 or
                                 len(candidate) >= j - i):
                             continue
-                    elif gain <= 1e-12:
+                    elif gain <= 1e-12 and not (
+                            compact and gain >= -1e-9 and len(candidate) < j - i):
                         break
                     if not _candidate_clearance(
                             context, foreign_obstacles, candidate, _source,
@@ -554,7 +559,7 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     if objective == "fewer_segments":
         if abs(gain) > 1e-9 or len(added) >= len(removed):
             return None
-    elif gain <= min_gain:
+    elif gain <= min_gain and not (compact and gain >= -1e-9 and len(added) < len(removed)):
         return None
     return removed, added
 
@@ -576,7 +581,20 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
               "early_equal_removed": 0, "early_equal_added": 0,
               "segments_added": 0, "saved_mm": 0.0,
               "algorithm_ms": 0.0, "per_net": per_net}
-    for net_id in net_ids:
+    end = deadline
+    distribute = (end is not None and objective == "shorter" and not local_only
+                  and not stay_in_corridor and getattr(context, "certify_whole_board", False))
+    if distribute:
+        # A local edit of a plane owner can require rebuilding the plane.
+        # Visit cheaper nets first, retaining the supplied order for ties.
+        zones = Counter(z.net_id for z in context.pcb_data.zones)
+        net_ids = sorted(net_ids, key=lambda net: zones[net])
+    for index, net_id in enumerate(net_ids):
+        if distribute:
+            # Share the remaining time, recycling unused slices. Certification
+            # stays atomic even when a single probe overshoots its slice.
+            now = perf_counter()
+            deadline = now + (end - now) / (len(net_ids) - index)
         if deadline is not None and perf_counter() >= deadline:
             break
         started = perf_counter()
@@ -645,7 +663,12 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
                     totals["early_equal_removed"] += len(removed)
                     totals["early_equal_added"] += len(added)
             elif gain <= (1e-7 if use_local else context.coord.grid_step):
-                continue
+                # The grid step limits new segment lengths. A smaller saving
+                # is still useful if it also simplifies the copper.
+                if (use_local or not include_canonical or gain <= 0 or
+                        not getattr(context, "certify_whole_board", False) or
+                        len(added) >= len(removed)):
+                    continue
             context.apply_replacement(removed, added)
             removed_net.extend(removed)
             added_net.extend(added)

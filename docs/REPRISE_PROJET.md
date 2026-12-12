@@ -1,3 +1,9 @@
+## 12 décembre 2026 — V3.2
+
+La branche locale `codex/V3.2` part de `codex/V3.1` conservée à `65a0304`. À longueur identique, la recherche privilégie les raccords comportant moins de changements de direction. En carte entière hors corridor, elle partage le temps entre les nets, ordonne les recherches selon le nombre de zones et admet les simplifications qui économisent moins d’un pas de grille. KRT et les validations restent inchangés.
+
+Sur douze nouvelles cartes, neuf sorties acceptées dans les deux versions. Le gain de 108 coudes provient presque entièrement d’Agri. Hors mise au point, 606 coudes retirés contre 608. Garder V3.1 comme référence et distinguer les trois rejets communs des gains mesurés. Voir le [bilan V3.2 et les limites](reports/V32_2026_12_12.md).
+
 ## 12 décembre 2026 — V3.1
 
 Branche locale `codex/V3.1` issue de V3 (`a45ad45`), même KRT `626719338`. La recherche teste directement les chemins octilinéaires minimaux, reprend les nets modifiés par G4 et cible la finition sur les sorties SMD mesurables encore obliques. G5 peut isoler une modification qui affecte une zone avant de revalider le sous-ensemble. Conserver les deux comparaisons DRC de finition.

@@ -1,0 +1,833 @@
+[
+  {
+    "board": "ice4pi",
+    "group": "development",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "lightside-instruments/ice4pi",
+    "url": "https://raw.githubusercontent.com/lightside-instruments/ice4pi/19b4026f86c9adfa05d2df901c72a6a1797ecb1a/ice4pi.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "9cd694e401bba611884322200bfd6f0576a1fcc27c26bb85e2f6a6a111bf3fb6",
+      ".kicad_pro": "7f7cdd0d0bac6c1dc863df9857f097d8b401e33d7fe4a43b8e7af097821b4fda"
+    },
+    "v31": {
+      "engine": 8.7931,
+      "total": 43.6507,
+      "external": 2.3014,
+      "native_ms": 34051.5,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "49b677813c241d6b6341779f9610e0ae63ec4cabf54155083b7618ef71758b35",
+          "mm": 1222.5326160879,
+          "segments": 785,
+          "bends": 510,
+          "sharp": 9
+        },
+        "output": {
+          "sha256": "e03ecbfb343eb21c342ce29e52cf61c0af1a5067d7f8141a122a1f1a22632900",
+          "mm": 1183.4520493227158,
+          "segments": 625,
+          "bends": 387,
+          "sharp": 1
+        },
+        "saved_mm": 39.080567,
+        "bends_removed": 123,
+        "sharp_removed": 8,
+        "comparable": 136,
+        "improved": 7,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 7.3723,
+      "total": 35.5492,
+      "external": 2.2383,
+      "native_ms": 27439.5,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "49b677813c241d6b6341779f9610e0ae63ec4cabf54155083b7618ef71758b35",
+          "mm": 1222.5326160879,
+          "segments": 785,
+          "bends": 510,
+          "sharp": 9
+        },
+        "output": {
+          "sha256": "b3d6a5ddffa7509d0f2f20b609045c12aeeac727662ea19a0b2efd0335c41654",
+          "mm": 1183.919568660611,
+          "segments": 625,
+          "bends": 385,
+          "sharp": 1
+        },
+        "saved_mm": 38.613047,
+        "bends_removed": 125,
+        "sharp_removed": 8,
+        "comparable": 136,
+        "improved": 7,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "ov9281_dual_cam",
+    "group": "development",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/ov9281-camera-board",
+    "url": "https://raw.githubusercontent.com/antmicro/ov9281-camera-board/ea69666fa06f66a0691e50eebff9356cc2a08e32/ov9281-dual-camera-board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "9a73c217474afa28fb8cb29f26af0eab4f69481db1f7559e9a1aa26540d7f382",
+      ".kicad_pro": "992e5e003403bc8230a9a5f0fd572a4a4f3634ca73f2fa6040554b9e243e34c4"
+    },
+    "v31": {
+      "engine": 6.4879,
+      "total": 28.5833,
+      "external": 2.5551,
+      "native_ms": 18653.4,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "a9eaf080ad9063c8866a23ff86fa9ee1415c6e7ad48687130c2dd4cc501ad00a",
+          "mm": 1910.5767015288063,
+          "segments": 2516,
+          "bends": 2158,
+          "sharp": 20
+        },
+        "output": {
+          "sha256": "f699a7b0333344989e4b147662764160861fe166c4928270655f439f49a91cea",
+          "mm": 1887.80039137143,
+          "segments": 2455,
+          "bends": 2104,
+          "sharp": 18
+        },
+        "saved_mm": 22.77631,
+        "bends_removed": 54,
+        "sharp_removed": 2,
+        "comparable": 141,
+        "improved": 4,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 6.5295,
+      "total": 29.439,
+      "external": 2.7845,
+      "native_ms": 19405.2,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "a9eaf080ad9063c8866a23ff86fa9ee1415c6e7ad48687130c2dd4cc501ad00a",
+          "mm": 1910.5767015288063,
+          "segments": 2516,
+          "bends": 2158,
+          "sharp": 20
+        },
+        "output": {
+          "sha256": "248d5c6c30b2d1b1125c9dfea73acfb392d75eb4dda8ab11e14010df805a9a0d",
+          "mm": 1887.7533459640829,
+          "segments": 2454,
+          "bends": 2103,
+          "sharp": 18
+        },
+        "saved_mm": 22.823356,
+        "bends_removed": 55,
+        "sharp_removed": 2,
+        "comparable": 141,
+        "improved": 4,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "ftdi_debug_toolkit",
+    "group": "development",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/ftdi-toolkit",
+    "url": "https://raw.githubusercontent.com/antmicro/ftdi-toolkit/993230d6af79fde8b9ec67a7ef3d67587345d53c/debug-toolkit.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a0d17cbb461158ee473fd4208d3bbf3f8b315dc43927d38538f60e97044c6deb",
+      ".kicad_pro": "307bf7e0e3236d664c09bce5a8807a2a1df795c6f7f27b90c52c71144ceddf32"
+    },
+    "v31": {
+      "engine": 10.5673,
+      "total": 29.2949,
+      "external": 2.6862,
+      "native_ms": 13708.9,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "314d331e26dc040baaee0b9931873fdf09b3b7e4e852ac97806672e04efd2140",
+          "mm": 1430.8895206129528,
+          "segments": 1410,
+          "bends": 936,
+          "sharp": 18
+        },
+        "output": {
+          "sha256": "3a4ce5c493e086aa36eec6037997798c8428f6f526d8fb4512fee72f41648047",
+          "mm": 1405.0317795872515,
+          "segments": 1308,
+          "bends": 840,
+          "sharp": 13
+        },
+        "saved_mm": 25.857741,
+        "bends_removed": 96,
+        "sharp_removed": 5,
+        "comparable": 310,
+        "improved": 22,
+        "axial_gained": 9,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 11.0923,
+      "total": 31.3222,
+      "external": 2.6645,
+      "native_ms": 15190.0,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "197e3d8ce0d3a48a2bba386b7b3bed1967f7f6f5b5d18e8755bb00ccbdfa4195",
+          "mm": 1430.8895206129528,
+          "segments": 1410,
+          "bends": 936,
+          "sharp": 18
+        },
+        "output": {
+          "sha256": "0caf48793c32aa3439c8e307f9f7c9243c4ef8a53e37cb47502a9bf9ee0e4a51",
+          "mm": 1405.0883756925496,
+          "segments": 1308,
+          "bends": 840,
+          "sharp": 13
+        },
+        "saved_mm": 25.801145,
+        "bends_removed": 96,
+        "sharp_removed": 5,
+        "comparable": 310,
+        "improved": 22,
+        "axial_gained": 9,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "agri_smart_switch",
+    "group": "development",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set28.json",
+    "repo": "hwidvorakinfo/Smart_agricultural_switch",
+    "url": "https://raw.githubusercontent.com/hwidvorakinfo/Smart_agricultural_switch/4eb480a9785fb6fbfab80dd40cd9ff5f6802feed/Agriculture_smart_switch.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "faeb82444af806cd9bb41d34315d7a76850cb3058c75ab8f35344a421551c66d",
+      ".kicad_pro": "4c0d96ecadce9eef7fc7d7633dc4de93b1b6df46676f3f6e1c54b8b21f270645"
+    },
+    "v31": {
+      "engine": 81.8376,
+      "total": 229.1232,
+      "external": 2.6622,
+      "native_ms": 69366.6,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "2b70d37347918ed0ce83028b9f6c83c7accb3ab4757e0e61172933584ebbdd8a",
+          "mm": 5112.310772234543,
+          "segments": 2183,
+          "bends": 1518,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "b5a14ac6f752f25c45698c6aa543845876666667cef2ba89fd10578d7c48d481",
+          "mm": 5069.743920712885,
+          "segments": 2137,
+          "bends": 1472,
+          "sharp": 3
+        },
+        "saved_mm": 42.566852,
+        "bends_removed": 46,
+        "sharp_removed": 0,
+        "comparable": 385,
+        "improved": 16,
+        "axial_gained": 5,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 89.4759,
+      "total": 242.7015,
+      "external": 2.4914,
+      "native_ms": 75189.40000000001,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "2b70d37347918ed0ce83028b9f6c83c7accb3ab4757e0e61172933584ebbdd8a",
+          "mm": 5112.310772234543,
+          "segments": 2183,
+          "bends": 1518,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "5364b920b5d2c5565f95244d16b037a7d2863ea7018cc595e98b6f753638a8f4",
+          "mm": 5031.614969802867,
+          "segments": 2008,
+          "bends": 1365,
+          "sharp": 1
+        },
+        "saved_mm": 80.695802,
+        "bends_removed": 153,
+        "sharp_removed": 2,
+        "comparable": 385,
+        "improved": 14,
+        "axial_gained": 3,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "om_flexgrid_rigid",
+    "group": "validation",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set24.json",
+    "repo": "Open-Muscle/OpenMuscle-FlexGrid",
+    "url": "https://raw.githubusercontent.com/Open-Muscle/OpenMuscle-FlexGrid/3c8abc415348aade4c3e5356cc8347291b0549c5/KiCad/OM-FlexGrid%20V4/OM-FlexGrid-Rigid-PCB/OM-FlexGrid-Rigid-PCB.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "e4039062c4ede74c51b600bcb862d41b4fc7d3441b6ae44c7788b0311909af4c",
+      ".kicad_pro": "a0b03242094b5b1a3f50ef3cd9fc93e622f150368e2cea51d4be25d2be4652bb"
+    },
+    "v31": {
+      "engine": 8.6537,
+      "total": 11.0266,
+      "external": 1.8393,
+      "native_ms": 1826.0,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "f338448d0c6edd65693cda7c1520db00748387ab6ae18ad1100f65dde51a1c3b",
+          "mm": 1842.440540637755,
+          "segments": 952,
+          "bends": 724,
+          "sharp": 25
+        },
+        "output": {
+          "sha256": "ba57d32ea1fa6f374205e87e281f3e7e4ef28b604ca1f36b94d4a9369e76cf40",
+          "mm": 1795.6335574037082,
+          "segments": 789,
+          "bends": 562,
+          "sharp": 4
+        },
+        "saved_mm": 46.806983,
+        "bends_removed": 162,
+        "sharp_removed": 21,
+        "comparable": 167,
+        "improved": 10,
+        "axial_gained": 5,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 9.0231,
+      "total": 11.4412,
+      "external": 1.8101,
+      "native_ms": 1854.8,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "f338448d0c6edd65693cda7c1520db00748387ab6ae18ad1100f65dde51a1c3b",
+          "mm": 1842.440540637755,
+          "segments": 952,
+          "bends": 724,
+          "sharp": 25
+        },
+        "output": {
+          "sha256": "4b942ad90d8a3fc619d89692d958e3a5dc0046972863f145c16c20cf53078d8b",
+          "mm": 1795.6094313131216,
+          "segments": 788,
+          "bends": 561,
+          "sharp": 4
+        },
+        "saved_mm": 46.831109,
+        "bends_removed": 163,
+        "sharp_removed": 21,
+        "comparable": 167,
+        "improved": 10,
+        "axial_gained": 5,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "job_storage_exp",
+    "group": "validation",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/job-storage-expansion",
+    "url": "https://raw.githubusercontent.com/antmicro/job-storage-expansion/ff4f6849db5f23e5d651a9c7f5dddf0064ad2851/jetson-orin-baseboard-storage-expansion.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "e4d4e9c1ad49af05a2027e78112fbeed79c4802f272f7aa4f69c3e253db8b349",
+      ".kicad_pro": "93528f8402f5439dfbdeaf53949f192d59dd1c3e69fdcd4e3c58fd8dccafe4af"
+    },
+    "v31": {
+      "engine": 22.88,
+      "total": 63.4712,
+      "external": 2.6442,
+      "native_ms": 31273.2,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "fe666ce01c5914b5fbe682a2333854746210eb84de58ce01bf5dc56699260741",
+          "mm": 2081.307488477087,
+          "segments": 3501,
+          "bends": 3020,
+          "sharp": 28
+        },
+        "output": {
+          "sha256": "ddf2bd2b6ccc0f13f7b577d01cc448da6934c6442050af65c0f4a65603d91cba",
+          "mm": 2045.4196908835647,
+          "segments": 3390,
+          "bends": 2922,
+          "sharp": 26
+        },
+        "saved_mm": 35.887798,
+        "bends_removed": 98,
+        "sharp_removed": 2,
+        "comparable": 230,
+        "improved": 11,
+        "axial_gained": 6,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 21.9948,
+      "total": 62.9247,
+      "external": 3.293,
+      "native_ms": 31393.5,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "fe666ce01c5914b5fbe682a2333854746210eb84de58ce01bf5dc56699260741",
+          "mm": 2081.307488477087,
+          "segments": 3501,
+          "bends": 3020,
+          "sharp": 28
+        },
+        "output": {
+          "sha256": "13faf7498ceffe967e9cbfde7ce5e22f8a2e43270dc1c4e451d8d666f718d9f0",
+          "mm": 2044.6852149848357,
+          "segments": 3388,
+          "bends": 2921,
+          "sharp": 26
+        },
+        "saved_mm": 36.622273,
+        "bends_removed": 99,
+        "sharp_removed": 2,
+        "comparable": 230,
+        "improved": 11,
+        "axial_gained": 6,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "icebreaker_v10e",
+    "group": "validation",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "icebreaker-fpga/icebreaker",
+    "url": "https://raw.githubusercontent.com/icebreaker-fpga/icebreaker/14349026699c0e8b32cd28cccb1272d028ff8ca4/hardware/v1.0e/icebreaker.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "099b778c061d184700e1ee118be2a47a6e7b096818200b1fe0fcbac4b022ba4f",
+      ".kicad_pro": "f94532a7cdd57c767b7076faa2349a9bcca745e716e02449a0944437be677b90"
+    },
+    "v31": {
+      "error": "ValueError: KiCad DRC could not reproduce the retained pad corrections",
+      "geometry": null,
+      "total": null
+    },
+    "v32": {
+      "error": "ValueError: KiCad DRC rejected 11 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2086 mm)",
+      "geometry": null,
+      "total": null
+    }
+  },
+  {
+    "board": "audio_latency_tester",
+    "group": "validation",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set27.json",
+    "repo": "antmicro/audio-latency-tester-board",
+    "url": "https://raw.githubusercontent.com/antmicro/audio-latency-tester-board/f397a7083bdb5a395a05ff679f1f21fceeeb6aa2/audio-latency-tester-board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "f928b386ac5daaac7bfdebf6bd8402fdce009903f17f99b0655512e37b513d2d",
+      ".kicad_pro": "7ab7b72e29f140ddb32b7a0c2074a6e3e3c672463584e8759e9fb514f8ee2d05",
+      ".kicad_dru": "2139b5445b0bb88f7513be03a9b6f9698699b25cfb5d282e9c0f46505d5bfcc0"
+    },
+    "v31": {
+      "engine": 20.3428,
+      "total": 45.7503,
+      "external": 3.4291,
+      "native_ms": 13787.8,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "b04b4d089142da9b27d26572ec71673c0019949fc88145de28e7cda965cdbf0e",
+          "mm": 2254.5942305865897,
+          "segments": 4662,
+          "bends": 3899,
+          "sharp": 29
+        },
+        "output": {
+          "sha256": "5dc596049398b6f3840b2288582fb5b2a6a74ae1b6ec7147d2c01696b5fac3b8",
+          "mm": 2212.650575841493,
+          "segments": 4467,
+          "bends": 3732,
+          "sharp": 29
+        },
+        "saved_mm": 41.943655,
+        "bends_removed": 167,
+        "sharp_removed": 0,
+        "comparable": 521,
+        "improved": 24,
+        "axial_gained": 9,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 19.6035,
+      "total": 45.1473,
+      "external": 3.4074,
+      "native_ms": 14224.5,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "d51d5aadc819e913bd368a538d4cad24991ffb9ac19d59217d97eb9759c08a16",
+          "mm": 2254.5942305865897,
+          "segments": 4662,
+          "bends": 3899,
+          "sharp": 29
+        },
+        "output": {
+          "sha256": "ee3af86f91f47f026517cfe7c3dbee04baed601e25831f2e8d40b0196cd62bf6",
+          "mm": 2218.2658536289778,
+          "segments": 4475,
+          "bends": 3737,
+          "sharp": 29
+        },
+        "saved_mm": 36.328377,
+        "bends_removed": 162,
+        "sharp_removed": 0,
+        "comparable": 521,
+        "improved": 24,
+        "axial_gained": 9,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "esp32s3_m2_som",
+    "group": "additional",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set22.json",
+    "repo": "ItsNotDaan/KiCad_ESP32S3_M.2_Board",
+    "url": "https://raw.githubusercontent.com/ItsNotDaan/KiCad_ESP32S3_M.2_Board/f9ba01039121d707391e1c456a31b37ed2b37190/ESP32S3_M.2_Board/ESP32S3_M.2_Board.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+      ".kicad_pro": "ecead2b1dbdbd36899fa0d231e027d9282454fe8d644221e4244fd3294758218",
+      ".kicad_dru": "f7d67a8c4a85972676ef086a2df884ce8d1e92fed50be599e098d705ebbc6927"
+    },
+    "v31": {
+      "engine": 5.6773,
+      "total": 21.3206,
+      "external": 2.7398,
+      "native_ms": 14301.6,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+          "mm": 1447.3174945321475,
+          "segments": 860,
+          "bends": 600,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "24a756fda9ebcae00bf2d261bfdc074925a96fdcb4454e6ab9b0a686516f3387",
+          "mm": 1429.9083008385387,
+          "segments": 818,
+          "bends": 562,
+          "sharp": 2
+        },
+        "saved_mm": 17.409194,
+        "bends_removed": 38,
+        "sharp_removed": 1,
+        "comparable": 216,
+        "improved": 8,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 5.5283,
+      "total": 22.244,
+      "external": 2.7639,
+      "native_ms": 15368.9,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+          "mm": 1447.3174945321475,
+          "segments": 860,
+          "bends": 600,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "4026050f31221881b9881c188bb20e66a97d30489dc6cac69304d9065aef25c9",
+          "mm": 1429.9359391213454,
+          "segments": 819,
+          "bends": 562,
+          "sharp": 2
+        },
+        "saved_mm": 17.381555,
+        "bends_removed": 38,
+        "sharp_removed": 1,
+        "comparable": 216,
+        "improved": 8,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "apple2e_mmu",
+    "group": "additional",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set23.json",
+    "repo": "frozen-signal/Apple_IIe_MMU_3V3",
+    "url": "https://raw.githubusercontent.com/frozen-signal/Apple_IIe_MMU_3V3/4a32c553c75b0ac9166ea41c98f23740115d1b94/MMU_3V3.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "a8ffb2f09bf8db90a16bb9a18b62a6a87a8a7e7d49eeed7d71983954655f5909",
+      ".kicad_pro": "3bcc3fbe28a90baadab128735c21f2b84d9aad09a383e44c7629962caede476a"
+    },
+    "v31": {
+      "engine": 15.5625,
+      "total": 18.1565,
+      "external": 2.0456,
+      "native_ms": 2023.2,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "1f17feb73dbe3bf905f9957483304a5055a39720cd5d3470bda7905d2b0cd4ba",
+          "mm": 1639.1156794356439,
+          "segments": 1232,
+          "bends": 866,
+          "sharp": 6
+        },
+        "output": {
+          "sha256": "7f56808334ce9f6ddbda921acbc517fefb85a41cf218054ab706dddf471ef298",
+          "mm": 1613.3458479279789,
+          "segments": 1083,
+          "bends": 723,
+          "sharp": 4
+        },
+        "saved_mm": 25.769832,
+        "bends_removed": 143,
+        "sharp_removed": 2,
+        "comparable": 121,
+        "improved": 9,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 15.7995,
+      "total": 18.389,
+      "external": 1.923,
+      "native_ms": 2041.7,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "1f17feb73dbe3bf905f9957483304a5055a39720cd5d3470bda7905d2b0cd4ba",
+          "mm": 1639.1156794356439,
+          "segments": 1232,
+          "bends": 866,
+          "sharp": 6
+        },
+        "output": {
+          "sha256": "bcffca7a8efa62646556aba29ef44b6f85727d437d1d89625306d66bc30b0b1d",
+          "mm": 1612.5004768598671,
+          "segments": 1082,
+          "bends": 722,
+          "sharp": 4
+        },
+        "saved_mm": 26.615203,
+        "bends_removed": 144,
+        "sharp_removed": 2,
+        "comparable": 121,
+        "improved": 9,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "board": "muons_sipm_v2",
+    "group": "additional",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set25.json",
+    "repo": "myhumankit/Detecteur_de_muons",
+    "url": "https://raw.githubusercontent.com/myhumankit/Detecteur_de_muons/799666f66a1440ea90b033cbffc32b0421eb1bfd/PCB%20files/Muons_V2_OK_Fichier_Prod/Muons_SIPM_V2.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "1261a4702b34374ce98ef9fe3614faa14032c5cffa9b6663034d39bc06fdce67",
+      ".kicad_pro": "640f38480793a6d3c75fb52b20599b5b195084269a914a6b2ca43a3cfb5985ad"
+    },
+    "v31": {
+      "error": "ValueError: KiCad DRC rejected 5 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+      "geometry": null,
+      "total": null
+    },
+    "v32": {
+      "error": "ValueError: KiCad DRC rejected 5 new or changed findings: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+      "geometry": null,
+      "total": null
+    }
+  },
+  {
+    "board": "sdi_fiber_adapter",
+    "group": "additional",
+    "tier": "hard",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/sdi-fiber-adapter",
+    "url": "https://raw.githubusercontent.com/antmicro/sdi-fiber-adapter/91b30d85a4293386e5f2a0f9c740bb5dc089fb7f/sdi-fiber-adapter.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "6211b74896799c87c2286333ef89d0580885630af414fcad440200b63926b6a8",
+      ".kicad_pro": "98b7a63c766017ff966181c2bc8b796db96652c5497c4257a7360d13492b34fc",
+      ".kicad_dru": "1fbc6837335de560ffe69b9b3d45b6d34fd6de6a25bd1066cd035b37946bedcf"
+    },
+    "v31": {
+      "error": "G5 final copper clearance regression on net 18",
+      "geometry": null,
+      "total": null,
+      "engine": 36.298424100037664
+    },
+    "v32": {
+      "error": "G5 final copper clearance regression on net 18",
+      "geometry": null,
+      "total": null,
+      "engine": 32.59392509999452
+    }
+  },
+  {
+    "board": "framos_csi_adapter",
+    "group": "historical",
+    "tier": "medium",
+    "manifest": "KRT/tests/stress/manifest_set26.json",
+    "repo": "antmicro/framos-csi-adapter",
+    "url": "https://raw.githubusercontent.com/antmicro/framos-csi-adapter/a3b1b745f8a63ae113e31ff3ed1c460edc266ea1/framos-csi-adapter.kicad_pcb",
+    "sha256": {
+      ".kicad_pcb": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+      ".kicad_pro": "9e5b7b7db96e68c769705bf03e497a8255c1efb1e156ebf870f9e2b73af5a4ef"
+    },
+    "v31": {
+      "engine": 21.1525,
+      "total": 28.3574,
+      "external": 1.791,
+      "native_ms": 4123.299999999999,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "b5a15bfabec922cf0bed4b1d9a3011d5c790cf1d079f07a3161fe6b80de696f0",
+          "mm": 578.5176610855386,
+          "segments": 1905,
+          "bends": 1766,
+          "sharp": 26
+        },
+        "output": {
+          "sha256": "1339533a250d9b61e49b48bc2f5560ed68c64ccfd9be0abc588404161ae4f17e",
+          "mm": 553.8326956114669,
+          "segments": 1869,
+          "bends": 1730,
+          "sharp": 25
+        },
+        "saved_mm": 24.684965,
+        "bends_removed": 36,
+        "sharp_removed": 1,
+        "comparable": 111,
+        "improved": 3,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    },
+    "v32": {
+      "engine": 7.34,
+      "total": 11.2248,
+      "external": 2.0194,
+      "native_ms": 2912.4,
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "654e440790a8bc91b7d82f3cdb2ab60a32e8432134de6d7173bcbbc5239fa287",
+          "mm": 578.5176610855386,
+          "segments": 1905,
+          "bends": 1766,
+          "sharp": 26
+        },
+        "output": {
+          "sha256": "63a70fe7f21a5020e0f108290f2bbcc4c1c343a4042cd2f4af5961fa3671b761",
+          "mm": 547.9041890563255,
+          "segments": 1801,
+          "bends": 1665,
+          "sharp": 24
+        },
+        "saved_mm": 30.613472,
+        "bends_removed": 101,
+        "sharp_removed": 2,
+        "comparable": 111,
+        "improved": 4,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  }
+]
