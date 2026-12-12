@@ -1,0 +1,1173 @@
+[
+  {
+    "board": "set22/esp32s3_m2_som",
+    "variant": "old",
+    "input_sha256": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+    "g5": true,
+    "drc_pass": false,
+    "drc_error": "KiCad DRC rejected 1 new or changed findings: Clearance violation (rule 'Pad to Track clearance)' clearance 0.2000 mm; actual 0.1500 mm)",
+    "engine_apply_save_s": 5.50011349999113,
+    "external_drc_s": 2.8354942000005394,
+    "total_s": 8.33560769999167,
+    "proposal": {
+      "source": {
+        "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+        "mm": 1447.3174945321475,
+        "segments": 860,
+        "bends": 600,
+        "sharp": 3
+      },
+      "output": {
+        "sha256": "3b7ad1944102ffcaab6ea64e90fe4db741aafda3d4532aff76fdb335cb86a871",
+        "mm": 1421.0998945920844,
+        "segments": 793,
+        "bends": 545,
+        "sharp": 4
+      },
+      "saved_mm": 26.2176,
+      "bends_removed": 55,
+      "sharp_removed": -1,
+      "comparable": 131,
+      "improved": 1,
+      "axial_gained": 0,
+      "degraded": 15,
+      "lost": [
+        "C1.2 F.Cu Earth",
+        "C5.2 B.Cu Earth",
+        "C6.2 B.Cu Earth"
+      ],
+      "added": [
+        "J1.A1 B.Cu Earth",
+        "J1.A9 B.Cu VBUS",
+        "J1.B12 B.Cu Earth",
+        "J1.B4 B.Cu VBUS"
+      ],
+      "angles": {
+        "C22.2 B.Cu Earth": [
+          0.0,
+          45.0
+        ],
+        "C24.2 B.Cu Earth": [
+          0.0,
+          45.0
+        ],
+        "D2.1 B.Cu Earth": [
+          0.0,
+          45.0
+        ],
+        "J2.P$3 F.Cu Net-(J2-1)": [
+          0.0,
+          45.0
+        ],
+        "JP2.1 B.Cu VBUS": [
+          0.0,
+          45.0
+        ],
+        "R9.2 B.Cu Net-(C19-Pad1)": [
+          0.0,
+          45.0
+        ],
+        "U1.2 B.Cu Earth": [
+          0.0,
+          45.0
+        ],
+        "U3.13 F.Cu /GPIO8": [
+          0.0,
+          45.0
+        ],
+        "U3.14 F.Cu /GPIO9": [
+          0.0,
+          45.0
+        ],
+        "U3.15 F.Cu /GPIO10": [
+          0.0,
+          45.0
+        ],
+        "U3.29 F.Cu VDD_SPI": [
+          0.0,
+          45.0
+        ],
+        "U3.55 F.Cu +3V3": [
+          0.0,
+          90.0
+        ],
+        "U4.2 F.Cu /FLASH_QSPI_DO": [
+          0.0,
+          45.0
+        ],
+        "U4.5 F.Cu /FLASH_QSPI_DI": [
+          0.0,
+          45.0
+        ],
+        "U4.6 F.Cu /FLASH_QSPI_CLK": [
+          0.0,
+          45.0
+        ],
+        "U4.8 F.Cu VDD_SPI": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set22/esp32s3_m2_som",
+    "variant": "new",
+    "input_sha256": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 19.10236280001118,
+    "external_drc_s": 2.7591858000087086,
+    "total_s": 21.861548600019887,
+    "proposal": {
+      "source": {
+        "sha256": "6ab2ddb96c7d9b4e25facac8a69af692022350c82f6ef3ec8cc39dcf30d7835e",
+        "mm": 1447.3174945321475,
+        "segments": 860,
+        "bends": 600,
+        "sharp": 3
+      },
+      "output": {
+        "sha256": "6f961772f591f340f6ba7ac4e0fd093449182d089f86882732ea6d841d971596",
+        "mm": 1432.1664189461083,
+        "segments": 813,
+        "bends": 558,
+        "sharp": 2
+      },
+      "saved_mm": 15.151076,
+      "bends_removed": 42,
+      "sharp_removed": 1,
+      "comparable": 134,
+      "improved": 7,
+      "axial_gained": 2,
+      "degraded": 0,
+      "lost": [],
+      "added": [
+        "J1.A1 B.Cu Earth",
+        "J1.A9 B.Cu VBUS",
+        "J1.B12 B.Cu Earth",
+        "J1.B4 B.Cu VBUS"
+      ],
+      "angles": {
+        "C21.2 B.Cu Earth": [
+          90.0,
+          45.0
+        ],
+        "C23.2 F.Cu Earth": [
+          45.0,
+          0.0
+        ],
+        "C25.1 F.Cu /CHIP_PU": [
+          90.0,
+          45.0
+        ],
+        "C6.2 B.Cu Earth": [
+          90.0,
+          45.0
+        ],
+        "LED1.2 F.Cu Earth": [
+          45.0,
+          0.0
+        ],
+        "RST1.1 F.Cu Earth": [
+          90.0,
+          45.0
+        ],
+        "U4.8 F.Cu VDD_SPI": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set22/reaction_wheel_foc",
+    "variant": "old",
+    "input_sha256": "140d7964d6f6d67ec60cf4e76112c42cd5ceaf4e28e5b6050ee8a0e472d9a390",
+    "g5": true,
+    "drc_pass": false,
+    "drc_error": "KiCad DRC rejected 6 new or changed findings: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
+    "engine_apply_save_s": 3.471617300005164,
+    "external_drc_s": 1.6890160999901127,
+    "total_s": 5.160633399995277,
+    "proposal": {
+      "source": {
+        "sha256": "a0f65531aa178d24e0339310378f1d8d0875f79821fb7298878a63d66e8e68b2",
+        "mm": 1019.9236658375761,
+        "segments": 456,
+        "bends": 307,
+        "sharp": 2
+      },
+      "output": {
+        "sha256": "6c2830336b708d03502a439281ce51b35bebd6b0b575eaf0337f495fb09585d3",
+        "mm": 980.84561973196,
+        "segments": 408,
+        "bends": 266,
+        "sharp": 1
+      },
+      "saved_mm": 39.078046,
+      "bends_removed": 41,
+      "sharp_removed": 1,
+      "comparable": 94,
+      "improved": 2,
+      "axial_gained": 1,
+      "degraded": 5,
+      "lost": [],
+      "added": [
+        "U4.14 F.Cu /PA9",
+        "U5.2 F.Cu GND",
+        "U6.6 F.Cu Net-(U6-VBST)"
+      ],
+      "angles": {
+        "C13.1 F.Cu Net-(U4-CSAREF)": [
+          0.0,
+          45.0
+        ],
+        "C2.2 F.Cu GND": [
+          0.0,
+          45.0
+        ],
+        "D2.2 F.Cu +5V": [
+          90.0,
+          45.0
+        ],
+        "J4.A9 F.Cu +5V": [
+          0.0,
+          45.0
+        ],
+        "J4.B4 F.Cu +5V": [
+          0.0,
+          45.0
+        ],
+        "U1.3 F.Cu /USB_D-": [
+          45.0,
+          0.0
+        ],
+        "U2.37 F.Cu /SWDIO": [
+          0.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set22/reaction_wheel_foc",
+    "variant": "new",
+    "input_sha256": "140d7964d6f6d67ec60cf4e76112c42cd5ceaf4e28e5b6050ee8a0e472d9a390",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 6.04346169999917,
+    "external_drc_s": 1.7825061000185087,
+    "total_s": 7.825967800017679,
+    "proposal": {
+      "source": {
+        "sha256": "a0f65531aa178d24e0339310378f1d8d0875f79821fb7298878a63d66e8e68b2",
+        "mm": 1019.9236658375761,
+        "segments": 456,
+        "bends": 307,
+        "sharp": 2
+      },
+      "output": {
+        "sha256": "8aa84b72b7691e9b2e5b13a9458282c8e8f9f7a03452bedd88e27a272b1af5a0",
+        "mm": 992.8268726115617,
+        "segments": 413,
+        "bends": 270,
+        "sharp": 1
+      },
+      "saved_mm": 27.096793,
+      "bends_removed": 37,
+      "sharp_removed": 1,
+      "comparable": 94,
+      "improved": 2,
+      "axial_gained": 1,
+      "degraded": 0,
+      "lost": [],
+      "added": [
+        "U4.14 F.Cu /PA9",
+        "U5.2 F.Cu GND",
+        "U6.6 F.Cu Net-(U6-VBST)"
+      ],
+      "angles": {
+        "D2.2 F.Cu +5V": [
+          90.0,
+          45.0
+        ],
+        "U2.13 F.Cu /SPI1_SCK": [
+          45.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set24/pocat_comms",
+    "variant": "old",
+    "input_sha256": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+    "g5": true,
+    "drc_pass": false,
+    "drc_error": "KiCad DRC rejected 2 new or changed findings: Missing connection between items",
+    "engine_apply_save_s": 4.3848242000094615,
+    "external_drc_s": 1.8831673999957275,
+    "total_s": 6.267991600005189,
+    "proposal": {
+      "source": {
+        "sha256": "ac02028c8c006e5f50f21e07f2c4f5b99a1345ca6ac9c3eb2ac058ac6097158b",
+        "mm": 1183.7785726142258,
+        "segments": 643,
+        "bends": 412,
+        "sharp": 17
+      },
+      "output": {
+        "sha256": "939054d280a389d6af7ae117f0f3320b9d299cb8db3d6cde93dccda433f02a8e",
+        "mm": 1165.7053143322203,
+        "segments": 596,
+        "bends": 374,
+        "sharp": 4
+      },
+      "saved_mm": 18.073258,
+      "bends_removed": 38,
+      "sharp_removed": 13,
+      "comparable": 94,
+      "improved": 1,
+      "axial_gained": 0,
+      "degraded": 4,
+      "lost": [],
+      "added": [],
+      "angles": {
+        "D1.2 B.Cu Net-(D1-Pad2)": [
+          0.0,
+          45.0
+        ],
+        "R6.1 B.Cu Net-(R6-Pad1)": [
+          90.0,
+          45.0
+        ],
+        "R7.2 B.Cu SCL": [
+          0.0,
+          45.0
+        ],
+        "U4.3 B.Cu P{slash}L2BURN_OBC": [
+          0.0,
+          90.0
+        ],
+        "U7.5 B.Cu BURNCOMMS": [
+          0.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set24/pocat_comms",
+    "variant": "new",
+    "input_sha256": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 30.9273392999894,
+    "external_drc_s": 1.8849595000210684,
+    "total_s": 32.81229880001047,
+    "proposal": {
+      "source": {
+        "sha256": "2dc54c953c04e9f2ca774766e719277192fb7a44f3c80ce968e461eb832025e1",
+        "mm": 1183.7785726142258,
+        "segments": 643,
+        "bends": 412,
+        "sharp": 17
+      },
+      "output": {
+        "sha256": "e8fb357729a129d0eee332a09c26c703b35c7d27bd7385fbbeaf36828c4d4b2f",
+        "mm": 1170.467104707464,
+        "segments": 603,
+        "bends": 375,
+        "sharp": 5
+      },
+      "saved_mm": 13.311468,
+      "bends_removed": 37,
+      "sharp_removed": 12,
+      "comparable": 94,
+      "improved": 3,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [],
+      "angles": {
+        "R4.1 F.Cu VCC": [
+          90.0,
+          45.0
+        ],
+        "R6.1 B.Cu Net-(R6-Pad1)": [
+          90.0,
+          45.0
+        ],
+        "R6.2 B.Cu GND": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set26/framos_csi_adapter",
+    "variant": "old",
+    "input_sha256": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 46.93701929997769,
+    "external_drc_s": 1.7936182000266854,
+    "total_s": 48.73063750000438,
+    "proposal": {
+      "source": {
+        "sha256": "2c2ea02ecf28f7116d5f8082a460c573edcc9eebd99c3c8c108d38bb502a3b22",
+        "mm": 578.5176610855386,
+        "segments": 1905,
+        "bends": 1766,
+        "sharp": 26
+      },
+      "output": {
+        "sha256": "90dabc2de463490ee99977b3847dc1012a05231e11df42a3eae15fb1da6502a4",
+        "mm": 544.6857056393171,
+        "segments": 1779,
+        "bends": 1642,
+        "sharp": 25
+      },
+      "saved_mm": 33.831955,
+      "bends_removed": 124,
+      "sharp_removed": 1,
+      "comparable": 50,
+      "improved": 1,
+      "axial_gained": 0,
+      "degraded": 2,
+      "lost": [],
+      "added": [],
+      "angles": {
+        "L1.2 F.Cu 3V8_CAM": [
+          0.0,
+          45.0
+        ],
+        "R2.1 F.Cu 3V8_CAM": [
+          0.0,
+          45.0
+        ],
+        "U1.8 F.Cu CAM_SCL_3V3": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set26/framos_csi_adapter",
+    "variant": "new",
+    "input_sha256": "ffa32abdad2a22a309efa3be289500445cf8ade3fd63bad5bda4efc4c3319a34",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 25.744196799991187,
+    "external_drc_s": 1.7682099999801721,
+    "total_s": 27.51240679997136,
+    "proposal": {
+      "source": {
+        "sha256": "485895bd170935970aaa11845c84cb058a0b57696a0799b7c1fb79e61ab10e84",
+        "mm": 578.5176610855386,
+        "segments": 1905,
+        "bends": 1766,
+        "sharp": 26
+      },
+      "output": {
+        "sha256": "699b5563fcb614c065afa0832304fcf25f95039fc10b43ba2c4fadf299ae07ff",
+        "mm": 552.8804136464983,
+        "segments": 1869,
+        "bends": 1731,
+        "sharp": 25
+      },
+      "saved_mm": 25.637247,
+      "bends_removed": 35,
+      "sharp_removed": 1,
+      "comparable": 50,
+      "improved": 0,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [],
+      "angles": {}
+    }
+  },
+  {
+    "board": "set22/crazyflie_fpga_deck",
+    "variant": "old",
+    "input_sha256": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+    "g5": true,
+    "drc_pass": false,
+    "drc_error": "KiCad DRC rejected 13 new or changed findings: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1500 mm)",
+    "engine_apply_save_s": 8.1382397999987,
+    "external_drc_s": 2.2239671999996062,
+    "total_s": 10.362206999998307,
+    "proposal": {
+      "source": {
+        "sha256": "a16d3e05536e090770bf6373db4c0ea437c6c283f4605fefeb5a137bbcb8929b",
+        "mm": 1327.7304365781163,
+        "segments": 1082,
+        "bends": 450,
+        "sharp": 8
+      },
+      "output": {
+        "sha256": "59b8ae6254b1394becdbd618ae34e5aff0bdc06db5f173fcd8d5f9a932ef433a",
+        "mm": 1294.2005479555742,
+        "segments": 996,
+        "bends": 398,
+        "sharp": 6
+      },
+      "saved_mm": 33.529889,
+      "bends_removed": 52,
+      "sharp_removed": 2,
+      "comparable": 129,
+      "improved": 2,
+      "axial_gained": 0,
+      "degraded": 4,
+      "lost": [
+        "R7.1 F.Cu +3V3",
+        "U2.30 F.Cu /SCLK_PWR"
+      ],
+      "added": [
+        "C7.2 B.Cu GND",
+        "R3.2 B.Cu GND",
+        "U3.5 F.Cu /SIO0"
+      ],
+      "angles": {
+        "C19.2 B.Cu GND": [
+          0.0,
+          45.0
+        ],
+        "R14.1 F.Cu /SCLK_PWR": [
+          0.0,
+          45.0
+        ],
+        "R22.1 F.Cu /LED_1": [
+          90.0,
+          45.0
+        ],
+        "R23.1 F.Cu /LED_2": [
+          90.0,
+          45.0
+        ],
+        "U2.25 F.Cu /En_1V": [
+          0.0,
+          45.0
+        ],
+        "X1.2 F.Cu GND": [
+          0.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set22/crazyflie_fpga_deck",
+    "variant": "new",
+    "input_sha256": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 22.33759559999453,
+    "external_drc_s": 2.3179700000036974,
+    "total_s": 24.655565599998226,
+    "proposal": {
+      "source": {
+        "sha256": "4802c740b2e752b50692d4b65d5ec7c3430e8078a83d175852eecb6cddc824e6",
+        "mm": 1327.7304365781163,
+        "segments": 1082,
+        "bends": 450,
+        "sharp": 8
+      },
+      "output": {
+        "sha256": "66d2b0c0af8b6c904c0f83e71168cea592e367ac432852f308d14ef763ab5a8e",
+        "mm": 1309.789271920685,
+        "segments": 1051,
+        "bends": 420,
+        "sharp": 7
+      },
+      "saved_mm": 17.941165,
+      "bends_removed": 30,
+      "sharp_removed": 1,
+      "comparable": 131,
+      "improved": 5,
+      "axial_gained": 3,
+      "degraded": 0,
+      "lost": [],
+      "added": [
+        "U3.5 F.Cu /SIO0"
+      ],
+      "angles": {
+        "C32.1 F.Cu VBUS": [
+          45.0,
+          0.0
+        ],
+        "R16.2 F.Cu /NCS": [
+          45.0,
+          0.0
+        ],
+        "R17.2 F.Cu /TDI": [
+          45.0,
+          0.0
+        ],
+        "R22.1 F.Cu /LED_1": [
+          90.0,
+          45.0
+        ],
+        "R23.1 F.Cu /LED_2": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set23/mgh80_z80_sbc",
+    "variant": "old",
+    "input_sha256": "f73af0dc2cf20f1645a6b418a8fc982af4c318b54178d90a331bef40d926345c",
+    "g5": true,
+    "drc_pass": false,
+    "drc_error": "KiCad DRC rejected 1 new or changed findings: Via is not connected or connected on only one layer",
+    "engine_apply_save_s": 35.80903120001312,
+    "external_drc_s": 2.0603020999988075,
+    "total_s": 37.86933330001193,
+    "proposal": {
+      "source": {
+        "sha256": "a760fe181e67dc6d753a8a0a4f94e6d2580f2031e07cd0941e9713871cb8234a",
+        "mm": 6445.905135697812,
+        "segments": 1465,
+        "bends": 1187,
+        "sharp": 3
+      },
+      "output": {
+        "sha256": "8ed1bd821b0a307e0c34c1f3a5adf2aac4ee59c932d4ee8dff9fdae8fc1d2268",
+        "mm": 6108.843018584014,
+        "segments": 1091,
+        "bends": 828,
+        "sharp": 5
+      },
+      "saved_mm": 337.062117,
+      "bends_removed": 359,
+      "sharp_removed": -2,
+      "comparable": 0,
+      "improved": 0,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [],
+      "angles": {}
+    }
+  },
+  {
+    "board": "set23/mgh80_z80_sbc",
+    "variant": "new",
+    "input_sha256": "f73af0dc2cf20f1645a6b418a8fc982af4c318b54178d90a331bef40d926345c",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 24.572459699993487,
+    "external_drc_s": 2.0844351000268944,
+    "total_s": 26.656894800020382,
+    "proposal": {
+      "source": {
+        "sha256": "a760fe181e67dc6d753a8a0a4f94e6d2580f2031e07cd0941e9713871cb8234a",
+        "mm": 6445.905135697812,
+        "segments": 1465,
+        "bends": 1187,
+        "sharp": 3
+      },
+      "output": {
+        "sha256": "bc91094e18ec69d1f2ce418d3f7391f0c912f9da1a03af4a3215409d70a604c2",
+        "mm": 6155.8299346514905,
+        "segments": 1254,
+        "bends": 971,
+        "sharp": 2
+      },
+      "saved_mm": 290.075201,
+      "bends_removed": 216,
+      "sharp_removed": 1,
+      "comparable": 0,
+      "improved": 0,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [],
+      "angles": {}
+    }
+  },
+  {
+    "board": "set26/ict_baseboard",
+    "variant": "old",
+    "input_sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 18.857985300011933,
+    "external_drc_s": 2.498604599997634,
+    "total_s": 21.356589900009567,
+    "proposal": {
+      "source": {
+        "sha256": "3e73bbdea1754e04c63e41ebb3c5daf2f8dc8028477ed47b7ff7b5d1f3173b00",
+        "mm": 4205.779434822686,
+        "segments": 1672,
+        "bends": 847,
+        "sharp": 9
+      },
+      "output": {
+        "sha256": "5f31e1dc588fcf2e016fa7ed5d0cfdc79f518515098fcf08ede04106b1bf030b",
+        "mm": 3944.7721552500216,
+        "segments": 1433,
+        "bends": 664,
+        "sharp": 13
+      },
+      "saved_mm": 261.00728,
+      "bends_removed": 183,
+      "sharp_removed": -4,
+      "comparable": 331,
+      "improved": 8,
+      "axial_gained": 1,
+      "degraded": 37,
+      "lost": [],
+      "added": [
+        "C11.1 F.Cu +3V3",
+        "J3.4 F.Cu /I2C MUX/I2C1.SCL",
+        "Q2.2 F.Cu Net-(Q2-S)",
+        "U4.2 F.Cu /BTB connectors/GPIO_01",
+        "U4.3 F.Cu /BTB connectors/GPIO_02",
+        "U7.3 F.Cu /ADC A/ADC2"
+      ],
+      "angles": {
+        "C14.1 F.Cu +5V_USB": [
+          0.0,
+          45.0
+        ],
+        "D1.1 F.Cu Net-(D1-C)": [
+          90.0,
+          45.0
+        ],
+        "FB1.1 B.Cu +3V3": [
+          90.0,
+          0.0
+        ],
+        "J1.A5 F.Cu Net-(J1-CC_{1})": [
+          0.0,
+          45.0
+        ],
+        "LS1.2 F.Cu Net-(Q4-D)": [
+          0.0,
+          45.0
+        ],
+        "R1.2 F.Cu +5V_USB": [
+          90.0,
+          45.0
+        ],
+        "R13.1 F.Cu /ADC A/ADC_IN0": [
+          0.0,
+          45.0
+        ],
+        "R14.1 F.Cu /ADC A/ADC_IN1": [
+          0.0,
+          45.0
+        ],
+        "R15.1 F.Cu /ADC A/ADC_IN2": [
+          0.0,
+          45.0
+        ],
+        "R16.1 F.Cu /ADC A/ADC_IN3": [
+          0.0,
+          45.0
+        ],
+        "R17.1 F.Cu /ADC A/ADC_IN4": [
+          0.0,
+          45.0
+        ],
+        "R20.1 F.Cu /ADC A/ADC_IN7": [
+          0.0,
+          45.0
+        ],
+        "R37.1 F.Cu /ADC A/ADC.SDA": [
+          90.0,
+          45.0
+        ],
+        "R45.2 F.Cu /Power/SoM_VDD_MODE2": [
+          90.0,
+          45.0
+        ],
+        "R46.1 F.Cu /Power/SoM_VDD_FB": [
+          0.0,
+          45.0
+        ],
+        "R5.1 F.Cu Net-(J1-CC_{1})": [
+          0.0,
+          45.0
+        ],
+        "R6.1 F.Cu Net-(J1-CC_{2})": [
+          90.0,
+          45.0
+        ],
+        "R69.1 F.Cu +5V_USB": [
+          90.0,
+          45.0
+        ],
+        "U1.13 F.Cu /FTDI/FTDI.SDA": [
+          0.0,
+          45.0
+        ],
+        "U1.14 F.Cu /FTDI/FTDI.SDA": [
+          0.0,
+          45.0
+        ],
+        "U1.22 F.Cu /BTB connectors/DUT.SCLK": [
+          0.0,
+          45.0
+        ],
+        "U1.23 F.Cu /BTB connectors/DUT.MOSI": [
+          0.0,
+          45.0
+        ],
+        "U1.43 F.Cu /FTDI/VREGOUT": [
+          0.0,
+          45.0
+        ],
+        "U2.13 F.Cu /BTB connectors/GPIO_33": [
+          0.0,
+          90.0
+        ],
+        "U2.14 F.Cu /BTB connectors/GPIO_34": [
+          0.0,
+          45.0
+        ],
+        "U2.15 F.Cu /BTB connectors/GPIO_35": [
+          0.0,
+          45.0
+        ],
+        "U2.16 F.Cu /BTB connectors/GPIO_36": [
+          0.0,
+          45.0
+        ],
+        "U2.17 F.Cu /BTB connectors/GPIO_37": [
+          0.0,
+          45.0
+        ],
+        "U2.2 F.Cu /BTB connectors/GPIO_21": [
+          0.0,
+          45.0
+        ],
+        "U2.3 F.Cu /BTB connectors/GPIO_22": [
+          0.0,
+          45.0
+        ],
+        "U2.5 F.Cu /BTB connectors/GPIO_24": [
+          0.0,
+          45.0
+        ],
+        "U4.1 F.Cu /BTB connectors/GPIO_00": [
+          0.0,
+          45.0
+        ],
+        "U4.13 F.Cu /BTB connectors/GPIO_13": [
+          0.0,
+          90.0
+        ],
+        "U4.14 F.Cu /BTB connectors/GPIO_14": [
+          0.0,
+          45.0
+        ],
+        "U4.15 F.Cu /BTB connectors/GPIO_15": [
+          0.0,
+          45.0
+        ],
+        "U4.16 F.Cu /BTB connectors/GPIO_16": [
+          0.0,
+          45.0
+        ],
+        "U4.17 F.Cu /BTB connectors/GPIO_17": [
+          0.0,
+          45.0
+        ],
+        "U4.4 F.Cu /BTB connectors/GPIO_03": [
+          0.0,
+          45.0
+        ],
+        "U5.17 F.Cu /Power/SoM_VDD_FB": [
+          0.0,
+          45.0
+        ],
+        "U8.1 F.Cu /GPIO_0": [
+          0.0,
+          45.0
+        ],
+        "U8.2 F.Cu /GPIO_1": [
+          0.0,
+          45.0
+        ],
+        "U8.6 F.Cu /GPIO_5": [
+          0.0,
+          90.0
+        ],
+        "U9.1 F.Cu /ADC A/ADC.SDA": [
+          0.0,
+          45.0
+        ],
+        "U9.19 F.Cu /FTDI/FTDI.SCL": [
+          0.0,
+          90.0
+        ],
+        "Y1.3 F.Cu /FTDI/OSCI": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set26/ict_baseboard",
+    "variant": "new",
+    "input_sha256": "d76de363354abeddab36c3c5caa4968446f35a13fb102bb54bfc626a8c905807",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 28.488072599982843,
+    "external_drc_s": 2.452878600015538,
+    "total_s": 30.94095119999838,
+    "proposal": {
+      "source": {
+        "sha256": "3e73bbdea1754e04c63e41ebb3c5daf2f8dc8028477ed47b7ff7b5d1f3173b00",
+        "mm": 4205.779434822686,
+        "segments": 1672,
+        "bends": 847,
+        "sharp": 9
+      },
+      "output": {
+        "sha256": "548faa27b13557d38037a601315f4606cdff556f91a96672603a638941518fc0",
+        "mm": 3956.5765861374525,
+        "segments": 1452,
+        "bends": 682,
+        "sharp": 14
+      },
+      "saved_mm": 249.202849,
+      "bends_removed": 165,
+      "sharp_removed": -5,
+      "comparable": 331,
+      "improved": 20,
+      "axial_gained": 13,
+      "degraded": 0,
+      "lost": [],
+      "added": [
+        "J3.4 F.Cu /I2C MUX/I2C1.SCL",
+        "Q2.2 F.Cu Net-(Q2-S)",
+        "U2.1 F.Cu /BTB connectors/GPIO_20",
+        "U2.4 F.Cu /BTB connectors/GPIO_23",
+        "U4.2 F.Cu /BTB connectors/GPIO_01",
+        "U4.3 F.Cu /BTB connectors/GPIO_02",
+        "U7.3 F.Cu /ADC A/ADC2"
+      ],
+      "angles": {
+        "D1.1 F.Cu Net-(D1-C)": [
+          90.0,
+          45.0
+        ],
+        "D10.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D10.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "D11.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D11.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "D13.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D13.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "D7.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D7.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "D8.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D8.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "D9.1 F.Cu +3V3": [
+          45.0,
+          0.0
+        ],
+        "D9.2 F.Cu GND": [
+          45.0,
+          0.0
+        ],
+        "FB1.1 B.Cu +3V3": [
+          90.0,
+          0.0
+        ],
+        "R1.2 F.Cu +5V_USB": [
+          90.0,
+          45.0
+        ],
+        "R37.1 F.Cu /ADC A/ADC.SDA": [
+          90.0,
+          45.0
+        ],
+        "R45.2 F.Cu /Power/SoM_VDD_MODE2": [
+          90.0,
+          45.0
+        ],
+        "R6.1 F.Cu Net-(J1-CC_{2})": [
+          90.0,
+          45.0
+        ],
+        "R69.1 F.Cu +5V_USB": [
+          90.0,
+          45.0
+        ],
+        "Y1.3 F.Cu /FTDI/OSCI": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "board": "set27/gmsl_deserializer",
+    "variant": "old",
+    "input_sha256": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+    "g5": false,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 13.65351509998436,
+    "external_drc_s": 2.6244189999997616,
+    "total_s": 16.277934099984122,
+    "proposal": {
+      "source": {
+        "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+        "mm": 3282.178723886493,
+        "segments": 7753,
+        "bends": 7149,
+        "sharp": 69
+      },
+      "output": {
+        "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+        "mm": 3282.178723886493,
+        "segments": 7753,
+        "bends": 7149,
+        "sharp": 69
+      },
+      "saved_mm": 0.0,
+      "bends_removed": 0,
+      "sharp_removed": 0,
+      "comparable": 161,
+      "improved": 0,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [],
+      "angles": {}
+    }
+  },
+  {
+    "board": "set27/gmsl_deserializer",
+    "variant": "new",
+    "input_sha256": "85ce074fbe28119dd255a336a26358324c64322e60c6e1279d474e0bc3ce87d2",
+    "g5": true,
+    "drc_pass": true,
+    "drc_error": null,
+    "engine_apply_save_s": 37.852409900020575,
+    "external_drc_s": 2.6797129999904428,
+    "total_s": 40.53212290001102,
+    "proposal": {
+      "source": {
+        "sha256": "03bedd9c2a8a26d65f4c797084eba417c1a06af31a568ce120313cdbc45ecdbf",
+        "mm": 3282.178723886493,
+        "segments": 7753,
+        "bends": 7149,
+        "sharp": 69
+      },
+      "output": {
+        "sha256": "3935dd82266a49ec9b446bb0435c796dd16591baaa87e724c659ed087a5443f4",
+        "mm": 3266.8454195483696,
+        "segments": 7675,
+        "bends": 7075,
+        "sharp": 65
+      },
+      "saved_mm": 15.333304,
+      "bends_removed": 74,
+      "sharp_removed": 4,
+      "comparable": 161,
+      "improved": 8,
+      "axial_gained": 0,
+      "degraded": 0,
+      "lost": [],
+      "added": [
+        "C19.2 F.Cu /Power/SW_1V8",
+        "C20.2 F.Cu /Power/SW_1V2",
+        "C56.2 F.Cu /Deserializer/X1",
+        "R16.2 F.Cu Net-(Q1-G)",
+        "R24.2 F.Cu Net-(L5-Pad2)",
+        "R25.2 F.Cu Net-(L10-Pad1)",
+        "R26.2 F.Cu Net-(L11-Pad1)",
+        "R27.2 F.Cu Net-(L12-Pad1)",
+        "R34.2 F.Cu /Power/FFC_5V_EN",
+        "U5.2 F.Cu /Power/SW_1V2",
+        "U6.3 F.Cu /Power/FFC_5V_FLG",
+        "U7.14 F.Cu /Connectors/MFP5"
+      ],
+      "angles": {
+        "C53.1 B.Cu GND": [
+          90.0,
+          45.0
+        ],
+        "D3.1 F.Cu /Power/OUT_12V": [
+          90.0,
+          45.0
+        ],
+        "D6.1 F.Cu GND": [
+          90.0,
+          45.0
+        ],
+        "L19.1 F.Cu /Power/SW_1V2": [
+          90.0,
+          45.0
+        ],
+        "Q1.2 F.Cu GND": [
+          90.0,
+          45.0
+        ],
+        "Q1.3 F.Cu /Power/FFC_5V_EN": [
+          90.0,
+          45.0
+        ],
+        "U7.28 F.Cu /Connectors/SDA": [
+          90.0,
+          45.0
+        ],
+        "U8.5 F.Cu Net-(U8-A_{1})": [
+          90.0,
+          45.0
+        ]
+      }
+    }
+  }
+]
