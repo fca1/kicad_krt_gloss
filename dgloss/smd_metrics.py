@@ -8,7 +8,9 @@ from .finish_terminals import visible_entries
 
 
 def measure(path):
-    pcb = parse_kicad_pcb(str(path))
+    # Metrics read only copper and pads. Never chain the annotation dashes
+    # on User.1 into router guides, even on an already glossed board.
+    pcb = parse_kicad_pcb(str(path), guide_layer="")
     graph = defaultdict(list)
     distance = 0.0
     by_net = defaultdict(list)

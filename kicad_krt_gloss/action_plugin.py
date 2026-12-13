@@ -28,9 +28,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss V3.3.1"
+        self.name = "KiCad KRT Gloss V3.3.2"
         self.category = "Routing"
-        self.description = "V3.3.1 - Pareto track simplification and SMD finishing"
+        self.description = "V3.3.2 - Pareto track simplification and SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")
@@ -73,8 +73,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     board, dialog, selected_names)
                 if ready is None:
                     return False
-                return self._run_gloss(board, dialog, new_values, checked_ids,
-                                append_log=append_log, prepared=ready)
+                return self._run_gloss(
+                    board, dialog, new_values, checked_ids, append_log=append_log,
+                    prepared=ready, show_progress=len(checked_ids) > 1)
 
 
             def import_scope_selection():
@@ -307,8 +308,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if not KICAD.has_copper_delta(results, outcome):
                     if rejected:
                         self._unchanged(board, append_log,
-                                        "Aucune optimisation supplémentaire validée. Cuivre inchangé.",
-                                        rejected=True)
+                                        "Aucune optimisation supplémentaire validée. Cuivre inchangé.")
                         return False
                     self._unchanged(board, append_log,
                                     "Aucune optimisation supplémentaire trouvée. Cuivre inchangé.")
@@ -359,6 +359,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
         except Exception as exc:
             print(f"Impossible d’effacer le dessin du dernier passage. {exc}")
         print(message)
-        if append_log is None:
-            wx.MessageBox(message, "KiCad KRT Gloss",
-                          wx.OK | (wx.ICON_WARNING if rejected else wx.ICON_INFORMATION))
+        # A normal no-op on a single net must never require a click to continue.
+        # Explicit electrical failures still need a warning outside the dialog.
+        if rejected and append_log is None:
+            wx.MessageBox(message, "KiCad KRT Gloss", wx.OK | wx.ICON_WARNING)

@@ -21,6 +21,9 @@ class NativeTrials:
         self.proposal = copy(outcome)
         self.initial_stats = dict(outcome.stats)
         self.initial_results = list(results)
+        # Only the input board is immutable across all trials of this DRC.
+        # A proposed subset always gets a new graph and a new native check.
+        self._reference_grades = {}
         changes = outcome.visual_changes
         self.nets = {row.get("new", row.get("old")).net_id
                      for rows in changes.values() for row in rows}
@@ -116,16 +119,19 @@ class NativeTrials:
             setattr(outcome, field, getattr(self.proposal, field))
         outcome.stats = dict(self.initial_stats)
         self.results[:] = self.initial_results
-        return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets)
+        return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
+                                     reference_grades=self._reference_grades)
 
 
-def retain_certified_nets(original, config, results, outcome, rejected):
+def retain_certified_nets(original, config, results, outcome, rejected, *, reference_grades=None):
     delta = outcome.visual_changes
 
     def keep(row):
         return row.get("new", row.get("old")).net_id not in rejected
 
     rejected = set(rejected)
+    if reference_grades is None:
+        reference_grades = {}
     before = None
     while True:
         changes = GlossChanges(
@@ -147,7 +153,10 @@ def retain_certified_nets(original, config, results, outcome, rejected):
         context = build_gloss_context(pcb, config, changed)
         affected = changed | {z.net_id for z in pcb.zones if z.net_id}
         if before is None:
-            before = {net: _g5_grade(pcb, net) for net in affected}
+            for net in affected:
+                if net not in reference_grades:
+                    reference_grades[net] = _g5_grade(pcb, net)
+            before = {net: reference_grades[net] for net in affected}
         context.apply_replacement(removed, added, old_vias, new_vias)
         try:
             with context.clearance_adapter.stable_copper():

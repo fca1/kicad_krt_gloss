@@ -33,3 +33,19 @@ corridor admissible.
 
 Les options internes ou expérimentales ne doivent pas être exposées sans
 validation explicite.
+
+## Mémoire du projet et déploiement
+
+- Avant de créer, modifier ou supprimer du code, des tests, des scripts ou
+  une configuration exécutable, décrire les changements et obtenir le « go »
+  explicite sur ce périmètre. Une analyse ou une demande documentaire ne
+  l’autorise pas. Respecter aussi l’accord préalable pour la documentation.
+- Commenter le raisonnement des parties non triviales. Rédiger les documents
+  en français. À la fin de chaque tâche autorisée, actualiser les éléments
+  pertinents de [contexte](docs/PROJECT_CONTEXT.md), [décisions](docs/DECISIONS.md),
+  [état](docs/STATUS.md) et [historique](docs/HISTORY/) depuis les sources
+  disponibles. Consigner les corrections et distinguer demandes et réalisations.
+- Tester la sélection avec `python -m pytest -q tests/test_gloss_v331.py tests/test_gloss_v332.py`.
+  Pour les mesures sur copies, suivre le [protocole](docs/reports/V332_2026_12_13.md).
+- Avant chaque déploiement, créer un commit Git ciblé et vérifier que le
+  contenu installé provient de ce commit. Ne déployer aucun changement non committé.

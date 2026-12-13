@@ -138,7 +138,8 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
         assert run_call[1] == ([3] if len(net_ids) != 1 else net_ids)
         if len(net_ids) != 1:
             assert run_call[2].get("prepared") == prepared
-            assert "show_progress" not in run_call[2]
+            # The dialog was opened with multiple nets but only N3 is checked.
+            assert run_call[2]["show_progress"] is False
             assert calls.count(('fresh',)) == 1
         else:
             assert run_call[2] == {"show_progress": False}

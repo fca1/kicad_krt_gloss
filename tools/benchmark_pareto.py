@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import traceback
@@ -16,8 +17,25 @@ from time import perf_counter
 from types import ModuleType
 
 
-def run(source, dest, result):
-    root = Path(__file__).resolve().parents[1]
+def copper_signature(path):
+    """Compare KiCad's serialized routing, ignoring only UUIDs and item order."""
+    from dgloss.krt_api import find_matching_paren
+
+    text = path.read_text(encoding="utf-8")
+    # KiCad 10 writes top-level items at one tab. Keep duplicate tracks and
+    # all physical properties, including layers, locks and via padstacks.
+    blocks = []
+    for match in re.finditer(r"(?m)^\t\((?:segment|via|arc)\s", text):
+        start = match.start() + 1
+        block = text[start:find_matching_paren(text, start)]
+        blocks.append(re.sub(r'(?m)^\t\t\(uuid "[^"]+"\)$', "", block))
+    if not blocks:
+        raise ValueError("No serialized routing found")
+    return hashlib.sha256("\n".join(sorted(blocks)).encode()).hexdigest()
+
+
+def run(source, dest, result, root=None):
+    root = root or Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     # Avoid the ActionPlugin registration in the package initializer.
     bridge = ModuleType("_benchmark_bridge")
@@ -71,6 +89,15 @@ def run(source, dest, result):
         adapter.apply_outcome(board, changes, outcome)
     save(str(after), board)
     result["total"] = perf_counter() - start
+    result["native_ms"] = outcome.stats.get("native_drc_ms", 0)
+    result["excluded"] = {key: outcome.stats.get(key, []) for key in
+                          ("g5_rejected_nets", "native_drc_rejected_nets")}
+    # Measure reopening a board with the Gloss comparison layer separately.
+    result["stage"] = "reimport"
+    t = perf_counter()
+    adapter.build_pcb_data(board)
+    result["reimport"] = perf_counter() - t
+    result["copper_sha256"] = copper_signature(after)
     result["stage"] = "external"
     t = perf_counter()
     certify(src, lambda p: shutil.copyfile(before, p), lambda _, p: shutil.copyfile(after, p))
@@ -86,6 +113,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("board", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--root", type=Path, help="Local Gloss checkout including KRT")
     args = parser.parse_args()
     source = args.board.resolve(strict=True)
     if not source.is_file() or source.suffix != ".kicad_pcb":
@@ -94,7 +122,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     result = dict(board=source.name, accepted=False, stage="load", sha256={})
     try:
-        run(source, dest, result)
+        run(source, dest, result, args.root.resolve(strict=True) if args.root else None)
     except Exception as exc:
         result["error"] = str(exc)
         raise

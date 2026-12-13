@@ -1,3 +1,16 @@
+## 13 décembre 2026 — V3.3.2 dans KiCad 10
+
+Branche `codex/V3.3.2` issue de `359ed64`. Sur un net, le traitement
+reste silencieux même si aucune proposition n’est retenue. Le journal,
+le nettoyage du dessin et les alertes d’erreur restent actifs. La V3.3.2
+évite le chaînage des pointillés de comparaison, la préparation redondante
+de zones et le recalcul de la connectivité initiale entre essais du DRC.
+Les validations des candidats restent indépendantes.
+
+Lire [l’état](STATUS.md), [le parcours du code](PROJECT_CONTEXT.md),
+[les décisions](DECISIONS.md) et [les mesures](reports/V332_2026_12_13.md).
+Les sections suivantes décrivent les versions historiques.
+
 ## 12 décembre 2026 — V3.3.1 dans KiCad 10
 
 Branche locale `codex/V3.3.1` issue de `codex/V3.3` (`1dc7230`). L’installation locale de la V3.3.1 reprend le dossier et les imports privés de la V3.3, sauvegardée hors des répertoires de plugins. La 0.1.6 reste séparée. Ne pas remplacer ces deux installations par deux copies portant les mêmes noms de modules Python.

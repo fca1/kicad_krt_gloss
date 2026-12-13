@@ -36,7 +36,13 @@ class KiCadBoardBridge:
     def build_pcb_data(board):
         """Delegate native-board import to KRT through the dgloss façade."""
         from dgloss.krt_api import build_pcb_data_from_board
-        data = build_pcb_data_from_board(board)
+        from .debug_overlay import LAYER_NAME
+        # The previous comparison can contain thousands of disconnected
+        # dashes. These are not routing guides. Keep every other layer intact.
+        user_layer = board.GetLayerID("User.1")
+        owned = user_layer >= 0 and board.GetLayerName(user_layer) == LAYER_NAME
+        data = (build_pcb_data_from_board(board, guide_layer="")
+                if owned else build_pcb_data_from_board(board))
         data.gloss_live_fills = list(_live_fill_rings(board))
         return data
 

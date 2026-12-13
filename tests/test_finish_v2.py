@@ -274,7 +274,7 @@ def test_exit_on_first_nanometre_agrees_with_serialized_measurement(monkeypatch)
     pad = pcb.pads_by_net[1][0]
     pad.global_x = pad.global_y = 0
     pad.layers = ["*.Cu"]
-    monkeypatch.setattr(smd_metrics, "parse_kicad_pcb", lambda _: pcb)
+    monkeypatch.setattr(smd_metrics, "parse_kicad_pcb", lambda _, *, guide_layer: pcb)
     terminal = pad_axis([pad], (0, 0), "F.Cu")
     for nm, degrees in ((1, 45), (2, 0)):
         x = 1_000_000 + nm

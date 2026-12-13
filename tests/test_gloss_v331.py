@@ -130,4 +130,7 @@ def test_direct_feedback_clears_previous_overlay(native, rejected):
     module, action, dialog = native
     action._unchanged(dialog._branch_board, None, "status", rejected=rejected)
     module.KICAD.clear_overlay.assert_called_once_with(dialog._branch_board)
-    assert module.wx.MessageBox.call_args.args[2] == (5 if rejected else 3)
+    if rejected:
+        assert module.wx.MessageBox.call_args.args[2] == 5
+    else:
+        module.wx.MessageBox.assert_not_called()

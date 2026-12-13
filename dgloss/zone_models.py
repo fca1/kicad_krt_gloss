@@ -94,7 +94,10 @@ def prepare_zone_models(pcb_data, zones):
                     cache = {}
                     setattr(pcb_data, krt._CACHE_ATTR, cache)
                 key = (zone.net_id, zone.layer, id(zone))
-                if cache.get(key) is None:
+                # KRT 0.24.18 validates the complete set of foreign objects on
+                # every change of copper identity. A model built on a subset
+                # is then discarded on the first read against the real board.
+                if cache.get(key) is None and not hasattr(krt, "_model_is_current"):
                     subset = _zone_obstacle_subset(pcb_data, zone)
                     if subset is not pcb_data:
                         # The view delegates the board-local cache. Let KRT

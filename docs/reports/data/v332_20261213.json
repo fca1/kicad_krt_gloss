@@ -1,0 +1,412 @@
+{
+  "unite": "secondes",
+  "colonnes": [
+    "moteur",
+    "total",
+    "relecture",
+    "controle_externe"
+  ],
+  "comparaisons": {
+    "arctyx_nano": {
+      "board": "arctyx_nano.kicad_pcb",
+      "sha256": {
+        ".kicad_pcb": "574648cb1d43bdf9c2475b6b94d5369875dd19ded425c615add68d476ea5f670",
+        ".kicad_pro": "95c7b5896b6d141f6b84e578712678edeb657af83a835dedb3ea84b5bb5e5c85"
+      },
+      "geometry": {
+        "source": {
+          "mm": 1208.412289,
+          "segments": 899,
+          "bends": 611,
+          "sharp": 5
+        },
+        "output": {
+          "mm": 1196.381124,
+          "segments": 787,
+          "bends": 510,
+          "sharp": 3
+        },
+        "saved_mm": 12.031165,
+        "bends_removed": 101,
+        "sharp_removed": 2,
+        "comparable": 203,
+        "improved": 5,
+        "axial_gained": 4,
+        "degraded": 0,
+        "lost": 0,
+        "added": 1
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "copper_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+      "v331": [
+        [
+          8.82175,
+          11.31671,
+          0.51593,
+          1.80719
+        ],
+        [
+          8.80404,
+          11.26638,
+          0.48465,
+          1.81427
+        ],
+        [
+          8.88909,
+          11.37178,
+          0.47259,
+          1.79096
+        ]
+      ],
+      "v332": [
+        [
+          8.1557,
+          10.59444,
+          0.10805,
+          1.7935
+        ],
+        [
+          8.07374,
+          10.5136,
+          0.10889,
+          1.79869
+        ],
+        [
+          8.1079,
+          10.56252,
+          0.10899,
+          1.81617
+        ]
+      ]
+    },
+    "hifi_dsp_board": {
+      "board": "hifi_dsp_board.kicad_pcb",
+      "sha256": {
+        ".kicad_pcb": "0f27359f2a695d57800e7b9aa5a3a4dfbb6fac9b668bca205832a4ea6a46e6aa",
+        ".kicad_pro": "19af0ee5e33a68d4eda95caf0b9d2c13609b0b1309f420130325d739fe9d2cef"
+      },
+      "geometry": {
+        "source": {
+          "mm": 2323.338223,
+          "segments": 917,
+          "bends": 519,
+          "sharp": 9
+        },
+        "output": {
+          "mm": 2259.524342,
+          "segments": 760,
+          "bends": 367,
+          "sharp": 1
+        },
+        "saved_mm": 63.81388,
+        "bends_removed": 152,
+        "sharp_removed": 8,
+        "comparable": 135,
+        "improved": 8,
+        "axial_gained": 3,
+        "degraded": 0,
+        "lost": 0,
+        "added": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "copper_sha256": "e82db11945e9bd2f7cd05f963726ee749cce7f72a0dcf38f14f594a84a62d45a",
+      "v331": [
+        [
+          4.24408,
+          7.08107,
+          3.06959,
+          1.93818
+        ],
+        [
+          4.23001,
+          6.97255,
+          2.92137,
+          1.99926
+        ],
+        [
+          4.241,
+          7.03103,
+          2.91302,
+          2.01882
+        ]
+      ],
+      "v332": [
+        [
+          4.33997,
+          7.1544,
+          0.16029,
+          1.9829
+        ],
+        [
+          4.32237,
+          7.07839,
+          0.16165,
+          2.05127
+        ],
+        [
+          4.23262,
+          6.98738,
+          0.15744,
+          1.98085
+        ]
+      ]
+    },
+    "usmu_smu": {
+      "board": "usmu_smu.kicad_pcb",
+      "sha256": {
+        ".kicad_pcb": "dfc7ab50a23e39f52cddf18144566f2e9acc6b662c04fd5ef98323db0769cdf6",
+        ".kicad_pro": "5b99cb86d8e93637ec2efa8a582abdeabfd1260eaa340de925e7246eb83a3ade"
+      },
+      "geometry": {
+        "source": {
+          "mm": 1812.388393,
+          "segments": 1010,
+          "bends": 570,
+          "sharp": 4
+        },
+        "output": {
+          "mm": 1792.673615,
+          "segments": 916,
+          "bends": 485,
+          "sharp": 2
+        },
+        "saved_mm": 19.714778,
+        "bends_removed": 85,
+        "sharp_removed": 2,
+        "comparable": 245,
+        "improved": 11,
+        "axial_gained": 6,
+        "degraded": 0,
+        "lost": 0,
+        "added": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          18,
+          30,
+          32,
+          39,
+          103
+        ]
+      },
+      "copper_sha256": "bb93937f560e51f966700faed5db76edfbe15b7d627ae968fa416b5982a7c6a6",
+      "v331": [
+        [
+          6.03569,
+          27.67977,
+          0.92639,
+          2.7327
+        ],
+        [
+          6.20112,
+          28.01749,
+          0.90698,
+          2.75182
+        ],
+        [
+          6.14101,
+          27.43066,
+          0.97719,
+          2.73407
+        ]
+      ],
+      "v332": [
+        [
+          5.95695,
+          25.40019,
+          0.22007,
+          2.68234
+        ],
+        [
+          5.90843,
+          25.39178,
+          0.25565,
+          2.76545
+        ],
+        [
+          5.93873,
+          25.25792,
+          0.21857,
+          2.73576
+        ]
+      ]
+    },
+    "video_latency_probe": {
+      "board": "video_latency_probe.kicad_pcb",
+      "sha256": {
+        ".kicad_pcb": "8d1f6501232d602b45a5828487ed4744b93f60dd543c210d5d6d3d0ed6ce4ae3",
+        ".kicad_pro": "5e56f0aac1107855a3afe1dd72343dbd11e008714430e23a38cc9eb9eabf37e0",
+        ".kicad_dru": "34ecba80d630899b5354a1c4f45746757416eefe5df70ec6a8f470ba1112d014"
+      },
+      "geometry": {
+        "source": {
+          "mm": 699.93449,
+          "segments": 1748,
+          "bends": 1425,
+          "sharp": 4
+        },
+        "output": {
+          "mm": 683.133374,
+          "segments": 1647,
+          "bends": 1341,
+          "sharp": 3
+        },
+        "saved_mm": 16.801117,
+        "bends_removed": 84,
+        "sharp_removed": 1,
+        "comparable": 204,
+        "improved": 18,
+        "axial_gained": 4,
+        "degraded": 0,
+        "lost": 0,
+        "added": 1
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "copper_sha256": "381fc00332b97c3e3d1d83d7de5511f8f6530f2000529c3a4d43b4e94ef81ae5",
+      "v331": [
+        [
+          19.62524,
+          24.31036,
+          1.17134,
+          2.32889
+        ],
+        [
+          20.07567,
+          24.73207,
+          1.17251,
+          2.22979
+        ],
+        [
+          19.69951,
+          24.36081,
+          1.17649,
+          2.24797
+        ]
+      ],
+      "v332": [
+        [
+          16.15987,
+          20.64589,
+          0.96586,
+          2.25749
+        ],
+        [
+          16.31012,
+          21.14331,
+          0.98089,
+          2.39309
+        ],
+        [
+          16.45338,
+          20.87596,
+          0.93321,
+          2.26832
+        ]
+      ]
+    },
+    "bertin": {
+      "board": "bertin_pcb0.kicad_pcb",
+      "sha256": {
+        ".kicad_pcb": "2adc8ddc5bd848c4a140bc0e314845b642fd05bd8e266778f578b0305f835be6",
+        ".kicad_pro": "61dea5053bae3130bf70620d0e021f4152332e2a6efd68a3859e998d0a1019f6"
+      },
+      "geometry": {
+        "source": {
+          "mm": 2702.210469,
+          "segments": 503,
+          "bends": 327,
+          "sharp": 12
+        },
+        "output": {
+          "mm": 2692.999683,
+          "segments": 501,
+          "bends": 323,
+          "sharp": 12
+        },
+        "saved_mm": 9.210786,
+        "bends_removed": 4,
+        "sharp_removed": 0,
+        "comparable": 105,
+        "improved": 5,
+        "axial_gained": 5,
+        "degraded": 0,
+        "lost": 0,
+        "added": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          14,
+          17,
+          21,
+          22,
+          23,
+          29,
+          30,
+          34,
+          36
+        ],
+        "native_drc_rejected_nets": [
+          9,
+          28
+        ]
+      },
+      "copper_sha256": "48380cc65a91b42804fecdbd54108f7222bbc9c7e4390f48c2da53c3fd7a102a",
+      "v331": [
+        [
+          11.24235,
+          26.15499,
+          0.29279,
+          1.74404
+        ]
+      ],
+      "v332": [
+        [
+          11.12673,
+          24.59138,
+          0.06022,
+          1.85556
+        ]
+      ]
+    }
+  },
+  "essais_moteur": {
+    "colonnes": [
+      "reference",
+      "zones_seules",
+      "tri_vias_seul"
+    ],
+    "temps": {
+      "arctyx_nano": [
+        8.80207,
+        8.1461,
+        9.13997
+      ],
+      "hifi_dsp_board": [
+        4.17574,
+        4.2575,
+        4.27719
+      ],
+      "usmu_smu": [
+        6.15151,
+        5.89453,
+        6.3625
+      ]
+    }
+  }
+}
