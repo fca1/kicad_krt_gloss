@@ -1,5 +1,20 @@
 # Smooth Gloss KRT
 
+### Accélérations de la V3.4.0
+
+Après deux recherches infructueuses dans un graphe comportant au moins
+16 raccourcis, `dgloss/batch_clearance.py` regroupe les tests contre les
+pistes étrangères sur cuivre stable. Seules les familles entièrement bloquées
+sont éliminées. Les autres restent soumises aux contrôles complets dans leur
+ordre habituel. NumPy et la primitive KRT existante suffisent.
+
+Le calcul G5 initial passe à `NativeTrials` uniquement si les objets d’entrée
+et la configuration sont identiques. Les modèles natifs de zones portant
+une empreinte restent sous le contrôle de KRT. Dans `final_drc.py`, une
+tentative strictement identique peut reprendre le dernier état certifié.
+La finition SMD peut réutiliser le rapport de référence du même clic
+après contrôle du contenu de la carte, du projet et des règles.
+
 Gloss simplifie les pistes déjà routées dans KiCad 10. Les objectifs de la
 [conversation disponible](HISTORY/2026-12-13-gloss.md) sont de gagner du
 temps, de réduire la longueur et les coudes et de soigner les entrées de pads.

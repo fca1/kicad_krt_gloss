@@ -1,7 +1,7 @@
 """Gloss-owned adaptations of the unmodified KRT fill model.
 
 KRT still builds and queries every bitmap. Its board-local cache and secondary
-zone lookup receive the same wrapper; no module/class monkey-patch or shadow
+zone lookup receive the same model; no module/class monkey-patch or shadow
 module is installed. Keep knowledge of KRT's private cache layout in this file.
 """
 
@@ -55,6 +55,27 @@ def _zone_obstacle_subset(pcb_data, zone):
     vias = [v for v in pcb_data.vias if v.net_id != zone.net_id and
             overlaps(v.x, v.y, v.x, v.y, v.size / 2, v.net_id)]
     return BoardSubset(pcb_data, segments=segments, vias=vias)
+
+
+def seed_zone_updates(source, target):
+    """Offer KRT an incremental starting point on two views of one board.
+
+    Only stamped native models may cross revisions. KRT checks foreign
+    copper on lookup and consumes its own update state at most once.
+    Never share the dictionary or an unstamped (e.g. live fill) model.
+    """
+    if not hasattr(krt, "_model_is_current"):
+        return
+    models = getattr(source, krt._CACHE_ATTR, {}) or {}
+    if not models:
+        return
+    cache = getattr(target, krt._CACHE_ATTR, None)
+    if cache is None:
+        cache = {}
+        setattr(target, krt._CACHE_ATTR, cache)
+    for key, model in models.items():
+        if type(model) is krt.ZoneFillModel and getattr(model, "_stamped_ids", None) is not None:
+            cache.setdefault(key, model)
 
 
 def reset_copper_models(pcb_data):
@@ -113,7 +134,10 @@ def prepare_zone_models(pcb_data, zones):
             continue
         if model is None:
             continue  # retain KRT's unsupported-model fallback
-        if not isinstance(model, CachedZoneModel):
+        # Modern KRT caches the largest component itself. Its incremental
+        # updater checks the exact type and cannot reuse a proxy instance.
+        native = type(model) is getattr(krt, "ZoneFillModel", None) and hasattr(model, "updated")
+        if not native and not isinstance(model, CachedZoneModel):
             cache = getattr(pcb_data, krt._CACHE_ATTR, None)
             if cache is None:
                 continue

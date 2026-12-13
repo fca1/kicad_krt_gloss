@@ -372,8 +372,14 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                      nets_in_scope=len(scope_net_ids), vias_moved=len(final_visual.vias),
                      segment_changes=len(final_visual.segments),
                      via_changes=len(final_visual.vias))
-        return GlossOutcome(krt_strips + strips, via_strips, final_visual.as_dict(),
-                            final_visual.as_dict(), stats)
+        outcome = GlossOutcome(krt_strips + strips, via_strips, final_visual.as_dict(),
+                               final_visual.as_dict(), stats)
+        # Native retries run immediately on a shallow copy of this exact
+        # immutable input. Never serialize connectivity graphs into stats.
+        if final_visual and len(scope_net_ids) > 1:
+            outcome._input_grades = (original.segments, original.vias, original.zones,
+                                     config, g5_before_grades)
+        return outcome
     except Exception as exc:
         _restore(results, baseline_count, baseline_results, pcb_data,
                  baseline_segments, baseline_vias)

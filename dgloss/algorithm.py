@@ -501,9 +501,19 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     excluded = set()
     exact_status = {}
     prepared_paths = {}
+    attempts = 0
     while True:
         if deadline is not None and perf_counter() >= deadline:
             return None
+        attempts += 1
+        if attempts == 3 and len(edge_candidates) >= 16:
+            # Only pay for a bulk query when the lazy solver keeps hitting
+            # obstacles. Do not disturb precedence inside viable families.
+            from .batch_clearance import blocked_edges
+            blocked = blocked_edges(context.clearance_adapter, edge_candidates)
+            for family in family_edges.values():
+                if all(key in blocked for key in family):
+                    excluded.update(family)
         selected = _shortest_path(edges, chain.points, excluded, prepared_paths,
                                   tradeoff=.02 if compact else 0.)
         if not selected:

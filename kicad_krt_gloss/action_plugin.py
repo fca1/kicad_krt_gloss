@@ -28,9 +28,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss V3.3.2"
+        self.name = "KiCad KRT Gloss V3.4.0"
         self.category = "Routing"
-        self.description = "V3.3.2 - Pareto track simplification and SMD finishing"
+        self.description = "V3.4.0 - Pareto track simplification and SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")

@@ -1,5 +1,14 @@
 # État au 13 décembre 2026
 
+## V3.4.0
+
+Branche `codex/V3.4.0`. 546 tests ciblés réussis. Comparaisons sur copies
+avec l’état `e2976b9`, dont Bertin, Arctyx Nano, HiFi DSP, uSMU et Video
+Latency Probe. Calculs répétés en cours de consolidation. Aucun déploiement
+intermédiaire. Étape suivante autorisée, arcs natifs en V3.4.1.
+
+## État antérieur V3.3.2
+
 Branche locale `codex/V3.3.2`, issue de `359ed64`. KRT 0.24.18 inchangé.
 Le verrou de carte préexistant dans le sous-module reste hors commit.
 

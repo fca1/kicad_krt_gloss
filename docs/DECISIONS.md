@@ -33,3 +33,16 @@ entre les essais du même DRC. Aucun résultat de validation candidat ne survit
 Le classement préalable des positions de vias a été essayé puis abandonné.
 Il a ralenti les trois cas mesurés. Le [rapport](reports/V332_2026_12_13.md)
 détaille les essais, le périmètre de l’équivalence et les limites.
+
+## 13 décembre 2026 — V3.4.0
+
+La [demande](HISTORY/2026-12-13-gloss.md) distingue accélération à résultat
+identique et reconstruction des arcs. Conserver deux branches. La variante A
+réutilise les états de départ G5, restaure une sélection déjà certifiée
+pendant un DRC et évite le proxy Python quand KRT sait actualiser son modèle.
+La variante B ajoute la présélection NumPy et transmet des modèles à plusieurs
+étapes de G5. Sur Bertin, le coût de G5 a augmenté. La variante C limite ce
+transfert aux nouvelles tentatives du même DRC et vérifie l’identité binaire
+de la référence avant toute réutilisation pendant la finition SMD.
+Les gains de la mesure de distances isolée ne se transposent pas directement
+au traitement complet. Aucun seuil de clearance ni délai de recherche modifié.

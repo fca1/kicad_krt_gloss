@@ -127,7 +127,8 @@ def finish(
             print("SMD finish: serialized geometry guard retained V1.")
             return results, baseline
         try:
-            elapsed = certify_finish(source, v1, candidate)
+            elapsed = certify_finish(source, v1, candidate,
+                                     reference=getattr(baseline, "_drc_reference", None))
         except ValueError as exc:
             print(f"SMD finish: native DRC retained V1 ({exc}).")
             return results, baseline

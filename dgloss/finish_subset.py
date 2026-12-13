@@ -18,12 +18,21 @@ class NativeTrials:
     def __init__(self, pcb, config, results, outcome):
         self.pcb, self.config = pcb, config
         self.results, self.outcome = results, outcome
+        reference = getattr(outcome, "_input_grades", None)
+        if reference is not None:
+            del outcome._input_grades
         self.proposal = copy(outcome)
         self.initial_stats = dict(outcome.stats)
         self.initial_results = list(results)
         # Only the input board is immutable across all trials of this DRC.
         # A proposed subset always gets a new graph and a new native check.
         self._reference_grades = {}
+        self._previous_trial = []
+        if reference is not None:
+            segments, vias, zones, rules, grades = reference
+            if (pcb.segments is segments and pcb.vias is vias
+                    and pcb.zones is zones and config is rules):
+                self._reference_grades.update(grades)
         changes = outcome.visual_changes
         self.nets = {row.get("new", row.get("old")).net_id
                      for rows in changes.values() for row in rows}
@@ -120,10 +129,12 @@ class NativeTrials:
         outcome.stats = dict(self.initial_stats)
         self.results[:] = self.initial_results
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
-                                     reference_grades=self._reference_grades)
+                                     reference_grades=self._reference_grades,
+                                     previous_trial=self._previous_trial)
 
 
-def retain_certified_nets(original, config, results, outcome, rejected, *, reference_grades=None):
+def retain_certified_nets(original, config, results, outcome, rejected, *,
+                          reference_grades=None, previous_trial=None):
     delta = outcome.visual_changes
 
     def keep(row):
@@ -158,6 +169,11 @@ def retain_certified_nets(original, config, results, outcome, rejected, *, refer
                     reference_grades[net] = _g5_grade(pcb, net)
             before = {net: reference_grades[net] for net in affected}
         context.apply_replacement(removed, added, old_vias, new_vias)
+        if previous_trial is not None:
+            from .zone_models import seed_zone_updates
+            if previous_trial:
+                seed_zone_updates(previous_trial[0], pcb)
+            previous_trial[:] = [pcb]
         try:
             with context.clearance_adapter.stable_copper():
                 invalid = {

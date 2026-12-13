@@ -1,3 +1,11 @@
+## 13 décembre 2026 — V3.4.0
+
+Branche `codex/V3.4.0` issue de la V3.3.2 à `e2976b9`. La géométrie
+de référence est celle de cette branche avec KRT 0.24.18. Comparer les
+signatures de routage, les exclusions et les DRC externes avant les temps.
+Les répertoires de résultats sont privés et restent hors de Git.
+Voir le [contexte](PROJECT_CONTEXT.md) et les [décisions](DECISIONS.md).
+
 ## 13 décembre 2026 — V3.3.2 dans KiCad 10
 
 Branche `codex/V3.3.2` issue de `359ed64`. Sur un net, le traitement

@@ -67,7 +67,15 @@ def run_drc(cli, board):
     return findings(data)
 
 
-def certify_finish(source, baseline, candidate):
+def _reference_key(cli, path):
+    """Within one click even a changed rule, UUID or project invalidates reuse."""
+    from hashlib import sha256
+    files = (path, path.with_suffix(".kicad_pro"), path.with_suffix(".kicad_dru"))
+    return (cli, path.name, *(sha256(f.read_bytes()).digest() if f.exists() else None
+                              for f in files))
+
+
+def certify_finish(source, baseline, candidate, *, reference=None):
     """Compare one immutable candidate against both detached references.
 
     All three directories already have the same project basename and rules.
@@ -76,9 +84,16 @@ def certify_finish(source, baseline, candidate):
     from .drc_witnesses import residual
     started = perf_counter()
     cli = cli_path()
+
+    def checked(path):
+        if path == source and reference and reference[0] == _reference_key(cli, path):
+            # Witness comparisons consume the full report including item UUIDs.
+            path.with_suffix(".json").write_bytes(reference[1])
+            return findings(json.loads(reference[1]))
+        return run_drc(cli, path)
+
     with ThreadPoolExecutor(max_workers=3) as pool:
-        initial, previous, after = pool.map(
-            lambda path: run_drc(cli, path), (source, baseline, candidate))
+        initial, previous, after = pool.map(checked, (source, baseline, candidate))
     for path, before in ((baseline, previous), (source, initial)):
         strict = after - before
         if strict:
@@ -135,11 +150,33 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
 
         added = differences(after)
         if added and trials and names:
+            # Retrying the identical exclusion set restores the same detached
+            # proposal. Keep one successful result and remember failed keys
+            # only inside this immutable request, never across toolbar clicks.
+            failed = set()
+            accepted = None
+
             def passes(rejected):
+                nonlocal accepted
+                key = frozenset(rejected)
+                if key in failed:
+                    return False
+                if accepted is not None and accepted[0] == key:
+                    _, state, results = accepted
+                    vars(trials.outcome).update(state)
+                    trials.results[:] = results
+                    return True
                 if not trials.reject(rejected):
                     return False
                 save_after(boards[0], boards[1])
-                return not differences(run_drc(cli, boards[1]))
+                if differences(run_drc(cli, boards[1])):
+                    failed.add(key)
+                    return False
+                # NativeTrials.reject replaces dictionaries and lists on
+                # each trial. The retained objects are never edited in place.
+                if hasattr(trials, "results"):
+                    accepted = key, vars(trials.outcome).copy(), trials.results[:]
+                return True
 
             descriptions = [item["description"] for _, key in added
                             for item in json.loads(key)["items"]]
@@ -200,6 +237,9 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
                     raise ValueError("KiCad DRC could not reproduce the retained pad corrections")
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
+            report = boards[0].with_suffix(".json")
+            if not added and report.exists():
+                trials.outcome._drc_reference = (_reference_key(cli, boards[0]), report.read_bytes())
         if added:
             _, sample = next(iter(added))
             raise ValueError(
