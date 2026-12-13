@@ -68,6 +68,40 @@ def run_drc(cli, board):
     return findings(data)
 
 
+def _library_warnings(report):
+    """Compare footprint-library context, preserving severity and multiplicity."""
+    warnings = Counter()
+    for key, count in report.items():
+        if key[0] == "violations" and "lib_footprint_issues" in key[1]:
+            finding = json.loads(key[1])
+            if finding["type"] == "lib_footprint_issues" and finding.get("severity") == "warning":
+                warnings[key] = count
+    return warnings
+
+
+def _consistent_reports(cli, paths, reports):
+    """A changing library table cannot be repaired by removing tracks.
+
+    Retry the same files once, serially. Only transient library warnings
+    may disappear. Every other finding must reproduce on its own board,
+    and the common library warnings must be exactly the original overlap.
+    """
+    libraries = [_library_warnings(r) for r in reports]
+    if all(lib == libraries[0] for lib in libraries[1:]):
+        return reports
+    print("KiCad library warnings differ. Rechecking identical boards in sequence.")
+    common = libraries[0].copy()
+    for lib in libraries[1:]:
+        common &= lib
+    keys = [_reference_key(cli, p) for p in paths]
+    checked = [run_drc(cli, p) for p in paths]
+    for path, key, old, lib, new in zip(paths, keys, reports, libraries, checked):
+        if (key != _reference_key(cli, path) or _library_warnings(new) != common
+                or old - lib != new - common):
+            raise ValueError("KiCad DRC inconsistent on unchanged inputs. Check footprint libraries.")
+    return checked
+
+
 def _reference_key(cli, path):
     """Within one click even a changed rule, UUID or project invalidates reuse."""
     from hashlib import sha256
@@ -130,6 +164,8 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
         if prepare is not None:
             prepare()
         initial, prior, after = checks
+    initial, prior, after = _consistent_reports(
+        cli, (source, baseline, candidate), (initial, prior, after))
     for path, before in ((baseline, prior), (source, initial)):
         strict = after - before
         if strict:
@@ -162,6 +198,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
         save_after(boards[0], boards[1])
         with ThreadPoolExecutor(max_workers=2) as pool:
             before, after = pool.map(lambda board: run_drc(cli, board), boards)
+        before, after = _consistent_reports(cli, boards, (before, after))
         from .drc_witnesses import residual
 
         baseline_report = None
@@ -175,6 +212,10 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
 
         def differences(after, candidate=boards[1]):
             nonlocal baseline_report
+            # The input report is pinned after the initial comparison.
+            # A later drift must never trigger another withdrawal cascade.
+            if _library_warnings(after) != _library_warnings(before):
+                raise ValueError("KiCad footprint libraries changed during DRC recovery.")
             strict = after - before
             added = strict
             if strict:

@@ -179,3 +179,93 @@ def test_krt_failure_in_local_raster_retries_complete_board(monkeypatch):
     options = zone_windows.grade_options(pcb, [z])
     assert options["fill_model_for"](z) == "full"
     assert seen == [view, pcb]
+
+def library_report(names, physical=False):
+    data = report(physical)
+    for name in names:
+        data["violations"].append(dict(
+            type="lib_footprint_issues", severity="warning",
+            description="missing library " + name,
+            items=[dict(description="Footprint X")]))
+    return final_drc.findings(data)
+
+
+@pytest.mark.parametrize("unstable", [0, 1, 2])
+def test_one_serial_control_on_asymmetric_library_findings(tmp_path, monkeypatch, unstable):
+    paths = [tmp_path / f"board{i}.kicad_pcb" for i in range(3)]
+    for p in paths:
+        p.write_text("unchanged")
+    before = [library_report(["common"], physical=i == 2) for i in range(3)]
+    initial = before[:]
+    initial[unstable] = library_report(["common", "extra"], physical=unstable == 2)
+    order = []
+
+    def scan(cli, path):
+        order.append(path)
+        return before[paths.index(path)]
+
+    monkeypatch.setattr(final_drc, "run_drc", scan)
+    result = final_drc._consistent_reports("cli", paths, initial)
+    assert order == paths
+    assert result == before
+    assert sum((result[2] - result[0]).values()) == 1  # real clearance survives
+
+
+@pytest.mark.parametrize("reason", ["persistent", "clearance", "rules", "missing_common"])
+def test_failed_replay_never_becomes_a_copper_search(tmp_path, monkeypatch, reason):
+    files = [tmp_path / "input.kicad_pcb", tmp_path / "proposal.kicad_pcb"]
+    old = [library_report(["base"]), library_report(["base", "extra"])]
+    calls = []
+
+    def scan(cli, path):
+        calls.append(path)
+        if path == files[1]:
+            if reason == "persistent":
+                return old[1]
+            if reason == "clearance":
+                return library_report(["base"], True)
+            if reason == "rules":
+                path.with_suffix(".kicad_dru").write_text("different")
+        return library_report([]) if reason == "missing_common" else old[0]
+
+    monkeypatch.setattr(final_drc, "run_drc", scan)
+    with pytest.raises(ValueError, match="inconsistent"):
+        final_drc._consistent_reports("cli", files, old)
+    assert calls == files
+
+
+def test_identical_library_context_never_rechecks_physical_deltas(monkeypatch):
+    def forbidden(*args):
+        pytest.fail("No retry allowed for an electrical delta")
+
+    monkeypatch.setattr(final_drc, "run_drc", forbidden)
+    original = [library_report(["X"]), library_report(["X"], True)]
+    assert final_drc._consistent_reports("cli", ["a", "b"], original) == original
+
+def test_library_only_drift_cannot_withdraw_the_first_bus(tmp_path, monkeypatch):
+    calls = []
+
+    def scan(cli, path):
+        # The first proposal alone sees a missing footprint library.
+        stage = path.parent.name
+        calls.append(stage)
+        extra = stage == "after" and calls.count("after") == 1
+        data = report()
+        if extra:
+            data["violations"].append(dict(
+                type="lib_footprint_issues", severity="warning",
+                description="unknown library", items=[dict(description="Footprint U2")]))
+        path.with_suffix(".json").write_text(json.dumps(data))
+        return final_drc.findings(data)
+
+    monkeypatch.setattr(final_drc, "run_drc", scan)
+    monkeypatch.setattr(final_drc, "cli_path", lambda: "cli")
+    trials = Cascade()
+    final_drc.certify(tmp_path / "input.kicad_pcb", lambda p: p.write_bytes(b"source"),
+                      lambda _, p: p.write_bytes(b"proposal"), trials=trials,
+                      names={n: str(n) for n in trials.nets})
+    assert sorted(calls[:2]) == ["after", "before"]
+    assert calls[2:] == ["before", "after"]
+    assert trials.calls == []
+    assert trials.outcome._drc_board.pcb == b"proposal"
+    assert json.loads(trials.outcome._drc_board.report) == report()
