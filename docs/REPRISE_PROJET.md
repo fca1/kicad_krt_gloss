@@ -1,3 +1,21 @@
+## 13 décembre 2026 — V3.4.2
+
+Branche `codex/V3.4.2`, code `9e119ff`, issue de `ed731cf`.
+Voir les [validations](PROJECT_CONTEXT.md), les
+[mesures](reports/V342_2026_12_13.md) et les [limites](STATUS.md).
+La V3.4.1 et la 0.1.6 restent installées. L’utilisation conjointe
+requiert les noms privés documentés dans le rapport.
+
+- Exécuter `python -B -m pytest -q tests/test_gloss_v342.py tests/test_kicad_boundary.py tests/test_package_staging.py`.
+- Pour un incident DRC, activer `GLOSS_BENCH_TRACE=1` dans le processus du
+  banc uniquement. Conserver les rapports avant et après du premier refus.
+- Contrôler les matrices des zones sur copies avant tout changement de KRT.
+  Distinguer les contrôles G5 des appels de connectivité locale. La variante
+  D a ralenti ces derniers en les privant de leur cache.
+- Garder le repli sur la carte déjà contrôlée et la comparaison externe
+  sur le fichier appliqué. Un gain de temps ne justifie aucune variation
+  de routage ou de règle.
+
 ## 13 décembre 2026 — V3.4.1
 
 Branche `codex/V3.4.1` issue de `517cf0b`. La finition native reconstruit

@@ -1,5 +1,28 @@
 # État au 13 décembre 2026
 
+## V3.4.2
+
+Branche locale `codex/V3.4.2`, code `9e119ff`, KRT inchangé à
+`626719338`. Développement et comparatifs terminés. Les versions
+installées dans KiCad 10 restent la 0.1.6 et la V3.4.1.
+
+- [Bilan V3.4.2](reports/V342_2026_12_13.md) et
+  [mesures](reports/data/v342_20261213.json). La somme des médianes de
+  cinq cartes passe de 86,85 à 76,14 s, soit 12,3 % de temps gagné.
+  Les 15 sorties finales correspondent à la référence et les 30 contrôles
+  externes de la comparaison passent. L’objectif de 20 à 31 % reste ouvert.
+- Arctyx Nano. 30 passages sur 30 identiques dans la version finale.
+  L’injection du seul écart de bibliothèques
+  observé reproduit l’ancienne perte des trois bus. La nouvelle protection
+  retrouve le résultat majoritaire. Le refus initial de décembre et
+  l’origine de la variation des bibliothèques restent indéterminés.
+- La suite isolée compte 824 succès, un échec attendu et les six échecs
+  antérieurs. Les deux actions se chargent ensemble dans la copie privée.
+  Les scénarios masqués sur Bertin et leurs DRC externes passent. Les
+  avertissements wx à la fermeture de ces processus restent présents.
+- La [demande et les extraits](HISTORY/2026-12-13-gloss.md) proviennent du
+  fil accessible. Pas d’export intégral ni d’inventaire exhaustif disponible.
+
 ## V3.4.1
 
 Branche locale `codex/V3.4.1`, code `c512b9d` issu de `517cf0b`.

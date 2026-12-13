@@ -1,5 +1,49 @@
 # Smooth Gloss KRT
 
+### Parcours des validations en V3.4.2
+
+Le code `9e119ff` conserve le moteur de recherche, les budgets et le
+sous-module KRT 0.24.18. Les changements portent sur la certification des
+propositions et l’ordonnancement des contrôles.
+
+1. `dgloss/certification.py` donne toujours à KRT le net complet.
+   `zone_windows.local_views` prépare pour chaque petite zone une vue
+   `CopperView` isolée des obstacles susceptibles d’atteindre sa grille.
+   La boîte couvre les règles de classe, l’espacement des trous, la largeur
+   des pistes et vias, l’érosion, le contrôle des étranglements et deux
+   cellules de marge. Toutes les couches restent candidates. Une zone
+   prioritaire dont le remplissage dépend d’obstacles distants impose la
+   carte complète. Le calcul local des pistes conserve son cache habituel.
+2. Avant tout retrait, `final_drc._consistent_reports` vérifie la cohérence
+   des avertissements de bibliothèque entre les rapports. Une seule
+   relecture en série est possible sur les mêmes fichiers. Une variation
+   physique pendant ce rejeu ou une divergence persistante bloque la
+   validation.
+   En cas de refus DRC, `NativeTrials` note les ensembles successifs de nets
+   retirés pendant les vérifications KRT. Dans `final_drc.certify`, deux
+   chemins qui rejoignent un même ensemble sur la proposition immuable
+   partagent le résultat de ce contrôle. Un échec ne vaut que pour ce clic.
+   La carte gagnante, son rapport et ses résultats sont restaurés ensemble.
+   L’export fichier écrit les octets de cette carte.
+3. `pad_trials.scan_pair` anticipe au plus une réintégration de pad pour le
+   plugin natif. Les deux CLI travaillent sur des répertoires isolés. KRT et
+   les objets pcbnew restent sur le fil appelant. La décision suit toujours
+   l’ordre normal. Un retrait initial refusé invalide le calcul anticipé.
+4. `kicad_bridge.detached_finish` peut restaurer la copie certifiée du
+   résultat précédent pour les finitions. La clé comprend le chemin, la
+   taille et la date de modification du CLI, le nom du PCB et les empreintes
+   SHA-256 du PCB complet, du projet et des règles. Le pont contrôle aussi
+   le delta cuivre. Le rapport de référence n’est relu qu’après vérification
+   de la clé. Tout candidat nouveau passe son propre DRC avec remplissage.
+5. Le DRC de la finition SMD peut s’exécuter pendant la préparation des
+   arcs. Si le résultat SMD est refusé, son plan d’arcs est abandonné.
+   Les arcs retenus passent toujours les contrôles KRT, de géométrie
+   sérialisée et de DRC face à la source et au dernier état certifié.
+
+Voir les [essais V3.4.2](reports/V342_2026_12_13.md), le
+[journal des choix](DECISIONS.md) et les
+[échanges disponibles](HISTORY/2026-12-13-gloss.md).
+
 ### Parcours des arcs en V3.4.1
 
 1. À l’import natif, `selection.protect_native_arcs` identifie les cordes

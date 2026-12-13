@@ -73,3 +73,60 @@ Le calcul des composantes dans le processus graphique reçoit parfois des
 copies superficielles des listes. Autoriser la reprise de G5 si chaque élément
 est le même objet dans le même ordre et si les zones et la configuration
 restent identiques. Ne jamais partager ces états entre deux clics.
+
+## 13 décembre 2026 — V3.4.2
+
+La [demande](HISTORY/2026-12-13-gloss.md) donne priorité à la répétabilité
+d’Arctyx et demande cinq itérations comparées à la V3.4.1.
+Décisions prises au vu des [mesures](reports/V342_2026_12_13.md) et du code
+local. Le RAG `git_kicad_krt_gloss` sur `main` à `d00651a` décrit les
+garde-fous de `dgloss/certification.py` lignes 53–96 et de
+`dgloss/krt_merge.py` lignes 54–83. Les mesures et l’intégration native de
+la branche de travail sont postérieures à cet instantané.
+
+- A. Archiver les rapports et les propositions dans le banc de tests
+  uniquement. Le contrôle 3.4.1 anormal d’Arctyx a perdu ses rapports
+  temporaires. La cascade de retraits est reproductible. L’origine du
+  premier refus reste inconnue. Aucun contournement du DRC, nouvelle
+  tentative jusqu’à acceptation ou traitement par nom de carte.
+- B. Mémoriser les chemins de retraits réellement établis par KRT.
+  Un graphe statique de dépendances entre deux nets ne suffit pas pour
+  décrire les interactions de plusieurs modifications et d’un plan.
+  Sur uSMU, retirer 32 et 39 entraîne 18, 30 et 103. La restauration de ces
+  cinq exclusions retombait sur un cuivre déjà certifié.
+- C. Conserver la copie native certifiée et son rapport pendant le clic.
+  Recréer les pistes fabrique de nouveaux UUID. Réutiliser un rapport à
+  partir de la seule géométrie serait insuffisant. Pour l’export fichier,
+  une dernière tentative refusée pouvait rester dans le fichier intermédiaire
+  malgré la restauration en mémoire. Le test de réintégration refusée
+  contrôle maintenant les octets effectivement publiés.
+- D. Abandonner le filtrage étendu aux validations locales après la
+  régression de Video Latency Probe. Les vues isolées y empêchaient le
+  partage des modèles entre les appels. La recherche a atteint le budget
+  et la géométrie est différente. D2 conserve les vues en certification G5
+  et laisse intacte la recherche locale. Contrôle cellule par cellule des
+  matrices KRT. Les grandes zones continuent de suivre la voie complète.
+- E. Recouvrir les calculs compatibles sans fusionner les décisions. Le
+  DRC relatif à chaque état précédent protège les acquis de la finition
+  SMD et des arcs. Le gain vient du chevauchement de certains travaux et
+  de la réduction des doublons. Les comparaisons entre versions restent
+  séquentielles, sans traçage ni fenêtre de KiCad.
+- La 0.1.6 et la V3.4.1 installées restent en place. Aucun déploiement
+  ni ZIP demandé pour cette étape.
+
+### Suivi Arctyx après l’itération E
+
+La série instrumentée de `13e1fe1` a capturé une différence de 63
+avertissements de bibliothèque pour un même fichier. Côté source, cette
+hausse a laissé le routage inchangé. Injectée uniquement côté proposition
+sur le moteur V3.4.1, elle reproduit la suite de retraits et l’empreinte du
+cas historique. Les dates, rapports et limites de l’expérience figurent dans
+le [bilan](reports/V342_2026_12_13.md). Le diagnostic du refus historique
+ne peut pas être confirmé rétroactivement.
+
+Le correctif `9e119ff` intervient avant toute recherche de sous-ensemble.
+Ne jamais ignorer une famille complète d’alertes. Pour un écart de
+`lib_footprint_issues` de sévérité avertissement, vérifier les mêmes
+fichiers une fois en série. Les autres constats doivent être inchangés sur
+chaque carte. Toute incohérence persistante bloque la validation. Les
+nouvelles anomalies physiques restent soumises au contrôle différentiel.
