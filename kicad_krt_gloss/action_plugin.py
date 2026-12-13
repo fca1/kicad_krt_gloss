@@ -28,9 +28,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss V3.4.0"
+        self.name = "KiCad KRT Gloss V3.4.1"
         self.category = "Routing"
-        self.description = "V3.4.0 - Pareto track simplification and SMD finishing"
+        self.description = "V3.4.1 - Pareto track simplification and SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")
@@ -146,7 +146,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
         from dgloss.context import resolve_gloss_scope
 
         active, _excluded, _reasons = resolve_gloss_scope(
-            pcb_data, excluded_net_ids=KICAD.native_arc_net_ids(board))
+            pcb_data, excluded_net_ids=getattr(pcb_data, "gloss_unsafe_arc_nets",
+                                               KICAD.native_arc_net_ids(board)))
         return [(pcb_data.nets[net_id].name, net_id) for net_id in active
                 if net_id in pcb_data.nets and pcb_data.nets[net_id].name]
 
@@ -248,10 +249,15 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 )
                 run_kwargs = {
                     "net_ids": net_ids,
-                    "excluded_net_ids": KICAD.native_arc_net_ids(board),
+                    "excluded_net_ids": getattr(pcb_data, "gloss_unsafe_arc_nets",
+                                                KICAD.native_arc_net_ids(board)),
                     "seed_segments": seed_segments,
                 }
                 from copy import copy
+                if (seed_segments and not gloss_config.stay_in_corridor
+                        and gloss_config.budget_seconds > 0):
+                    from dgloss.arc_search import reserve_selected_bends
+                    reserve_selected_bends(pcb_data, **run_kwargs)
                 initial_data = copy(pcb_data)
                 if show_progress:
                     from dgloss.execution import GlossSession
@@ -328,6 +334,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                       f"{stats.get('after_mm', 0.0):.4f} mm")
                 print(f"Saved: {stats.get('saved_mm', 0.0):.4f} mm")
                 print(f"Tracks replaced: {removed} -> {added}")
+                if stats.get("arcs_created"):
+                    print(f"Arcs: {stats['arcs_created']} from {stats['arc_steps']} steps")
                 print(f"Pad entries aligned: {stats.get('pad_entries_aligned', 0)}")
                 print(f"Vias moved: {moved}")
                 print(f"G4 passes: {stats.get('g4_passes_completed', 0)}")

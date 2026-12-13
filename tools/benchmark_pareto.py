@@ -71,7 +71,8 @@ def run(source, dest, result, root=None):
     options = dgloss.GlossConfig(budget_seconds=20, move_vias=True,
                                  repeat_until_stable=True, g4_max_passes=1,
                                  stay_in_corridor=False)
-    scope = dict(net_ids=None, excluded_net_ids=adapter.native_arc_net_ids(board),
+    scope = dict(net_ids=None, excluded_net_ids=getattr(data, "gloss_unsafe_arc_nets",
+                                                       adapter.native_arc_net_ids(board)),
                  seed_segments=[])
     original, changes = copy(data), []
     result["stage"] = "engine"
@@ -85,10 +86,20 @@ def run(source, dest, result, root=None):
         adapter.check_board(board, original, config, changes, outcome)
     result["stage"] = "finish"
     changes, outcome = finish(board, original, config, options, changes, outcome, **scope)
+    result["arcs"] = outcome.stats.get("arcs_created", 0)
+    result["arc_saved_mm"] = outcome.stats.get("arc_saved_mm", 0.)
+    result["arc_steps"] = outcome.stats.get("arc_steps", 0)
+    result["arc_max_error"] = outcome.stats.get("arc_max_error", 0.)
     if outcome.stats["segment_changes"] or outcome.stats["via_changes"] or outcome.input_strip_segments:
         adapter.apply_outcome(board, changes, outcome)
     save(str(after), board)
     result["total"] = perf_counter() - start
+    # KRT measures an arc as a series of chords. Keep native object counts
+    # and true track lengths alongside the historical chord-based metrics.
+    tracks = [t for t in board.GetTracks() if t.GetClass() in ("PCB_TRACK", "PCB_ARC")]
+    result["native_objects"] = len(tracks)
+    result["native_arc_count"] = sum(t.GetClass() == "PCB_ARC" for t in tracks)
+    result["native_length_mm"] = sum(t.GetLength() for t in tracks) / 1e6
     result["native_ms"] = outcome.stats.get("native_drc_ms", 0)
     result["excluded"] = {key: outcome.stats.get(key, []) for key in
                           ("g5_rejected_nets", "native_drc_rejected_nets")}

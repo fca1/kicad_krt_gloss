@@ -60,7 +60,7 @@ def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_
     pcb_data, config = context.pcb_data, context.config
     original, original_vias = initial.segments, initial.vias
     thermals = context.thermal_contacts
-    editable = context.editable_segment_ids
+    editable = None if context.only_arc_limits else context.editable_segment_ids
     rejected = set()
     # A change in one zone can invalidate otherwise independent nets.
     # Certify subsets of the existing proposal without restarting search.

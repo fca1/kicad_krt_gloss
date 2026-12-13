@@ -77,10 +77,10 @@ def test_second_attempt_restores_certified_subset_without_replaying(tmp_path, mo
 
 
 def test_grade_transfer_is_one_shot_and_bound_to_input_lists():
-    pcb = NS(segments=[], vias=[], zones=[])
+    pcb = NS(segments=[object()], vias=[], zones=[])
     rules = object()
     for same in (False, True):
-        reference = (pcb.segments if same else [], pcb.vias, pcb.zones, rules, {1: "A"})
+        reference = (pcb.segments[:] if same else [object()], pcb.vias, pcb.zones, rules, {1: "A"})
         outcome = NS(stats={}, visual_changes={}, _input_grades=reference)
         trials = NativeTrials(pcb, rules, [], outcome)
         assert trials._reference_grades == ({1: "A"} if same else {})

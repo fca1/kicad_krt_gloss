@@ -88,3 +88,27 @@ def native_arc_net_ids(board):
             if net_id > 0:
                 net_ids.add(net_id)
     return sorted(net_ids)
+
+
+def protect_native_arcs(board, data):
+    """Keep KRT chords as obstacles and pin both tangents of each native arc."""
+    native = {item.m_Uuid.AsString(): int(item.GetNetCode()) for item in board.GetTracks()
+              if item.GetClass() == "PCB_ARC"}
+    if not native:
+        return
+    counts = defaultdict(int)
+    ends = set()
+    for seg in data.segments:
+        uid = getattr(seg, "uuid", None)
+        if uid in native and seg.net_id == native[uid]:
+            counts[uid] += 1
+            seg.gloss_arc_fixed = True
+            ends.update((seg.net_id, seg.layer, round(x, 6), round(y, 6))
+                        for x, y in ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y)))
+    for seg in data.segments:
+        if any((seg.net_id, seg.layer, round(x, 6), round(y, 6)) in ends
+               for x, y in ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y))):
+            seg.gloss_arc_fixed = True
+    # Missing/degenerate imports must retain the old whole-net exclusion.
+    data.gloss_unsafe_arc_nets = {net for uid, net in native.items() if counts[uid] < 2}
+    data.gloss_native_arc_ids = frozenset(native)

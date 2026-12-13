@@ -7,6 +7,40 @@ from dgloss.krt_api import parse_kicad_pcb
 from .finish_terminals import visible_entries
 
 
+def _arc_spans(segments):
+    """Collapse KRT's equal-angle chords for length and tangent measurements.
+
+    All pieces of a KiCad arc inherit its UUID. Leave unrelated segments,
+    malformed groups and degenerate arcs on the ordinary measurement path.
+    """
+    groups = defaultdict(list)
+    for s in segments:
+        if getattr(s, "uuid", None) and not s.graphic:
+            groups[s.uuid].append(s)
+    spans = {}
+    for parts in groups.values():
+        if len(parts) < 2:
+            continue
+        if any((a.net_id, a.layer, a.end_x, a.end_y) !=
+               (b.net_id, b.layer, b.start_x, b.start_y) for a, b in zip(parts, parts[1:])):
+            continue
+        vectors = [complex(s.end_x - s.start_x, s.end_y - s.start_y) for s in parts]
+        if not all(vectors):
+            continue
+        step = vectors[1] / vectors[0]
+        half = math.atan2(step.imag, step.real) / 2
+        turn = complex(math.cos(half), math.sin(half))
+        if abs(half) < 1e-10 or any(abs(v - u * turn * turn) > 1e-8
+                                   for u, v in zip(vectors, vectors[1:])):
+            continue
+        start = complex(parts[0].start_x, parts[0].start_y)
+        end = complex(parts[-1].end_x, parts[-1].end_y)
+        length = sum(map(abs, vectors)) * half / math.sin(half)
+        spans[id(parts[0])] = (start, end, vectors[0] / turn, vectors[-1] * turn, length)
+        spans.update((id(s), None) for s in parts[1:])
+    return spans
+
+
 def measure(path):
     # Metrics read only copper and pads. Never chain the annotation dashes
     # on User.1 into router guides, even on an already glossed board.
@@ -15,11 +49,23 @@ def measure(path):
     distance = 0.0
     by_net = defaultdict(list)
     tracks = 0
+    arcs = _arc_spans(pcb.segments)
     for segment in pcb.segments:
         if segment.graphic:
             continue
-        tracks += 1
         by_net[segment.net_id].append(segment)
+        if id(segment) in arcs:
+            span = arcs[id(segment)]
+            if span:
+                start, end, incoming, outgoing, length = span
+                distance += length
+                tracks += 1
+                for p, d in ((start, incoming), (end, -outgoing)):
+                    key = round(p.real, 6), round(p.imag, 6)
+                    graph[segment.net_id, segment.layer, key].append(
+                        (key[0] + d.real, key[1] + d.imag))
+            continue
+        tracks += 1
         a = (round(segment.start_x, 6), round(segment.start_y, 6))
         b = (round(segment.end_x, 6), round(segment.end_y, 6))
         distance += math.dist(a, b)

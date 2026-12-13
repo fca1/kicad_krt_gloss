@@ -97,6 +97,13 @@ def _native_segment_key(board, pcbnew, track):
             round(_mm(pcbnew, track.GetWidth()), POSITION_DECIMALS))
 
 
+def _native_arc_key(pcbnew, item):
+    def point(p):
+        return int(p.x), int(p.y)
+    return ("arc", point(item.GetStart()), point(item.GetMid()), point(item.GetEnd()),
+            int(item.GetWidth()), pcbnew.LayerName(item.GetLayer()), int(item.GetNetCode()))
+
+
 def _layer_map(pcbnew):
     result = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
     for index in range(1, 31):
@@ -142,6 +149,9 @@ def _copper_delta(results, outcome):
     for segment in {id(s): s for s in outcome.input_strip_segments}.values():
         delta[_segment_key(segment)] -= 1
     for result in results:
+        for arc in result.get("new_arcs", ()):
+            points = tuple(tuple(mm_to_iu(x) for x in p) for p in (arc.start, arc.mid, arc.end))
+            delta[("arc", *points, mm_to_iu(arc.width), arc.layer, int(arc.net_id))] += 1
         for s in result.get("new_segments") or ():
             ends = frozenset(((mm(s.start_x), mm(s.start_y)), (mm(s.end_x), mm(s.end_y))))
             delta[ends, s.layer, int(s.net_id), mm(s.width)] += 1
@@ -159,6 +169,8 @@ def _verify_copper(board, pcbnew, expected):
             expected[_native_segment_key(board, pcbnew, item)] -= 1
         elif item.Type() == pcbnew.PCB_VIA_T:
             expected[_native_via_key(board, pcbnew, item)] -= 1
+        elif item.GetClass() == "PCB_ARC":
+            expected[_native_arc_key(pcbnew, item)] -= 1
     if any(expected.values()):
         raise RuntimeError("Le cuivre relu dans KiCad diffère du résultat validé. "
                            "Vérifier la carte avant de continuer.")
@@ -182,6 +194,8 @@ def apply_gloss(board, results, outcome, *, preview=False):
         elif item.Type() == pcbnew.PCB_VIA_T:
             key = _native_via_key(board, pcbnew, item)
             vias[key] = item
+        elif item.GetClass() == "PCB_ARC":
+            key = _native_arc_key(pcbnew, item)
         else:
             continue
         expected[key] += 1
@@ -190,6 +204,8 @@ def apply_gloss(board, results, outcome, *, preview=False):
     remove = []
     seen_segments = set()
     for segment in outcome.input_strip_segments:
+        if getattr(segment, "gloss_arc_fixed", False):
+            raise RuntimeError("Attempted to replace a protected arc or tangent")
         if id(segment) in seen_segments:
             continue
         seen_segments.add(id(segment))
@@ -224,6 +240,16 @@ def apply_gloss(board, results, outcome, *, preview=False):
     moved = []
     removed = []
     try:
+        for arc in (a for result in results for a in result.get("new_arcs", ())):
+            track = pcbnew.PCB_ARC(board)
+            for setter, point in ((track.SetStart, arc.start), (track.SetMid, arc.mid),
+                                  (track.SetEnd, arc.end)):
+                setter(pcbnew.VECTOR2I(*(mm_to_iu(x) for x in point)))
+            track.SetWidth(mm_to_iu(arc.width))
+            track.SetLayer(layers[arc.layer])
+            track.SetNetCode(arc.net_id)
+            board.Add(track)
+            created.append(track)
         for segment in additions:
             track = pcbnew.PCB_TRACK(board)
             track.SetStart(pcbnew.VECTOR2I(
@@ -309,7 +335,8 @@ def render_native_outcome(source, target, names, results, outcome):
     }
     staged.visual_changes = {"segments": [], "vias": []}
     stages = [
-        {"new_segments": [translate(s) for s in r["new_segments"]]} for r in results
+        {"new_segments": [translate(s) for s in r["new_segments"]],
+         "new_arcs": [translate(a) for a in r.get("new_arcs", ())]} for r in results
     ]
     apply_gloss(detached, stages, staged, preview=True)
     io.SaveBoard(str(target), detached)

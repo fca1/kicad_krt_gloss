@@ -15,6 +15,7 @@ import sys
 
 # Local API name -> (KRT module, attribute); None exposes a module.
 _EXPORTS = {
+    'arc_chords': ('kicad_parser', '_arc_to_segments'),
     'BoardInfo': ('kicad_parser', 'BoardInfo'),
     'Net': ('kicad_parser', 'Net'),
     'Pad': ('kicad_parser', 'Pad'),

@@ -1,5 +1,38 @@
 # Smooth Gloss KRT
 
+### Parcours des arcs en V3.4.1
+
+1. À l’import natif, `selection.protect_native_arcs` identifie les cordes
+   de chaque arc par l’UUID KiCad. Elles et les droites incidentes sont
+   protégées. Les autres tronçons du net restent accessibles. Un import
+   incomplet conserve l’exclusion du net. La sélection de branche s’arrête
+   au raccord avec l’arc. Le mode fichier reste conservateur.
+2. `dgloss/arc_search.py` coupe les chaînes aux changements de largeur,
+   aux vias, aux contacts de pads, aux embranchements et aux limites du
+   périmètre éditable. Sur sélection de branche, les coudes candidats
+   désignés sont réservés pendant la recherche rectiligne. En carte entière,
+   la finition n’utilise que les droites initiales restées intactes.
+3. `dgloss/arc_fit.py` cherche un raccord tangent de rayon variable entre
+   deux droites. SciPy minimise l’écart radial maximal sur les sommets et
+   l’intérieur des segments. Le balayage doit progresser sans inversion.
+   Limites internes de la première version, 4 à 32 pas, virage entre 15°
+   et 150°, erreur inférieure à 20 µm, raccord droit restant de 25 µm au
+   minimum. Le rayon dépasse la demi-largeur de piste d’au moins 25 µm.
+   La détection abandonne le lot au bout d’une seconde. Les validations
+   ne sont jamais tronquées. Les seuils restent internes.
+4. `checked_bends` vérifie les contacts, les obstacles et la partition
+   des terminaux en incluant les nets propriétaires des zones. KRT demeure
+   l’autorité. Les segments de calcul viennent de sa fonction de
+   linéarisation. `guarded_arcs.py` sépare ces cordes de présentation
+   des objets natifs. `kicad_bridge.detached_finish` prépare les trois
+   copies avec les mêmes règles pour les finitions SMD et arcs.
+5. Après mesure des entrées de pads et du gain sur fichiers, le DRC KiCad
+   compare le résultat à la carte d’entrée et à la proposition précédente.
+   Un rejet conserve le dernier résultat certifié. `board_adapter.py`
+   crée et vérifie aussi les arcs au nanomètre, y compris les doublons.
+   `smd_metrics.py` regroupe les cordes de même UUID pour ne compter
+   qu’un objet et mesurer ses tangentes.
+
 ### Accélérations de la V3.4.0
 
 Après deux recherches infructueuses dans un graphe comportant au moins

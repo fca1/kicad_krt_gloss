@@ -1,3 +1,11 @@
+## 13 décembre 2026 — V3.4.1
+
+Branche `codex/V3.4.1` issue de `517cf0b`. La finition native reconstruit
+des arcs tangents après le Gloss et les entrées de pads. Le graphe interne
+utilise les cordes KRT, le cuivre écrit utilise des objets PCB_ARC. Reprendre
+par [l’architecture](PROJECT_CONTEXT.md) et [l’état des essais](STATUS.md).
+L’option de corridor désactive la création d’arcs.
+
 ## 13 décembre 2026 — V3.4.0
 
 Branche `codex/V3.4.0` issue de la V3.3.2 à `e2976b9`. La géométrie

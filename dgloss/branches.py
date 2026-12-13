@@ -90,6 +90,10 @@ def elementary_branch_segment_ids(pcb_data, seed_segments):
                                   if item is not segment), None)
                 if following is None or id(following) in found:
                     break
+                # One physical arc becomes many KRT chords. They have no
+                # separate selectable native UUIDs and form a branch boundary.
+                if getattr(following, "uuid", None) in getattr(pcb_data, "gloss_native_arc_ids", ()):
+                    break
                 a = (_endpoint_key(following.start_x, following.start_y),
                      following.layer)
                 b = (_endpoint_key(following.end_x, following.end_y),

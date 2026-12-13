@@ -111,7 +111,8 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             editable_segment_ids=_editable_segment_ids)
         context.thermal_contacts = ThermalContacts(pcb_data, context.clearance_adapter)
         board_views(pcb_data).finish_thermals = context.thermal_contacts
-        context.certify_whole_board = len(scope_net_ids) > 1 and not context.branch_scoped
+        context.certify_whole_board = len(scope_net_ids) > 1 and (
+            not context.branch_scoped or context.only_arc_limits)
         if _zone_watch is not None:
             from .topology import ZoneGuard
             context.zone_guard = ZoneGuard(pcb_data, _zone_watch)

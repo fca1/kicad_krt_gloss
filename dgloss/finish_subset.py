@@ -30,7 +30,8 @@ class NativeTrials:
         self._previous_trial = []
         if reference is not None:
             segments, vias, zones, rules, grades = reference
-            if (pcb.segments is segments and pcb.vias is vias
+            # The GUI worker copies the two lists, not their immutable items.
+            if (_same_items(pcb.segments, segments) and _same_items(pcb.vias, vias)
                     and pcb.zones is zones and config is rules):
                 self._reference_grades.update(grades)
         changes = outcome.visual_changes
@@ -131,6 +132,11 @@ class NativeTrials:
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial)
+
+
+def _same_items(left, right):
+    return left is right or (len(left) == len(right) and all(
+        a is b for a, b in zip(left, right)))
 
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,

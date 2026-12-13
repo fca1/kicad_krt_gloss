@@ -30,6 +30,7 @@ class GlossContext:
     excluded_net_ids: set
     exclusion_reasons: dict
     editable_segment_ids: set = None
+    only_arc_limits: bool = False
     foreign_working: object = None
     foreign_excluded_net_id: object = None
     search_cache: object = None
@@ -135,6 +136,7 @@ def _linearized_arc_net_ids(pcb_data):
     counts = Counter(segment.uuid for segment in pcb_data.segments
                      if getattr(segment, "uuid", ""))
     repeated = {uuid for uuid, count in counts.items() if count > 1}
+    repeated.difference_update(getattr(pcb_data, "gloss_native_arc_ids", ()))
     return {segment.net_id for segment in pcb_data.segments
             if getattr(segment, "uuid", "") in repeated and segment.net_id}
 
@@ -179,6 +181,14 @@ def build_gloss_context(pcb_data, config, net_ids=None, *,
                      if segment.layer in requested_layers}
         editable_segment_ids = (layer_ids if editable_segment_ids is None else
                                 set(editable_segment_ids).intersection(layer_ids))
+    only_arc_limits = False
+    reserved = getattr(pcb_data, "gloss_reserved_bends", ())
+    if reserved or getattr(pcb_data, "gloss_native_arc_ids", None):
+        movable = {id(s) for s in pcb_data.segments if id(s) not in reserved
+                   and not getattr(s, "gloss_arc_fixed", False)}
+        only_arc_limits = editable_segment_ids is None
+        editable_segment_ids = (movable if only_arc_limits else
+                                movable.intersection(editable_segment_ids))
     gloss_config = replace(config, layers=layers)
     present_net_ids = {s.net_id for s in pcb_data.segments if s.net_id}
     net_ids = sorted(present_net_ids if net_ids is None
@@ -192,6 +202,7 @@ def build_gloss_context(pcb_data, config, net_ids=None, *,
         layer_map=build_layer_map(layers),
         net_ids=net_ids,
         working_obstacles=None,
+        only_arc_limits=only_arc_limits,
         net_obstacles={},
         clearance_adapter=KrtClearanceAdapter(pcb_data, gloss_config),
         search_cache=SearchCache(pcb_data, gloss_config),

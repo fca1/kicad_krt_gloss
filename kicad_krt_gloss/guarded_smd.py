@@ -1,11 +1,8 @@
 """Run the SMD search on the certified V1 transaction before the single live apply."""
 
 from copy import copy
-from pathlib import Path
-import shutil
-import tempfile
 
-from .board_adapter import render_native_outcome
+from .kicad_bridge import detached_finish
 from .final_drc import certify_finish
 from dgloss.branches import elementary_branch_segment_ids
 from dgloss.changes import GlossChanges
@@ -44,7 +41,21 @@ def _after_v1(initial, baseline):
     return data, added, via_edits
 
 
-def finish(
+def finish(board, initial, config, options, results, baseline, **scope):
+    """Keep the last certified proposal if optional arc fitting is unavailable."""
+    results, baseline = _finish_smd(board, initial, config, options, results, baseline, **scope)
+    if options.stay_in_corridor or options.budget_seconds <= 0:
+        return results, baseline
+    try:
+        from .guarded_arcs import finish_arcs
+        data, _, _ = _after_v1(initial, baseline)
+        return finish_arcs(board, initial, data, config, results, baseline, **scope)
+    except Exception as exc:
+        print(f"Arc finish skipped, retaining previous copper. {exc}")
+        return results, baseline
+
+
+def _finish_smd(
     board,
     initial,
     config,
@@ -56,7 +67,6 @@ def finish(
     excluded_net_ids,
     seed_segments,
 ):
-    import pcbnew
 
     data, added, via_edits = _after_v1(initial, baseline)
     editable = None
@@ -96,25 +106,8 @@ def finish(
             new_vias=[r["new"] for r in delta.vias],
         )
     ]
-    names = {net: obj.name for net, obj in initial.nets.items()}
-    project = board.GetFileName()
-    if not project:
-        raise ValueError("Save the board once so KiCad can resolve its project rules")
-    with tempfile.TemporaryDirectory(prefix="krg-smd-") as directory:
-        root = Path(directory)
-        paths = []
-        for label in ("source", "v1", "combined"):
-            folder = root / label
-            folder.mkdir()
-            paths.append(folder / Path(project).name)
-            for ext in (".kicad_pro", ".kicad_dru"):
-                rule = Path(project).with_suffix(ext)
-                if rule.exists():
-                    shutil.copyfile(rule, folder / rule.name)
+    with detached_finish(board, initial, results, baseline, stages, combined) as paths:
         source, v1, candidate = paths
-        pcbnew.PCB_IO_KICAD_SEXPR().SaveBoard(str(source), board)
-        render_native_outcome(source, v1, names, results, baseline)
-        render_native_outcome(source, candidate, names, stages, combined)
         before, after = measure(v1), measure(candidate)
         metrics = compare(before, after)
         if (

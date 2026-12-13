@@ -46,3 +46,30 @@ transfert aux nouvelles tentatives du même DRC et vérifie l’identité binair
 de la référence avant toute réutilisation pendant la finition SMD.
 Les gains de la mesure de distances isolée ne se transposent pas directement
 au traitement complet. Aucun seuil de clearance ni délai de recherche modifié.
+
+## 13 décembre 2026 — V3.4.1
+
+Un raccord à extrémités fixes laissait un angle d’environ 16° de chaque côté
+du coude de J2. Le raccord tangent préserve les ancrages extérieurs en
+réduisant la longueur des deux droites adjacentes. Le calcul du rayon utilise
+[SciPy](https://docs.scipy.org/doc/scipy/reference/optimize.minimize_scalar-bounded.html).
+Les trois points sont ceux du [format KiCad](https://dev-docs.kicad.org/en/file-formats/sexpr-pcb/index.html).
+
+L’instantané RAG `git_kicad_krt_gloss` de main à `d00651a`,
+`kicad_krt_gloss/selection.py` lignes 95–107, excluait le net entier.
+Le code local de départ le confirmait aux lignes 78–90. KRT 0.24.18
+à `626719338`, `py_router/kicad_parser.py` lignes 3020–3081 et 9211–9233,
+conserve l’UUID pour les cordes. S’appuyer sur cette correspondance pour
+autoriser les autres portions dans le plugin natif.
+
+Première passe isolée sur Bertin, trois arcs. Un quatrième coude était rejeté
+car un via recouvrait déjà une extrémité de la portion conservée. Le contrôle
+admet ce contact si le recouvrement reste garanti au point fixe. Les quatre
+arcs passent alors les validations. Sur sélection directe, G3 avait remplacé
+les 22 segments avant la détection. La réservation du virage visé corrige ce
+cas. Les modes sans sélection et avec branche gardent des périmètres distincts.
+
+Le calcul des composantes dans le processus graphique reçoit parfois des
+copies superficielles des listes. Autoriser la reprise de G5 si chaque élément
+est le même objet dans le même ordre et si les zones et la configuration
+restent identiques. Ne jamais partager ces états entre deux clics.

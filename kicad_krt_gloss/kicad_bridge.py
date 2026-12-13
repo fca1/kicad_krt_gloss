@@ -6,7 +6,10 @@ one place, so the orchestration can be tested without a live editor.
 """
 
 
+from contextlib import contextmanager
 import json
+import shutil
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -44,6 +47,9 @@ class KiCadBoardBridge:
         data = (build_pcb_data_from_board(board, guide_layer="")
                 if owned else build_pcb_data_from_board(board))
         data.gloss_live_fills = list(_live_fill_rings(board))
+        if getattr(data, "segments", None):
+            from .selection import protect_native_arcs
+            protect_native_arcs(board, data)
         return data
 
     @staticmethod
@@ -113,6 +119,33 @@ class KiCadBoardBridge:
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)
+
+
+@contextmanager
+def detached_finish(board, initial, results, baseline, stages, combined):
+    """Render a finish and both references with identical project rules."""
+    import pcbnew
+    from .board_adapter import render_native_outcome
+
+    if not board.GetFileName():
+        raise ValueError("Save the board once so KiCad can resolve its project rules")
+    project = Path(board.GetFileName())
+    names = {net: obj.name for net, obj in initial.nets.items()}
+    with tempfile.TemporaryDirectory(prefix="krg-finish-") as directory:
+        paths = []
+        for label in ("source", "previous", "candidate"):
+            folder = Path(directory) / label
+            folder.mkdir()
+            paths.append(folder / project.name)
+            for ext in (".kicad_pro", ".kicad_dru"):
+                rule = project.with_suffix(ext)
+                if rule.is_file():
+                    shutil.copyfile(rule, folder / rule.name)
+        source, previous, candidate = paths
+        pcbnew.PCB_IO_KICAD_SEXPR().SaveBoard(str(source), board)
+        render_native_outcome(source, previous, names, results, baseline)
+        render_native_outcome(source, candidate, names, stages, combined)
+        yield source, previous, candidate
 
 
 def _live_fill_rings(board):
