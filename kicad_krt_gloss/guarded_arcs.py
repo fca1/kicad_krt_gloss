@@ -32,13 +32,16 @@ def _combine(results, baseline, bends):
     return stages, combined
 
 
-def finish_arcs(board, initial, data, config, results, baseline, *,
-                net_ids, excluded_net_ids, seed_segments):
-
-    started = perf_counter()
+def plan_arcs(data, initial, config, *, net_ids, excluded_net_ids, seed_segments):
     proposed = candidates(data, initial, net_ids, excluded_net_ids, seed_segments,
-                          deadline=started + 1.)
-    bends = checked_bends(data, config, proposed)
+                          deadline=perf_counter() + 1.)
+    return checked_bends(data, config, proposed)
+
+
+def finish_arcs(board, initial, data, config, results, baseline, *,
+                prepared=None, **scope):
+    started = perf_counter()
+    bends = prepared if prepared is not None else plan_arcs(data, initial, config, **scope)
     if not bends or not board.GetFileName():
         return results, baseline
     stages, combined = _combine(results, baseline, bends)
@@ -49,8 +52,9 @@ def finish_arcs(board, initial, data, config, results, baseline, *,
                 or metrics["lost"] or metrics["degraded"]):
             print("Arc finish: serialized geometry guard retained previous copper.")
             return results, baseline
-        elapsed = certify_finish(source, previous, candidate,
-                                 reference=getattr(baseline, "_drc_reference", None))
+        elapsed = certify_finish(
+            source, previous, candidate, reference=getattr(baseline, "_drc_reference", None),
+            previous=getattr(baseline, "_drc_board", None))
     stats = combined.stats
     stats["native_drc_ms"] = stats.get("native_drc_ms", 0.) + elapsed
     print(f"Arc finish: {stats['arc_steps']} steps replaced with {len(bends)} arcs, "

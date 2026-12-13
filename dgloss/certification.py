@@ -3,7 +3,7 @@
 import math
 from .krt_api import check_net_connectivity, calculate_route_length
 from .topology import terminal_partition as _terminal_partition
-from .zone_models import prepare_zone_models
+from .zone_windows import grade_options
 from .topology import _connectivity_worse
 from .route_geometry import _octolinear_points
 
@@ -23,13 +23,12 @@ class TopologyChange(RuntimeError):
 def _g5_grade(pcb_data, net_id):
     zones = [zone for zone in (getattr(pcb_data, "zones", None) or [])
              if zone.net_id == net_id]
-    prepare_zone_models(pcb_data, zones)
     return check_net_connectivity(
         net_id,
         [segment for segment in pcb_data.segments if segment.net_id == net_id],
         [via for via in pcb_data.vias if via.net_id == net_id],
         pcb_data.pads_by_net.get(net_id, []), zones, pcb_data=pcb_data,
-        return_graph=True)
+        return_graph=True, **grade_options(pcb_data, zones))
 
 
 def _validate_final(context, before_grades, before_length, changes, *, grade):

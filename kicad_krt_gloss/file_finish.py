@@ -91,12 +91,11 @@ def render(source, target, pcb, outcome):
 def publish(args, original, config, results, outcome):
     source = Path(args.input_file)
     destination = Path(args.output_file)
-    debug_layer = None
     with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
         staged = Path(directory) / source.name
 
         def after(before, target):
-            nonlocal debug_layer
+            debug_layer = None
             render(before, target, original, outcome)
             if args.debug_layer:
                 from .debug_overlay import write_cli_debug_overlay
@@ -104,7 +103,7 @@ def publish(args, original, config, results, outcome):
                 debug_layer = write_cli_debug_overlay(
                     target, outcome.visual_changes, args.debug_layer
                 )
-            shutil.copyfile(target, staged)
+            outcome._drc_debug = debug_layer
 
         outcome.stats["native_drc_ms"] = certify(
             source,
@@ -113,6 +112,10 @@ def publish(args, original, config, results, outcome):
             names={n: v.name for n, v in original.nets.items()},
             trials=NativeTrials(original, config, results, outcome),
         )
+        # A failed pad retry can be the last render even when an earlier
+        # certificate wins. Publish exactly the bytes from the winning DRC.
+        staged.write_bytes(outcome._drc_board.pcb)
+        debug_layer = outcome._drc_debug
         for suffix in (".kicad_pro", ".kicad_dru"):
             side = source.with_suffix(suffix)
             target = destination.with_suffix(suffix)

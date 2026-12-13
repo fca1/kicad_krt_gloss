@@ -364,5 +364,7 @@ def check_board(board, pcb_data, config, results, outcome):
         before,
         after,
         names=names,
-        trials=NativeTrials(pcb_data, config, results, outcome),
+        trials=NativeTrials(pcb_data, config, results, outcome), parallel_pads=True,
     )
+    if getattr(outcome, "_drc_board", None):
+        outcome._drc_delta = _copper_delta(results, outcome)

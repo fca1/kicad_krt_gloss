@@ -28,6 +28,7 @@ class NativeTrials:
         # A proposed subset always gets a new graph and a new native check.
         self._reference_grades = {}
         self._previous_trial = []
+        self.withdrawal_path = []
         if reference is not None:
             segments, vias, zones, rules, grades = reference
             # The GUI worker copies the two lists, not their immutable items.
@@ -124,6 +125,7 @@ class NativeTrials:
             keep = keep[:len(keep) // 2]
 
     def reject(self, nets):
+        self.withdrawal_path = []
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):
             setattr(outcome, field, getattr(self.proposal, field))
@@ -131,7 +133,8 @@ class NativeTrials:
         self.results[:] = self.initial_results
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
-                                     previous_trial=self._previous_trial)
+                                     previous_trial=self._previous_trial,
+                                     withdrawal_path=self.withdrawal_path)
 
 
 def _same_items(left, right):
@@ -140,7 +143,7 @@ def _same_items(left, right):
 
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
-                          reference_grades=None, previous_trial=None):
+                          reference_grades=None, previous_trial=None, withdrawal_path=None):
     delta = outcome.visual_changes
 
     def keep(row):
@@ -151,6 +154,11 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
         reference_grades = {}
     before = None
     while True:
+        # Record whole sets, never infer a dependency from one net alone.
+        # Each step rebuilds from the immutable proposal, so a cascade
+        # reaching an identical set has exactly the same remaining edits.
+        if withdrawal_path is not None:
+            withdrawal_path.append(frozenset(rejected))
         changes = GlossChanges(
             [r for r in delta["segments"] if keep(r)],
             [r for r in delta["vias"] if keep(r)],

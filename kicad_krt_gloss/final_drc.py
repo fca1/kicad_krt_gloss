@@ -1,6 +1,7 @@
 """Certify a proposed native board against the input with the KiCad 10 DRC."""
 
 from collections import Counter
+from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
@@ -71,11 +72,40 @@ def _reference_key(cli, path):
     """Within one click even a changed rule, UUID or project invalidates reuse."""
     from hashlib import sha256
     files = (path, path.with_suffix(".kicad_pro"), path.with_suffix(".kicad_dru"))
-    return (cli, path.name, *(sha256(f.read_bytes()).digest() if f.exists() else None
-                              for f in files))
+    binary = Path(cli)
+    info = binary.stat() if binary.is_file() else None
+    version = (info.st_size, info.st_mtime_ns) if info else None
+    digests = tuple(sha256(f.read_bytes()).digest() if f.exists() else None for f in files)
+    return cli, version, path.name, *digests
 
 
-def certify_finish(source, baseline, candidate, *, reference=None):
+@dataclass(frozen=True)
+class CertifiedBoard:
+    """The actual DRC input, including random KiCad item IDs, for this click."""
+    key: tuple
+    pcb: bytes
+    report: bytes
+
+    @classmethod
+    def capture(cls, cli, path):
+        return cls(_reference_key(cli, path), path.read_bytes(),
+                   path.with_suffix(".json").read_bytes())
+
+
+def restore_previous(source, previous, baseline, delta):
+    """Reuse only a board derived from this identical source and edit set."""
+    saved = getattr(baseline, "_drc_board", None)
+    reference = getattr(baseline, "_drc_reference", None)
+    if not saved or not reference or reference[0] != _reference_key(cli_path(), source):
+        return False
+    if getattr(baseline, "_drc_delta", None) != delta:
+        return False
+    previous.write_bytes(saved.pcb)
+    return True
+
+
+def certify_finish(source, baseline, candidate, *, reference=None, previous=None,
+                   retain=None, prepare=None):
     """Compare one immutable candidate against both detached references.
 
     All three directories already have the same project basename and rules.
@@ -90,11 +120,17 @@ def certify_finish(source, baseline, candidate, *, reference=None):
             # Witness comparisons consume the full report including item UUIDs.
             path.with_suffix(".json").write_bytes(reference[1])
             return findings(json.loads(reference[1]))
+        if path == baseline and previous and previous.key == _reference_key(cli, path):
+            path.with_suffix(".json").write_bytes(previous.report)
+            return findings(json.loads(previous.report))
         return run_drc(cli, path)
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        initial, previous, after = pool.map(checked, (source, baseline, candidate))
-    for path, before in ((baseline, previous), (source, initial)):
+        checks = pool.map(checked, (source, baseline, candidate))
+        if prepare is not None:
+            prepare()
+        initial, prior, after = checks
+    for path, before in ((baseline, prior), (source, initial)):
         strict = after - before
         if strict:
             boards = [path, candidate]
@@ -102,10 +138,12 @@ def certify_finish(source, baseline, candidate, *, reference=None):
             added = residual(cli, boards, reports, (before - after, strict))
             if added:
                 raise ValueError(f"KiCad DRC rejected {sum(added.values())} new or changed findings")
+    if retain is not None:
+        retain._drc_board = CertifiedBoard.capture(cli, candidate)
     return round((perf_counter() - started) * 1000, 1)
 
 
-def certify(source, save_before, save_after, *, trials=None, names=None):
+def certify(source, save_before, save_after, *, trials=None, names=None, parallel_pads=False):
     """Retry without implicated nets; each retained board gets full DRC."""
     started = perf_counter()
     source = Path(source).resolve()
@@ -135,17 +173,23 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
                 totals[json.loads(key)["type"]] += count
             return dict(totals)
 
-        def differences(after):
+        def differences(after, candidate=boards[1]):
             nonlocal baseline_report
             strict = after - before
             added = strict
             if strict:
                 if baseline_report is None:
                     baseline_report = json.loads(boards[0].with_suffix(".json").read_bytes())
-                proposal = json.loads(boards[1].with_suffix(".json").read_bytes())
-                added = residual(cli, boards, (baseline_report, proposal), (before - after, strict))
+                proposal = json.loads(candidate.with_suffix(".json").read_bytes())
+                added = residual(cli, (boards[0], candidate), (baseline_report, proposal),
+                                 (before - after, strict))
             audit.append({"raw": counts(strict), "equivalent": counts(strict - added),
                           "unresolved": counts(added)})
+            # Capture before a subsequent failed retry overwrites the files.
+            # Restoring the accepted trial restores its own report as well.
+            if (not added and trials is not None and
+                    candidate.with_suffix(".json").exists()):
+                trials.outcome._drc_board = CertifiedBoard.capture(cli, candidate)
             return added
 
         added = differences(after)
@@ -154,28 +198,56 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
             # proposal. Keep one successful result and remember failed keys
             # only inside this immutable request, never across toolbar clicks.
             failed = set()
-            accepted = None
+            accepted = pending = None
 
-            def passes(rejected):
-                nonlocal accepted
-                key = frozenset(rejected)
-                if key in failed:
+            def recall(keys):
+                """True/False are settled. None still needs a native check."""
+                if keys & failed:
+                    failed.update(keys)
                     return False
-                if accepted is not None and accepted[0] == key:
-                    _, state, results = accepted
-                    vars(trials.outcome).update(state)
-                    trials.results[:] = results
-                    return True
-                if not trials.reject(rejected):
+                if accepted is None or not keys & accepted[0]:
+                    return None
+                aliases, state, results = accepted
+                aliases.update(keys)
+                vars(trials.outcome).update(state)
+                trials.results[:] = results
+                return True
+
+            def passes(rejected, *, speculate=False):
+                nonlocal accepted, pending
+                paired = pending if pending and pending[0] == rejected else None
+                pending = None
+                keys = {frozenset(rejected)}
+                known = recall(keys)
+                if known is not None:
+                    return known
+                if paired:
+                    paired[1].restore(trials)
+                elif not trials.reject(rejected):
                     return False
-                save_after(boards[0], boards[1])
-                if differences(run_drc(cli, boards[1])):
-                    failed.add(key)
+                # A different request can lead KRT back to the same subset.
+                keys.update(getattr(trials, "withdrawal_path", ()))
+                known = recall(keys)
+                if known is not None:
+                    return known
+                if paired:
+                    _, _, candidate, report = paired
+                else:
+                    candidate = boards[1]
+                    save_after(boards[0], candidate)
+                    if speculate:
+                        from .pad_trials import scan_pair
+                        report, pending = scan_pair(cli, boards, trials, save_after, run_drc)
+                    else:
+                        report = run_drc(cli, candidate)
+                if differences(report, candidate):
+                    pending = None
+                    failed.update(keys)
                     return False
                 # NativeTrials.reject replaces dictionaries and lists on
                 # each trial. The retained objects are never edited in place.
                 if hasattr(trials, "results"):
-                    accepted = key, vars(trials.outcome).copy(), trials.results[:]
+                    accepted = keys, vars(trials.outcome).copy(), trials.results[:]
                 return True
 
             descriptions = [item["description"] for _, key in added
@@ -183,7 +255,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None):
             named = {n for n in trials.nets if any(
                 f"[{names[n]}]" in desc for desc in descriptions
             )}
-            if named and passes(named):
+            if named and passes(named, speculate=parallel_pads):
                 added.clear()
             else:
                 # A finding names its victim, which need not own the changed

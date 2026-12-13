@@ -1,0 +1,181 @@
+"""Regression coverage for whole-withdrawal aliases, look-ahead and zone views."""
+import json
+from types import SimpleNamespace as NS
+
+import pytest
+
+import gloss
+from dgloss import zone_windows
+from kicad_krt_gloss import file_finish, final_drc
+
+
+def report(fail=False):
+    items = [dict(description="Pad [A]"), dict(description="Track [B]")]
+    issue = dict(type="clearance", description="gap", items=items)
+    return dict(violations=[issue] if fail else [], unconnected_items=[], schematic_parity=[])
+
+
+class Cascade:
+    nets = {1, 2, 3, 4}
+
+    def __init__(self):
+        self.outcome = NS(stats={})
+        self.results = [1, 2, 3, 4]
+        self.calls = []
+        self.withdrawal_path = []
+
+    def reject(self, requested):
+        self.calls.append(set(requested))
+        self.withdrawal_path = [frozenset(requested)]
+        effective = set(requested)
+        if 1 in requested:
+            effective.add(3)
+            self.withdrawal_path.append(frozenset(effective))
+        self.results[:] = sorted(self.nets - effective)
+        self.outcome.stats = dict(native_drc_rejected_nets=sorted(effective))
+        return True
+
+    def improved_pad_nets(self, excluded):
+        return [1]
+
+
+def install_scan(monkeypatch, admit):
+    checked = []
+
+    def scan(cli, path):
+        contents = json.loads(path.read_text())
+        checked.append(contents)
+        bad = 1 in contents and (2 in contents or not admit)
+        data = report(bad)
+        path.with_suffix(".json").write_text(json.dumps(data))
+        return final_drc.findings(data)
+
+    monkeypatch.setattr(final_drc, "cli_path", lambda: "cli")
+    monkeypatch.setattr(final_drc, "run_drc", scan)
+    return checked
+
+
+@pytest.mark.parametrize("parallel", [False, True])
+@pytest.mark.parametrize("admit", [False, True])
+def test_recovery_order_and_exact_winning_report(tmp_path, monkeypatch, parallel, admit):
+    trials = Cascade()
+    checked = install_scan(monkeypatch, admit)
+    source = tmp_path / "input.kicad_pcb"
+    final_drc.certify(
+        source, lambda p: p.write_text("[]"),
+        lambda _, p: p.write_text(json.dumps(trials.results)),
+        trials=trials, names={1: "A", 2: "B", 3: "C", 4: "D"}, parallel_pads=parallel)
+    assert trials.calls == [{1, 2}, {2, 3}]
+    assert checked.count([4]) == 1
+    assert trials.results == ([1, 4] if admit else [4])
+    assert json.loads(trials.outcome._drc_board.pcb) == trials.results
+    assert json.loads(trials.outcome._drc_board.report) == report(False)
+
+
+def test_cli_publishes_certified_board_after_failed_readmission(tmp_path, monkeypatch):
+    trials = Cascade()
+    install_scan(monkeypatch, False)
+    src, dst = tmp_path / "input.kicad_pcb", tmp_path / "output.kicad_pcb"
+    src.write_text("[]")
+    monkeypatch.setattr(file_finish, "NativeTrials", lambda *args: trials)
+    monkeypatch.setattr(file_finish, "render", lambda _, p, *args: p.write_text(json.dumps(trials.results)))
+    pcb = NS(nets={i: NS(name=n) for i, n in enumerate("ABCD", 1)})
+    args = NS(input_file=str(src), output_file=str(dst), debug_layer=None)
+    file_finish.publish(args, pcb, None, trials.results, trials.outcome)
+    assert json.loads(dst.read_bytes()) == [4]
+    assert src.read_text() == "[]"
+
+
+@pytest.mark.parametrize("suffix", [None, ".kicad_pcb", ".kicad_pro", ".kicad_dru"])
+def test_finish_scans_every_new_candidate_and_invalidates_changed_reference(
+        tmp_path, monkeypatch, suffix):
+    paths = []
+    for i in range(3):
+        path = tmp_path / str(i) / "board.kicad_pcb"
+        path.parent.mkdir()
+        path.write_text(str(i))
+        paths.append(path)
+    source, old, new = paths
+    raw = json.dumps(report()).encode()
+    old.with_suffix(".json").write_bytes(raw)
+    saved = final_drc.CertifiedBoard.capture("cli", old)
+    if suffix:
+        old.with_suffix(suffix).write_text("different")
+    scanned = []
+
+    def scan(cli, path):
+        scanned.append(path)
+        path.with_suffix(".json").write_bytes(raw)
+        return final_drc.findings(report())
+
+    monkeypatch.setattr(final_drc, "cli_path", lambda: "cli")
+    monkeypatch.setattr(final_drc, "run_drc", scan)
+    out = NS()
+    final_drc.certify_finish(*paths, previous=saved, retain=out,
+                             reference=(final_drc._reference_key("cli", source), raw))
+    assert set(scanned) == ({old, new} if suffix else {new})
+    assert out._drc_board.pcb == new.read_bytes()
+
+
+def test_zone_views_include_drills_tracks_and_priority_dependencies(monkeypatch):
+    z = NS(net_id=1, polygon=[(0, 0)], layer="F.Cu", min_thickness=.2, clearance=.2)
+    higher = []
+    krt = NS(_NC_ATTR="rules", _CACHE_ATTR="cache", _PINCH_REACH=.25,
+             _higher_pours=lambda *a: higher, _zone_grid=lambda *a: (0, 0, .05, 20, 20),
+             kicad_fill_hole_clearance=lambda p: .5,
+             CopperView=lambda p, s, v: NS(segments=s, vias=v))
+    monkeypatch.setattr(zone_windows, "krt", krt)
+    far = NS(start_x=5., start_y=6., end_x=7., end_y=8., width=.1)
+    near = NS(start_x=-10., start_y=0., end_x=10., end_y=2., width=.1)
+    via = NS(x=-1.05, y=.4, size=.5, drill=.3)
+    pcb = NS(segments=[far] * 130 + [near], vias=[via])
+    view = zone_windows.local_views(pcb, [z])[id(z)]
+    assert view.vias == [via] and view.segments == [near]
+    higher.append(NS(teardrop=False))
+    assert not zone_windows.local_views(pcb, [z])
+    higher.clear()
+    pcb.cache = {(1, "F.Cu", id(z)): object()}
+    assert not zone_windows.local_views(pcb, [z])
+
+
+@pytest.mark.parametrize("change", ["none", "board", "edits", "rules", "binary"])
+def test_restore_bound_to_source_rules_program_and_edit_set(tmp_path, monkeypatch, change):
+    src = tmp_path / "source.kicad_pcb"
+    dst = tmp_path / "previous.kicad_pcb"
+    cli = tmp_path / "cli"
+    cli.write_bytes(b"exe")
+    src.write_bytes(b"start")
+    monkeypatch.setattr(final_drc, "cli_path", lambda: str(cli))
+    baseline = NS(_drc_reference=(final_drc._reference_key(str(cli), src), b"report"),
+                  _drc_delta={"a": 1}, _drc_board=NS(pcb=b"validated UUIDs"))
+    if change == "board":
+        src.write_bytes(b"changed")
+    if change == "rules":
+        src.with_suffix(".kicad_dru").write_bytes(b"new")
+    if change == "binary":
+        cli.write_bytes(b"different exe")
+    delta = {"a": int(change != "edits")}
+    ok = final_drc.restore_previous(src, dst, baseline, delta)
+    assert ok == (change == "none")
+    if ok:
+        assert dst.read_bytes() == b"validated UUIDs"
+    else:
+        assert not dst.exists()
+
+
+def test_krt_failure_in_local_raster_retries_complete_board(monkeypatch):
+    z, pcb, view = object(), object(), object()
+    seen = []
+
+    def model(board, zone):
+        seen.append(board)
+        if board is view:
+            raise RuntimeError("local raster unavailable")
+        return "full"
+
+    monkeypatch.setattr(zone_windows, "local_views", lambda *args: {id(z): view})
+    monkeypatch.setattr(zone_windows, "prepare_zone_models", lambda *args: None)
+    monkeypatch.setattr(zone_windows, "krt", NS(get_zone_model=model))
+    options = zone_windows.grade_options(pcb, [z])
+    assert options["fill_model_for"](z) == "full"
+    assert seen == [view, pcb]

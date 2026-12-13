@@ -34,6 +34,44 @@ def copper_signature(path):
     return hashlib.sha256("\n".join(sorted(blocks)).encode()).hexdigest()
 
 
+def trace_validation(drc, dest, result):
+    """Archive each detached input and report before the worker removes them."""
+    from itertools import count
+    from dgloss.finish_subset import NativeTrials
+
+    numbers = count()
+    scans, retries = [], []
+    result.update(scans=scans, retries=retries)
+    run_drc, reject = drc.run_drc, NativeTrials.reject
+
+    def scan(cli, board):
+        folder = dest / "trace" / f"{next(numbers):02d}-{board.parent.name}"
+        folder.mkdir(parents=True)
+        started = perf_counter()
+        try:
+            return run_drc(cli, board)
+        finally:
+            elapsed = perf_counter() - started
+            for suffix in (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".json"):
+                side = board.with_suffix(suffix)
+                if side.exists():
+                    shutil.copyfile(side, folder / side.name)
+            scans.append(dict(stage=result["stage"], path=folder.name, seconds=elapsed,
+                              copper=copper_signature(board)))
+
+    def trial(self, excluded):
+        started = perf_counter()
+        try:
+            return reject(self, excluded)
+        finally:
+            retries.append(dict(request=sorted(excluded), seconds=perf_counter() - started,
+                                actual=self.outcome.stats.get("native_drc_rejected_nets")))
+
+    # The benchmark process runs exactly one board. No hooks in the GUI.
+    drc.run_drc = scan
+    NativeTrials.reject = trial
+
+
 def run(source, dest, result, root=None):
     root = root or Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
@@ -51,6 +89,9 @@ def run(source, dest, result, root=None):
     from _benchmark_bridge.guarded_smd import finish
     from dgloss.smd_metrics import compare, measure
 
+    if os.getenv("GLOSS_BENCH_TRACE") == "1":
+        from _benchmark_bridge import final_drc
+        trace_validation(final_drc, dest, result)
     app = wx.App(False)
     work = dest / "input"
     work.mkdir()
@@ -84,6 +125,7 @@ def run(source, dest, result, root=None):
     result["stage"] = "native"
     if outcome.stats["segment_changes"] or outcome.stats["via_changes"]:
         adapter.check_board(board, original, config, changes, outcome)
+    result["audit"] = outcome.stats.get("native_drc_comparisons", [])
     result["stage"] = "finish"
     changes, outcome = finish(board, original, config, options, changes, outcome, **scope)
     result["arcs"] = outcome.stats.get("arcs_created", 0)

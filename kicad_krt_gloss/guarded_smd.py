@@ -48,8 +48,10 @@ def finish(board, initial, config, options, results, baseline, **scope):
         return results, baseline
     try:
         from .guarded_arcs import finish_arcs
-        data, _, _ = _after_v1(initial, baseline)
-        return finish_arcs(board, initial, data, config, results, baseline, **scope)
+        prepared = vars(baseline).pop("_prepared_arcs", None)
+        data = _after_v1(initial, baseline)[0] if prepared is None else None
+        return finish_arcs(board, initial, data, config, results, baseline,
+                           prepared=prepared, **scope)
     except Exception as exc:
         print(f"Arc finish skipped, retaining previous copper. {exc}")
         return results, baseline
@@ -119,9 +121,27 @@ def _finish_smd(
         ):
             print("SMD finish: serialized geometry guard retained V1.")
             return results, baseline
+
+        def prepare_arcs():
+            # Only the external DRC processes run in parallel. Keep KRT on
+            # this thread. Discard the plan with its SMD parent on refusal.
+            if options.stay_in_corridor or options.budget_seconds <= 0:
+                return
+            try:
+                from .guarded_arcs import plan_arcs
+                view, _, _ = _after_v1(initial, combined)
+                combined._prepared_arcs = plan_arcs(
+                    view, initial, config, net_ids=net_ids,
+                    excluded_net_ids=excluded_net_ids, seed_segments=seed_segments)
+            except Exception as exc:
+                print(f"Arc planning unavailable ({exc}).")
+                combined._prepared_arcs = []
+
         try:
-            elapsed = certify_finish(source, v1, candidate,
-                                     reference=getattr(baseline, "_drc_reference", None))
+            elapsed = certify_finish(
+                source, v1, candidate, reference=getattr(baseline, "_drc_reference", None),
+                previous=getattr(baseline, "_drc_board", None), retain=combined,
+                prepare=prepare_arcs)
         except ValueError as exc:
             print(f"SMD finish: native DRC retained V1 ({exc}).")
             return results, baseline

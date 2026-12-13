@@ -125,7 +125,7 @@ class KiCadBoardBridge:
 def detached_finish(board, initial, results, baseline, stages, combined):
     """Render a finish and both references with identical project rules."""
     import pcbnew
-    from .board_adapter import render_native_outcome
+    from .board_adapter import render_native_outcome, _copper_delta
 
     if not board.GetFileName():
         raise ValueError("Save the board once so KiCad can resolve its project rules")
@@ -143,8 +143,13 @@ def detached_finish(board, initial, results, baseline, stages, combined):
                     shutil.copyfile(rule, folder / rule.name)
         source, previous, candidate = paths
         pcbnew.PCB_IO_KICAD_SEXPR().SaveBoard(str(source), board)
-        render_native_outcome(source, previous, names, results, baseline)
+        from .final_drc import restore_previous
+        if not restore_previous(source, previous, baseline, _copper_delta(results, baseline)):
+            render_native_outcome(source, previous, names, results, baseline)
         render_native_outcome(source, candidate, names, stages, combined)
+        combined._drc_delta = _copper_delta(stages, combined)
+        # A shallow copy inherited its parent's certificate, not its own.
+        vars(combined).pop("_drc_board", None)
         yield source, previous, candidate
 
 

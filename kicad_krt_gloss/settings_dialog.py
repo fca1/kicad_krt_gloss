@@ -34,7 +34,7 @@ class GlossSettingsDialog(wx.Dialog):
                  initial_log="", on_import_scope=None,
                  on_net_selection_changed=None):
         super().__init__(
-            parent, title="KiCad KRT Gloss V3.4.1",
+            parent, title=f"KiCad KRT Gloss V{__version__}",
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.STAY_ON_TOP)
         values = dict(values or {})
         if "move_vias" not in values and "enable_g3_1" in values:

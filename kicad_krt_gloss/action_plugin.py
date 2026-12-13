@@ -13,6 +13,7 @@ else:
     import pcbnew
 import wx
 
+from .version import __version__
 from .kicad_bridge import KiCadBoardBridge
 from .runtime import configure_krt_runtime, ensure_krt_dependencies
 from .settings_dialog import DEFAULTS, GlossSettingsDialog
@@ -28,9 +29,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _settings_dialog = None
 
     def defaults(self):
-        self.name = "KiCad KRT Gloss V3.4.1"
+        self.name = f"KiCad KRT Gloss V{__version__}"
         self.category = "Routing"
-        self.description = "V3.4.1 - Pareto track simplification and SMD finishing"
+        self.description = f"V{__version__} - Pareto track simplification and SMD finishing"
         self.show_toolbar_button = True
         self.icon_file_name = os.path.join(PLUGIN_DIR, "icon_24.png")
         dark = os.path.join(PLUGIN_DIR, "icon_24_dark.png")

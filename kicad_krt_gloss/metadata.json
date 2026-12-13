@@ -1,6 +1,6 @@
 {
   "$schema": "https://go.kicad.org/pcm/schemas/v2",
-  "name": "KiCad KRT Gloss V3.4.1",
+  "name": "KiCad KRT Gloss V3.4.2",
   "description": "Apply the KRT-based final track gloss to selected or all routed nets.",
   "description_full": "Fit octilinear copper between existing routing anchors. Includes remembered branch selection, connector-pad alignment, an optional corridor, movable vias and a KiCad 10 DRC before applying changes.",
   "identifier": "com.github.fca1.kicadkrtgloss",
@@ -31,7 +31,7 @@
   ],
   "versions": [
     {
-      "version": "3.4.1",
+      "version": "3.4.2",
       "status": "testing",
       "kicad_version": "10.0",
       "runtime": "swig",
