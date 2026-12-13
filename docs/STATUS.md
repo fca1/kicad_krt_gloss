@@ -18,8 +18,19 @@ Le verrou de carte préexistant dans le sous-module reste hors commit.
 
 ## Installation locale
 
-Prochaine étape après commit, contrôler les sources du plugin privé et
-le chargement des deux actions depuis les répertoires KiCad 10.
+Déploiement depuis le commit `8f19b15` dans
+`%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`.
+Les 72 fichiers Python de Gloss correspondent au commit après adaptation
+des imports, du chargeur et de la classe privés V33. Le moteur KRT embarqué
+est conservé. La V3.3.1 est sauvegardée hors des plugins sous
+`Documents/KiCad/Sauvegardes/KRT-Gloss-20261213-8f19b15/V3.3.1`.
+Empreinte de la 0.1.6 identique avant et après intervention.
+
+Le scénario Bertin du rapport a été rejoué depuis les deux répertoires
+installés. Aucune boîte de message sur les trois actions. DRC externe
+accepté. Avertissements wx sur les contrôles et la fermeture du processus
+de test sans boucle graphique. KiCad déjà ouvert n’a pas été relancé.
+Enregistrer le travail puis relancer KiCad pour charger la nouvelle version.
 
 ## Limites et sources
 
