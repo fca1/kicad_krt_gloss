@@ -15,9 +15,20 @@ les exports KRT et quatre assertions de présentation ou d’interface.
 L’ancien échec du test de séparation des adaptateurs est résolu.
 Les finitions partagent désormais la même préparation des copies KiCad.
 
-Versions développées et testées hors des répertoires actifs. KiCad 10
-conserve la 0.1.6 et la V3.3.2. Le sous-module KRT et la carte originale
-sont inchangés. Aucun ZIP ni publication. Le contrôle par gestionnaires
+Le 13 décembre 2026, après l’accord d’installation, la V3.4.1 a remplacé
+la V3.3.2 dans `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`.
+Les 306 fichiers installés correspondent à la copie testée. Les 76 fichiers
+Python de Gloss ont été vérifiés par rapport à `c512b9d` avec les adaptations
+de noms privés. L’empreinte de la 0.1.6 est inchangée. Sauvegarde hors des
+plugins dans `Documents/KiCad/Sauvegardes/KRT-Gloss-20261213-c512b9d/V3.3.2`.
+Les deux actions se chargent ensemble dans le Python de KiCad 10.0.8.
+Sur copie de Bertin, 13 segments sont remplacés par un arc à J2. Les deux
+clics suivants conservent cet arc sans message et le DRC différentiel accepte
+la copie. Avertissement wx connu à la fermeture du processus de test masqué.
+Le gestionnaire KiCad déjà ouvert n’a pas été relancé.
+
+Le sous-module KRT et la carte originale sont inchangés. Aucun ZIP ni
+publication. Le contrôle par gestionnaires
 masqués ne couvre pas l’annulation depuis la fenêtre principale.
 La création d’arcs reste désactivée en corridor. Un refus KRT ou KiCad
 conserve le dernier résultat certifié du clic. Avant diffusion, étendre les

@@ -5,6 +5,8 @@ des arcs tangents après le Gloss et les entrées de pads. Le graphe interne
 utilise les cordes KRT, le cuivre écrit utilise des objets PCB_ARC. Reprendre
 par [l’architecture](PROJECT_CONTEXT.md) et [l’état des essais](STATUS.md).
 L’option de corridor désactive la création d’arcs.
+La V3.4.1 est installée dans KiCad 10 à la place de la V3.3.2. Conserver
+le dossier privé `kicad_krt_gloss_v33` pour la coexistence avec la 0.1.6.
 
 ## 13 décembre 2026 — V3.4.0
 
