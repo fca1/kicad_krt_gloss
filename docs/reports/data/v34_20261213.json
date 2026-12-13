@@ -1,0 +1,629 @@
+{
+  "moteur": "KiCad 10.0.8 / KRT 0.24.18",
+  "commits": [
+    "e2976b9",
+    "517cf0b",
+    "c512b9d"
+  ],
+  "colonnes": [
+    "total_s",
+    "moteur_s",
+    "drc_interne_ms",
+    "drc_externe_s"
+  ],
+  "drc_differentiel_accepte": 45,
+  "cartes": {
+    "arctyx_nano": {
+      "source": {
+        ".kicad_pcb": "574648cb1d43bdf9c2475b6b94d5369875dd19ded425c615add68d476ea5f670",
+        ".kicad_pro": "95c7b5896b6d141f6b84e578712678edeb657af83a835dedb3ea84b5bb5e5c85"
+      },
+      "3.3.2": {
+        "mesures": [
+          [
+            10.70389,
+            8.18296,
+            1949.4,
+            1.83971
+          ],
+          [
+            10.56062,
+            8.08019,
+            1912.2,
+            1.80788
+          ],
+          [
+            10.67403,
+            8.24848,
+            1918.0,
+            1.80297
+          ]
+        ],
+        "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 12.031165,
+        "coudes_retires": 101,
+        "entrees_ameliorees": 5,
+        "degradees": 0
+      },
+      "3.4.0": {
+        "mesures": [
+          [
+            10.17272,
+            7.71096,
+            1928.0,
+            1.83598
+          ],
+          [
+            10.11745,
+            7.61863,
+            1936.0,
+            1.77915
+          ],
+          [
+            10.70226,
+            8.14831,
+            2005.7,
+            1.79724
+          ]
+        ],
+        "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 12.031165,
+        "coudes_retires": 101,
+        "entrees_ameliorees": 5,
+        "degradees": 0
+      },
+      "3.4.1": {
+        "mesures": [
+          [
+            10.10028,
+            7.49374,
+            1928.5,
+            1.82263
+          ],
+          [
+            10.32141,
+            7.69631,
+            1972.7,
+            1.83493
+          ],
+          [
+            24.79165,
+            7.40565,
+            16684.1,
+            1.79971
+          ]
+        ],
+        "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 12.031165,
+        "coudes_retires": 101,
+        "entrees_ameliorees": 5,
+        "degradees": 0,
+        "replis": [
+          {
+            "essai": "F",
+            "exclusions": {
+              "g5_rejected_nets": [],
+              "native_drc_rejected_nets": [
+                1,
+                14,
+                17
+              ]
+            },
+            "routage_sha256": "9405a02dc9446043bc023c600ac39658243f9f9b2bb1edaa43fe80f066b31543",
+            "gain_mm": 11.627716,
+            "coudes_retires": 96,
+            "entrees_ameliorees": 4
+          }
+        ]
+      },
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "hifi_dsp_board": {
+      "source": {
+        ".kicad_pcb": "0f27359f2a695d57800e7b9aa5a3a4dfbb6fac9b668bca205832a4ea6a46e6aa",
+        ".kicad_pro": "19af0ee5e33a68d4eda95caf0b9d2c13609b0b1309f420130325d739fe9d2cef"
+      },
+      "3.3.2": {
+        "mesures": [
+          [
+            7.05889,
+            4.25904,
+            2179.4,
+            2.03255
+          ],
+          [
+            7.21886,
+            4.28868,
+            2310.2,
+            2.05177
+          ],
+          [
+            6.8052,
+            4.05264,
+            2130.6,
+            2.02242
+          ]
+        ],
+        "routage_sha256": "e82db11945e9bd2f7cd05f963726ee749cce7f72a0dcf38f14f594a84a62d45a",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 63.81388,
+        "coudes_retires": 152,
+        "entrees_ameliorees": 8,
+        "degradees": 0
+      },
+      "3.4.0": {
+        "mesures": [
+          [
+            7.07936,
+            4.21734,
+            2250.9,
+            2.05599
+          ],
+          [
+            7.02494,
+            4.27502,
+            2145.8,
+            2.00384
+          ],
+          [
+            6.96785,
+            4.14739,
+            2199.3,
+            2.03011
+          ]
+        ],
+        "routage_sha256": "e82db11945e9bd2f7cd05f963726ee749cce7f72a0dcf38f14f594a84a62d45a",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 63.81388,
+        "coudes_retires": 152,
+        "entrees_ameliorees": 8,
+        "degradees": 0
+      },
+      "3.4.1": {
+        "mesures": [
+          [
+            6.89811,
+            4.0452,
+            2127.2,
+            1.96803
+          ],
+          [
+            6.94686,
+            4.09926,
+            2126.4,
+            1.97289
+          ],
+          [
+            6.95248,
+            4.07211,
+            2166.7,
+            1.95568
+          ]
+        ],
+        "routage_sha256": "e82db11945e9bd2f7cd05f963726ee749cce7f72a0dcf38f14f594a84a62d45a",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 63.81388,
+        "coudes_retires": 152,
+        "entrees_ameliorees": 8,
+        "degradees": 0
+      },
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "usmu_smu": {
+      "source": {
+        ".kicad_pcb": "dfc7ab50a23e39f52cddf18144566f2e9acc6b662c04fd5ef98323db0769cdf6",
+        ".kicad_pro": "5b99cb86d8e93637ec2efa8a582abdeabfd1260eaa340de925e7246eb83a3ade"
+      },
+      "3.3.2": {
+        "mesures": [
+          [
+            25.63864,
+            6.00095,
+            16493.5,
+            2.74077
+          ],
+          [
+            25.3473,
+            5.89498,
+            16346.5,
+            3.86582
+          ],
+          [
+            25.17218,
+            5.74894,
+            16222.0,
+            2.76789
+          ]
+        ],
+        "routage_sha256": "bb93937f560e51f966700faed5db76edfbe15b7d627ae968fa416b5982a7c6a6",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 19.714778,
+        "coudes_retires": 85,
+        "entrees_ameliorees": 11,
+        "degradees": 0
+      },
+      "3.4.0": {
+        "mesures": [
+          [
+            23.52549,
+            5.76537,
+            14590.5,
+            2.72977
+          ],
+          [
+            23.45511,
+            5.68483,
+            14580.8,
+            2.67664
+          ],
+          [
+            23.51393,
+            5.75408,
+            14551.5,
+            2.85162
+          ]
+        ],
+        "routage_sha256": "bb93937f560e51f966700faed5db76edfbe15b7d627ae968fa416b5982a7c6a6",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 19.714778,
+        "coudes_retires": 85,
+        "entrees_ameliorees": 11,
+        "degradees": 0
+      },
+      "3.4.1": {
+        "mesures": [
+          [
+            24.3322,
+            5.75318,
+            15351.3,
+            2.62887
+          ],
+          [
+            22.96804,
+            5.54752,
+            14312.7,
+            2.71552
+          ],
+          [
+            23.25656,
+            5.75932,
+            14345.3,
+            2.67453
+          ]
+        ],
+        "routage_sha256": "bb93937f560e51f966700faed5db76edfbe15b7d627ae968fa416b5982a7c6a6",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 19.714778,
+        "coudes_retires": 85,
+        "entrees_ameliorees": 11,
+        "degradees": 0
+      },
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          18,
+          30,
+          32,
+          39,
+          103
+        ]
+      }
+    },
+    "video_latency_probe": {
+      "source": {
+        ".kicad_pcb": "8d1f6501232d602b45a5828487ed4744b93f60dd543c210d5d6d3d0ed6ce4ae3",
+        ".kicad_pro": "5e56f0aac1107855a3afe1dd72343dbd11e008714430e23a38cc9eb9eabf37e0",
+        ".kicad_dru": "34ecba80d630899b5354a1c4f45746757416eefe5df70ec6a8f470ba1112d014"
+      },
+      "3.3.2": {
+        "mesures": [
+          [
+            21.23181,
+            16.76921,
+            2601.4,
+            2.21875
+          ],
+          [
+            20.86184,
+            16.40161,
+            2614.2,
+            2.26997
+          ],
+          [
+            20.25821,
+            15.73881,
+            2706.9,
+            2.69595
+          ]
+        ],
+        "routage_sha256": "381fc00332b97c3e3d1d83d7de5511f8f6530f2000529c3a4d43b4e94ef81ae5",
+        "arcs_avant": 48,
+        "arcs_apres": 48,
+        "gain_mm": 16.801117,
+        "coudes_retires": 84,
+        "entrees_ameliorees": 18,
+        "degradees": 0
+      },
+      "3.4.0": {
+        "mesures": [
+          [
+            19.83985,
+            15.39661,
+            2612.7,
+            2.27066
+          ],
+          [
+            20.17701,
+            15.67115,
+            2655.8,
+            2.35129
+          ],
+          [
+            19.80547,
+            15.35445,
+            2603.9,
+            2.2613
+          ]
+        ],
+        "routage_sha256": "381fc00332b97c3e3d1d83d7de5511f8f6530f2000529c3a4d43b4e94ef81ae5",
+        "arcs_avant": 48,
+        "arcs_apres": 48,
+        "gain_mm": 16.801117,
+        "coudes_retires": 84,
+        "entrees_ameliorees": 18,
+        "degradees": 0
+      },
+      "3.4.1": {
+        "mesures": [
+          [
+            22.44297,
+            18.0117,
+            2575.7,
+            2.38095
+          ],
+          [
+            22.34353,
+            17.93903,
+            2573.3,
+            2.21377
+          ],
+          [
+            22.27077,
+            17.91899,
+            2551.5,
+            2.26221
+          ]
+        ],
+        "routage_sha256": "549b93b8355477fccb5531f955eade6a0139db226e38b2bebba98e370860927d",
+        "arcs_avant": 48,
+        "arcs_apres": 48,
+        "gain_mm": 19.569687,
+        "coudes_retires": 92,
+        "entrees_ameliorees": 18,
+        "degradees": 0
+      },
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "bertin": {
+      "source": {
+        ".kicad_pcb": "2adc8ddc5bd848c4a140bc0e314845b642fd05bd8e266778f578b0305f835be6",
+        ".kicad_pro": "61dea5053bae3130bf70620d0e021f4152332e2a6efd68a3859e998d0a1019f6"
+      },
+      "3.3.2": {
+        "mesures": [
+          [
+            24.49916,
+            11.19045,
+            11739.9,
+            1.76312
+          ],
+          [
+            24.22763,
+            11.15653,
+            11591.3,
+            1.66954
+          ],
+          [
+            23.51828,
+            10.83026,
+            11200.8,
+            1.63502
+          ]
+        ],
+        "routage_sha256": "48380cc65a91b42804fecdbd54108f7222bbc9c7e4390f48c2da53c3fd7a102a",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 9.210786,
+        "coudes_retires": 4,
+        "entrees_ameliorees": 5,
+        "degradees": 0
+      },
+      "3.4.0": {
+        "mesures": [
+          [
+            20.9207,
+            10.45459,
+            8194.1,
+            1.834
+          ],
+          [
+            20.52812,
+            10.2828,
+            8031.7,
+            1.85005
+          ],
+          [
+            20.74717,
+            10.42505,
+            8083.1,
+            1.81827
+          ]
+        ],
+        "routage_sha256": "48380cc65a91b42804fecdbd54108f7222bbc9c7e4390f48c2da53c3fd7a102a",
+        "arcs_avant": 0,
+        "arcs_apres": 0,
+        "gain_mm": 9.210786,
+        "coudes_retires": 4,
+        "entrees_ameliorees": 5,
+        "degradees": 0
+      },
+      "3.4.1": {
+        "mesures": [
+          [
+            24.97883,
+            10.57572,
+            10023.9,
+            1.77555
+          ],
+          [
+            23.92579,
+            10.05062,
+            9932.0,
+            1.85583
+          ],
+          [
+            23.76165,
+            10.17726,
+            9616.0,
+            1.75668
+          ]
+        ],
+        "routage_sha256": "2457f98853ed19e80095fb0c878d9297fa515f54055d8d745c5057688e8013e4",
+        "arcs_avant": 0,
+        "arcs_apres": 4,
+        "gain_mm": 9.32973,
+        "coudes_retires": 33,
+        "entrees_ameliorees": 5,
+        "degradees": 0,
+        "erreur_um": 18.6025,
+        "pas": 25
+      },
+      "exclusions": {
+        "g5_rejected_nets": [
+          2,
+          3,
+          4,
+          6,
+          12,
+          13,
+          14,
+          17,
+          21,
+          22,
+          23,
+          29,
+          30,
+          34,
+          36
+        ],
+        "native_drc_rejected_nets": [
+          9,
+          28
+        ]
+      }
+    }
+  },
+  "essais_intermediaires_s": {
+    "A": {
+      "usmu_smu": 24.77615,
+      "video_latency_probe": 20.86396,
+      "bertin": 22.11316
+    },
+    "B": {
+      "arctyx_nano": 10.17693,
+      "hifi_dsp_board": 6.9955,
+      "usmu_smu": 24.04938,
+      "video_latency_probe": 20.01933,
+      "bertin": 21.93134
+    },
+    "D": {
+      "arctyx_nano": 10.40599,
+      "hifi_dsp_board": 7.14788,
+      "usmu_smu": 23.57878,
+      "video_latency_probe": 23.38503,
+      "bertin": 24.49269
+    }
+  },
+  "relecture": {
+    "bertin": {
+      "arcs_preserves": 4,
+      "sha256_arcs": "23f7a4c3838bdfec753cf4185f14b71947bb945dec8706d782947d2275d20d83",
+      "gain_mm": 3.85965,
+      "drc_accepte": true
+    },
+    "video_latency_probe": {
+      "arcs_preserves": 48,
+      "sha256_arcs": "83e089f437dabf0a48c0c9dba23aea0ad459da3f803dde2033a83588bdb13ddc",
+      "gain_mm": 0.111939,
+      "drc_accepte": true
+    }
+  },
+  "controle_arctyx": [
+    {
+      "total_s": 10.99639,
+      "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "audit": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    {
+      "total_s": 9.97467,
+      "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "audit": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    },
+    {
+      "total_s": 10.16389,
+      "routage_sha256": "6e118e1b38838ab45f85833501c3db9f53266209fefc849b52606cf6c7f23e59",
+      "exclusions": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "audit": [
+        {
+          "raw": {},
+          "equivalent": {},
+          "unresolved": {}
+        }
+      ]
+    }
+  ]
+}

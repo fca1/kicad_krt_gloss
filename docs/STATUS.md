@@ -1,11 +1,37 @@
 # État au 13 décembre 2026
 
+## V3.4.1
+
+Branche locale `codex/V3.4.1`, code `c512b9d` issu de `517cf0b`.
+La V3.4.1 ajoute une finition par arcs natifs dans le plugin KiCad 10.
+Sur Bertin, quatre arcs remplacent 25 pas. Le gain net est de 21 objets.
+Sur Video Latency Probe, les 48 arcs déjà présents sont identiques, UUID
+compris. Les deux cartes ont repassé le DRC après un second Gloss global.
+Voir le [bilan et les relevés](reports/V34_2026_12_13.md).
+
+564 tests ciblés réussis. En copie isolée, 799 succès, un échec attendu
+et six échecs déjà présents en V3.3.2. Ils concernent la partition Rust,
+les exports KRT et quatre assertions de présentation ou d’interface.
+L’ancien échec du test de séparation des adaptateurs est résolu.
+Les finitions partagent désormais la même préparation des copies KiCad.
+
+Versions développées et testées hors des répertoires actifs. KiCad 10
+conserve la 0.1.6 et la V3.3.2. Le sous-module KRT et la carte originale
+sont inchangés. Aucun ZIP ni publication. Le contrôle par gestionnaires
+masqués ne couvre pas l’annulation depuis la fenêtre principale.
+La création d’arcs reste désactivée en corridor. Un refus KRT ou KiCad
+conserve le dernier résultat certifié du clic. Avant diffusion, étendre les
+essais aux autres formes de pads et aux conceptions à longueurs contraintes.
+Sur les trois essais V3.4.1 d’Arctyx, le DRC natif a écarté trois nets
+une fois. Les trois contrôles complémentaires n’ont pas reproduit ce
+repli. L’origine exacte reste ouverte, voir le rapport.
+
 ## V3.4.0
 
 Branche `codex/V3.4.0`. 546 tests ciblés réussis. Comparaisons sur copies
 avec l’état `e2976b9`, dont Bertin, Arctyx Nano, HiFi DSP, uSMU et Video
-Latency Probe. Calculs répétés en cours de consolidation. Aucun déploiement
-intermédiaire. Étape suivante autorisée, arcs natifs en V3.4.1.
+Latency Probe. Les quinze comparaisons conservent le même routage et
+les mêmes exclusions. Aucun déploiement intermédiaire.
 
 ## État antérieur V3.3.2
 
