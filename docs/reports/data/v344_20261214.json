@@ -1,0 +1,414 @@
+{
+  "code": "25fc6f6",
+  "krt": "626719338",
+  "reference": "8cc419b",
+  "direct": {
+    "343": {
+      "sha256": {
+        ".kicad_pcb": "92029b16b6e44c1c75a191fbf3e76c1ccfccf9c58154cfec800aee98a7254292",
+        ".kicad_pro": "8919442fd74140cfec5298054c90aea889e5c3529c23c01f50c4d52807233a49"
+      },
+      "engine": 9.83844200000749,
+      "total": 12.346021300007124,
+      "geometry": {
+        "source": {
+          "sha256": "9be2932a8d53677f79af6655e5ee13537d796d3b5709516e9d9cc73f33ee82f3",
+          "mm": 1269.2949927138566,
+          "segments": 796,
+          "bends": 223,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "be5ddf5e9c805e2650424c25b47a8ff24d120b404e568ece003acab4bd42bf15",
+          "mm": 1253.638147810447,
+          "segments": 738,
+          "bends": 155,
+          "sharp": 2
+        },
+        "saved_mm": 15.656845,
+        "bends_removed": 68,
+        "sharp_removed": 0,
+        "comparable": 52,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      },
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 7524.85,
+        "merged": 17
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "copper_sha256": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "native_ms": 1875.5,
+      "external": 1.749057899985928
+    },
+    "344": {
+      "sha256": {
+        ".kicad_pcb": "92029b16b6e44c1c75a191fbf3e76c1ccfccf9c58154cfec800aee98a7254292",
+        ".kicad_pro": "8919442fd74140cfec5298054c90aea889e5c3529c23c01f50c4d52807233a49"
+      },
+      "engine": 11.165273899998283,
+      "total": 13.73497600000701,
+      "geometry": {
+        "source": {
+          "sha256": "9be2932a8d53677f79af6655e5ee13537d796d3b5709516e9d9cc73f33ee82f3",
+          "mm": 1269.2949927138566,
+          "segments": 796,
+          "bends": 223,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "3b2bc60c9dc7e20cf12e9f4fe6f78eaae8ac4b1c8813ce7283627216e1f7a6db",
+          "mm": 1253.6381478104465,
+          "segments": 738,
+          "bends": 155,
+          "sharp": 2
+        },
+        "saved_mm": 15.656845,
+        "bends_removed": 68,
+        "sharp_removed": 0,
+        "comparable": 52,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      },
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 8897.67,
+        "merged": 17
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "copper_sha256": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "native_ms": 1933.3,
+      "external": 1.8701795999950264
+    }
+  },
+  "dialog": {
+    "run-20a": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 11.585571999981767,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 7244.56,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 20,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1761.9,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "run-20b": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 14.160638400004245,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 9124.58,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 20,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1853.1,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "run-60a": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 14.133315000013681,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 9290.15,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 60,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1881.6,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "run-60b": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 14.289399400004186,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 9233.43,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 60,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1901.5,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 35
+    },
+    "run-120a": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 14.332417900004657,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 9271.71,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 120,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1902.8,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "run-120b": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 14.496745899989037,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 9328.42,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 120,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1851.0,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "run-60stop": {
+      "requests": 2,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 4.309403600025689,
+      "children": [
+        1
+      ],
+      "joint": null,
+      "g5": false,
+      "reason": "Communication HiGHS interrompue",
+      "budget": 60,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "observation_seconds": 0
+    },
+    "commit60": {
+      "requests": 5,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 11.719090500002494,
+      "children": [
+        0
+      ],
+      "joint": {
+        "coincident_objects": 36,
+        "layouts": 4978,
+        "columns": 1677,
+        "solves": 5,
+        "cuts": 1,
+        "rounds": 5,
+        "proposed_nm": 15192429,
+        "edits": 42,
+        "ms": 7361.17,
+        "merged": 17
+      },
+      "g5": true,
+      "reason": null,
+      "budget": 60,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "2af73f471cec91160e1c55299a5b9adf628d5268d309831e286170615971695d",
+      "drc_ms": 1706.8,
+      "saved_mm": 15.656845,
+      "bends_removed": 68,
+      "degraded": 0,
+      "lost": [],
+      "observation_seconds": 0
+    },
+    "commitStop": {
+      "requests": 2,
+      "passed": true,
+      "actions": [
+        "KiCad KRT Gloss 0.1.6",
+        "KiCad KRT Gloss V3.4.4"
+      ],
+      "nets": 26,
+      "checked": 26,
+      "elapsed": 3.8557261000096332,
+      "children": [
+        1
+      ],
+      "joint": null,
+      "g5": false,
+      "reason": "Communication HiGHS interrompue",
+      "budget": 60,
+      "before": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "after": "5f7b710ef66a6262d298d3c88e8136f43adadf8b1caed127a60a059218558252",
+      "observation_seconds": 0
+    }
+  }
+}

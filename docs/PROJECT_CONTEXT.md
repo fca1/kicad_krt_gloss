@@ -1,5 +1,15 @@
 # Smooth Gloss KRT
 
+### 14 décembre 2026 — incident du dialogue V3.4.3
+
+Deux processus KiCad ont rencontré la même violation d'accès pendant
+le nettoyage de données locales de threads dans HiGHS. La V3.4.4
+(`25fc6f6`) traite cette dépendance hors du processus hôte.
+Le test du dialogue à sélection complète devient une référence pour
+les régressions. La carte enregistrée diffère de la capture IPC antérieure.
+Lire les [mesures V3.4.4](reports/V344_2026_12_14.md) avant de comparer
+les longueurs. Le correctif n'est pas déployé.
+
 ### 14 décembre 2026 — dépendances entre vias et pistes
 
 La base V3.4.2 possédait déjà les répétitions G4. Sur le connecteur étudié,

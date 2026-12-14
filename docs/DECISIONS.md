@@ -1,5 +1,18 @@
 # Journal des décisions
 
+## 14 décembre 2026 — isolation du solveur de la V3.4.4
+
+- Exécuter SciPy MILP dans un processus Python distinct, réutilisé pendant
+  la passe conjointe. Ne transmettre que le modèle numérique et ses limites.
+  Garder les contrôles de compatibilité et le cuivre côté Gloss.
+- Vérifier le retour du processus avant G5, y compris si la dernière réponse
+  paraît correcte. Refuser toute transaction après une terminaison anormale.
+  Ne jamais réessayer la résolution dans l'éditeur.
+- Rejouer le parcours multinet avec le bouton du dialogue, le thread et la
+  progression modale. Tester aussi la perte du processus. Les anciens essais
+  directs à 60 s ne couvraient pas ce parcours. Voir les
+  [preuves et limites](reports/V344_2026_12_14.md).
+
 ## 14 décembre 2026 — résolution conjointe V3.4.3
 
 - Comparer chaque fenêtre manuelle aux mêmes extrémités, avec le reste du

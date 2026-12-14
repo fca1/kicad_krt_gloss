@@ -1,3 +1,18 @@
+## 14 décembre 2026 — correction du plantage multinet V3.4.4
+
+Branche `codex/V3.4.4`, code `25fc6f6`, validé sur copies.
+La V3.4.3 reste installée à côté de la 0.1.6. Éviter la V3.4.3 en
+multinet en raison du plantage natif observé. Un déploiement demande
+un accord distinct. Voir le [rapport V3.4.4](reports/V344_2026_12_14.md).
+
+- Garder HiGHS dans le processus auxiliaire. L'éditeur peut désigner
+  son propre exécutable comme interpréteur Python.
+- Contrôler la présence des deux modules MILP dans le paquet. Exécuter
+  le banc du dialogue sur une copie de la carte enregistrée et de son
+  projet. Conserver les essais avec interruption forcée et observation.
+- Comparer les signatures après application. Le banc direct ne reproduit
+  pas le cycle de vie du thread de la boîte de progression.
+
 ## 14 décembre 2026 — V3.4.3 installée sur KiCad 10
 
 Branche `codex/V3.4.3`, code `8cc419b`. Lire les

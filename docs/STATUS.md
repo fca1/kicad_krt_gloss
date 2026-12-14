@@ -1,5 +1,18 @@
 # État au 14 décembre 2026
 
+## V3.4.4 validée sur copies, non installée
+
+La V3.4.3 installée est concernée par deux plantages natifs HiGHS en
+multinet. Éviter cet usage tant que cette version reste en place.
+Le [correctif V3.4.4](reports/V344_2026_12_14.md) isole la résolution.
+Deux tests pour chaque budget de 20, 60 et 120 s sur le PCB enregistré
+donnent 15,656845 mm et 68 coudes gagnés, même signature que la référence
+directe. La perte du processus auxiliaire a déclenché un refus sans
+modification du cuivre. Les contrôles du paquet reconstruit depuis
+`25fc6f6` le confirment. 114 tests ciblés réussis. Suite isolée avec
+867 réussites, un échec attendu et six échecs connus. Les essais ont
+utilisé le Python de KiCad et des cartes détachées.
+
 ## V3.4.3 installée sur KiCad 10 aux côtés de la 0.1.6
 
 Le 14 décembre 2026, le paquet Windows issu de `8cc419b` et KRT `626719338`
