@@ -66,6 +66,7 @@ def run_optimization_pass(results, context, selected, net_ids, deadline, *, oper
     strips, added, g3_changes, g3 = operations.shorten_routes(
         context, results, deadline=deadline, net_ids=run_net_ids,
         include_canonical=not skip_smoothed_canonical,
+        allow_step_slide=True,
         stay_in_corridor=selected.stay_in_corridor)
     _append_result(results, "track_gloss_g3", added, [], g3_changes)
     changes.segments.extend(g3_changes.segments)

@@ -1,5 +1,31 @@
 # Architecture du moteur Gloss
 
+## Glissement local des décrochements après la 5.3.0
+
+La passe G3 de `optimization.py`, y compris ses répétitions G4, demande à
+`algorithm.shorten_routes` de chercher une solution supplémentaire lorsque
+la recherche ordinaire ne remplace pas la chaîne. Le cache distingue cet
+appel des reprises locales et des finitions. La chaîne est construite sur
+le cuivre modifiable, à largeur et couche constantes, avec les arrêts
+habituels aux pads, vias et jonctions. La recherche suit le sens de parcours
+depuis le pad quand il n’y en a qu’un et garde l’ordre de la chaîne sinon.
+
+Dans `step_slider.py`, deux supports parallèles de même sens encadrent
+un segment de décalage. Le moteur translate une suite de sommets en sens
+opposé à ce décalage. Il résout l’intersection des deux derniers supports
+en nanomètres entiers. La disparition d’une arête borne le déplacement.
+Pour une réduction, la recherche essaie aussi des déplacements partiels
+échantillonnés selon le pas utile. Elle ne démontre pas l’optimalité.
+À longueur égale, seuls les chemins ayant moins de segments sont admissibles.
+Les tronçons communs aux deux extrémités gardent leurs objets d’origine.
+
+La proposition passe par les contrôles KRT, le certificat de corridor si
+demandé et `ReplacementGuard`. Le moteur reprend la chaîne affectée puis
+applique les contrôles G5 et natifs habituels. Le compteur interne
+`step_slides_proposed` inclut les propositions intermédiaires de G3 et G4
+avant les reprises et les rejets. Il ne mesure pas le nombre de modifications
+finalement conservées. Aucun glissement ne déplace de via ou de piste voisine.
+
 ## Chemin de production V5.3.0
 
 1. `settings_dialog.py` ouvre le sablier avant la préparation. `action_plugin.py` suspend son indication pendant `GlossProgressDialog.ShowModal()`, la réactive pour les phases synchrones et la libère dans `finally`. Seule la mise en peinture du bouton est forcée, sans boucle générale de traitement des événements. Le parcours direct sans dialogue garde son propre compteur de curseur.

@@ -1,5 +1,12 @@
 # Reprise du projet — KiCad KRT Gloss 5.3.0
 
+## Travail après la 5.3.0 — StepSlider, lot 1
+
+Voir le [fonctionnement du glissement](ARCHITECTURE.md) et les [tests ciblés](../tests/test_step_slider.py).
+Le code source ajoute une recherche interne à G3. La référence installée
+reste indépendante de ce travail. Reproduire les mesures sur copies avec
+`tools/benchmark_pareto.py`, en comparant au commit `0ce1431`.
+
 ## Référence active du 14 décembre 2026
 
 Branche `codex/V3.4.4`, nom historique. Partir de la révision Git réelle, du numéro dans `version.py` et du profil chargé. Les entrées chronologiques antérieures décrivent les versions de leur date.

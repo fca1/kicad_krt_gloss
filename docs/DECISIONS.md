@@ -1,5 +1,11 @@
 # Journal des décisions
 
+## 14 décembre 2026 — glissement des décrochements, lot 1
+
+- Conserver la priorité des réductions existantes. Chercher ensuite un glissement sur la même branche homogène, sans déplacement de cuivre voisin ni modification des vias.
+- Résoudre les positions à partir des supports octilinéaires en unités natives. Garder le seuil strict du pas utile en réduction et exiger moins de segments à longueur égale.
+- Partager le budget et les contrôles de G3. Garder la fonction interne, sans option utilisateur ni changement de KRT. Comparer les cartes réellement enregistrées après validation.
+
 ## 14 décembre 2026 — décisions applicables en 5.3.0
 
 - Conserver les protections électriques et le corridor demandé. Déduire les positions des dimensions et règles mesurées. Le centrage peut allonger les pistes et reste explicitement optionnel. Ne pas projeter les pastilles de l’autre face.

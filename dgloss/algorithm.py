@@ -577,13 +577,14 @@ def _scheduled_chains(pcb, net, allowed_segment_ids=None):
 
 def shorten_routes(context, results, deadline=None, *, net_ids,
                    objective="shorter", stage="G3",
-                   include_canonical=True, stay_in_corridor=False, local_only=False):
+                   include_canonical=True, stay_in_corridor=False, local_only=False,
+                   allow_step_slide=False):
     """Reduce with fixed vias, revisiting changed complete chains locally."""
     changes = GlossChanges()
     strips = []
     added_all = []
     per_net = []
-    totals = {"nets_changed": 0, "segments_removed": 0,
+    totals = {"nets_changed": 0, "segments_removed": 0, "step_slides_proposed": 0,
               "early_equal_removed": 0, "early_equal_added": 0,
               "segments_added": 0, "saved_mm": 0.0,
               "algorithm_ms": 0.0, "per_net": per_net}
@@ -634,7 +635,7 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
             if cache is not None:
                 cache_key, reused = cache.token(
                     "tracks", net_id, chain.segments,
-                    (objective, include_canonical, stay_in_corridor, local_only))
+                    (objective, include_canonical, stay_in_corridor, local_only, allow_step_slide))
                 if reused:
                     continue
             use_local = objective == "shorter" and (stay_in_corridor or local_only)
@@ -650,6 +651,16 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
                     stay_in_corridor=stay_in_corridor,
                     accept_replacement=ReplacementGuard(
                         context.pcb_data, net_id, current, net_vias))
+            # Après les raccourcis ordinaires, essayer un déplacement qui
+            # n'emprunte aucun sommet existant entre ses deux ancrages.
+            slide = (replacement is None and objective == "shorter"
+                     and not local_only and len(chain.segments) >= 4
+                     and allow_step_slide
+                     and (deadline is None or perf_counter() < deadline))
+            if slide:
+                from .step_slider import step_replacement
+                replacement = step_replacement(
+                    context, chain, net_id, current, net_vias, deadline, stay_in_corridor)
             if replacement is None:
                 if cache is not None and (deadline is None or perf_counter() < deadline):
                     cache.remember_failure(cache_key, chain.segments)
@@ -676,6 +687,8 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
                         len(added) >= len(removed)):
                     continue
             context.apply_replacement(removed, added)
+            if slide:
+                totals["step_slides_proposed"] += 1
             removed_net.extend(removed)
             added_net.extend(added)
 

@@ -1,5 +1,13 @@
 # État au 14 décembre 2026
 
+## StepSlider, lot 1 dans les sources
+
+Les 1 020 tests passent, dont 27 nouveaux cas de glissement. La
+[campagne comparative](reports/STEP_SLIDER_2026_12_14.md) distingue les
+sorties contrôlées des essais sans certificat final. La recherche dépend
+du budget et certaines cartes donnent un résultat moins favorable que la
+5.3.0. Aucun déploiement, changement de numéro de version ou paquet.
+
 ## 14 décembre 2026 — référence 5.3.0 pour KiCad 10
 
 Cette version regroupe le centrage, la récupération après refus de connectivité, les optimisations de validation native et le retour visuel pendant le calcul. Voir le [guide](V5.3.md), les [règles générales](../dgloss/doc_fr/gloss_rules.md) et les [mesures](reports/V530_2026_12_14.md). Les entrées plus anciennes gardent leur portée historique.
