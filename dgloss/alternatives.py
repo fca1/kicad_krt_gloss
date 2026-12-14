@@ -9,8 +9,8 @@ from .execution import perf_counter
 from .finish_paste import PasteDomain
 from .finish_terminals import entries_allow, visible_entries
 from .krt_api import calculate_route_length as length, point_to_segment_distance
-from .physical import contacts, ends, key
-from .profiles import bends, connectors, octile, paths, profiles, smooth
+from .physical import contacts, ends, key, preserves_contact
+from .profiles import bends, connectors, octile, paths, profiles, smooth, width_budget
 from .route_geometry import _touches_other_same_net, _octolinear_points
 from .via_mobile import _candidate_positions, _creates_boundary_right_angle
 
@@ -41,7 +41,7 @@ class Edit:
             yield id(self.via)
 
 
-def straight_choices(path, step, deadline):
+def straight_choices(path, step, deadline, adapter=None):
     c, p = path.tracks, path.points
     prefix = [0.0]
     for s in c:
@@ -63,11 +63,27 @@ def straight_choices(path, step, deadline):
                 drop = before - bends(after)
                 if drop < 0 or (drop == 0 and slack < 1e-6) or not smooth(after):
                     continue
+                if adapter and not narrow_support_clears(adapter, line, c[i:j]):
+                    continue
                 for new in profiles(line, c[i:j], step):
                     yield Edit(c[i:j], new, drop, (a, b))
 
 
-def via_choices(context, via, left, right, deadline):
+def narrow_support_clears(adapter, points, source):
+    """The minimum-width capsule is contained in every legal profile."""
+    from .krt_api import Segment
+
+    widths = {s.width for s in source}
+    if len(widths) == 1:
+        return True
+    s = source[0]
+    return all(
+        adapter.segment_clears(Segment(*p, *q, min(widths), s.layer, s.net_id))
+        for p, q in zip(points, points[1:])
+    )
+
+
+def via_choices(context, via, left, right, deadline, adapter=None):
     """Consider every prefix on BOTH layers, even at a width boundary."""
     step = context.coord.grid_step
     c, p = left.tracks, left.points
@@ -93,8 +109,18 @@ def via_choices(context, via, left, right, deadline):
                 drop = before - bends(u) - bends(v)
                 if drop < 0 or not smooth(u) or not smooth(v):
                     continue
-                for x in profiles((pos, a), c[:i], step):
-                    for y in profiles((pos, b), d[:j], step):
+                if adapter and (
+                    not narrow_support_clears(adapter, (pos, a), c[:i])
+                    or not narrow_support_clears(adapter, (pos, b), d[:j])
+                ):
+                    continue
+                second = tuple(profiles((pos, b), d[:j], step, via_leg=True))
+                if not second:
+                    continue
+                for x in profiles((pos, a), c[:i], step, via_leg=True):
+                    for y in second:
+                        if not width_budget(old, x + y):
+                            continue
                         yield Edit(
                             old,
                             x + y,
@@ -109,6 +135,7 @@ def candidates(context, nets, move_vias, deadline, stats):
     board = context.pcb_data
     views = board_views(board)
     paste = PasteDomain(board) if move_vias else None
+    coincident = 0
     for n in nets:
         if perf_counter() >= deadline:
             return
@@ -117,7 +144,8 @@ def candidates(context, nets, move_vias, deadline, stats):
         if not tracks:
             continue
         graph = contacts(board, n, tracks, vias)
-        stats["coincident_objects"] += len(graph.duplicates)
+        coincident += len(graph.duplicates)
+        stats["coincident_objects"] = max(stats["coincident_objects"], coincident)
         pads = board.pads_by_net.get(n, ())
         prior = visible_entries(tracks, pads)
         by_via = defaultdict(list)
@@ -136,7 +164,9 @@ def candidates(context, nets, move_vias, deadline, stats):
                                 via, "free", False
                             ):
                                 by_via[id(via)].append(side)
-                yield from straight_choices(path, context.coord.grid_step, deadline)
+                yield from straight_choices(
+                    path, context.coord.grid_step, deadline, context.clearance_adapter
+                )
             for via in vias:
                 if perf_counter() >= deadline:
                     return
@@ -145,23 +175,35 @@ def candidates(context, nets, move_vias, deadline, stats):
                     len(sides) == 2
                     and sides[0].tracks[0].layer != sides[1].tracks[0].layer
                 ):
-                    yield from via_choices(context, via, *sides, deadline)
+                    yield from via_choices(
+                        context, via, *sides, deadline, context.clearance_adapter
+                    )
+                    from .via_supports import rails, slides
 
+                    yield from rails(context, via, *sides, deadline)
+                    yield from rails(context, via, *sides[::-1], deadline)
+                    yield from slides(context, via, *sides, deadline)
+                    yield from slides(context, via, *sides[::-1], deadline)
+
+        via_checks = {}
         for edit in proposals():
             if perf_counter() >= deadline:
                 return
             stats["layouts"] += 1
-            if edit.gain < -1e-9:
+            if edit.gain < -1e-9 or (edit.via and not width_budget(edit.old, edit.new)):
                 continue
             if not context.clearance_adapter.connector_clears(edit.new):
                 continue
-            if edit.via and (
-                not paste.allows(edit.moved)
-                or not context.clearance_adapter.via_clears(
-                    edit.moved, ignored_via=edit.via
-                )
-            ):
-                continue
+            if edit.via:
+                tag = (id(edit.via), edit.moved.x, edit.moved.y)
+                if tag not in via_checks:
+                    via_checks[tag] = paste.allows(
+                        edit.moved
+                    ) and context.clearance_adapter.via_clears(
+                        edit.moved, ignored_via=edit.via
+                    )
+                if not via_checks[tag]:
+                    continue
             if not context.thermal_contacts.allows(edit.new, edit.moved):
                 continue
             ids = {id(s) for s in edit.old}
@@ -174,7 +216,14 @@ def candidates(context, nets, move_vias, deadline, stats):
             ):
                 continue
             if _touches_other_same_net(
-                edit.new, outside, [v for v in vias if v is not edit.via], edit.anchors
+                edit.new,
+                outside,
+                [
+                    v
+                    for v in vias
+                    if v is not edit.via and not preserves_contact(edit, v, graph)
+                ],
+                edit.anchors,
             ):
                 continue
             if edit.moved and any(

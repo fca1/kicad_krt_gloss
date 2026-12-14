@@ -104,14 +104,21 @@ def connectors(a, b, track):
     seen = set()
     for legs in _candidate_segments(a, b, track.layer, track.width, track.net_id):
         p = (a,) + tuple((round(s.end_x, 6), round(s.end_y, 6)) for s in legs)
-        if p[-1] == b and p not in seen:
+        if (
+            p[-1] == b
+            and p not in seen
+            and all(_octolinear_points(u, v) for u, v in zip(p, p[1:]))
+        ):
             seen.add(p)
             yield p
 
 
-def width_budget(old, new):
+def width_budget(old, new, *, allow_widest_growth=False):
     """No increase in cumulative length at or below any source width."""
-    for w in {s.width for s in old}:
+    levels = {s.width for s in old}
+    if allow_widest_growth:
+        levels.remove(max(levels))
+    for w in levels:
         if (
             sum(dist(*ends(s)) for s in new if s.width <= w)
             > sum(dist(*ends(s)) for s in old if s.width <= w) + 1e-6
@@ -120,7 +127,7 @@ def width_budget(old, new):
     return True
 
 
-def profiles(points, source, step):
+def profiles(points, source, step, *, via_leg=False):
     """Try proportional runs and a profile with all slack in widest runs."""
     groups = [
         (w, calculate_route_length(list(g)))
@@ -183,5 +190,5 @@ def profiles(points, source, step):
         seen.add(signature)
         if all(
             dist(*ends(t)) >= step - EPS and _octolinear_points(*ends(t)) for t in new
-        ) and width_budget(source, new):
+        ) and width_budget(source, new, allow_widest_growth=via_leg):
             yield tuple(new)

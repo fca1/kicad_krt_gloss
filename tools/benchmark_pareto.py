@@ -115,11 +115,41 @@ def run(source, dest, result, root=None):
     scope = dict(net_ids=None, excluded_net_ids=getattr(data, "gloss_unsafe_arc_nets",
                                                        adapter.native_arc_net_ids(board)),
                  seed_segments=[])
+    if result.get("seed"):
+        layer, *coords = result["seed"]
+        a, b, x, y = map(float, coords)
+        scope["seed_segments"] = [
+            s for s in data.segments if s.layer == layer and
+            {(s.start_x, s.start_y), (s.end_x, s.end_y)} == {(a, b), (x, y)}]
+        if len(scope["seed_segments"]) != 1:
+            raise ValueError("The benchmark needs one unique seed")
     original, changes = copy(data), []
     result["stage"] = "engine"
     t = perf_counter()
-    outcome = dgloss.run_final_gloss(changes, data, config, options, **scope)
+    if result.get("reference"):
+        # The optimizer sees only the source edges. Freeze all remaining
+        # copper, including other branches and other portions of this net.
+        from reference_paths import refs
+        from dgloss.pipeline import run_post_smooth_gloss
+
+        net, layer, width, path, _ = refs[result["reference"]]
+        edges = {frozenset(pair) for pair in zip(path, path[1:])}
+        picked = [s for s in data.segments if data.nets[s.net_id].name == net
+                  and s.layer == layer and s.width == width and frozenset((
+                      (s.start_x, s.start_y), (s.end_x, s.end_y))) in edges]
+        if len(picked) != len(edges):
+            raise ValueError("Reference window does not match the input")
+        allowed = {id(s) for s in picked}
+        scope.update(net_ids=[picked[0].net_id], _editable_segment_ids=allowed)
+        outcome = run_post_smooth_gloss(changes, data, config, options, **scope)
+        if outcome.visual_changes["vias"] or any(
+                id(row["old"]) not in allowed for row in outcome.visual_changes["segments"]
+                if "old" in row):
+            raise ValueError("Reference window exceeded")
+    else:
+        outcome = dgloss.run_final_gloss(changes, data, config, options, **scope)
     result["engine"] = perf_counter() - t
+    result["joint"] = outcome.stats.get("joint", {})
     if not outcome.stats.get("g5_valid"):
         raise ValueError(outcome.stats.get("error", "G5 failed"))
     result["stage"] = "native"
@@ -127,7 +157,8 @@ def run(source, dest, result, root=None):
         adapter.check_board(board, original, config, changes, outcome)
     result["audit"] = outcome.stats.get("native_drc_comparisons", [])
     result["stage"] = "finish"
-    changes, outcome = finish(board, original, config, options, changes, outcome, **scope)
+    if not result.get("reference"):
+        changes, outcome = finish(board, original, config, options, changes, outcome, **scope)
     result["arcs"] = outcome.stats.get("arcs_created", 0)
     result["arc_saved_mm"] = outcome.stats.get("arc_saved_mm", 0.)
     result["arc_steps"] = outcome.stats.get("arc_steps", 0)
@@ -167,6 +198,9 @@ def main():
     parser.add_argument("board", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--root", type=Path, help="Local Gloss checkout including KRT")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--seed", nargs=5, metavar=("LAYER", "X1", "Y1", "X2", "Y2"))
+    selection.add_argument("--reference", help="Restrict G0–G5 to one manual source window")
     args = parser.parse_args()
     source = args.board.resolve(strict=True)
     if not source.is_file() or source.suffix != ".kicad_pcb":
@@ -174,6 +208,10 @@ def main():
     dest = args.output.resolve()
     dest.mkdir(parents=True, exist_ok=False)
     result = dict(board=source.name, accepted=False, stage="load", sha256={})
+    if args.seed:
+        result["seed"] = args.seed
+    if args.reference:
+        result["reference"] = args.reference
     try:
         run(source, dest, result, args.root.resolve(strict=True) if args.root else None)
     except Exception as exc:

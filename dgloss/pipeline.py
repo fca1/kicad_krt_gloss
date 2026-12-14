@@ -217,6 +217,29 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                     context.refresh_net_obstacles(net)
                     finish_by_net[net] = (context.finish_pad_gain - gain,
                                           context.finish_extra_mm - extension)
+        from .packing import refine as refine_profiles
+        joint_nets, joint_stats = refine_profiles(context, selected, changes, deadline)
+        # Replacing a profile can leave redundant boundaries at its seams.
+        # Reuse G3.5 in the changed scope. New merged pieces still go through
+        # the full G5 check because the input profiles are themselves new.
+        if joint_nets and perf_counter() < deadline:
+            scope = sorted(joint_nets)
+            _, _, cleanup, counts = shorten_routes(
+                context, results, deadline=deadline, net_ids=scope,
+                objective="fewer_segments", stage="G3.5")
+            changes.segments.extend(cleanup.segments)
+            for key in ("segments_removed", "segments_added"):
+                equal[key] += counts[key]
+            if perf_counter() < deadline:
+                first = perf_counter()
+                count, nets, _, _, details = _merge_collinear_in_scope(
+                    results, context, scope)
+                merge_ms += (perf_counter() - first) * 1000
+                merged_count += count
+                merged_nets += nets
+                for key in ("joints", "segs_removed", "segs_added", "rejected_nets"):
+                    merge[key] = merge.get(key, 0) + details.get(key, 0)
+                joint_stats["merged"] = count
         final_visual = _final_visual_changes(
             visual_baseline_segments, visual_baseline_vias, pcb_data, changes)
         search_finished = perf_counter()
@@ -256,6 +279,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         changed_net_ids = set(initial["changed_net_ids"])
         changed_net_ids.update(g4["net_ids_changed"])
         changed_net_ids.update(pad_nets)
+        changed_net_ids.update(joint_nets)
         changed_net_ids.difference_update(rejected)
         if _input_signatures is not None:
             changed_net_ids = {
@@ -270,6 +294,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         post_krt_saved = before_length - after_length
         total_saved = round(input_before_length - after_length, 4)
         stats = dict(g3)
+        stats['joint'] = joint_stats
         stats.update({
             "g5_rejected_nets": sorted(rejected),
             "search_ms": (search_finished - (deadline - selected.budget_seconds)) * 1000,

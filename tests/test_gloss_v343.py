@@ -87,3 +87,92 @@ def test_via_uses_intermediate_supports():
     cc = SimpleNamespace(coord=SimpleNamespace(grid_step=0.1))
     moves = list(via_choices(cc, v, a, b, float("inf")))
     assert any(e.gain > 0.5 and len(e.old) == 3 for e in moves)
+
+
+from collections import Counter
+from dgloss.packing import select, refine
+from dgloss.alternatives import Edit
+from dgloss.physical import preserves_contact
+from dgloss.via_supports import slides
+from dgloss.profiles import paths
+from dgloss.config import GlossConfig
+
+
+def test_packing_solves_shared_copper_then_enforces_a_new_cut():
+    # A single 6 mm win must lose to two disjoint 4 mm wins.
+    a, b, c = tracks([(0, 0), (4, 0), (6, 0), (10, 0)], [0.15] * 3).tracks
+    options = [
+        Edit((a, b), (), 0, ()),
+        Edit((a,), (), 0, ()),
+        Edit((c,), (), 0, ()),
+    ]
+    # First option also consumes the common endpoint of b and c.
+    assert select(options, set(), float("inf"), Counter()) == [1, 2]
+    assert select(options, {(1, 2)}, float("inf"), Counter()) == [0]
+
+
+def test_narrow_copper_cannot_grow_when_leg_extends():
+    arm = tracks([(0, 0), (0.25, 0), (1, 0)], [0.13, 0.15])
+    proposals = list(profiles(((0, 0), (1.2, 0)), arm.tracks, 0.1, via_leg=True))
+    assert proposals
+    assert all(width_budget(arm.tracks, x, allow_widest_growth=True) for x in proposals)
+    assert all(not width_budget(arm.tracks, x) for x in proposals)
+
+
+@pytest.mark.parametrize("rotation", range(4))
+@pytest.mark.parametrize("reflection", [-1, 1])
+def test_slide_with_offset_terminal_preserves_only_existing_ray(rotation, reflection):
+    def xy(x, y):
+        x *= reflection
+        for _ in range(rotation):
+            x, y = -y, x
+        return x, y
+
+    def via(x, y):
+        return Via(*xy(x, y), 0.6, 0.3, ["F.Cu", "B.Cu"], 1)
+
+    straight = tracks([xy(5, 2), xy(5, 2.1), xy(5, 4)], [0.15, 0.15])
+    elbow = tracks([xy(5, 2), xy(3, 0), xy(0, 0)], [0.15, 0.15], "B.Cu")
+    old, fixed, event = via(5, 2.1), via(-0.1, 0), via(2, 3)
+    tail = tracks([xy(-0.1, 0), xy(-2, 0)], [0.15])
+    pcb = board(straight.tracks + elbow.tracks + tail.tracks, [old, fixed, event])
+    cc = SimpleNamespace(pcb_data=pcb, coord=SimpleNamespace(grid_step=0.1))
+    graph = contacts(pcb, 1, pcb.segments, pcb.vias)
+    edits = list(slides(cc, old, straight, elbow, float("inf")))
+    kept = [
+        e
+        for e in edits
+        if (e.moved.x, e.moved.y) == xy(5, 3) and preserves_contact(e, fixed, graph)
+    ]
+    assert kept and kept[0].gain == pytest.approx(2 - 2**0.5)
+    assert any(not preserves_contact(e, fixed, graph) for e in edits)
+
+
+def test_partial_selection_never_crosses_frozen_member():
+    a, b, c = tracks([(0, 0), (1, 1), (3, 1), (4, 0)], [0.15] * 3).tracks
+    pcb = board([a, b, c], [])
+    cc = SimpleNamespace(pcb_data=pcb, segments_editable=lambda segs: b not in segs)
+    windows = list(paths(cc, 1, pcb.segments, contacts(pcb, 1, pcb.segments, [])))
+    assert {id(s) for p in windows for s in p.tracks} == {id(a), id(c)}
+    assert all(len(p.tracks) == 1 for p in windows)
+
+
+def test_corridor_and_expired_budget_never_trigger_assignment():
+    assert refine(None, GlossConfig(stay_in_corridor=True), None, float("inf")) == (
+        set(),
+        {},
+    )
+    assert refine(None, GlossConfig(), None, 0) == (set(), {})
+
+
+def test_merge_keeps_existing_short_member_but_not_one_nm_shift():
+    from dgloss.krt_merge import changed_members
+
+    a, b = tracks([(0, 0), (0.05, 0.05), (0.1, 0.1)], [0.15, 0.15]).tracks
+    back, shifted = tracks(
+        [(0.05, 0.05), (0, 0), (0.050001, 0.050001)], [0.15, 0.15]
+    ).tracks
+    old, new = changed_members([a, b], [back, shifted])
+    assert len(old) == len(new) == 1
+    assert old[0] is b and new[0] is shifted
+    assert changed_members([a], [back, back]) == ([], [back])

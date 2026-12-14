@@ -23,7 +23,8 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "isolated_krt.py").is_file()
     assert (plugin / "guarded_arcs.py").is_file()
     assert (plugin / "pad_trials.py").is_file()
-    for module in ("arc_fit", "arc_search", "batch_clearance", "zone_windows"):
+    for module in ("arc_fit", "arc_search", "batch_clearance", "zone_windows",
+                   "alternatives", "physical", "profiles", "packing", "via_supports"):
         assert (plugin / "dgloss" / (module + ".py")).is_file()
     for name in package_pcm.BINARIES:
         assert (plugin / "KRT/rust_router" / name).is_file()

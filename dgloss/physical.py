@@ -67,20 +67,97 @@ def contacts(board, net, tracks, vias):
             for node in nodes:
                 owners[node].add(id(via))
             if (
-                len(nodes) != 1
-                or min(dist(a, center), dist(b, center)) > radius + 1e-9
+                not nodes
                 or id(s) in duplicates
                 or getattr(s, "locked", False)
                 or getattr(s, "gloss_arc_fixed", False)
             ):
                 ambiguous = True
-                continue
-            touched.append((nodes[0], s))
-        if not ambiguous and len(touched) == 2 and touched[0][0][1] != touched[1][0][1]:
-            bridges.append((via, *touched))
+            touched.append(s)
+        if ambiguous:
+            continue
+        # A taper can have multiple short steps inside the same via. Trace
+        # each side to its sole terminal, never across a fork or a through run.
+        by_layer = defaultdict(list)
+        for s in touched:
+            by_layer[s.layer].append(s)
+        if len(by_layer) != 2:
+            continue
+        terminals = []
+        inside = set()
+        for layer, group in by_layer.items():
+            adj = defaultdict(list)
+            for s in group:
+                for p in ends(s):
+                    adj[p].append(s)
+            tips = [p for p, v in adj.items() if len(v) == 1]
+            if len(tips) != 2 or any(len(v) > 2 for v in adj.values()):
+                break
+            inner = [p for p in tips if dist(p, center) <= radius + 1e-9]
+            if len(inner) != 1:
+                break
+            tip = inner[0]
+            other = next(p for p in tips if p != tip)
+            if dist(other, center) <= radius + adj[other][0].width / 2:
+                break
+            seen = set()
+            at = tip
+            while at != other and at not in seen:
+                seen.add(at)
+                choices = [p for edge in adj[at] for p in ends(edge) if p not in seen]
+                if len(choices) != 1:
+                    break
+                at = choices[0]
+            if at != other or len(seen) != len(group):
+                break
+            if any(dist(p, center) > radius + 1e-9 for p in seen):
+                break
+            inside.update((key(p), layer) for p in seen if p != tip)
+            terminals.append(((key(tip), layer), adj[tip][0]))
+        if len(terminals) == 2:
+            bridges.append((via, *terminals, inside))
     links = {}
-    for via, (a, s), (b, t) in bridges:
-        if len(owners[a]) == len(owners[b]) == 1:
+    for via, (a, s), (b, t), inside in bridges:
+        if all(len(owners[node]) == 1 for node in inside | {a, b}):
+            stops.difference_update(inside)
             links[a] = (b, t, via)
             links[b] = (a, s, via)
     return Contacts(links, stops, duplicates)
+
+
+def preserves_contact(edit, via, graph):
+    """Prove that the only contact is the very same terminal ray.
+
+    Each ray must extend beyond the entire contact disk before it can
+    turn. Checking all new pieces excludes any second contact on the way.
+    """
+    from .profiles import direction
+
+    center = via.x, via.y
+    contact = False
+    for s in edit.new:
+        a, b = ends(s)
+        radius = (s.width + via.size) / 2
+        if point_to_segment_distance(*center, *a, *b) > radius + 1e-9:
+            continue
+        if contact:
+            return False
+        for anchor, other in ((a, b), (b, a)):
+            link = graph.links.get((key(anchor), s.layer))
+            if anchor not in edit.anchors or not link or link[2] is not via:
+                continue
+            reach = radius + dist(anchor, center)
+            if dist(anchor, other) <= reach:
+                continue
+            for t in edit.old:
+                if t.layer != s.layer or t.width != s.width or anchor not in ends(t):
+                    continue
+                x, y = ends(t)
+                target = y if anchor == x else x
+                if dist(anchor, target) > reach and direction(
+                    anchor, target
+                ) == direction(anchor, other):
+                    contact = True
+        if not contact:
+            return False
+    return contact
