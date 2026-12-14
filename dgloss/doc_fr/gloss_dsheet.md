@@ -6,9 +6,9 @@ défini dans [`gloss_rules.md`](gloss_rules.md) et sa réalisation dans
 
 ## État du composant
 
-- Branche de développement : `main`
-- Version du plugin : `0.1.3`
-- Étape intégrée : G5
+- Branche de développement : `codex/V3.4.4`
+- Version du plugin : `5.3.0`
+- Étape intégrée : G5 + DRC KiCad 10
 - Portée plugin : branches élémentaires des pistes droites sélectionnées ; les
   autres objets sélectionnent des nets complets ; dialogue sans sélection :
   aucun net coché, actions désactivées
@@ -49,6 +49,7 @@ suivants :
 | `Use elementary branches` | Les segments sélectionnés désignent leurs BE ; décochée, ils désignent leurs nets complets |
 | `KRT grid step (mm)` | Définit la résolution KRT et le gain minimal utile |
 | `Time budget` | Budget d'optimisation de 10 à 240 secondes, par pas de 10 |
+| `Center and spread tracks` | Post-traitement facultatif illustré dans Gloss, désactivé par défaut. Peut allonger les pistes. |
 | `Movable vias` | Autorise le déplacement des vias mobiles éligibles |
 | `Stay in corridor` | Impose le corridor admissible au Gloss |
 | `G4 — Repeat Gloss until stable` | Active les passes supplémentaires G4 |
@@ -82,12 +83,11 @@ complets.
 
 Le budget du plugin vaut 20 secondes par défaut et se règle de 10 à 240
 secondes, par pas de 10. Il limite coopérativement les recherches dgloss, pas le
-temps total comprenant la certification et l'application dans KiCad. G4 peut
-continuer après expiration du budget initial.
+temps total comprenant la certification et l'application dans KiCad. G4 partage le budget de recherche. La certification et le DRC peuvent continuer après son expiration.
 
 ## Emploi comme bibliothèque Python
 
-Pour reproduire le comportement actuel du plugin :
+Pour appeler le moteur avec les options initiales du dialogue, après configuration du runtime KRT et avant les contrôles natifs de KiCad :
 
 ```python
 from dgloss import GlossConfig, run_final_gloss
@@ -100,6 +100,8 @@ options = GlossConfig(
     budget_seconds=20.0,
     enable_noncollinear_t_rails=True,
     enable_multipasses=True,
+    g4_max_passes=1,
+    center_tracks=False,
 )
 outcome = run_final_gloss(
     results, pcb_data, krt_config, options,
@@ -124,17 +126,7 @@ sémantique de nets complets. S'il est fourni, ses objets doivent être les
 instances `Segment` présentes dans le `pcb_data` final ; leur identité permet
 de limiter strictement les modifications sans recopier le cuivre.
 
-Le second emploi est strictement post-smooth : il reconstruit le contexte mais
-ne relance pas `smooth_octolinear_chains()`. Le certificat
-`krt_smooth_complete=True` permet au gloss de ne pas reproduire les familles
-canoniques que le dernier smooth vient de traiter. C'est aussi l'API publique
-prévue pour une intégration directe par KRT. Le CLI autonome ne positionne pas
-ce certificat et conserve donc ces familles.
-
-G0 construit ce contexte une seule fois, y compris lorsque G4 est actif. Avant
-sa construction, il exclut les groupes à longueur/temps imposé, les paires
-différentielles couplées, les nets d'impédance, tout net contenant du cuivre
-verrouillé et tout net contenant un arc. Ces nets restent des obstacles.
+Les deux entrées utilisent le même moteur sans lissage implicite. `krt_smooth_complete` est conservé pour compatibilité. Les protections KRT, les exclusions explicites et les arcs non pris en charge restent des obstacles. Une reprise reconstruit sa propre géométrie.
 
 ## Configuration
 
@@ -144,6 +136,8 @@ ses options.
 
 | Champ | Défaut | Signification |
 |---|---:|---|
+| `center_tracks` | `False` | Centrage facultatif sur la même couche |
+| `g4_max_passes` | `2` | Valeur Python. Le dialogue fixe 1 par défaut. |
 | `enable_g3_1` | `True` | Active G3.1 |
 | `enable_g3_2` | `True` | Active G3.2 |
 | `enable_g3_3` | `True` | Active G3.3 |
@@ -209,8 +203,8 @@ sélectionne la couche selon la même règle que le plugin ;
 User.9. Si aucune couche ne convient, seule la visualisation est omise : le
 traitement du cuivre n'est jamais conditionné par la couche User.
 
-## Comportement en cas d'échec
+## Suivi et refus
 
-Si une étape lève une erreur ou si la certification finale échoue, toutes les
-modifications dgloss de l'appel sont annulées. Le cuivre d'entrée est conservé
-et le plugin poursuit sa restitution vers KiCad.
+Le profil KiCad mémorise les réglages dans `kicad_krt_gloss.json`. Le sablier accompagne la préparation, le calcul mononet, la validation DRC, la finition et l’application. La progression multinet rend le curseur aux commandes Pause et Annuler. Le bouton Gloss revient à la fin.
+
+Un refus local déclenche une recherche de sous-ensemble certifiable. Le résultat combiné doit préserver les connexions et passer le DRC complet sans défaut nouveau ou aggravé. À défaut, le cuivre reste inchangé avant application. Après une erreur pendant l’application native, contrôler la carte avant de sauvegarder.

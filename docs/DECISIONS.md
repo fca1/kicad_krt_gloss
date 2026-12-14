@@ -1,5 +1,14 @@
 # Journal des décisions
 
+## 14 décembre 2026 — décisions applicables en 5.3.0
+
+- Conserver les protections électriques et le corridor demandé. Déduire les positions des dimensions et règles mesurées. Le centrage peut allonger les pistes et reste explicitement optionnel. Ne pas projeter les pastilles de l’autre face.
+- Comparer chaque résultat à sa référence physique. Un défaut préexistant ne compense jamais un autre défaut. Les contacts sur vias et les partitions de zones sont contrôlés même en cas de réintégration partielle.
+- Retenir un seul état certifié avec son rapport. Les indices tirés des constats ordonnent les essais. Les variantes indépendantes peuvent passer en parallèle sur copies. Réexaminer toute union de variantes. Les résultats temporaires restent limités à l’appel.
+- Préférer les couches complètes, puis les branches liées géométriquement. La récupération d’une seule branche ne doit pas interrompre celle de ses voisines.
+- Afficher le sablier dès le lancement dans le dialogue et pendant la validation. Le relâcher pour la progression interactive. Équilibrer chaque prise du curseur, y compris après un refus, et éviter toute boucle générale d’événements pendant une mutation de carte.
+- Conserver les préférences dans le profil KiCad actif. Les réglages du dialogue et les valeurs par défaut de l’API sont documentés séparément. Voir [architecture](ARCHITECTURE.md) et [recette](reports/V530_2026_12_14.md).
+
 ## 14 décembre 2026 — isolation du solveur de la V3.4.4
 
 - Exécuter SciPy MILP dans un processus Python distinct, réutilisé pendant

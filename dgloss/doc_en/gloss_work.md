@@ -18,74 +18,27 @@ be corrected here rather than by weakening the specification.
 - For length-reduction phases, accept only a gain strictly greater than the
   useful grid step.
 
-## Post-smooth integration
+## Entry points and recovery in 5.3.0
 
-Two entry points are separate:
+The plugin and CLI call `run_final_gloss()`, which delegates to `run_post_smooth_gloss()`. Neither forces a preliminary smoothing pass. The [KRT API](gloss_krt_python_api.md) also accepts pre-smoothed routing. Resolve exclusions on current copper. Keep out-of-scope objects as obstacles, exclude unsafe arc nets and hold supported arcs fixed during straight-track search.
 
-1. `run_final_gloss()` is the plugin adapter. It requests KRT's final
-   `smooth_octolinear_chains()` and passes that result to the gloss.
-2. `run_post_smooth_gloss()` receives an already smoothed result and never
-   reruns smooth. It remains a public KRT-compatible Python API so KRT may call
-   dgloss after its final smooth or integrate it more closely later.
+G0 shares a context within an attempt. After local rejection, restore the reference state, rebuild the subset and certify it. Reference data belongs to the copper and rules that produced it. Optional centering runs near the end of search before validation.
 
-The second contract is detailed in
-[`gloss_krt_python_api.md`](gloss_krt_python_api.md) and is independent of the
-CLI.
+### Branches and obstacles
 
-The gloss runs once, after all intermediate smooth operations and final
-reconciliation. G0 resolves selection and exclusions once, then
-`build_gloss_context()` rebuilds the required layers, caches, obstacles, and
-grids from final copper with KRT constructors. KRT-protected nets and arc nets
-are excluded from modification but remain obstacles. A locked via protects its
-whole net according to KRT policy.
+G0 expands the selected segments into elementary branches using KRT topology. Traversal stops at pads, free ends and junctions. Width changes alone do not break a connection. The full net remains available for checks. Each replacement updates editable segment identities. KRT collinear merging requires proof of unchanged copper support and connectivity.
 
-The same `GlossContext` is passed through the entire pipeline and G4. Later
-updates replace only the cache of the changed net; they do not rebuild the grid
-or obstacle base. G3.x modules provide only their internal geometry searches:
-they no longer resolve selection or recalculate protected-net lists.
-`KrtClearanceAdapter` is a thin adapter to KRT checks, not a parallel clearance
-engine.
-
-### Elementary-branch scope
-
-When segment seeds are supplied, G0 builds their union of elementary branches
-once from final KRT topology. Traversal stops at pads, free ends, and junctions,
-using KRT pad geometry and via-span primitives. The complete net remains
-present for obstacles and connectivity checks.
-
-The context carries the identities of editable segments. Each accepted
-replacement removes old identities and adds new ones. G3 through G3.5 filter
-against this shared set instead of rediscovering the branch. Final smooth and
-collinear merge remain KRT functions: a temporary result limited to the active
-branch drives their `keep_input_copper` option, then the adapter reconciles
-their additions and removals with the real result. No KRT or Rust change is
-required.
-
-At a T with a collinear rail, the selected branch may move its connection along
-the rail because rail copper remains geometrically unchanged. The non-collinear
-variant is attempted only when every branch it would rewrite is editable.
-
-The foreign-obstacle view is also unique for the run. It is cloned once from
-the persistent KRT grid, then switches excluded nets through KRT batch add and
-remove operations. A changed net's recomputed cache replaces its previous
-cache in both persistent and reusable views. This avoids a deep grid copy for
-every stage/net pair without changing observable obstacles or clearance rules.
+At a collinear T, the branch may slide on a geometrically unchanged rail. Without that rail all rewritten branches must be editable. The foreign obstacle view follows net and grid updates. Invalidate affected models after both edits and rollback.
 
 ## Stage breakdown
 
-### G0 — transparent integration
+### G0 — integration
 
-Connect the gloss after final smooth, rebuild its context from the final
-result, and return identical output when no transformation is made. No special
-core behavior is introduced for an empty net selection.
+Start from the supplied copper and resolve scope and protections. Preserve the input if no change survives. No checked nets disables the dialog action. An empty net list at the engine API can select the entire board.
 
 ### G1 — visualization
 
-Show changes only: old copper dashed, new copper solid, and old/new positions
-of moved vias. Visualization is downstream and can neither permit nor reject a
-transformation. It belongs solely to the plugin adapter: dgloss knows neither
-`pcbnew` nor User layers. `add_layer_user()` enables and names a free User layer
-without overwriting an occupied layer.
+Draw old paths dashed and new paths solid. Adapters provide this view, optional on the CLI via `--debug-layer`. A missing free User layer cannot block copper processing. The engine is independent of pcbnew.
 
 ### G2 — removed integration experiment
 
@@ -159,33 +112,15 @@ restore the exact KRT result.
 G3.5 aggregates `GlossStats`, keeps the KRT smooth gain separate from the
 dgloss gain, and produces one cumulative debug view without duplicated copper.
 
-### G4 — convergence passes
+### G4 — additional passes
 
-When `enable_multipasses` is enabled, G4 calls the complete G3.5 pipeline once
-per pass with the full net list. An empty list means all nets. Deterministic
-order alternates ascending and descending; an accepted result is immediately
-visible to the next net. Passes stop after the first complete pass without a
-transformation or when the global budget expires. G4 owns no geometry
-algorithm; it only orchestrates G3.5 and its options.
+`passes.run_multinet_passes` alternates net order within the selected scope. Stop on the shared deadline, pass limit, no transformation or marginal gain. By default a gain at most 10% of the preceding positive gain stops repetition. This is a stopping criterion, not a physical distance.
 
-G4 calls private `_run_g3_5_pass()` once per pass with the complete ordered
-list and the single `GlossContext` prepared by G0. It calls neither public G0
-nor `build_gloss_context()` again. Only a changed net's obstacle cache is
-replaced. Errors propagate so G0 can atomically restore the complete gloss.
+### G5 and native checks
 
-From G4 onward, one User layer shows the difference between gloss input and
-final output.
+G5 verifies proposed copper, contacts, electrical partitions and via attributes. Sweeps include intermediate crossings. `recovery.py` keeps endpoint-connected changes together, including old and new via positions. Internal errors must not be mistaken for recoverable geometric rejection.
 
-### G5 — compliance certification
-
-G5 creates no geometry. After G4 it reuses the KRT connectivity graph to verify
-that each net's pad/zone partition is strictly unchanged. It then revalidates
-every actually moved final segment and mobile via through the KRT rule adapter.
-
-A mobile via's dimensions, layers, net, lock state, and manufacturing
-attributes are compared before and after. Segments merely re-emitted by KRT's
-collinear merge are marked geometry-preserving and are not mistaken for moved
-copper. Any failure triggers G0's atomic rollback.
+`final_drc.py` compares input and candidate through KiCad. `drc_groups.py` schedules trials using physical findings. `finish_subset.py` starts with the immutable proposal. Exact mode rejects trials that would force G5 to withdraw other nets. Each detached variant has a separate directory. Only external checks run concurrently. An accepted extension replaces the last certified state together with its own report. Optional finishing retains the previous result if its candidate fails.
 
 ## Modules and responsibilities
 

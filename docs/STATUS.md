@@ -1,5 +1,16 @@
 # État au 14 décembre 2026
 
+## 14 décembre 2026 — référence 5.3.0 pour KiCad 10
+
+Cette version regroupe le centrage, la récupération après refus de connectivité, les optimisations de validation native et le retour visuel pendant le calcul. Voir le [guide](V5.3.md), les [règles générales](../dgloss/doc_fr/gloss_rules.md) et les [mesures](reports/V530_2026_12_14.md). Les entrées plus anciennes gardent leur portée historique.
+
+- V5.3.0 validée sur une copie isolée avec 993 tests réussis, sans échec attendu. La recette native du dialogue couvre le lancement mononet, le multinet et l’annulation.
+- Version de départ déployée 5.2.0 (`acd4102`). Optimisations DRC à `129a9b9`. Cible Windows, PCB Editor 10.0.8, KRT 0.24.18. L’intégration IPC est distincte.
+- Sur sept propositions identiques, le temps cumulé de validation passe de 224,07 à 92,86 s. Cuivre identique entre variantes. Aucun constat nouveau ou aggravé, aucune partition de pastilles changée sur ces essais.
+- Limites maintenues. La phase de validation reste synchrone. La recherche dépend du temps disponible. Le centrage est optionnel, sur la même couche et limité aux configurations admissibles. Les contrôles peuvent écarter des modifications, y compris toutes les propositions.
+
+## Archives des versions antérieures
+
 ## V3.4.4 installée sur KiCad 10 aux côtés de la 0.1.6
 
 Le 14 décembre 2026, la V3.4.4 issue de `25fc6f6` a remplacé la V3.4.3 dans

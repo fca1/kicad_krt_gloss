@@ -13,11 +13,27 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-The V2 branch targets PCB Editor 10.0.x and KRT 0.24.2. The Windows acceptance
-run uses KiCad 10.0.8. The plugin runs inside PCB Editor through its native
-ActionPlugin interface. Copy the contents of the staged `plugins` directory
-into a new `kicad_krt_gloss_v2` directory under the KiCad 10 user scripting
-plugins directory. Reload action plugins and select **KiCad KRT Gloss V2**.
+**KiCad KRT Gloss 5.3.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
+The local installation uses the historical `kicad_krt_gloss_v33` directory
+and matching private import names. Keep the staged package and its imports
+together. Avoid duplicate installations. Save open work and restart PCB
+Editor after an update. Check the version in the action or dialog title.
+
+With a single net selected, the toolbar runs Gloss immediately using saved
+preferences. To edit settings first, open Gloss with no selection. During
+synchronous work the cursor and button indicate the current phase. Pause and
+Cancel are available in the multi-net search window. After it closes, wait
+for DRC, optional finishing and application to complete.
+
+**Center and spread tracks** optionally balances clearance on the same copper
+layer. It may add length. Recovery rechecks independent changes after local
+rejections. All retained combinations must pass connectivity and full KiCad
+DRC against the original board, including zone refill. The plugin does not
+save the PCB automatically.
+
+[Guide français](docs/V5.3.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[Validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
 the list. With **Use elementary branches** enabled, the dialog remembers the
@@ -37,13 +53,13 @@ uses a bounded family and may miss legal improvements.
 search budget. Grid step still bounds the shortest new segment. KiCad's final
 DRC runs on temporary copies with the project settings, custom rules and zone
 refill. Validation and application time are additional to the search budget.
-The log reports the engine and DRC times separately.
+The short log shows the outcome and DRC time. Diagnostic timings are separate.
 
 For file-based use, `python gloss.py input.kicad_pcb output.kicad_pcb` writes
 the certified result. `--preview` runs the geometric engine without publishing
 a board. Use the plugin for unsaved routing in the editor.
 
-[KiCad 10 acceptance results and before/after comparison](docs/reports/V2_KICAD10.md).
+[Historical V2 acceptance results](docs/reports/V2_KICAD10.md).
 
 ## Author and licence
 

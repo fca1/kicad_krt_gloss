@@ -1,5 +1,7 @@
 # PACK0 — cartes de référence
 
+La [comparaison V5.2 / V5.3](reports/V530_2026_12_14.md) complète les cinq cartes du manifeste par Interface et bertin_pcb0. Ces deux cas de terrain ne changent ni la composition ni les empreintes de PACK0.
+
 PACK0 désigne durablement les cinq cartes retenues le 7 septembre 2026 pour
 les mesures de temps et les contrôles de non-régression de Smooth Gloss KRT.
 Toute demande de test sur « PACK0 » se rapporte à cette liste, dans cet ordre.

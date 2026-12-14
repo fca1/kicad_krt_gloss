@@ -1,5 +1,15 @@
 # Smooth Gloss KRT
 
+## 14 décembre 2026 — référence 5.3.0 pour KiCad 10
+
+Cette version regroupe le centrage, la récupération après refus de connectivité, les optimisations de validation native et le retour visuel pendant le calcul. Voir le [guide](V5.3.md), les [règles générales](../dgloss/doc_fr/gloss_rules.md) et les [mesures](reports/V530_2026_12_14.md). Les entrées plus anciennes gardent leur portée historique.
+
+Le besoin est de simplifier le routage existant tout en préservant la connectivité et les règles réelles de la carte. La répartition visuelle entre pistes et pads relève d’un choix de post-traitement. Un allongement peut être accepté à ce titre. Les différences de couche ne justifient pas de projeter les pads de la face opposée.
+
+Le défaut historique G3.5 sur bertin_pcb0 a motivé la protection des plans et la reprise par sous-ensembles. Une piste ou une branche refusée ne doit pas condamner les autres changements certifiables. Les temps longs de tildagon_base proviennent principalement de répétitions du DRC complet. La dernière évolution réduit les essais et rend visibles les phases d’attente restantes. Préserver la distinction entre journal synthétique et traces de diagnostic.
+
+## Contexte antérieur
+
 ### 14 décembre 2026 — incident du dialogue V3.4.3
 
 Deux processus KiCad ont rencontré la même violation d'accès pendant

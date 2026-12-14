@@ -1,3 +1,23 @@
+# Reprise du projet — KiCad KRT Gloss 5.3.0
+
+## Référence active du 14 décembre 2026
+
+Branche `codex/V3.4.4`, nom historique. Partir de la révision Git réelle, du numéro dans `version.py` et du profil chargé. Les entrées chronologiques antérieures décrivent les versions de leur date.
+
+1. Lire [AGENTS.md](../AGENTS.md), les [règles générales](../dgloss/doc_fr/gloss_rules.md), le [mode d’emploi](V5.3.md) et les [décisions](DECISIONS.md).
+2. Pour une régression, relever le projet, les règles, les options du profil, les branches réellement sélectionnées et la proposition G5. Isoler la recherche, la certification native et l’application. Reproduire sur copie. Le budget peut changer la géométrie proposée entre deux essais.
+3. Vérifier `dgloss/recovery.py`, `finish_subset.py`, `kicad_krt_gloss/final_drc.py` et `drc_groups.py` pour la reprise des refus. Pour le sablier, suivre `settings_dialog.py`, `action_plugin.py` puis `progress_dialog.py`. Le contrôle du curseur ne doit pas rester actif dans la boucle modale.
+4. Exécuter `python -B -m pytest -p no:cacheprovider -q` avec le binaire Rust correspondant à KRT 0.24.18. Comparer les variantes sur un même cuivre de départ puis relire les sorties dans KiCad, remplir les zones et comparer les groupes de pads par UUID. Voir la [recette 5.3](reports/V530_2026_12_14.md).
+
+## Livraison locale KiCad 10
+
+- Utiliser un commit ciblé et la révision KRT qu’il référence. Préparer avec `package_pcm.py` en mode `--stage-only` sans ZIP. Contrôler la présence de `drc_groups.py`, des ressources, du runtime privé et du binaire Windows compatible. La préparation locale peut réutiliser le binaire précédemment vérifié de la même révision.
+- Le profil Windows utilise `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`. Le paquet local qualifie les imports dgloss avec ce nom, isole le chargeur et le préfixe KRT, et enregistre `KiCadKrtGlossV33Plugin`. Un simple changement du nom du dossier ne réalise pas ces adaptations.
+- Sauvegarder la version remplacée hors des chemins de découverte. Comparer les empreintes des fichiers installés au paquet issu du commit, hors caches Python. Ne pas modifier le profil de préférences ni fermer un éditeur contenant des travaux non enregistrés.
+- Redémarrer l’éditeur après sauvegarde. Vérifier le titre, le lancement mononet, la progression multinet, l’annulation, le DRC et le retour du curseur. Pour revenir en arrière, fermer l’éditeur après sauvegarde, mettre le paquet courant de côté et rétablir la sauvegarde complète au même chemin. Redémarrer et vérifier la version.
+
+## Historique des reprises précédentes
+
 ## 14 décembre 2026 — correction du plantage multinet V3.4.4
 
 Branche `codex/V3.4.4`, code `25fc6f6`, installé sur KiCad 10 après accord.
@@ -396,11 +416,7 @@ leurs largeurs sont conservés ; la proposition exige une réduction utile,
 une certification de mouvement continu aux deux largeurs et la garde électrique.
 Cette famille conservatrice reste certifiée même avec le corridor désactivé.
 
-G4 reste distinct du budget initial de 20 secondes : le dialogue autorise de
-1 à 10 passes supplémentaires (1 par défaut). Arrêt si le gain incrémental est
-inférieur ou égal à 10 % du gain incrémental précédent ; un gain précédent nul
-ne déclenche pas ce ratio. Aucune transformation arrête les passes.
-Le seuil reste interne. Le budget initial n’est pas un plafond total.
+G4 partage le délai de recherche. Le dialogue autorise 1 à 10 passes supplémentaires, une par défaut. La répétition s’arrête aussi sans transformation ou lorsque le gain devient marginal selon `passes.py`. G5, DRC et application peuvent prolonger la durée totale.
 
 Le CLI traite exclusivement des nets entiers : ne pas exposer de réglage EB,
 branches ou graines, ni le nombre de passes G4. `--stay-in-corridor` reste public.
@@ -428,11 +444,9 @@ cuivre et de la connectivité avant application.
 
 ## Limites connues
 
-- Le test adversarial de balayage d’un via à un croisement perpendiculaire reste
-  xfail : le prédicat KRT peut manquer ce cas précis. Ne pas annoncer une absence
-  générale d’artefacts.
-- G5 n’est pas un DRC KiCad complet. Aucun nouvel essai Linux/macOS ni campagne
-  complète PACK0 n’est impliqué par ce nettoyage.
+- Le croisement perpendiculaire d’un balayage de via est corrigé depuis la V5.2. Les tests incluent les deux sens et les croisements obliques. Aucun échec attendu dans la suite 5.3.0.
+- G5 et le DRC natif sont distincts et nécessaires. La campagne de référence concerne Windows, KiCad 10.0.8, PACK0, Interface et bertin_pcb0. Elle ne qualifie ni Linux, ni macOS, ni IPC.
+
 - KiCad 10 peut marquer la carte modifiée après une simple ouverture d’ActionPlugin,
   même sans changement effectif ; ne pas masquer cet état par Undo ou sauvegarde.
 - Une extension Rust Windows chargée est verrouillée : réutiliser le binaire si
@@ -442,13 +456,7 @@ cuivre et de la connectivité avant application.
 
 ## Validation et livraison
 
-La [procédure de déploiement et publication](COMMUNITY_RELEASE.md) décrit le
-staging sans ZIP, l'installation locale, la recette et le retour arrière.
-Les [notes 0.1.4](RELEASE_NOTES_0.1.4.md) reprennent les validations récentes.
-Le générateur `tools/prepare_publication.py` contient encore un ancien résumé
-PACK0 : remplacer ses notes générées par ces notes revues avant publication
-et résoudre leurs liens vers la révision source publiée. Cette mise à jour
-documentaire ne vaut ni recette interactive, ni création de ZIP, ni publication.
+Le parcours de livraison courant figure en tête du guide. La [procédure communautaire](COMMUNITY_RELEASE.md) et les [notes 0.1.4](RELEASE_NOTES_0.1.4.md) sont historiques. Vérifier les versions des outils de publication avant toute utilisation.
 
 Après un « go », limiter les modifications au périmètre autorisé, lancer des tests
 rapides et ciblés, actualiser ce guide puis faire un commit dédié. Préserver les
@@ -466,6 +474,8 @@ les imports, le highlight, la portée EB et le Gloss sur une carte détachée.
 `python package_pcm.py --stage-only --output-dir CHEMIN_NEUF` prépare les fichiers
 installables sans ZIP et télécharge les binaires officiels de la version KRT.
 Le test de staging utilise des binaires factices et ne prouve pas leur exécution.
+
+### Archive du nettoyage antérieur à la V5
 
 Validation du nettoyage : 164 tests ciblés réussis (moteur, architecture,
 frontière native, sélection/EB, corridor, overlay, documentation et staging).

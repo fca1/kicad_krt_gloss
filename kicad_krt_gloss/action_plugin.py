@@ -197,8 +197,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
         configure_krt_runtime()
         if not ensure_krt_dependencies(parent):
             return None
+        wx.BeginBusyCursor()
         try:
-            wx.BeginBusyCursor()
             pcb_data = KICAD.build_pcb_data(board)
             seed_segments = KICAD.selected_seed_segments(board, pcb_data)
             return pcb_data, seed_segments
@@ -209,24 +209,33 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 "KiCad KRT Gloss — Error", wx.OK | wx.ICON_ERROR)
             return None
         finally:
-            if wx.IsBusy():
-                wx.EndBusyCursor()
+            wx.EndBusyCursor()
 
     def _run_gloss(self, board, parent, values, net_ids, *, append_log=None,
                    prepared=None, show_progress=True):
         """Run once and retain the same concise statistics shown by KRT."""
         captured = io.StringIO()
         busy_cursor_started = False
+        dialog_phase = getattr(parent, "set_gloss_phase", None)
+
+        def phase(label):
+            nonlocal busy_cursor_started
+            if dialog_phase is not None:
+                dialog_phase(label)
+            elif label and not busy_cursor_started:
+                wx.BeginBusyCursor()
+                busy_cursor_started = True
+            elif not label and busy_cursor_started:
+                wx.EndBusyCursor()
+                busy_cursor_started = False
 
         summary = []
 
         try:
-            # The progress dialog owns feedback for multi-net runs.  Keeping a
-            # global busy cursor over its modal loop can strand KiCad in a
-            # busy state after the worker has already completed.
             if not show_progress:
-                wx.BeginBusyCursor()
-                busy_cursor_started = True
+                phase("Calcul en cours…")
+            else:
+                phase("Préparation…")
             with redirect_stdout(captured):
                 print("\n=== Track Gloss run ===")
                 print("Options: " + json.dumps(dict(DEFAULTS, **values),
@@ -295,12 +304,15 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                         pcb_data, config, gloss_config, **run_kwargs)
                     progress = GlossProgressDialog(parent, session)
                     try:
+                        # Pause and Cancel must keep a normal pointer.
+                        phase(None)
                         session.start()
                         progress.ShowModal()
                     finally:
                         if not session.done.is_set():
                             session.control.cancel()
                         progress.Destroy()
+                        phase("Finalisation…")
                     completed = session.result()
                     if completed is None:
                         summary.append("Gloss annulé. Cuivre inchangé.")
@@ -317,6 +329,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     return False
                 if KICAD.has_copper_delta(results, outcome):
                     try:
+                        phase("Validation DRC en cours…")
                         KICAD.check_board(board, initial_data, config, results, outcome)
                     except ValueError as exc:
                         summary.append(f"Gloss refusé, cuivre inchangé. {exc}")
@@ -324,6 +337,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                         return False
                     print(f"KiCad 10 DRC: {outcome.stats['native_drc_ms']:.0f} ms")
                 try:
+                    phase("Finition et contrôles…")
                     from .guarded_smd import finish
                     results, outcome = finish(board, initial_data, config, gloss_config,
                                               results, outcome, **run_kwargs)
@@ -339,6 +353,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if not changed:
                     self._unchanged(board, append_log, "Cuivre inchangé.")
                 else:
+                    phase("Application du cuivre…")
                     KICAD.apply_outcome(board, results, outcome)
                     KICAD.refresh()
                 summary[:0] = _summary(initial_data.nets, logged_net_ids, stats,
@@ -347,6 +362,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     return not rejected
             return True
         except Exception:
+            phase(None)
             detail = traceback.format_exc()
             captured.write(detail)
             summary.append("Erreur Gloss. " + detail.strip().splitlines()[-1])
@@ -356,13 +372,12 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 "KiCad KRT Gloss — Error", wx.OK | wx.ICON_ERROR)
             return False
         finally:
+            phase(None)
             self.__class__._last_debug = captured.getvalue()
             text = "\n".join(summary) + "\n"
             self.__class__._last_log = text
             if append_log is not None:
                 append_log(text)
-            if busy_cursor_started and wx.IsBusy():
-                wx.EndBusyCursor()
 
     @staticmethod
     def _unchanged(board, append_log, message, *, rejected=False):

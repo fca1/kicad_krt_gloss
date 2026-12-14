@@ -42,6 +42,7 @@ class GlossSettingsDialog(wx.Dialog):
         if "move_vias" not in values and "enable_g3_1" in values:
             values["move_vias"] = values["enable_g3_1"]
         values = dict(DEFAULTS, **values)
+        self._owns_busy_cursor = False
         self._on_gloss_callback = on_gloss
         self.gloss_running = False
         self._on_import_scope_callback = on_import_scope
@@ -537,6 +538,20 @@ class GlossSettingsDialog(wx.Dialog):
                 self.notebook.Update()
                 break
 
+    def set_gloss_phase(self, label):
+        """Own one cursor level only outside the interactive progress loop."""
+        if label and not self._owns_busy_cursor:
+            wx.BeginBusyCursor()
+            self._owns_busy_cursor = True
+        elif not label and self._owns_busy_cursor:
+            wx.EndBusyCursor()
+            self._owns_busy_cursor = False
+        self.gloss_button.SetLabel(label or "Gloss")
+        # Flush paint only. Yielding all events would allow a second run or
+        # a close callback to enter while the board transaction is in flight.
+        self.gloss_button.Refresh()
+        self.gloss_button.Update()
+
     def _on_gloss(self, _event):
         if self.gloss_running:
             return
@@ -550,9 +565,11 @@ class GlossSettingsDialog(wx.Dialog):
         self.gloss_running = True
         self.gloss_button.Disable()
         try:
+            self.set_gloss_phase("Préparation…")
             self._on_gloss_callback(self.values(), names, self.append_log)
             self._show_action_tab("Log")
         finally:
+            self.set_gloss_phase(None)
             self.gloss_running = False
             self.gloss_button.Enable(bool(self.scope_net_panel.get_selected_nets()))
 

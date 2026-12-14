@@ -98,9 +98,10 @@ connexion.
 
 ![Un via déplacé sur une position plus directe réduit les deux portions de piste qui y aboutissent.](../../docs/assets/mobile-via-reduces-length.png)
 
-## 4. Résultat attendu
+## 4. Comprendre le résultat
 
-Le résultat peut être une piste plus courte, une piste plus simple, ou la piste initiale si aucune amélioration ne
-respecte toutes les règles. L'absence de modification est normale : elle
-signifie que la géométrie existante est déjà la meilleure solution sûre dans la
-portée examinée.
+Avec **Center and spread tracks**, la piste peut s’allonger pour équilibrer l’espace entre deux obstacles de sa couche. Sur J4, une piste en F.Cu entre deux pastilles en F.Cu peut ainsi se recentrer. Sur J5, une piste en B.Cu vue entre deux pastilles CMS en F.Cu n’est pas guidée par ces pastilles. Le centrage reste soumis aux ancrages.
+
+Si KiCad refuse une modification, Gloss essaie de conserver les autres. Le journal distingue les nets modifiés, partiels et écartés. Un résultat inchangé signifie qu’aucune proposition admissible n’a été appliquée dans les conditions de cet essai.
+
+Le sablier indique une phase synchrone. La fermeture de la progression multinet est suivie des contrôles. Attendre le retour du bouton Gloss. Voir la [fiche d’emploi](gloss_dsheet.md).

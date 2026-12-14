@@ -1,5 +1,14 @@
 # Documentation layout
 
+## KiCad 10 — version 5.3.0
+
+- [Mode d’emploi, réglages et messages](V5.3.md)
+- [Règles générales](../dgloss/doc_fr/gloss_rules.md) et [fiche d’emploi](../dgloss/doc_fr/gloss_dsheet.md)
+- [État](STATUS.md), [contexte](PROJECT_CONTEXT.md), [décisions](DECISIONS.md) et [historique](HISTORY/2026-12-14-gloss.md)
+- [Mesures comparées et recette](reports/V530_2026_12_14.md)
+
+Les documents datés et les procédures 0.1.x décrivent leurs versions respectives. Pour installer ou reprendre la version native actuelle, suivre le guide de reprise.
+
 - [Guide de reprise du projet](REPRISE_PROJET.md) : état intégré, règles,
   subtilités, pistes non intégrées et limites de validation.
 - [Architecture](ARCHITECTURE.md) : responsabilités des modules et caches.
