@@ -1,9 +1,25 @@
 # État au 14 décembre 2026
 
-## V3.4.4 validée sur copies, non installée
+## V3.4.4 installée sur KiCad 10 aux côtés de la 0.1.6
 
-La V3.4.3 installée est concernée par deux plantages natifs HiGHS en
-multinet. Éviter cet usage tant que cette version reste en place.
+Le 14 décembre 2026, la V3.4.4 issue de `25fc6f6` a remplacé la V3.4.3 dans
+`%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`. Les empreintes
+SHA-256 des 315 fichiers correspondent au paquet Windows validé. Le second
+contrôle ne relève que 79 fichiers de cache Python supplémentaires. Les 350 fichiers
+de la 0.1.6 sont inchangés. La sauvegarde des 386 fichiers de la V3.4.3,
+caches compris, se trouve sous
+`Documents/KiCad/Sauvegardes/KRT-Gloss-20261214-25fc6f6/V3.4.3`.
+
+Les deux ordres de chargement passent. Depuis le répertoire installé,
+le dialogue multinet avec budget de 60 s sur une copie de la carte enregistrée
+traite 26 nets en 13,52 s et conserve la signature de cuivre attendue
+(`2af73f47…`). Le contrôle DRC externe passe. La boucle wx reste active
+35 s supplémentaires sans plantage. L'arrêt forcé du solveur à la deuxième
+requête provoque un refus en 3,85 s avec le cuivre initial intact.
+Les 18 tests de sélection passent. Les avertissements wx du banc masqué
+persistent à la fermeture. La session interactive n'a pas été redémarrée.
+
+La V3.4.3 avait subi deux plantages natifs HiGHS en multinet.
 Le [correctif V3.4.4](reports/V344_2026_12_14.md) isole la résolution.
 Deux tests pour chaque budget de 20, 60 et 120 s sur le PCB enregistré
 donnent 15,656845 mm et 68 coudes gagnés, même signature que la référence
@@ -13,7 +29,7 @@ modification du cuivre. Les contrôles du paquet reconstruit depuis
 867 réussites, un échec attendu et six échecs connus. Les essais ont
 utilisé le Python de KiCad et des cartes détachées.
 
-## V3.4.3 installée sur KiCad 10 aux côtés de la 0.1.6
+## Historique du déploiement V3.4.3
 
 Le 14 décembre 2026, le paquet Windows issu de `8cc419b` et KRT `626719338`
 a remplacé la V3.4.2 dans `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`.

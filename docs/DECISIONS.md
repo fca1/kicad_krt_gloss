@@ -12,6 +12,10 @@
   progression modale. Tester aussi la perte du processus. Les anciens essais
   directs à 60 s ne couvraient pas ce parcours. Voir les
   [preuves et limites](reports/V344_2026_12_14.md).
+- Après accord, remplacer uniquement la V3.4.3 par le paquet Windows
+  reconstruit depuis le commit validé. Garder la 0.1.6 et les espaces
+  de noms privés. Contrôler aussi les deux scénarios du dialogue depuis
+  le dossier installé. Voir les [résultats](STATUS.md).
 
 ## 14 décembre 2026 — résolution conjointe V3.4.3
 

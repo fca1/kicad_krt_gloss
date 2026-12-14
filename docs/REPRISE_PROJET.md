@@ -1,9 +1,8 @@
 ## 14 décembre 2026 — correction du plantage multinet V3.4.4
 
-Branche `codex/V3.4.4`, code `25fc6f6`, validé sur copies.
-La V3.4.3 reste installée à côté de la 0.1.6. Éviter la V3.4.3 en
-multinet en raison du plantage natif observé. Un déploiement demande
-un accord distinct. Voir le [rapport V3.4.4](reports/V344_2026_12_14.md).
+Branche `codex/V3.4.4`, code `25fc6f6`, installé sur KiCad 10 après accord.
+La V3.4.4 remplace la V3.4.3 et conserve la 0.1.6. Voir les [contrôles
+après déploiement](STATUS.md) et le [rapport V3.4.4](reports/V344_2026_12_14.md).
 
 - Garder HiGHS dans le processus auxiliaire. L'éditeur peut désigner
   son propre exécutable comme interpréteur Python.

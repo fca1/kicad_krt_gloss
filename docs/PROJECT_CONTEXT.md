@@ -8,7 +8,7 @@ le nettoyage de données locales de threads dans HiGHS. La V3.4.4
 Le test du dialogue à sélection complète devient une référence pour
 les régressions. La carte enregistrée diffère de la capture IPC antérieure.
 Lire les [mesures V3.4.4](reports/V344_2026_12_14.md) avant de comparer
-les longueurs. Le correctif n'est pas déployé.
+les longueurs. Le correctif est désormais installé sur KiCad 10.
 
 ### 14 décembre 2026 — dépendances entre vias et pistes
 
@@ -23,7 +23,7 @@ Voir [V3.4.3](reports/V343_2026_12_14.md) et
 
 ### Installation locale du 14 décembre 2026
 
-KiCad 10 charge désormais la V3.4.3 à côté de la 0.1.6 via le dossier privé
+KiCad 10 charge désormais la V3.4.4 à côté de la 0.1.6 via le dossier privé
 `kicad_krt_gloss_v33`. Conserver la classe `KiCadKrtGlossV33Plugin`,
 les imports qualifiés de dgloss et le moteur `_gloss_v33_embedded_krt`.
 Voir [l’état et la sauvegarde](STATUS.md).
