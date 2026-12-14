@@ -305,7 +305,6 @@ def activate(action_module, *, board_provider=None):
             parent.scope_status.SetLabel(str(exc))
             parent._preview_branches(names)
             return None, []
-        parent.append_log('\nRemembered scope: '+parent._branch_memory.describe(names, parent._eb_enabled())+'\n')
         return (data, seeds), sorted(chosen)
 
     action_module.GlossSettingsDialog = BranchDialog

@@ -16,7 +16,8 @@ class TrialState:
     @classmethod
     def capture(cls, trials):
         # NativeTrials replaces each edited list and stats dict on rejection.
-        return cls(vars(trials.outcome).copy(), trials.results[:], trials.withdrawal_path[:])
+        return cls(vars(trials.outcome).copy(), trials.results[:],
+                   list(getattr(trials, "withdrawal_path", ())))
 
     def restore(self, trials):
         vars(trials.outcome).update(self.fields)

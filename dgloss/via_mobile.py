@@ -3,6 +3,7 @@
 import math
 from collections import deque
 from dataclasses import replace
+from .rules import via_below_board_minimum
 from .execution import perf_counter
 from .topology import check_local_connectivity as check_net_connectivity
 from dgloss.krt_api import (Segment, SpatialIndex, calculate_route_length,
@@ -167,7 +168,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
         for old_via in _progressing_vias(context, net_id):
             if deadline is not None and perf_counter() >= deadline:
                 break
-            if old_via.net_id != net_id or getattr(old_via, "locked", False):
+            if (old_via.net_id != net_id or getattr(old_via, "locked", False)
+                    or via_below_board_minimum(context.config, old_via)):
                 continue
             via_key = pos_key(old_via.x, old_via.y)
             net_segments = [segment for segment in context.pcb_data.segments

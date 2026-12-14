@@ -98,26 +98,42 @@ def _anchored_runs(edges):
         uid = incident[0]
         point = start
         path, legs, keys = [], [], []
+        members, overlaps = set(), set()
         while True:
             if uid in seen:
                 return {}
             seen.add(uid)
+            members.add(uid)
             _, a, b, contacts, key = edges[uid]
             end = b if point == a else a
             neighbors = set(by_point[rule, point] + by_point[rule, end]) - {uid}
-            if not neighbors.issubset(contacts) or (contacts & edges.keys()) != neighbors:
+            if not neighbors.issubset(contacts):
                 return {}
+            # Short steps can overlap other steps of the same chain.
+            # An attachment to another chain is never an internal overlap.
+            overlaps.update((contacts & edges.keys()) - neighbors)
+            external = contacts - edges.keys()
             # Any intermediate attachment would split the electrical run.
             # Its length could grow while another section gets shorter.
-            if contacts - neighbors and point != start and len(by_point[rule, end]) != 1:
+            if external and point != start and len(by_point[rule, end]) != 1:
                 return {}
             direction = tuple((y > x) - (y < x) for x, y in zip(point, end))
-            legs.append((direction, tuple(sorted(contacts - neighbors))))
+            legs.append((direction, tuple(sorted(external))))
             path.append((point, end))
             keys.append(key)
             onward = by_point[rule, end]
             if len(onward) == 1:
-                runs[rule, start, end, tuple(legs)] = path, keys
+                if overlaps <= members:
+                    signature = tuple(legs)
+                    directions = frozenset(d for d, _ in legs)
+                    # A monotone staircase may be compressed between the
+                    # same end contacts and tangents. No fold, branch or
+                    # change of direction family is covered by this proof.
+                    if all(x*u + y*v >= 0 for x, y in directions for u, v in directions):
+                        signature = (legs[0], directions, legs[-1])
+                    elif overlaps:
+                        break
+                    runs[rule, start, end, signature] = path, keys, bool(overlaps)
                 break
             if len(onward) != 2:
                 return {}
@@ -133,20 +149,28 @@ def _match_width(boards, candidates, added):
         # A missing native reader is never evidence of equivalence.
         return added
     result = added.copy()
-    for identity, (path, keys) in new.items():
+    for identity, run in new.items():
         if identity not in old:
             continue
+        path, keys, *overlap = run
         prior = old[identity][0]
-        # Fixed bends inside a changed chain are also anchors. Never offset
-        # a length increase on one side with a saving on the other side.
-        start = 0
-        for stop, (a, b) in enumerate(zip(prior, path), 1):
-            if a[1] == b[1]:
-                if grows_octilinear(prior[start:stop], path[start:stop]):
-                    break
-                start = stop
+        if any(overlap) or len(path) > len(prior):
+            continue
+        # A fixed bend remains an anchor even when earlier steps merged.
+        # Neither the violation count nor the exact under-width length
+        # may grow on any span between consecutive fixed anchors.
+        stops = {b: i for i, (_, b) in enumerate(prior, 1)}
+        left = right = 0
+        for j, (_, end) in enumerate(path, 1):
+            if end not in stops:
+                continue
+            i = stops[end]
+            if (i - left < j - right or
+                    grows_octilinear(prior[left:i], path[right:j])):
+                break
+            left, right = i, j
         else:
-            if start == len(path):
+            if left == len(prior) and right == len(path):
                 result.subtract(keys)
     return +result
 

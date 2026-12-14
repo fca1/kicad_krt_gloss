@@ -487,8 +487,13 @@ def test_dialog_keeps_a_post_run_log_with_krt_style_controls():
     assert "on_import_scope=import_scope_selection" in action
     assert "parent.Bind(wx.EVT_CLOSE, close_dialog_with_parent)" in action
     assert "dialog = GlossSettingsDialog(\n                None" in action
-    assert 'print("\\n=== Track Gloss result ===")' in action
-    assert 'stats.get(\'krt_after_mm\'' in action
+    assert "append_log(text)" in action
+    assert "append_log(detail)" not in action
+    assert "_last_debug = captured.getvalue()" in action
+    assert "_last_log = text" in action
+    assert "Remembered scope:" not in (ROOT / "kicad_krt_gloss" /
+        "branch_selection_prototype.py").read_text(encoding="utf-8")
+
 
 def _dialog_method(name, namespace=None):
     """Load one dialog method without importing wx or constructing a dialog."""

@@ -5,6 +5,7 @@ from copy import copy
 from itertools import combinations
 import math
 
+from .rules import via_below_board_minimum
 from .board_views import board_views
 from .execution import perf_counter
 from .finish_geometry import native, NM
@@ -77,6 +78,7 @@ def fit_joints(context, net, options, deadline, history):
                 or not options.move_vias
                 or getattr(via, "held_by", "")
                 or via.locked
+                or via_below_board_minimum(context.config, via)
                 or len(legs) != 2
                 or len(layers) != 2
             ):

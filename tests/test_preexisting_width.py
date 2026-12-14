@@ -106,3 +106,48 @@ def test_under_width_centering_does_not_extend_run():
                           config=SimpleNamespace(rules=SimpleNamespace(
                               board_min={"min_track_width": .2})))
     assert _try_move(ctx, source, points, -.000001, GlossConfig(), float("inf")) is None
+
+
+@pytest.mark.parametrize("case", ["merge", "new_steps", "fork", "contact", "backtrack",
+                                  "different_direction", "non_octilinear"])
+def test_staircase_equivalence_needs_fixed_contacts_and_no_extra_steps(monkeypatch, case):
+    original = [(0, 0), (0, 4), (1, 5), (1, 6), (4, 9)]
+    reduced = [(0, 0), (0, 5), (4, 9)]
+    if case == "new_steps":
+        original, reduced = reduced, original
+    if case == "backtrack":
+        original = [(0, 0), (0, 6), (0, 5), (4, 9)]
+    if case == "different_direction":
+        original = [(0, 0), (0, 6), (1, 6), (4, 9)]
+    if case == "non_octilinear":
+        reduced = [(0, 0), (0, 6), (4, 9)]
+
+    def native(board, rows):
+        path = (original, reduced)[board]
+        rows = [(("violations", str(i)), {"items": [{"uuid": str(i)}],
+                 "severity": "error"}) for i in range(len(path)-1)]
+        data = edges(rows, path)
+        if not board and case == "merge":
+            data["0"][3].add("2")
+            data["2"][3].add("0")
+        if not board and case == "fork":
+            data["1"][3].add("branch")
+        if board and case == "contact":
+            data["0"][3].add("pad")
+        return witness._anchored_runs(data)
+
+    monkeypatch.setattr(witness, "_width_runs", native)
+    added = Counter(("violations", str(i)) for i in range(len(reduced)-1))
+    result = witness._match_width([0, 1], [[], []], added)
+    assert result == (Counter() if case == "merge" else added)
+
+
+def test_through_via_board_limits_are_inclusive_at_one_nm():
+    from dgloss.rules import via_below_board_minimum
+    minimum = dict(min_via_diameter=.5, min_through_hole_diameter=.3,
+                   min_via_annular_width=.1)
+    cfg = SimpleNamespace(rules=SimpleNamespace(board_min=minimum))
+    for size, drill, blocked in [(.5, .3, False), (.499999, .3, True),
+                                 (.5, .299999, True), (.5, .300001, True)]:
+        via = SimpleNamespace(size=size, drill=drill, via_type="through")
+        assert via_below_board_minimum(cfg, via) == blocked

@@ -218,9 +218,9 @@ def _try_move(context, source, points, offset, options, deadline):
     return new
 
 
-def finish_spacing(context, options, deadline, metrics):
+def finish_spacing(context, options, deadline, metrics, *, layers=None):
     """Keep the per-net extension accounting intact through G5 subset retries."""
-    centered = center_tracks(context, options, deadline)
+    centered = center_tracks(context, options, deadline, layers=layers)
     for net, extra in centered.items():
         gain, old_extra = metrics.get(net, (0, 0.0))
         metrics[net] = gain, old_extra + extra
@@ -255,7 +255,7 @@ def _groups(context, deadline, only=None):
     return groups
 
 
-def center_tracks(context, options, deadline):
+def center_tracks(context, options, deadline, *, layers=None):
     extra = defaultdict(float)
     changed_layers = set()
     for (layer, axis), group in _groups(context, deadline).items():
@@ -294,6 +294,8 @@ def center_tracks(context, options, deadline):
             else:
                 changed_layers.add(layer)
                 for old, new in applied:
+                    if layers is not None:
+                        layers.setdefault(old[1].net_id, set()).add(layer)
                     growth = calculate_route_length(new) - calculate_route_length(old)
                     extra[old[1].net_id] += max(0., growth)
     return dict(extra)

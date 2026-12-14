@@ -65,9 +65,13 @@ def test_recovery_order_and_exact_winning_report(tmp_path, monkeypatch, parallel
         source, lambda p: p.write_text("[]"),
         lambda _, p: p.write_text(json.dumps(trials.results)),
         trials=trials, names={1: "A", 2: "B", 3: "C", 4: "D"}, parallel_pads=parallel)
-    assert trials.calls == [{1, 2}, {2, 3}]
+    assert trials.calls[:2] == [{1, 2}, {2, 3}]
+    assert len(trials.calls) == len({frozenset(c) for c in trials.calls})
     assert checked.count([4]) == 1
-    assert trials.results == ([1, 4] if admit else [4])
+    # Net 2 is safe if 1 failed. Net 3 is blocked by 1's withdrawal
+    # and must be tried again once 1 is restored.
+    assert trials.results == ([1, 3, 4] if admit else [2, 4])
+    assert trials.outcome.stats["native_drc_rejected_nets"] == ([2] if admit else [1, 3])
     assert json.loads(trials.outcome._drc_board.pcb) == trials.results
     assert json.loads(trials.outcome._drc_board.report) == report(False)
 
@@ -82,7 +86,7 @@ def test_cli_publishes_certified_board_after_failed_readmission(tmp_path, monkey
     pcb = NS(nets={i: NS(name=n) for i, n in enumerate("ABCD", 1)})
     args = NS(input_file=str(src), output_file=str(dst), debug_layer=None)
     file_finish.publish(args, pcb, None, trials.results, trials.outcome)
-    assert json.loads(dst.read_bytes()) == [4]
+    assert json.loads(dst.read_bytes()) == [2, 4]
     assert src.read_text() == "[]"
 
 

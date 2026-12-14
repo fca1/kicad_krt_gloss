@@ -243,7 +243,9 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         centered = set()
         if selected.center_tracks:
             from .centering import finish_spacing
-            centered = finish_spacing(context, selected, deadline, finish_by_net)
+            centered_layers = {}
+            centered = finish_spacing(context, selected, deadline, finish_by_net,
+                                      layers=centered_layers)
         final_visual = _final_visual_changes(
             visual_baseline_segments, visual_baseline_vias, pcb_data, changes)
         search_finished = perf_counter()
@@ -302,6 +304,9 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         stats['joint'] = joint_stats
         if selected.center_tracks:
             stats['centered_nets'] = sorted(centered - rejected)
+            stats['centered_layers'] = {
+                n: sorted(centered_layers[n]) for n in centered - rejected
+            }
             if _emit_log:
                 print(f"Track centering: {len(stats['centered_nets'])} net(s) adjusted")
         stats.update({

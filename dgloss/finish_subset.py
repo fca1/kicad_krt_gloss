@@ -128,7 +128,18 @@ class NativeTrials:
                 yield rejected
             keep = keep[:len(keep) // 2]
 
-    def reject(self, nets):
+    def independent_layers(self, nets):
+        """A moved via couples layers. Only split fixed-via track proposals."""
+        changes = self.proposal.visual_changes
+        fixed = set(nets) - {row["old"].net_id for row in changes["vias"]}
+        layers = {}
+        for row in changes["segments"]:
+            item = row.get("new", row.get("old"))
+            if item.net_id in fixed:
+                layers.setdefault(item.net_id, set()).add(item.layer)
+        return {n: frozenset(group) for n, group in layers.items() if len(group) > 1}
+
+    def reject(self, nets, *, layers=None):
         self.withdrawal_path = []
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):
@@ -138,7 +149,7 @@ class NativeTrials:
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial,
-                                     withdrawal_path=self.withdrawal_path)
+                                     withdrawal_path=self.withdrawal_path, layers=layers)
 
 
 def _same_items(left, right):
@@ -147,11 +158,17 @@ def _same_items(left, right):
 
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
-                          reference_grades=None, previous_trial=None, withdrawal_path=None):
+                          reference_grades=None, previous_trial=None, withdrawal_path=None,
+                          layers=None):
     delta = outcome.visual_changes
 
+    layers = layers or {}
+
     def keep(row):
-        return row.get("new", row.get("old")).net_id not in rejected
+        item = row.get("new", row.get("old"))
+        return item.net_id not in rejected and (
+            item.net_id not in layers or item.layer in layers[item.net_id]
+        )
 
     rejected = set(rejected)
     if reference_grades is None:
@@ -232,6 +249,19 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
     retained_metrics = {
         n: v for n, v in outcome.stats.get("finish_by_net", {}).items() if n in changed
     }
+    # Whole-net entry counts and extensions do not describe a layer subset.
+    for net in layers.keys() & changed:
+        growth = (calculate_route_length([s for s in added if s.net_id == net])
+                  - calculate_route_length([s for s in removed if s.net_id == net]))
+        retained_metrics[net] = (0, max(0., growth))
+    if "centered_nets" in outcome.stats:
+        centered = outcome.stats.get("centered_layers", {})
+        retained = {n: sorted(set(group).intersection(layers.get(n, group)))
+                    for n, group in centered.items() if n in changed}
+        outcome.stats["centered_layers"] = {n: v for n, v in retained.items() if v}
+        outcome.stats["centered_nets"] = sorted(
+            n for n in outcome.stats["centered_nets"] if n in changed
+            and (n not in layers or retained.get(n)))
     outcome.stats.update(
         finish_by_net=retained_metrics,
         pad_entries_aligned=sum(v[0] for v in retained_metrics.values()),

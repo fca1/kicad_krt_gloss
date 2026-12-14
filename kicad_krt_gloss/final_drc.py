@@ -182,6 +182,64 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
     return round((perf_counter() - started) * 1000, 1)
 
 
+def _readmit(trials, verify):
+    """Grow a certified subset monotonically, revisiting conflicts after each gain."""
+    from dgloss.certification import CopperClearanceChange, TopologyChange
+    from .pad_trials import TrialState
+
+    missing = set(trials.outcome.stats["native_drc_rejected_nets"])
+    initial = missing.copy()
+    priority = trials.improved_pad_nets(missing)
+    order = priority + sorted(missing.difference(priority))
+    groups = trials.independent_layers(missing) if hasattr(trials, "independent_layers") else {}
+    partial = {}
+    attempted = set()
+
+    def attempt(excluded, layers):
+        key = frozenset(excluded), frozenset(layers.items())
+        if key in attempted:
+            return False
+        attempted.add(key)
+        accepted = TrialState.capture(trials) if hasattr(trials, "results") else None
+        try:
+            if verify(excluded, layers):
+                return True
+        except (CopperClearanceChange, TopologyChange):
+            pass
+        if accepted is not None:
+            accepted.restore(trials)
+        elif not trials.reject(missing):
+            raise ValueError("Cannot restore the last certified subset")
+        return False
+
+    def candidates():
+        for net in order:
+            if net in missing or net in partial:
+                yield net, {n: v for n, v in partial.items() if n != net}
+        # Only split layers when no whole net can be restored.
+        for net, group in sorted(groups.items()):
+            if net not in missing and net not in partial:
+                continue
+            kept = partial.get(net, frozenset())
+            for layer in sorted(group - kept):
+                candidate = kept | {layer}
+                if candidate != group:  # Whole-net trial already considered.
+                    yield net, {**partial, net: candidate}
+
+    while True:
+        for net, layers in candidates():
+            if attempt(missing - {net}, layers):
+                missing.discard(net)
+                partial = layers
+                break
+        else:
+            break
+    trials.outcome.stats.update(
+        native_drc_readmitted_nets=sorted(initial - missing - partial.keys()),
+        native_drc_partial_layers={n: sorted(v) for n, v in partial.items()},
+    )
+
+
 def certify(source, save_before, save_after, *, trials=None, names=None, parallel_pads=False):
     """Retry without implicated nets; each retained board gets full DRC."""
     started = perf_counter()
@@ -294,12 +352,57 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     accepted = keys, vars(trials.outcome).copy(), trials.results[:]
                 return True
 
+            def verify(excluded, layers):
+                nonlocal pending
+                if not layers and frozenset(excluded) in failed:
+                    return False
+                paired = pending if not layers and pending and pending[0] == excluded else None
+                pending = None
+                if paired:
+                    paired[1].restore(trials)
+                elif layers:
+                    if not trials.reject(excluded, layers=layers):
+                        return False
+                elif not trials.reject(excluded):
+                    return False
+                # A G5 cascade must not trade previously accepted nets
+                # for the one being tried, or silently remove it again.
+                if set(trials.outcome.stats["native_drc_rejected_nets"]) != excluded:
+                    return False
+                if paired:
+                    _, _, candidate, report = paired
+                else:
+                    candidate = boards[1]
+                    save_after(boards[0], candidate)
+                    report = run_drc(cli, candidate)
+                remaining = differences(report, candidate)
+                audit[-1].update(excluded=sorted(excluded),
+                                 layers={n: sorted(v) for n, v in layers.items()})
+                return not remaining
+
             descriptions = [item["description"] for _, key in added
                             for item in json.loads(key)["items"]]
             named = {n for n in trials.nets if any(
                 f"[{names[n]}]" in desc for desc in descriptions
             )}
-            if named and passes(named, speculate=parallel_pads):
+            # If one named net has just one non-centered layer, try
+            # dropping that layer directly. The only larger set (the full
+            # proposal) has already failed. Require fresh G5 and native DRC.
+            if len(named) == 1 and hasattr(trials, "independent_layers"):
+                from dgloss.certification import CopperClearanceChange, TopologyChange
+                net = next(iter(named))
+                layers = trials.independent_layers(named).get(net, frozenset())
+                centered = layers.intersection(
+                    trials.outcome.stats.get("centered_layers", {}).get(net, ()))
+                if centered and len(layers - centered) == 1:
+                    try:
+                        if verify(set(), {net: centered}):
+                            trials.outcome.stats["native_drc_partial_layers"] = {
+                                net: sorted(centered)}
+                            added.clear()
+                    except (CopperClearanceChange, TopologyChange):
+                        pass
+            if not added or (named and passes(named, speculate=parallel_pads)):
                 added.clear()
             else:
                 # A finding names its victim, which need not own the changed
@@ -334,23 +437,16 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                             break
                     except (CopperClearanceChange, TopologyChange):
                         continue
-            elif trials.outcome.stats.get("native_drc_rejected_nets"):
-                from dgloss.certification import CopperClearanceChange, TopologyChange
+            # A zone can be the sole witness with no implicated edited
+            # net. Seed recovery from the unchanged board as a last resort.
+            if added and hasattr(trials, "independent_layers") and passes(trials.nets):
+                added.clear()
+            if not added and trials.outcome.stats.get("native_drc_rejected_nets"):
+                # The initial proposal already failed. Never grant a layer
+                # subset the certificate of a whole-net trial or vice versa.
+                failed.add(frozenset())
 
-                withdrawn = set(trials.outcome.stats.get("native_drc_rejected_nets", []))
-                last_trial_passed = True
-                for net in trials.improved_pad_nets(withdrawn):
-                    candidate = withdrawn - {net}
-                    if not candidate:
-                        continue  # The complete proposal has already failed.
-                    try:
-                        last_trial_passed = passes(candidate)
-                    except (CopperClearanceChange, TopologyChange):
-                        last_trial_passed = False
-                    if last_trial_passed:
-                        withdrawn = set(trials.outcome.stats["native_drc_rejected_nets"])
-                if not last_trial_passed and not passes(withdrawn):
-                    raise ValueError("KiCad DRC could not reproduce the retained pad corrections")
+                _readmit(trials, verify)
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
             report = boards[0].with_suffix(".json")

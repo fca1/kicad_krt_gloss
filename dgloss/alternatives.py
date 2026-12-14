@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from math import dist
 
+from .rules import via_below_board_minimum
 from .board_views import board_views
 from .execution import perf_counter
 from .finish_paste import PasteDomain
@@ -160,9 +161,9 @@ def candidates(context, nets, move_vias, deadline, stats):
                         node = key(side.points[0]), side.tracks[0].layer
                         if node in graph.links:
                             via = graph.links[node][2]
-                            if not getattr(via, "locked", False) and not getattr(
-                                via, "free", False
-                            ):
+                            if (not getattr(via, "locked", False)
+                                    and not getattr(via, "free", False)
+                                    and not via_below_board_minimum(context.config, via)):
                                 by_via[id(via)].append(side)
                 yield from straight_choices(
                     path, context.coord.grid_step, deadline, context.clearance_adapter

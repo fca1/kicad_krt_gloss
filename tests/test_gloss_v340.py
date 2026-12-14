@@ -41,7 +41,7 @@ def test_finish_reuses_only_identical_source(tmp_path, monkeypatch, change):
         assert source.with_suffix(".json").read_bytes() == raw
 
 
-def test_second_attempt_restores_certified_subset_without_replaying(tmp_path, monkeypatch):
+def test_failed_pad_attempt_does_not_skip_other_withdrawn_nets(tmp_path, monkeypatch):
     import json
     source = tmp_path / "test.kicad_pcb"
     source.write_text("[]")
@@ -63,17 +63,17 @@ def test_second_attempt_restores_certified_subset_without_replaying(tmp_path, mo
 
     trials.reject = reject
     trials.improved_pad_nets = lambda _: [1]
-    # The first success withdrew nets 1 and 3. Try putting net 1
-    # back, then restore the certified state under the same exclusion key.
+    # Net 1 fails individually. Net 3 is safe even without a pad gain.
     issue["items"].append(dict(description="[C]"))
     monkeypatch.setattr(final_drc, "cli_path", lambda: "cli")
     monkeypatch.setattr(final_drc, "run_drc", run)
     final_drc.certify(source, lambda p: p.write_text("[]"),
                       lambda _, p: p.write_text(json.dumps(trials.results)),
                       trials=trials, names={1: "A", 2: "B", 3: "C"})
-    assert calls == [{1, 3}, {3}]
-    assert trials.results == [2]
-    assert trials.outcome.stats["native_drc_rejected_nets"] == [1, 3]
+    assert calls == [{1, 3}, {3}, {1}]
+    assert trials.results == [2, 3]
+    assert trials.outcome.stats["native_drc_rejected_nets"] == [1]
+    assert trials.outcome.stats["native_drc_readmitted_nets"] == [3]
 
 
 def test_grade_transfer_is_one_shot_and_bound_to_input_lists():

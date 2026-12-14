@@ -3,6 +3,22 @@
 from dgloss.krt_api import install_layer_clearances, install_track_clearances
 
 
+def via_below_board_minimum(config, via):
+    """Keep non-compliant through vias at their original DRC witness."""
+    rules = getattr(getattr(config, "rules", None), "board_min", None)
+    if not rules or getattr(via, "via_type", "through") != "through":
+        return False
+    from .finish_geometry import NM
+    diameter, drill = round(via.size * NM), round(via.drill * NM)
+
+    def minimum(name):
+        return round((rules.get(name) or 0.) * NM)
+
+    return (diameter < minimum("min_via_diameter")
+            or drill < minimum("min_through_hole_diameter")
+            or diameter - drill < 2 * minimum("min_via_annular_width"))
+
+
 def install_gloss_rules(config, pcb_data, net_ids, *, source_path=None,
                         rules=None):
     """Keep KRT's legacy geometry channels and its resolver on the same board.
