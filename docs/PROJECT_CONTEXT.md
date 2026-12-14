@@ -1,5 +1,12 @@
 # Smooth Gloss KRT
 
+### Installation locale du 14 décembre 2026
+
+KiCad 10 charge la V3.4.2 à côté de la 0.1.6 via le dossier privé
+`kicad_krt_gloss_v33`. Conserver la classe `KiCadKrtGlossV33Plugin`,
+les imports qualifiés de dgloss et le moteur `_gloss_v33_embedded_krt`.
+Voir [l’état et la sauvegarde](STATUS.md).
+
 ### Parcours des validations en V3.4.2
 
 Le code `9e119ff` conserve le moteur de recherche, les budgets et le

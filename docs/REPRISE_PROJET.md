@@ -3,7 +3,8 @@
 Branche `codex/V3.4.2`, code `9e119ff`, issue de `ed731cf`.
 Voir les [validations](PROJECT_CONTEXT.md), les
 [mesures](reports/V342_2026_12_13.md) et les [limites](STATUS.md).
-La V3.4.1 et la 0.1.6 restent installées. L’utilisation conjointe
+Le 14 décembre 2026, la V3.4.2 a remplacé la V3.4.1 dans KiCad 10.
+La 0.1.6 a été conservée. L’utilisation conjointe
 requiert les noms privés documentés dans le rapport.
 
 - Exécuter `python -B -m pytest -q tests/test_gloss_v342.py tests/test_kicad_boundary.py tests/test_package_staging.py`.

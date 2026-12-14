@@ -1,10 +1,23 @@
-# État au 13 décembre 2026
+# État au 14 décembre 2026
 
 ## V3.4.2
 
 Branche locale `codex/V3.4.2`, code `9e119ff`, KRT inchangé à
-`626719338`. Développement et comparatifs terminés. Les versions
-installées dans KiCad 10 restent la 0.1.6 et la V3.4.1.
+`626719338`. Développement et comparatifs terminés. La V3.4.2 remplace
+la V3.4.1 dans KiCad 10 depuis le 14 décembre 2026. La 0.1.6 est conservée.
+
+- Dossier privé `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`.
+  Les empreintes SHA-256 des 308 fichiers installés correspondent à la
+  copie de validation, avec le nom Windows du binaire Rust. Les 350 fichiers
+  de la 0.1.6 restent identiques. Sauvegarde des 378 fichiers de la V3.4.1
+  dans `Documents/KiCad/Sauvegardes/KRT-Gloss-20261214-9e119ff/V3.4.1`.
+- Les deux actions installées se chargent ensemble sous le Python de KiCad.
+  Sur copies de Bertin, un arc remplace 13 pas et les deux clics suivants
+  le conservent sans fenêtre. JTAG_TDO3 puis JTAG_TMS0 gagnent 3,1249 puis
+  2,6627 mm. Les deux comparaisons DRC externes passent. Avertissements wx
+  connus à la fermeture des processus de test masqués. La session KiCad
+  ouverte sur `interface` avec des modifications non enregistrées est restée
+  ouverte. Redémarrer KiCad après sauvegarde pour charger la nouvelle version.
 
 - [Bilan V3.4.2](reports/V342_2026_12_13.md) et
   [mesures](reports/data/v342_20261213.json). La somme des médianes de

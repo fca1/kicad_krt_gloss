@@ -130,3 +130,17 @@ Ne jamais ignorer une famille complète d’alertes. Pour un écart de
 fichiers une fois en série. Les autres constats doivent être inchangés sur
 chaque carte. Toute incohérence persistante bloque la validation. Les
 nouvelles anomalies physiques restent soumises au contrôle différentiel.
+
+## 14 décembre 2026 — Installation de la V3.4.2
+
+[Demande dans le même fil](HISTORY/2026-12-13-gloss.md). Le RAG
+`git_kicad_krt_gloss` décrit la recherche de KRT et le chargeur dans
+`kicad_krt_gloss/runtime.py`, lignes 14–15 et 72–85. L’installation
+effective a été contrôlée localement. Le code de `9e119ff` est inchangé
+à `f5df4bd`. Préparation sans ZIP, avec les noms privés de la V3.4.1 et
+le binaire Windows déjà validé. La copie de test et la préparation
+correspondent après normalisation du nom du binaire. Les empreintes
+avant et après sont dans le répertoire de sauvegarde avec la V3.4.1.
+Contrôles exécutés avec les dossiers installés sur des copies de Bertin
+dans `.build/v342/deploy-20261214`, hors Git. Aucun redémarrage forcé
+de la session de travail. [Résultats](STATUS.md).
