@@ -4,7 +4,7 @@ from collections import defaultdict
 from copy import copy
 from time import perf_counter
 
-from .arc_fit import fit, MIN_STEPS
+from .arc_fit import directions, fit, MIN_STEPS, PAIR
 from .branches import _pad_stops, elementary_branch_segment_ids
 from .certification import _certify_g5_copper, _g5_grade
 from .changes import GlossChanges
@@ -66,11 +66,17 @@ def candidates(board, initial, net_ids, excluded_net_ids, seeds, deadline):
         allowed.intersection_update(elementary_branch_segment_ids(initial, seeds)[0])
     bends = []
     for points, edges in _chains(board, allowed):
+        axes = list(directions(points))
+        # Last possible endpoint for each alternating run, in linear time.
+        ends = list(range(PAIR, len(edges) + PAIR))
+        for index in reversed(range(len(edges) - PAIR)):
+            if axes[index] == axes[index + PAIR]:
+                ends[index] = ends[index + 1]
         for start in range(len(edges) - MIN_STEPS - 1):
-            # Bound a local window so very long buses cannot dominate a click.
-            for end in range(min(start + 34, len(edges)), start + MIN_STEPS + 1, -1):
+            stop = ends[start] - (ends[start] - start) % PAIR
+            for end in range(stop, start + MIN_STEPS + 1, -PAIR):
                 if perf_counter() >= deadline:
-                    return []
+                    return sorted(bends, key=lambda b: (-len(b.removed), b.error, b.arc.start))
                 bend = fit(points[start:end + 1], edges[start:end])
                 if bend:
                     bends.append(bend)
@@ -86,7 +92,8 @@ def _detached(board):
     return trial
 
 
-def reserve_selected_bends(data, *, net_ids, excluded_net_ids, seed_segments):
+def reserve_selected_bends(data, *, net_ids, excluded_net_ids, seed_segments,
+                           deadline=float("inf")):
     """Keep a selected stair-step intact until the native finishing pass.
 
     On a short selection G3 can consume the whole bend before it is fitted.
@@ -95,7 +102,7 @@ def reserve_selected_bends(data, *, net_ids, excluded_net_ids, seed_segments):
     """
     selected = {id(s) for s in seed_segments}
     bends = candidates(data, data, net_ids, excluded_net_ids, seed_segments,
-                       deadline=perf_counter() + 1.)
+                       deadline=deadline)
     reserved = set()
     for bend in bends:
         ids = {id(s) for s in bend.removed}

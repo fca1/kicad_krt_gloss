@@ -68,7 +68,6 @@ def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_
     retained = set(changed)
     counts = Counter(s.net_id for s in original)
     pad_priority = {}
-    isolation_deadline = None
     while True:
         try:
             _validate_final(
@@ -88,12 +87,9 @@ def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_
                 raise
             reject = exc.net_id if exc.net_id in retained else None
             if (isinstance(exc, TopologyChange) and exc.net_id in baseline
-                    and len(retained) >= 3
                     and any(z.net_id == exc.net_id for z in pcb_data.zones)):
-                if isolation_deadline is None:
-                    isolation_deadline = perf_counter() + 2.0
                 culprit = _isolate_zone_edit(initial, pcb_data, retained, exc.net_id,
-                                             baseline, isolation_deadline)
+                                             baseline, float("inf"))
                 if culprit is not None:
                     reject = culprit
             if reject is not None:

@@ -168,7 +168,10 @@ def test_spatial_recovery_considers_removed_tracks_and_moved_vias():
     findings = report([(.5, .1), (60, 0)])
     assert list(trials.nearby_subsets(findings)) == [{1, 3}, {1, 2, 3, 4}]
     assert list(trials.nearby_subsets(report([]))) == []
-    assert list(trials.nearby_subsets(report([(x, 0) for x in range(65)]))) == []
+    dense = report([(x, 0) for x in range(65)])
+    assert next(trials.nearby_subsets(dense)) == {1, 3, 4}
+    tied = report([(.5, .5)])
+    assert list(trials.nearby_subsets(tied)) == [{1, 2}, {1, 2, 4}, {1, 2, 3, 4}]
 
 
 def test_dominated_continuation_can_become_optimal_after_an_exact_rejection():

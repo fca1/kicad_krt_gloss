@@ -35,7 +35,9 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "KRT/requirements.txt").is_file()
     assert (plugin / "KRT/kicad_routing_plugin/deps_check.py").is_file()
     assert (plugin / "dgloss/krt_api.py").is_file()
-    for pattern in ("*centering*", "interpad*", "support_prototype*"):
+    # V5 ships the production centering pass, never its prototypes.
+    assert list((plugin / "dgloss").rglob("*centering*")) == [plugin / "dgloss/centering.py"]
+    for pattern in ("interpad*", "support_prototype*"):
         assert not list((plugin / "dgloss").rglob(pattern))
     assert not (plugin / "img_dlg/centering_illustration.png").exists()
 

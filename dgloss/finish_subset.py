@@ -80,18 +80,25 @@ class NativeTrials:
 
         points = {(item['pos']['x'], item['pos']['y'])
                   for _, key in findings for item in json.loads(key)["items"] if "pos" in item}
-        # Cap the distance work on dense reports. This affects recovery
-        # only, never the number of findings compared in the final DRC.
-        if not points or len(points) > 64:
-            return
-        orders = [sorted(by_net, key=lambda n: min(gap(obj, x, y) for obj in by_net[n]))
-                  for x, y in sorted(points)]
-        last = set()
-        for limit in (1, 2):
-            excluded = {n for order in orders for n in order[:limit]}
-            if last != excluded and excluded < self.nets:
-                yield excluded
-            last = excluded
+        # Group equal copper distances at native resolution. Never split a
+        # tie by net ID or by the order of findings in KiCad's report.
+        from .finish_geometry import NM
+        ranks = {}
+        for x, y in points:
+            rings = {}
+            for net, objects in by_net.items():
+                distance = min(gap(obj, x, y) for obj in objects)
+                rings.setdefault(round(distance * NM), set()).add(net)
+            for rank, distance in enumerate(sorted(rings)):
+                ranks.setdefault(rank, set()).update(rings[distance])
+        excluded = set()
+        for ring in ranks.values():
+            if ring <= excluded:
+                continue
+            excluded.update(ring)
+            if excluded == self.nets:
+                break
+            yield excluded.copy()
 
     def compact_subsets(self, implicated):
         """Rank fixed-via, zone-free edits for a last partial recovery."""
@@ -115,13 +122,10 @@ class NativeTrials:
             if gain >= -1e-9 and bends > 0:
                 ranked.append((-bends, -gain, net))
         keep = [n for _, _, n in sorted(ranked)]
-        # Bound the extra full-board validations and avoid the empty edit.
-        for _ in range(3):
+        while keep:
             rejected = self.nets.difference(keep)
-            if keep and rejected and rejected != implicated:
+            if rejected and rejected != implicated:
                 yield rejected
-            if len(keep) <= 1:
-                break
             keep = keep[:len(keep) // 2]
 
     def reject(self, nets):

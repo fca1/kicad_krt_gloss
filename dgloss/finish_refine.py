@@ -2,7 +2,6 @@
 
 from collections import defaultdict
 from copy import copy
-from math import hypot
 
 from .algorithm import shorten_routes
 from .board_views import board_views
@@ -34,9 +33,9 @@ def turns(segments, vias, pads):
         if point in stops or len(legs) != 2:
             continue
         u, v = legs
-        cosine = (u[0] * v[0] + u[1] * v[1]) / (hypot(*u) * hypot(*v))
-        sharp += cosine >= -1e-6
-        bends += cosine > -0.9999999
+        dot = u[0] * v[0] + u[1] * v[1]
+        sharp += dot >= 0
+        bends += dot >= 0 or u[0] * v[1] != u[1] * v[0]
     return sharp, bends
 
 

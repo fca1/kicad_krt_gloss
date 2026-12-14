@@ -8,7 +8,7 @@ from .chain_topology import _simple_chains
 from .corridor import stays_in_corridor
 from .execution import perf_counter
 from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
-from .finish_geometry import NM, native, quality, shortest_forms, simplify, length
+from .finish_geometry import NM, native, path_grows, quality, shortest_forms, simplify, length
 from .krt_api import point_to_pad_distance, segment_pad_gap
 from .route_geometry import _segments_for_points, _touches_other_same_net
 from .same_net_index import SameNetSegments
@@ -92,17 +92,28 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             if not terminal:
                 nearby.append(())
                 continue
-            _, half_long, half_short, pad = terminal
-            radius = (half_long + half_short) / NM + 2 * (chain.width + clearance)
+            pad = terminal[3]
             nearby.append(
                 tuple(
                     p
                     for p in context.footprint_pads[pad.component_ref]
                     if p.net_id != net
                     and (chain.layer in p.layers or "*.Cu" in p.layers)
-                    and point_to_pad_distance(pad.global_x, pad.global_y, p) <= radius
                 )
             )
+
+        net_rules = getattr(context.clearance_adapter, "net_clearances", None) or {}
+
+        @lru_cache(maxsize=None)
+        def entry_reserve(index, a, b):
+            # Score the complete lead, using the same pair rules as clearance.
+            return min((
+                segment_pad_gap(a[0] / NM, a[1] / NM, b[0] / NM, b[1] / NM, pad)
+                - chain.width / 2
+                - max(clearance, net_rules.get(pad.net_id, 0.0),
+                      getattr(pad, "local_clearance", 0.0) or 0.0)
+                for pad in nearby[index]
+            ), default=math.inf)
 
         @lru_cache(maxsize=None)
         def exits(path):
@@ -114,27 +125,10 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             _, reversals, sharp, bends, distance = quality(combined, (None, None))
             errors = tuple(error for error in exits(path) if error is not None)
             alignment = (sum(error > 1e-9 for error in errors), round(sum(errors), 9))
-            # Compare the exposed approach near the pad to neighbouring pads.
-            # Once there is a spare trace width, more empty space adds no benefit.
-            reserve = chain.width
-            for terminal, neighbours, a, b in zip(
-                terminals, nearby, (path[0], path[-1]), (path[1], path[-2])
-            ):
-                if not neighbours:
-                    continue
-                reach = min(
-                    1.0, (terminal[1] + terminal[2] + lead_margin) / math.dist(a, b)
-                )
-                x, y = a[0] / NM, a[1] / NM
-                end_x = x + (b[0] - a[0]) * reach / NM
-                end_y = y + (b[1] - a[1]) * reach / NM
-                for other in neighbours:
-                    gap = segment_pad_gap(x, y, end_x, end_y, other) - chain.width / 2
-                    reserve = min(
-                        reserve,
-                        gap - max(clearance, getattr(other, "local_clearance", 0.0)),
-                    )
-            return reversals, sharp, alignment, bends, -round(reserve * NM), distance
+            reserve = min(entry_reserve(0, path[0], path[1]),
+                          entry_reserve(1, path[-1], path[-2]))
+            spare_nm = round(reserve * NM) if math.isfinite(reserve) else math.inf
+            return reversals, sharp, alignment, bends, -spare_nm, distance
 
         baseline = score(original)
         forms = set(shortest_forms(original[0], original[-1]))
@@ -193,7 +187,7 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             if entries_only and (
                 candidate_score[2] >= baseline[2]
                 or candidate_score[3] > baseline[3]
-                or length(route) > length(original) + 0.01
+                or path_grows(original, route)
             ):
                 continue
             if (
@@ -205,7 +199,7 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             ):
                 continue
             excess = length(route) - length(original)
-            if excess > 0.01 and (
+            if path_grows(original, route) and (
                 excess > allowance or candidate_score[2] >= baseline[2]
             ):
                 continue
@@ -217,7 +211,7 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             ):
                 continue
             if any(
-                math.dist(a, b) < context.coord.grid_step * NM - 0.01
+                math.dist(a, b) < round(context.coord.grid_step * NM)
                 for a, b in zip(route, route[1:])
             ):
                 continue

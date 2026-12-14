@@ -6,7 +6,7 @@ from unittest.mock import Mock
 import pytest
 
 import gloss
-from dgloss.arc_fit import fit, MAX_ERROR
+from dgloss.arc_fit import fit
 from dgloss.arc_search import candidates, reserve_selected_bends
 from dgloss.branches import elementary_branch_segment_ids
 from dgloss.krt_api import Segment
@@ -37,7 +37,9 @@ def test_tangent_round_trip_and_length(factor, reverse):
         points.reverse()
         edges.reverse()
     bend = fit(points, edges)
-    assert bend and 0 < bend.error < MAX_ERROR
+    chord = points[-2] - points[1]
+    ripple = max(abs(((p - points[1]) / chord).imag) for p in points[1:-1]) * abs(chord)
+    assert bend and 0 < bend.error <= min(ripple, edges[0].width / 2)
     assert bend.saved == pytest.approx(.01284008, abs=1e-6)
     chords = bend.arc.chords()
     for part in chords:

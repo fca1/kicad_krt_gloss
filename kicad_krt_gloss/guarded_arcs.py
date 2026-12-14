@@ -32,16 +32,21 @@ def _combine(results, baseline, bends):
     return stages, combined
 
 
-def plan_arcs(data, initial, config, *, net_ids, excluded_net_ids, seed_segments):
+def plan_arcs(data, initial, config, *, net_ids, excluded_net_ids, seed_segments,
+              deadline=float("inf"), stats=None):
+    started = perf_counter()
     proposed = candidates(data, initial, net_ids, excluded_net_ids, seed_segments,
-                          deadline=perf_counter() + 1.)
+                          deadline=deadline)
+    if stats is not None:
+        stats["search_ms"] = stats.get("search_ms", 0.) + (perf_counter() - started) * 1000
     return checked_bends(data, config, proposed)
 
 
 def finish_arcs(board, initial, data, config, results, baseline, *,
                 prepared=None, **scope):
     started = perf_counter()
-    bends = prepared if prepared is not None else plan_arcs(data, initial, config, **scope)
+    bends = prepared if prepared is not None else plan_arcs(
+        data, initial, config, stats=baseline.stats, **scope)
     if not bends or not board.GetFileName():
         return results, baseline
     stages, combined = _combine(results, baseline, bends)

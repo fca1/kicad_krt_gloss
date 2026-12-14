@@ -6,7 +6,7 @@ from .board_views import board_views
 from .chain_topology import _simple_chains
 from .corridor import stays_in_corridor
 from .execution import perf_counter
-from .finish_geometry import NM, length, native, quality, simplify
+from .finish_geometry import NM, descending_lattice, length, native, quality, simplify
 from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit
 from .krt_clearance import stable_copper_search
 from .krt_api import point_to_pad_distance, segment_pad_gap
@@ -101,7 +101,7 @@ def _fit(context, chain, net, deadline, options):
         for p in (points[0], points[-1])
     )
     previous_exits = (exit_error(points, axis[0]), exit_error(points[::-1], axis[1]))
-    minimum = context.coord.grid_step * NM
+    minimum = round(context.coord.grid_step * NM)
     guard = ReplacementGuard(pcb, net, current, vias)
     # Start from the pad, and use larger spans first within a given window.
     order = range(len(points) - 2)
@@ -140,7 +140,7 @@ def _fit(context, chain, net, deadline, options):
                     return False
                 distances = [math.dist(a, b) for a, b in zip(route, route[1:])]
                 distance = sum(distances)
-                if old_length - distance <= minimum or min(distances) < minimum - 0.01:
+                if old_length - distance <= minimum or min(distances) < minimum:
                     return False
                 if any(
                     min(
@@ -202,7 +202,7 @@ def _fit(context, chain, net, deadline, options):
                 if perf_counter() >= deadline:
                     break
                 shortest = route(hi)
-                if hi <= 0 or not shortest or length(shortest) >= best_length - 0.01:
+                if hi <= 0 or not shortest or length(shortest) >= best_length:
                     continue
                 # Length is affine. Invert it to bound the useful interval.
                 lo_length = length(route(0))
@@ -210,16 +210,14 @@ def _fit(context, chain, net, deadline, options):
                 if slope <= 0:
                     continue
                 lower = max(0, math.floor((lo_length - old_length + minimum) / slope))
-                # Probe dyadic fractions, then refine the first feasible
-                # bracket. Feasibility can have disjoint intervals; a failed
-                # probe is never used as a certificate of impossibility.
+                # Sample the support at the routing pitch and refine a
+                # feasible bracket down to adjacent native coordinates.
                 upper = hi
-                for k in range(9):
+                for probe in descending_lattice(lower, hi, minimum):
                     if perf_counter() >= deadline:
                         break
-                    probe = hi - ((hi - lower) * k // 8)
                     if feasible(route(probe)):
-                        while upper - probe > 2 and perf_counter() < deadline:
+                        while upper - probe > 1 and perf_counter() < deadline:
                             mid = (probe + upper) // 2
                             if feasible(route(mid)):
                                 probe = mid

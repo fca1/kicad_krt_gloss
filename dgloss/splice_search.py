@@ -1,13 +1,15 @@
 """Search whole-chain replacements built by splicing octilinear subpaths."""
 
 import math
+from itertools import chain as sequence
 
 from .board_views import board_views
 from .chain_topology import _simple_chains
 from .corridor import stays_in_corridor
 from .execution import perf_counter
 from .finish_refine import turns
-from .finish_geometry import NM, length, native, quality, shortest_forms, simplify
+from .finish_geometry import (NM, descending_lattice, length, native, path_grows,
+                              quality, shortest_forms, simplify)
 from .finish_terminals import entries_allow, exit_error, pad_axis, preserves_exit, visible_entries
 from .krt_api import SpatialIndex, point_to_pad_distance, segment_pad_gap
 from .route_geometry import (
@@ -51,8 +53,8 @@ def terminal_paths(start, end, terminal, margin):
             yield simplify((start,) + tail)
 
 
-def corner_cuts(path):
-    """Truncate a right-angle vertex at dyadic distances along both supports."""
+def corner_cuts(path, pitch, deadline):
+    """Walk both perpendicular supports at the routing pitch."""
     for i in range(1, len(path) - 1):
         a, b, c = path[i - 1 : i + 2]
         ux, uy = a[0] - b[0], a[1] - b[1]
@@ -66,29 +68,36 @@ def corner_cuts(path):
             or any(x % n for x, n in ((ux, u), (uy, u), (vx, v), (vy, v)))
         ):
             continue
-        for fraction in (1, 0.875, 0.75, 0.625, 0.5, 0.375, 0.25, 0.125):
-            step = round(min(u, v) * fraction)
+        support = math.hypot(ux // u, uy // u)
+        # A complete trim can merge with the adjacent leg. Partial trims
+        # must preserve both leads and a diagonal of at least one grid step.
+        low = math.ceil(pitch / (support * math.sqrt(2)))
+        high = min(u, v) - math.ceil(pitch / support)
+        for step in sequence((min(u, v),), descending_lattice(low, high, pitch / support)):
+            if perf_counter() >= deadline:
+                return
             near = b[0] + ux // u * step, b[1] + uy // u * step
             far = b[0] + vx // v * step, b[1] + vy // v * step
             yield simplify(path[:i] + (near, far) + path[i + 1 :])
 
 
-def splice_paths(path, terminals, margin, deadline):
+def splice_paths(path, terminals, margin, pitch, deadline):
     # Evaluate overlapping windows as well as the entire chain. Keeping the
     # untouched prefix and suffix provides escape points around obstacles.
-    yield from corner_cuts(path)
+    margins = (margin, pitch)
+    yield from corner_cuts(path, pitch, deadline)
     size = len(path)
     for first in range(size - 1):
-        for last in sorted({size - 1, *range(first + 1, min(size, first + 8))}):
+        for last in range(size - 1, first, -1):
             if perf_counter() >= deadline:
                 return
             a, b = path[first], path[last]
             choices = shortest_forms(a, b) if last > first + 1 else []
             if first == 0:
-                for lead_margin in margin:
+                for lead_margin in margins:
                     choices.extend(terminal_paths(a, b, terminals[0], lead_margin))
             if last == size - 1:
-                for lead_margin in margin:
+                for lead_margin in margins:
                     choices.extend(
                         route[::-1]
                         for route in terminal_paths(b, a, terminals[1], lead_margin)
@@ -132,8 +141,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
     original_quality = quality(path, (None, None))
     original_length = length(path)
     if polish:
-        dx, dy = sorted(abs(b-a) for a, b in zip(path[0], path[-1]))
-        if (original_length <= dy + (math.sqrt(2)-1)*dx + .01
+        if (not path_grows(shortest_forms(path[0], path[-1])[0], path)
                 and len(path) <= 3 and not any(e and e > 1e-9 for e in original_errors)):
             return
     margin = (
@@ -144,19 +152,21 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
         * NM
     )
     ranked = []
-    min_edge = context.coord.grid_step * NM - 0.01
-    for route in set(
-        splice_paths(path, terminals, (margin, context.coord.grid_step * NM), deadline)
-    ):
+    min_edge = round(context.coord.grid_step * NM)
+    seen = {path}
+    for route in splice_paths(path, terminals, margin, context.coord.grid_step * NM, deadline):
         if perf_counter() >= deadline:
             return
-        if route == path or len(set(route)) != len(route):
+        if route in seen:
+            continue
+        seen.add(route)
+        if len(set(route)) != len(route):
             continue
         if any(math.dist(a, b) < min_edge for a, b in zip(route, route[1:])):
             continue
         _, reverse, sharp, bends, distance = quality(route, (None, None))
         _, old_reverse, old_sharp, old_bends, old_distance = original_quality
-        if polish and (bends > old_bends or length(route) > original_length + .001):
+        if polish and (bends > old_bends or path_grows(path, route)):
             continue
         if reverse > old_reverse or sharp > old_sharp:
             continue
@@ -170,7 +180,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             for a, b in zip(original_errors, candidate_errors)
             if a is not None and b is not None
         )
-        if smd_only and (angle_gain <= 1e-9 or length(route) > original_length + 1e-3):
+        if smd_only and (angle_gain <= 1e-9 or path_grows(path, route)):
             continue
         # A visible improvement may spend at most half the pad's short side.
         allowance = (

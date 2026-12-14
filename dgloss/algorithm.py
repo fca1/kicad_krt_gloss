@@ -4,6 +4,7 @@ from collections import defaultdict, Counter
 from dataclasses import dataclass, replace
 import math
 from .execution import perf_counter
+from .finish_geometry import NM
 from .topology import ReplacementGuard
 from dgloss.krt_api import calculate_route_length
 from dgloss.krt_api import _segment_fits_wide
@@ -35,7 +36,9 @@ def _last_positive_chamfer_index(a, b, layer, width, net_id, grid_step,
                                  order, old_length):
     """Find the least-gain useful position without materializing the family."""
     diagonal_max = min(abs(b[0] - a[0]), abs(b[1] - a[1]))
-    upper = max(0, int((diagonal_max - 1e-9) // grid_step))
+    # The diagonal must itself span at least a grid step. Starting on
+    # a shorter residual would mistake an invalid shape for an obstacle.
+    upper = max(0, math.floor(diagonal_max / grid_step - 1 / math.sqrt(2)))
     if upper < 1:
         return 0
 
@@ -61,14 +64,7 @@ def _last_positive_chamfer_index(a, b, layer, width, net_id, grid_step,
 
 def _adaptive_chamfer_candidates(context, obstacles, a, b, layer, width,
                                  net_id, old_length, deadline=None):
-    """Search sampled chamfer positions, five KRT cells at a time.
-
-    The search starts next to the existing geometry and moves toward the
-    shortest connector. A grid rejection gets KRT's exact confirmation; a
-    confirmed first obstruction ends that family. Only the last five-cell
-    interval is refined at the actual KRT grid step.
-    """
-    stride = 5
+    """Follow consecutive KRT cells up to the first certified obstruction."""
     orders = (("x", "d", "y"), ("y", "d", "x"))
 
     def candidate(index, order):
@@ -96,32 +92,15 @@ def _adaptive_chamfer_candidates(context, obstacles, a, b, layer, width,
         if not last:
             continue
 
-        probe = max(1, last - stride)
-        first = candidate(probe, order)
-        if not clears(first):
-            continue
-        best = probe
-
-        while best > 1:
+        best = None
+        for index in range(last, 0, -1):
             if deadline is not None and perf_counter() >= deadline:
                 return
-            probe = max(1, best - stride)
-            tested = candidate(probe, order)
-            if clears(tested):
-                best = probe
-                continue
-
-            # Move back from the first obstruction one real grid cell at a
-            # time. Stop at the first valid point: anything beyond the
-            # obstruction belongs to another local basin.
-            for index in range(probe + 1, best):
-                if deadline is not None and perf_counter() >= deadline:
-                    return
-                tested = candidate(index, order)
-                if clears(tested):
-                    best = index
-                    break
-            break
+            if not clears(candidate(index, order)):
+                break
+            best = index
+        if best is None:
+            continue
         yield candidate(best, order)
 
 
@@ -204,9 +183,8 @@ def _reachable_segment_slides(context, source, outside, net_vias, anchors,
         gain_margin = 1e-7 * max(1.0, old_length, abs(rate))
         if (high is not None and max_steps is None and
                 abs(rate) * high >= step - gain_margin):
-            for _ in range(24):
-                if (high-low <= 1e-7 or
-                        (deadline is not None and perf_counter() >= deadline)):
+            while (high - low) * NM > 1:
+                if deadline is not None and perf_counter() >= deadline:
                     break
                 middle = (low+high)/2
                 segments = probe(middle)
@@ -338,12 +316,13 @@ def _split_connectors(a, b, layer, width, net, step, guides=()):
         # slide together and the outer legs keep their total length.
         vx, vy = b[0] - pair[0].end_x, b[1] - pair[0].end_y
         det = dx * vy - dy * vx
-        weights = dict.fromkeys((.5, .25, .75))
+        limit = step / span
+        weights = dict.fromkeys((.5, limit, 1 - limit))
         if det:
             for x, y in guides:
                 weights[((x - a[0]) * vy - (y - a[1]) * vx) / det] = None
         for weight in weights:
-            if min(weight, 1-weight) * span < step:
+            if not limit <= weight <= 1 - limit:
                 continue
             p = a[0] + weight*dx, a[1] + weight*dy
             q = b[0] - (1-weight)*dx, b[1] - (1-weight)*dy
@@ -514,8 +493,7 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
             for family in family_edges.values():
                 if all(key in blocked for key in family):
                     excluded.update(family)
-        selected = _shortest_path(edges, chain.points, excluded, prepared_paths,
-                                  tradeoff=.02 if compact else 0.)
+        selected = _shortest_path(edges, chain.points, excluded, prepared_paths)
         if not selected:
             return None
         changed_selection = False

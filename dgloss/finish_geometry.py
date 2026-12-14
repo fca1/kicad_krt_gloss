@@ -5,6 +5,14 @@ import math
 NM = 1_000_000
 
 
+def descending_lattice(lower, upper, spacing):
+    """Sample integer support positions from the optimum, including both bounds."""
+    stride = max(1, math.floor(spacing))
+    yield from range(upper, lower, -stride)
+    if upper >= lower:
+        yield lower
+
+
 def native(point):
     return tuple(round(x * NM) for x in point)
 
@@ -15,6 +23,11 @@ def grows_octilinear(before, after):
     Each input lists pairs of endpoints in integer KiCad units. Non-octilinear
     segments have no such proof and must not qualify for the width exception.
     """
+    result = _octilinear_growth(before, after)
+    return True if result is None else result
+
+
+def _octilinear_growth(before, after):
     straight = diagonal = 0
     for sign, edges in ((-1, before), (1, after)):
         for a, b in edges:
@@ -24,12 +37,18 @@ def grows_octilinear(before, after):
             elif (dx == 0) != (dy == 0):
                 straight += sign * (dx + dy)
             else:
-                return True
+                return None
     if straight >= 0 and diagonal >= 0:
         return bool(straight or diagonal)
     if straight <= 0 and diagonal <= 0:
         return False
     return (straight**2 > 2 * diagonal**2) == (straight > 0)
+
+
+def path_grows(before, after):
+    """Compare native runs exactly, falling back to Euclidean length off-axis."""
+    result = _octilinear_growth(zip(before, before[1:]), zip(after, after[1:]))
+    return length(after) > length(before) if result is None else result
 
 
 def simplify(points):
@@ -64,7 +83,7 @@ def shortest_forms(a, b):
 
 
 def length(path):
-    return sum(math.dist(a, b) for a, b in zip(path, path[1:]))
+    return math.fsum(math.dist(a, b) for a, b in zip(path, path[1:]))
 
 
 def quality(path, axes):
@@ -72,21 +91,20 @@ def quality(path, axes):
     directions = []
     for a, b in zip(path, path[1:]):
         x, y = b[0] - a[0], b[1] - a[1]
-        norm = math.hypot(x, y)
-        if norm:
-            directions.append((x / norm, y / norm))
+        if x or y:
+            directions.append((x, y))
     if not directions:
         return (2, 0, 0, 0, 0)
     misses = sum(
-        abs(axis[0] * v[1] - axis[1] * v[0]) > 1e-6
+        round(axis[0] * v[1] - axis[1] * v[0]) != 0
         for axis, v in zip(axes, (directions[0], directions[-1]))
         if axis
     )
     dots = [x * u + y * v for (x, y), (u, v) in zip(directions, directions[1:])]
     return (
         misses,
-        sum(d < -1e-6 for d in dots),
-        sum(d < 1e-6 for d in dots),
+        sum(d < 0 for d in dots),
+        sum(d <= 0 for d in dots),
         len(directions) - 1,
         round(length(path)),
     )

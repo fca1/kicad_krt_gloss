@@ -256,10 +256,18 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     "seed_segments": seed_segments,
                 }
                 from copy import copy
+                reservation_seconds = 0.0
                 if (seed_segments and not gloss_config.stay_in_corridor
                         and gloss_config.budget_seconds > 0):
                     from dgloss.arc_search import reserve_selected_bends
-                    reserve_selected_bends(pcb_data, **run_kwargs)
+                    from time import perf_counter
+                    from dataclasses import replace
+                    started = perf_counter()
+                    reserve_selected_bends(
+                        pcb_data, deadline=started + gloss_config.budget_seconds, **run_kwargs)
+                    reservation_seconds = perf_counter() - started
+                    gloss_config = replace(gloss_config, budget_seconds=max(
+                        0., gloss_config.budget_seconds - reservation_seconds))
                 initial_data = copy(pcb_data)
                 if show_progress:
                     from dgloss.execution import GlossSession
@@ -330,7 +338,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 print("Gloss appliqué. Cuivre vérifié dans KiCad.")
                 print(f"Scope: {scope}")
                 print("Net labels: " + net_labels)
-                print(f"Search {stats.get('search_ms',0):.0f} ms, "
+                print(f"Search {stats.get('search_ms',0) + reservation_seconds * 1000:.0f} ms, "
                       f"KRT final validation {stats.get('final_validation_ms',0):.0f} ms")
                 print(f"Length: {stats.get('before_mm', 0.0):.4f} -> "
                       f"{stats.get('after_mm', 0.0):.4f} mm")
