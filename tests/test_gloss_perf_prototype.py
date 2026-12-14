@@ -99,13 +99,17 @@ def test_same_net_drill_and_mid_sweep_obstacle_are_retained():
                                     Via(5,0,.6,.3,['F.Cu','B.Cu'],1))
 
 
-@pytest.mark.xfail(strict=True, reason='Existing KRT segment-overlap predicate misses this perpendicular crossing; not changed by performance prototype')
-def test_existing_perpendicular_via_sweep_gap():
+@pytest.mark.parametrize("a_y,b_y,clear", [
+    (-1, 1, False), (1, -1, False), (-3, 3, False), (1, 3, True),
+])
+@pytest.mark.parametrize("start,end", [(-5, 5), (5, -5)])
+def test_via_sweep_crossing(a_y, b_y, clear, start, end):
     a = make_adapter()
     a.pcb.vias, a.pcb.pads_by_net = [], {}
-    a.pcb.segments = [Segment(0,-1,0,1,.2,'F.Cu',2)]
-    assert not a.via_sweep_clears(Via(-5,0,.6,.3,['F.Cu','B.Cu'],1),
-                                Via(5,0,.6,.3,['F.Cu','B.Cu'],1))
+    x = 1 if abs(a_y) == 3 else 0
+    a.pcb.segments = [Segment(-x,a_y,x,b_y,.2,'F.Cu',2)]
+    assert a.via_sweep_clears(Via(start,0,.6,.3,['F.Cu','B.Cu'],1),
+                              Via(end,0,.6,.3,['F.Cu','B.Cu'],1)) == clear
 
 
 def test_prototype_restores_hooks_even_after_exception():

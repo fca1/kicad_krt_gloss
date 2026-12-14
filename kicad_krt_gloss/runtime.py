@@ -24,11 +24,13 @@ def _resolve_rust_binary(root):
     rust_dir = root / "rust_router"
     canonical = "grid_router.pyd" if sys.platform == "win32" else "grid_router.so"
     existing = rust_dir / canonical
-    if existing.exists():
-        return existing
     machine = platform.machine().lower()
+    # The development binary may already be imported as flat grid_router.
+    # Load the private extension from a distinct path, as in packaged builds.
     source = None
-    if sys.platform == "win32" and machine in ("amd64", "x86_64"):
+    if existing.is_file():
+        source = existing
+    elif sys.platform == "win32" and machine in ("amd64", "x86_64"):
         source = rust_dir / "grid_router-windows-x86_64.pyd"
     elif sys.platform == "darwin" and machine == "arm64":
         source = rust_dir / "grid_router-macos-arm64.so"

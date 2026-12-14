@@ -214,30 +214,62 @@ def _readmit(trials, verify):
             raise ValueError("Cannot restore the last certified subset")
         return False
 
-    def candidates():
+    # First test the collateral withdrawals together. They can depend on
+    # one another even when neither net appears in the native findings.
+    if hasattr(trials, "withdrawal_path") and trials.withdrawal_path:
+        collateral = missing.difference(trials.withdrawal_path[0])
+        if len(collateral) > 1 and attempt(missing - collateral, {}):
+            missing.difference_update(collateral)
+
+    while True:
+        gained = False
+        # Complete a sweep before revisiting failures. Restarting at the first
+        # net after every gain repeated the same costly mask conflicts.
         for net in order:
-            if net in missing or net in partial:
-                yield net, {n: v for n, v in partial.items() if n != net}
-        # Only split layers when no whole net can be restored.
+            if net not in missing and net not in partial:
+                continue
+            layers = {n: v for n, v in partial.items() if n != net}
+            if attempt(missing - {net}, layers):
+                missing.discard(net)
+                partial = layers
+                gained = True
+        if gained:
+            continue
         for net, group in sorted(groups.items()):
             if net not in missing and net not in partial:
                 continue
             kept = partial.get(net, frozenset())
             for layer in sorted(group - kept):
                 candidate = kept | {layer}
-                if candidate != group:  # Whole-net trial already considered.
-                    yield net, {**partial, net: candidate}
-
-    while True:
-        for net, layers in candidates():
-            if attempt(missing - {net}, layers):
-                missing.discard(net)
-                partial = layers
-                break
-        else:
+                if candidate == group:
+                    continue
+                layers = {**partial, net: candidate}
+                if attempt(missing - {net}, layers):
+                    missing.discard(net)
+                    partial = layers
+                    gained = True
+                    break
+        if not gained:
             break
+    blocks = {}
+    if missing and hasattr(trials, "independent_edits"):
+        # A foreign zone can reject one edit while an independent branch on
+        # the same net is sound. Every accepted expansion owns a full DRC.
+        groups = trials.independent_edits(missing)
+        for net, parts in sorted(groups.items()):
+            for part in parts:
+                candidate = {**blocks, net: blocks.get(net, frozenset()) | part}
+                saved = TrialState.capture(trials)
+                try:
+                    if verify(missing - {net}, partial, candidate):
+                        missing.discard(net)
+                        blocks = candidate
+                        continue
+                except (CopperClearanceChange, TopologyChange):
+                    pass
+                saved.restore(trials)
     trials.outcome.stats.update(
-        native_drc_readmitted_nets=sorted(initial - missing - partial.keys()),
+        native_drc_readmitted_nets=sorted(initial - missing - partial.keys() - blocks.keys()),
         native_drc_partial_layers={n: sorted(v) for n, v in partial.items()},
     )
 
@@ -302,6 +334,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             # proposal. Keep one successful result and remember failed keys
             # only inside this immutable request, never across toolbar clicks.
             failed = set()
+            witnesses = {}
             accepted = pending = None
 
             def recall(keys):
@@ -327,8 +360,13 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     return known
                 if paired:
                     paired[1].restore(trials)
-                elif not trials.reject(rejected):
-                    return False
+                else:
+                    from dgloss.certification import CandidateRejected
+                    try:
+                        if not trials.reject(rejected):
+                            return False
+                    except CandidateRejected:
+                        return False
                 # A different request can lead KRT back to the same subset.
                 keys.update(getattr(trials, "withdrawal_path", ()))
                 known = recall(keys)
@@ -344,7 +382,9 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                         report, pending = scan_pair(cli, boards, trials, save_after, run_drc)
                     else:
                         report = run_drc(cli, candidate)
-                if differences(report, candidate):
+                unresolved = differences(report, candidate)
+                if unresolved:
+                    witnesses[frozenset(rejected)] = unresolved
                     pending = None
                     failed.update(keys)
                     return False
@@ -354,14 +394,17 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     accepted = keys, vars(trials.outcome).copy(), trials.results[:]
                 return True
 
-            def verify(excluded, layers):
+            def verify(excluded, layers, blocks=None):
                 nonlocal pending
-                if not layers and frozenset(excluded) in failed:
+                if not layers and not blocks and frozenset(excluded) in failed:
                     return False
-                paired = pending if not layers and pending and pending[0] == excluded else None
+                paired = pending if not layers and not blocks and pending and pending[0] == excluded else None
                 pending = None
                 if paired:
                     paired[1].restore(trials)
+                elif blocks:
+                    if not trials.reject(excluded, layers=layers, blocks=blocks):
+                        return False
                 elif layers:
                     if not trials.reject(excluded, layers=layers):
                         return False
@@ -382,11 +425,14 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                                  layers={n: sorted(v) for n, v in layers.items()})
                 return not remaining
 
-            descriptions = [item["description"] for _, key in added
-                            for item in json.loads(key)["items"]]
-            named = {n for n in trials.nets if any(
-                f"[{names[n]}]" in desc for desc in descriptions
-            )}
+            def implicated(findings):
+                descriptions = [item["description"] for _, key in findings
+                                for item in json.loads(key)["items"]]
+                return {n for n in trials.nets if any(
+                    f"[{names[n]}]" in desc for desc in descriptions
+                )}
+
+            named = implicated(added)
             # If one named net has just one non-centered layer, try
             # dropping that layer directly. The only larger set (the full
             # proposal) has already failed. Require fresh G5 and native DRC.
@@ -404,9 +450,24 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                             added.clear()
                     except (CopperClearanceChange, TopologyChange):
                         pass
-            if not added or (named and passes(named, speculate=parallel_pads)):
-                added.clear()
-            else:
+            # A refill can expose a different witness after the first
+            # withdrawal. Expand only with newly implicated nets.
+            excluded = named
+            while added and excluded:
+                if passes(excluded, speculate=parallel_pads and excluded == named):
+                    added.clear()
+                    break
+                unresolved = witnesses.get(frozenset(excluded), ())
+                extra = implicated(unresolved) - excluded
+                if not extra and unresolved and hasattr(trials, "nearby_subsets"):
+                    # An unchanged zone can be the sole witness. Grow the
+                    # withdrawal from its nearest remaining copper, ties intact.
+                    extra = next((ring - excluded for ring in trials.nearby_subsets(unresolved)
+                                  if ring - excluded), set())
+                if not extra or excluded | extra == trials.nets:
+                    break
+                excluded = excluded | extra
+            if added:
                 # A finding names its victim, which need not own the changed
                 # copper. Test complementary halves of the withdrawn set.
                 # Every retained nonempty edit set has its own full DRC.

@@ -27,6 +27,15 @@ class KiCadBoardBridge:
             return pcbnew
         return self._pcbnew_module
 
+    def profile_path(self):
+        return self._pcbnew().SETTINGS_MANAGER.GetUserSettingsPath()
+
+    @staticmethod
+    def changed_nets(results, outcome):
+        from .board_adapter import _copper_delta
+        return {key[-1] if key[0] == "arc" else key[2]
+                for key in _copper_delta(results, outcome)}
+
     def active_board(self):
         """Return the board currently owned by KiCad, if any."""
         return self._pcbnew().GetBoard()
@@ -171,6 +180,33 @@ def _live_fill_rings(board):
                 yield (zone.m_Uuid.AsString(), pcbnew.LayerName(lid),
                        ring(polygons.COutline(i)),
                        [ring(polygons.CHole(i, j)) for j in range(polygons.HoleCount(i))])
+
+
+def width_edges(board_path, rows):
+    import pcbnew
+    if not pcbnew.GetBuildVersion().startswith("10.0."):
+        return {}
+    board = pcbnew.LoadBoard(str(board_path))
+    minimum = int(board.GetDesignSettings().m_TrackMinWidth)
+    graph = board.GetConnectivity()
+    tracks = {s.m_Uuid.AsString(): s for s in board.GetTracks()
+              if s.GetClass() == "PCB_TRACK"}
+    edges = {}
+    for key, row in rows:
+        uid = row["items"][0]["uuid"]
+        track = tracks.get(uid)
+        if track is None or uid in edges:
+            return {}
+        width = int(track.GetWidth())
+        if not track.GetNetname() or not 0 < width < minimum:
+            return {}
+        a, b = track.GetStart(), track.GetEnd()
+        meta = json.dumps({k: v for k, v in row.items() if k != "items"}, sort_keys=True)
+        rule = (track.GetNetname(), track.GetLayerName(), minimum, width, meta)
+        contacts = {t.m_Uuid.AsString() for t in graph.GetConnectedTracks(track)}
+        contacts.update(p.m_Uuid.AsString() for p in graph.GetConnectedPads(track))
+        edges[uid] = (rule, (a.x, a.y), (b.x, b.y), contacts, key)
+    return edges
 
 
 def islands(board, ids):

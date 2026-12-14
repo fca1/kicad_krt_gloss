@@ -671,7 +671,10 @@ def test_cli_exposes_optional_auto_or_explicit_debug_layer():
     source = (ROOT / "gloss.py").read_text(encoding="utf-8")
     assert '"--debug-layer"' in source
     assert 'choices=("auto",)' in source
-    assert 'write_cli_debug_overlay(' in source
+    assert 'publish(args, original, config, results, outcome)' in source
+    publisher = (ROOT / 'kicad_krt_gloss' / 'file_finish.py').read_text(encoding='utf-8')
+    assert 'write_cli_debug_overlay(' in publisher
+    assert 'target, outcome.visual_changes, args.debug_layer' in publisher
 
 
 def test_cli_public_corridor_and_whole_net_only_contract():

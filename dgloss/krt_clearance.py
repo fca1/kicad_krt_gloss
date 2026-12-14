@@ -15,7 +15,7 @@ from dgloss.krt_api import (board_edge_geometry, check_pad_drill_via_overlap,
                        pads_shared_layer_clearance, _point_on_board,
                        _segment_to_rings_distance)
 from dgloss.krt_api import point_in_polygon, point_to_polygon_edge_distance
-from dgloss.krt_api import (Segment, FP_EPS_MM, check_segment_overlap,
+from dgloss.krt_api import (Segment, FP_EPS_MM, check_segment_overlap, segments_intersect,
                            pad_drill_capsule)
 from .krt_sweep import pad_axis_distance
 from dgloss.krt_api import HOLE_TO_HOLE_CLEARANCE, NPTH_TO_TRACK_CLEARANCE
@@ -395,6 +395,11 @@ class KrtClearanceAdapter:
                 continue
             pair = self.config.stack_clearance(max(
                 own, (self.net_clearances or {}).get(seg.net_id, self.clearance)))
+            # Endpoint projections miss a proper interior crossing. Its axis
+            # distance is zero regardless of angle or direction of movement.
+            if segments_intersect(old.x, old.y, new.x, new.y,
+                                  seg.start_x, seg.start_y, seg.end_x, seg.end_y):
+                return False
             if check_segment_overlap(sweep(old.size, seg.layer), seg, pair, 0.)[0]:
                 return False
         for via in self.pcb.vias:
@@ -412,6 +417,8 @@ class KrtClearanceAdapter:
             for pad in pads:
                 if getattr(pad, 'drill', 0.) > 0:
                     a, b, radius = pad_drill_capsule(pad)
+                    if segments_intersect(old.x, old.y, new.x, new.y, *a, *b):
+                        return False
                     fixed_drill = Segment(*a, *b, 2*radius, 'F.Cu', net_id)
                     if check_segment_overlap(drill, fixed_drill, hole_clearance, 0.)[0]:
                         return False

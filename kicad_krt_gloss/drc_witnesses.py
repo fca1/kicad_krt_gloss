@@ -58,29 +58,8 @@ def _width_runs(board_path, rows):
     Only the global minimum is position independent. Do not equate local,
     class-specific or maximum-width findings by a textual similarity.
     """
-    import pcbnew
-    if not pcbnew.GetBuildVersion().startswith("10.0."):
-        return {}
-    board = pcbnew.LoadBoard(str(board_path))
-    minimum = int(board.GetDesignSettings().m_TrackMinWidth)
-    graph = board.GetConnectivity()
-    tracks = {s.m_Uuid.AsString(): s for s in board.GetTracks()
-              if s.GetClass() == "PCB_TRACK"}
-    edges = {}
-    for key, row in rows:
-        uid = row["items"][0]["uuid"]
-        track = tracks.get(uid)
-        if track is None or uid in edges:
-            return {}
-        width = int(track.GetWidth())
-        if not track.GetNetname() or not 0 < width < minimum:
-            return {}
-        a, b = track.GetStart(), track.GetEnd()
-        meta = json.dumps({k: v for k, v in row.items() if k != "items"}, sort_keys=True)
-        rule = (track.GetNetname(), track.GetLayerName(), minimum, width, meta)
-        contacts = {t.m_Uuid.AsString() for t in graph.GetConnectedTracks(track)}
-        contacts.update(p.m_Uuid.AsString() for p in graph.GetConnectedPads(track))
-        edges[uid] = (rule, (a.x, a.y), (b.x, b.y), contacts, key)
+    from .kicad_bridge import width_edges
+    edges = width_edges(board_path, rows)
     return _anchored_runs(edges)
 
 

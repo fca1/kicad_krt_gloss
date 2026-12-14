@@ -139,7 +139,19 @@ class NativeTrials:
                 layers.setdefault(item.net_id, set()).add(item.layer)
         return {n: frozenset(group) for n, group in layers.items() if len(group) > 1}
 
-    def reject(self, nets, *, layers=None):
+    def independent_edits(self, nets):
+        from .recovery import by_net, independent_edits
+        groups = {}
+        for net, delta in by_net(GlossChanges(**self.proposal.visual_changes)).items():
+            if net not in nets:
+                continue
+            parts = independent_edits(delta)
+            if len(parts) > 1:
+                groups[net] = [frozenset(id(row) for row in p.segments + p.vias)
+                               for p in parts]
+        return groups
+
+    def reject(self, nets, *, layers=None, blocks=None):
         self.withdrawal_path = []
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):
@@ -149,7 +161,7 @@ class NativeTrials:
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial,
-                                     withdrawal_path=self.withdrawal_path, layers=layers)
+                                     withdrawal_path=self.withdrawal_path, layers=layers, blocks=blocks)
 
 
 def _same_items(left, right):
@@ -159,15 +171,18 @@ def _same_items(left, right):
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
                           reference_grades=None, previous_trial=None, withdrawal_path=None,
-                          layers=None):
+                          layers=None, blocks=None):
     delta = outcome.visual_changes
 
     layers = layers or {}
+    blocks = blocks or {}
 
     def keep(row):
         item = row.get("new", row.get("old"))
         return item.net_id not in rejected and (
             item.net_id not in layers or item.layer in layers[item.net_id]
+        ) and (
+            item.net_id not in blocks or id(row) in blocks[item.net_id]
         )
 
     rejected = set(rejected)
@@ -224,6 +239,17 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
                 if invalid:
                     rejected.update(invalid)
                     continue
+                if blocks:
+                    # A split can invalidate a previously certified movement.
+                    # Only complete nets keep their original length allowance.
+                    from .certification import _validate_final, CandidateRejected
+                    limit = calculate_route_length(original.segments) + sum(
+                        gain[1] for n, gain in outcome.stats.get("finish_by_net", {}).items()
+                        if n in changed and n not in blocks)
+                    try:
+                        _validate_final(context, before, limit, changes, grade=_g5_grade)
+                    except CandidateRejected:
+                        return False
                 _certify_g5_copper(context, before, changes, grade=_g5_grade)
             break
         except (CopperClearanceChange, TopologyChange) as exc:
@@ -254,13 +280,17 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
         growth = (calculate_route_length([s for s in added if s.net_id == net])
                   - calculate_route_length([s for s in removed if s.net_id == net]))
         retained_metrics[net] = (0, max(0., growth))
+    for n in blocks:
+        retained_metrics.pop(n, None)
+    if blocks:
+        outcome.stats["partial_nets"] = sorted(set(outcome.stats.get("partial_nets", ())) | set(blocks))
     if "centered_nets" in outcome.stats:
         centered = outcome.stats.get("centered_layers", {})
         retained = {n: sorted(set(group).intersection(layers.get(n, group)))
                     for n, group in centered.items() if n in changed}
         outcome.stats["centered_layers"] = {n: v for n, v in retained.items() if v}
         outcome.stats["centered_nets"] = sorted(
-            n for n in outcome.stats["centered_nets"] if n in changed
+            n for n in outcome.stats["centered_nets"] if n in changed and n not in blocks
             and (n not in layers or retained.get(n)))
     outcome.stats.update(
         finish_by_net=retained_metrics,

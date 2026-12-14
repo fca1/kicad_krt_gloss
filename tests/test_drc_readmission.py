@@ -76,7 +76,8 @@ def test_unrelated_gain_can_unlock_a_previously_failed_net():
         return 3 in excluded and 2 not in excluded
 
     final_drc._readmit(trials, verify)
-    assert seen == [{2, 3}, {1, 3}, {3}, set()]
+    # Finish the sweep (including net 3) before retrying net 1 after the gain.
+    assert seen == [{2, 3}, {1, 3}, {1}, {3}, set()]
     assert trials.results == [1, 2]
     assert trials.outcome.stats["native_drc_readmitted_nets"] == [1, 2]
     assert trials.outcome.stats["native_drc_rejected_nets"] == [3]

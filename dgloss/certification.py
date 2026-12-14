@@ -8,13 +8,17 @@ from .topology import _connectivity_worse
 from .route_geometry import _octolinear_points
 
 
-class CopperClearanceChange(RuntimeError):
+class CandidateRejected(RuntimeError):
+    """Only a measured copper failure permits subset recovery."""
+
+
+class CopperClearanceChange(CandidateRejected):
     def __init__(self, net_id):
         super().__init__(f"G5 final copper clearance regression on net {net_id}")
         self.net_id = net_id
 
 
-class ConnectivityRegression(RuntimeError):
+class ConnectivityRegression(CandidateRejected):
     """Report the affected terminals without attributing the fault to their net."""
 
     def __init__(self, pcb, net_id, before, after):
@@ -48,7 +52,7 @@ class ConnectivityRegression(RuntimeError):
         super().__init__(f"G3.5 · {name} · {reason}")
 
 
-class TopologyChange(RuntimeError):
+class TopologyChange(CandidateRejected):
     def __init__(self, net_id):
         super().__init__(f"G5 topology changed on net {net_id}")
         self.net_id = net_id
@@ -69,7 +73,7 @@ def _validate_final(context, before_grades, before_length, changes, *, grade):
     """G3.5 safety gate retained by each internal G4 net call."""
     after_length = calculate_route_length(context.pcb_data.segments)
     if after_length > before_length + 1e-9:
-        raise RuntimeError("G3.5 final length increased")
+        raise CandidateRejected("G3.5 final length increased")
     for net_id, before in before_grades.items():
         after = grade(context.pcb_data, net_id)
         if _connectivity_worse(before, after):
@@ -87,9 +91,9 @@ def _validate_final(context, before_grades, before_length, changes, *, grade):
         length = math.hypot(dx, dy)
         if not _octolinear_points((segment.start_x, segment.start_y),
                                   (segment.end_x, segment.end_y)):
-            raise RuntimeError("G3.5 produced non-octolinear copper")
+            raise CandidateRejected("G3.5 produced non-octolinear copper")
         if length < context.coord.grid_step - 1e-9:
-            raise RuntimeError("G3.5 produced a micro-segment")
+            raise CandidateRejected("G3.5 produced a micro-segment")
     return after_length
 
 
@@ -128,7 +132,7 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
         via_ids.add(id(via))
         if any(getattr(old, name, None) != getattr(via, name, None)
                for name in via_attributes):
-            raise RuntimeError(
+            raise CandidateRejected(
                 f"G5 moved-via attributes changed on net {via.net_id}")
         if not context.clearance_adapter.via_clears(via, ignored_via=via):
             raise CopperClearanceChange(via.net_id)

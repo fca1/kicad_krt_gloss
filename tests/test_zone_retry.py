@@ -111,3 +111,43 @@ def test_retry_rolls_back_and_never_ignores_a_second_failure(
     assert len(deadlines) == attempts and len(set(deadlines)) == 1
     assert pcb.segments == original
     assert baseline == [dict(new_segments=original, new_vias=[])]
+
+
+def test_two_zone_conflicts_share_deadline_and_preserve_both_guards(monkeypatch):
+    from dgloss.config import GlossConfig
+
+    pcb = board(0)
+    pcb.zones.append(NS(net_id=3))
+    pcb.nets.update({n: NS(name=f"N{n}") for n in (3, 6, 8)})
+    original = list(pcb.segments)
+    seen = []
+
+    def make_context(pcb, config, **kwargs):
+        return NS(pcb_data=pcb, clearance_adapter=None, branch_scoped=True,
+                  only_arc_limits=False, net_ids=kwargs["net_ids"])
+
+    def conflict(results, context, selected, nets, deadline, **kwargs):
+        assert pcb.segments == original
+        if seen:
+            guard = context.zone_guard
+            assert (guard.zone, guard.watched_net) == seen[-1][:2]
+            assert [(g.zone, g.watched_net) for g in guard.previous] == [
+                row[:2] for row in seen[:-1]]
+        zone, net = (2, 6) if not seen else (3, 8)
+        seen.append((zone, net, deadline))
+        pcb.segments = [s if s.net_id != net else Segment(
+            0, 1, 1, 1, .2, "F.Cu", net) for s in original]
+        raise certification.ConnectivityRegression(pcb, zone, grade(), grade(True))
+
+    monkeypatch.setattr(pipeline, "build_gloss_context", make_context)
+    monkeypatch.setattr(pipeline, "ThermalContacts", lambda *_: None)
+    monkeypatch.setattr(pipeline, "_grade", lambda *_: grade())
+    monkeypatch.setattr(certification, "_g5_grade", lambda *_: grade())
+    monkeypatch.setattr(pipeline, "_run_optimization_pass", conflict)
+    result = pipeline.run_post_smooth_gloss(
+        [], pcb, NS(), GlossConfig(), _resolved_scope=([2, 3, 6, 8], set(), {}),
+        _editable_segment_ids=set(map(id, original)))
+    assert not result.stats["g5_valid"]
+    assert [r[:2] for r in seen] == [(2, 6), (3, 8), (3, 8)]
+    assert len({r[2] for r in seen}) == 1
+    assert pcb.segments == original

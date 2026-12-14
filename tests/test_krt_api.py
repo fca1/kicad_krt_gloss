@@ -71,3 +71,30 @@ def test_real_core_exports_match_krt():
     assert krt_api.Segment is Segment
     assert krt_api.calculate_route_length is calculate_route_length
     assert krt_api.check_net_connectivity is check_net_connectivity
+
+
+@pytest.mark.parametrize("flat_first", [False, True])
+def test_flat_and_private_native_imports_in_both_orders(flat_first):
+    """Neither the CLI nor an already loaded KRT may reinitialize a PyO3 module."""
+    import subprocess
+    program = """
+import sys
+from pathlib import Path
+from kicad_krt_gloss.runtime import configure_krt_runtime
+sys.path.insert(0, str(Path("KRT/rust_router").resolve()))
+if sys.argv[1] == "True":
+    import grid_router
+configure_krt_runtime()
+from dgloss.krt_api import component_labels, Segment
+from _gloss_embedded_krt import grid_router as private
+from _gloss_embedded_krt.kicad_parser import Segment as EmbeddedSegment
+import grid_router
+assert private.component_labels is component_labels
+assert private is not grid_router
+assert Segment is EmbeddedSegment
+configure_krt_runtime()
+from dgloss.krt_api import Segment as again
+assert Segment is again
+"""
+    subprocess.run([sys.executable, "-B", "-c", program, str(flat_first)], check=True,
+                   cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

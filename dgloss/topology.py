@@ -74,12 +74,15 @@ class ZoneGuard:
         from .certification import _g5_grade
         self.zone = zone_net
         self.watched_net = watched_net
+        self.previous = ()
         self.partition = terminal_partition(_g5_grade(pcb, zone_net))
 
     def allows(self, pcb, net, segments, vias):
         from copy import copy
         from .certification import _g5_grade
 
+        if any(not guard.allows(pcb, net, segments, vias) for guard in self.previous):
+            return False
         if self.watched_net is not None and net != self.watched_net:
             return True
         trial = copy(pcb)

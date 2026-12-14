@@ -39,6 +39,9 @@ def _summary(nets, scope, stats, changed, rejected):
         lines = [f"Gloss · {label} · Cuivre inchangé"]
     for net, layers in stats.get("native_drc_partial_layers", {}).items():
         lines.append(f"{nets[net].name} modifié sur {', '.join(layers)} uniquement.")
+    partial = changed.intersection(stats.get("partial_nets", ()))
+    if partial:
+        lines.append("Modifications partielles — " + ", ".join(sorted(nets[n].name for n in partial)))
     if rejected:
         lines.append("Écartés après contrôle — " + ", ".join(sorted(nets[n].name for n in rejected)))
     return lines
@@ -61,7 +64,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
 
     def defaults(self):
         if pcbnew is not None:
-            profile = pcbnew.SETTINGS_MANAGER.GetUserSettingsPath()
+            profile = KICAD.profile_path()
             if profile:
                 self._preferences_path = Path(profile) / "kicad_krt_gloss.json"
                 self.__class__._settings = preferences.load(self._preferences_path, DEFAULTS)
@@ -330,9 +333,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     summary.append("Finition SMD interrompue. Résultat déjà validé conservé.")
                     print(traceback.format_exc())
                 stats = outcome.stats
-                from .board_adapter import _copper_delta
-                delta = _copper_delta(results, outcome)
-                changed = {key[-1] if key[0] == "arc" else key[2] for key in delta}
+                changed = KICAD.changed_nets(results, outcome)
                 rejected = set(stats.get("g5_rejected_nets", ()))
                 rejected.update(stats.get("native_drc_rejected_nets", ()))
                 if not changed:

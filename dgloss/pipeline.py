@@ -77,12 +77,16 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                           _input_before_length=None, _input_signatures=None,
                           _visual_baseline_segments=None,
                           _visual_baseline_vias=None, _total_started=None,
-                          _zone_watch=None, _search_deadline=None, _watched_net=None):
+                          _zone_watch=None, _search_deadline=None, _watched_net=None,
+                          _prior_guards=()):
     """Transactional optimization engine (legacy entry-point name).
 
     krt_smooth_complete is accepted for compatibility, but never disables a
     candidate family: every caller gets the same search and safety policy.
     """
+    final_visual = None
+    finish_by_net = {}
+    centered = set()
     baseline_segments = list(pcb_data.segments)
     baseline_vias = list(pcb_data.vias)
     visual_baseline_segments = (
@@ -135,6 +139,8 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         if _zone_watch is not None:
             from .topology import ZoneGuard
             context.zone_guard = ZoneGuard(pcb_data, _zone_watch, _watched_net)
+            context.zone_guard.previous = tuple(ZoneGuard(pcb_data, zone, net)
+                                                for zone, net in _prior_guards)
             board_views(pcb_data).zone_guard = context.zone_guard
         context.finish_pad_gain = 0
         context.finish_extra_mm = 0.0
@@ -218,7 +224,6 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                                label="nets improved")
 
         pad_nets = set()
-        finish_by_net = {}
         if selected.optimize_pad_approaches:
             from .splice_search import search_tracks
             for index, net in enumerate(scope_net_ids):
@@ -330,6 +335,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                 print(f"Track centering: {len(stats['centered_nets'])} net(s) adjusted")
         stats.update({
             "g5_rejected_nets": sorted(rejected),
+            "partial_nets": sorted(getattr(context, "partial_nets", ())),
             "search_ms": (search_finished - (deadline - selected.budget_seconds)) * 1000,
             "final_validation_ms": g5_ms,
             "engine": "0.1.6+SMD", "finish_by_net": finish_by_net,
@@ -442,20 +448,27 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
     except Exception as exc:
         # Keep the failed geometry detached. Always roll back before probing it.
         regression = isinstance(exc, certification.ConnectivityRegression)
-        proposal = copy(pcb_data) if regression else None
+        proposal = copy(pcb_data) if isinstance(exc, certification.CandidateRejected) else None
+        history = GlossChanges()
+        if proposal is not None and final_visual is None:
+            for result in results[baseline_count:]:
+                history.vias.extend(result.get("track_gloss_changes", {}).get("vias", ()))
         _restore(results, baseline_count, baseline_results, pcb_data,
                  baseline_segments, baseline_vias)
         retry = ((regression or isinstance(exc, certification.TopologyChange))
-                 and _zone_watch is None and _editable_segment_ids is not None
+                 and _editable_segment_ids is not None
                  and perf_counter() < deadline
                  and exc.net_id in {z.net_id for z in pcb_data.zones})
+        guards = _prior_guards
+        if _zone_watch is not None:
+            guards += ((_zone_watch, _watched_net),)
         watched = None
         if retry and regression:
             watched = _zone_candidate(pcb_data, proposal, exc, deadline)
             retry = watched is not None
-            if retry and _emit_log:
+        if retry and (exc.net_id, watched) not in guards and (exc.net_id, None) not in guards:
+            if _emit_log and watched is not None:
                 print(f"{exc} · reprise ciblée sur {pcb_data.nets[watched].name}")
-        if retry:
             return run_post_smooth_gloss(
                 results, pcb_data, config, selected, net_ids=net_ids,
                 krt_strips=krt_strips, krt_stats=krt_stats, krt_ms=krt_ms,
@@ -464,7 +477,26 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                 _branch_count=_branch_count, _input_before_length=_input_before_length,
                 _input_signatures=_input_signatures, _total_started=started if _total_started is None else _total_started,
                 _visual_baseline_segments=visual_baseline_segments, _visual_baseline_vias=visual_baseline_vias,
-                _zone_watch=exc.net_id, _search_deadline=deadline, _watched_net=watched)
+                _zone_watch=exc.net_id, _search_deadline=deadline, _watched_net=watched,
+                _prior_guards=guards)
+        if proposal is not None and _visual_baseline_segments is None and _visual_baseline_vias is None:
+            from .recovery import recover_pass, by_net
+            delta = final_visual if final_visual is not None else _final_visual_changes(
+                baseline_segments, baseline_vias, proposal, history)
+            recovered = recover_pass(pcb_data, config, proposal, delta, results,
+                                     finish_by_net, scope_net_ids,
+                                     watched if watched is not None else getattr(exc, "net_id", None))
+            if recovered is not None:
+                recovered.input_strip_segments[:0] = krt_strips
+                kept = set(by_net(GlossChanges(**recovered.visual_changes)))
+                stats = recovered.stats
+                stats.update(config=selected.as_dict(), elementary_branches=_branch_count,
+                             branch_scoped=_editable_segment_ids is not None,
+                             centered_nets=sorted((centered & kept) - set(stats["partial_nets"])),
+                             recovery_reason=str(exc), gloss=gloss_stats.as_dict(),
+                             total_ms=(perf_counter() - (started if _total_started is None
+                                                        else _total_started)) * 1000)
+                return recovered
         if isinstance(exc, GlossCancelled):
             raise
         if _emit_log:
