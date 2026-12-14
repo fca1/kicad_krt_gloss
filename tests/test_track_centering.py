@@ -159,3 +159,116 @@ def test_krt_protected_pair_is_out_of_scope(monkeypatch):
     assert outcome.stats["excluded_net_ids"] == [1, 2]
     assert not outcome.stats["centered_nets"]
     assert pcb.segments == original
+
+
+def test_wide_channel_without_distance_cap():
+    pcb, config = example(radius=2.)
+    assert apply(pcb, config)
+    assert pcb.segments[1].start_x == pytest.approx(0.)
+
+
+def test_short_run_above_grid_below_twice_width():
+    pcb, config = example()
+    points = [(-1., -1.2), (.05, -.15), (.05, .15), (1., 1.1)]
+    pcb.segments = _segments_for_points(points, 'F.Cu', .2, 1)
+    pcb.pads_by_net[1] = []
+    for n in (8, 9):
+        pcb.pads_by_net[n][0].size_y = .1
+    assert apply(pcb, config)
+    assert pcb.segments[1].start_x == pytest.approx(0.)
+
+
+def test_disjoint_walls_are_not_a_channel():
+    pcb, config = example()
+    pcb.pads_by_net[8] = [_pad('L', -.6, -1., 8, size=.4)]
+    pcb.pads_by_net[9] = [_pad('R', .6, 1., 9, size=.4)]
+    assert not apply(pcb, config)
+    # The second row on the left faces the right pad at exactly the
+    # same clearance as the first one. File order must not decide.
+    pcb.pads_by_net[8].append(_pad('L2', -.6, 1., 8, size=.4))
+    assert apply(pcb, config)
+
+
+def test_fixed_off_center_via_terminal():
+    from dgloss.krt_api import Via
+    pcb, config = example()
+    pcb.pads_by_net[1].pop()
+    pcb.vias = [Via(1., 3.05, .6, .3, ['F.Cu'], 1)]
+    assert apply(pcb, config)
+    assert pcb.segments[1].start_x == pytest.approx(0.)
+    assert (pcb.segments[-1].end_x, pcb.segments[-1].end_y) == (1., 3.)
+
+
+@pytest.mark.parametrize("x", [-.15, .29])
+def test_cannot_add_or_lose_a_via_contact(x):
+    from dgloss.krt_api import Via
+    pcb, config = example()
+    pcb.vias = [Via(x, 0., .2, .1, ['F.Cu'], 1)]
+    assert not apply(pcb, config)
+
+
+def test_one_native_unit_can_be_a_real_improvement():
+    pcb, config = example((.000001,))
+    assert apply(pcb, config)
+    assert pcb.segments[1].start_x == 0.
+    assert not apply(pcb, config)
+
+
+def test_no_budget_reserved_by_spacing(monkeypatch):
+    from dgloss import pipeline
+    pcb, config = example()
+    deadlines = []
+    original = pipeline._run_optimization_pass
+
+    def record(*args, **kwargs):
+        deadlines.append(args[4])
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(pipeline, "_run_optimization_pass", record)
+    from time import perf_counter
+    first = perf_counter()
+    outcome = run_final_gloss([], pcb, config, GlossConfig(
+        center_tracks=True, repeat_until_stable=False, budget_seconds=20.))
+    assert outcome.stats["g5_valid"]
+    assert deadlines[0] >= first + 20.
+
+
+def test_j6_geometry_keeps_the_existing_off_axis_via():
+    """Reproduce the geometry only. Native width rules are graded separately."""
+    from dgloss.krt_api import Via
+    pcb, config = example()
+    config.clearance = .2
+    # Relative to the channel axis x=104.7711 and y=114.4036.
+    points = [(-.4711, 6.2464), (.3289, 5.4464), (.3289, -6.1036),
+              (8.2789, -14.0536)]
+    pcb.board_info.board_bounds = (-20., -20., 20., 20.)
+    pcb.segments = _segments_for_points(points, 'F.Cu', .127, 1)
+    pcb.pads_by_net = {}
+    for net, x in [(8, -1.27), (9, 1.27)]:
+        row = [_pad('J6', x, y, net, size=1.27) for y in (-3.43, 3.43)]
+        for pad in row:
+            pad.size_y = 5.08
+        pcb.pads_by_net[net] = row
+    pcb.vias = [Via(8.2789, -14.1036, .6, .3, ['F.Cu'], 1)]
+    assert apply(pcb, config)
+    mid = pcb.segments[1]
+    assert mid.start_x == mid.end_x == 0.
+    assert not apply(pcb, config)
+
+
+def test_adjacent_slides_use_updated_anchors():
+    from dgloss.krt_api import Via
+    pcb, config = example()
+    # Vertical and diagonal legs share a bend. Their two support lines
+    # must both move within one pass, without duplicating that bend.
+    pcb.pads_by_net[1] = []
+    points = [(-1., -3.), (.14, -1.86), (.14, 2.), (3.14, 5.), (5., 5.)]
+    pcb.segments = _segments_for_points(points, 'F.Cu', .2, 1)
+    pcb.vias = [Via(1., 4., .4, .15, ['F.Cu'], 8),
+                Via(2., 3., .4, .15, ['F.Cu'], 9)]
+    assert apply(pcb, config)
+    assert len(pcb.segments) == 4
+    vertical = next(s for s in pcb.segments if s.start_x == s.end_x)
+    assert vertical.start_x == 0.
+    assert 2. in (vertical.start_y, vertical.end_y)
+    assert not apply(pcb, config)

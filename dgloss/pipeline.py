@@ -135,10 +135,6 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         original = copy(pcb_data)
         original._plane_fill_models = {}
         original._foreign_seg_arr_cache = None
-        # Leave room for the optional final pass even on budget-bound boards.
-        final_deadline = deadline
-        if selected.center_tracks:
-            deadline -= max(0., deadline - perf_counter()) * 0.1
         initial = _run_optimization_pass(
             results, context, selected, scope_net_ids, deadline,
             emit_log=_emit_log,
@@ -247,7 +243,6 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         centered = set()
         if selected.center_tracks:
             from .centering import finish_spacing
-            deadline = final_deadline
             centered = finish_spacing(context, selected, deadline, finish_by_net)
         final_visual = _final_visual_changes(
             visual_baseline_segments, visual_baseline_vias, pcb_data, changes)

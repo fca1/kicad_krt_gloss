@@ -28,25 +28,161 @@ def fixed_records(board, ids):
     return result
 
 
+def finding_deltas(boards, before, after):
+    """KiCad rounds width and length in reports. Recheck a retained UUID
+    when its actual board record changes even if the labels are identical.
+    """
+    lost, added = before - after, after - before
+    shared = {}
+    for key, count in (before & after).items():
+        if key[0] != "violations" or '"track_width"' not in key[1]:
+            continue
+        row = json.loads(key[1])
+        if row.get("type") == "track_width":
+            for item in row["items"]:
+                if item.get("uuid"):
+                    shared.setdefault(item["uuid"], set()).add(key)
+    if shared:
+        old, new = (fixed_records(path, set(shared)) for path in boards)
+        changed = {key for uid, keys in shared.items()
+                   if uid not in old or old[uid] != new.get(uid) for key in keys}
+        for key in changed:
+            lost[key] = before[key]
+            added[key] = after[key]
+    return lost, added
+
+
+def _width_runs(board_path, rows):
+    """Prove the identity of simple under-width runs on a detached KiCad board.
+
+    Only the global minimum is position independent. Do not equate local,
+    class-specific or maximum-width findings by a textual similarity.
+    """
+    import pcbnew
+    if not pcbnew.GetBuildVersion().startswith("10.0."):
+        return {}
+    board = pcbnew.LoadBoard(str(board_path))
+    minimum = int(board.GetDesignSettings().m_TrackMinWidth)
+    graph = board.GetConnectivity()
+    tracks = {s.m_Uuid.AsString(): s for s in board.GetTracks()
+              if s.GetClass() == "PCB_TRACK"}
+    edges = {}
+    for key, row in rows:
+        uid = row["items"][0]["uuid"]
+        track = tracks.get(uid)
+        if track is None or uid in edges:
+            return {}
+        width = int(track.GetWidth())
+        if not track.GetNetname() or not 0 < width < minimum:
+            return {}
+        a, b = track.GetStart(), track.GetEnd()
+        meta = json.dumps({k: v for k, v in row.items() if k != "items"}, sort_keys=True)
+        rule = (track.GetNetname(), track.GetLayerName(), minimum, width, meta)
+        contacts = {t.m_Uuid.AsString() for t in graph.GetConnectedTracks(track)}
+        contacts.update(p.m_Uuid.AsString() for p in graph.GetConnectedPads(track))
+        edges[uid] = (rule, (a.x, a.y), (b.x, b.y), contacts, key)
+    return _anchored_runs(edges)
+
+
+def _anchored_runs(edges):
+    """Match only unbranched intervals, never a net-wide error budget."""
+    by_point = {}
+    for uid, (rule, a, b, _, _) in edges.items():
+        for point in (a, b):
+            by_point.setdefault((rule, point), []).append(uid)
+    runs = {}
+    seen = set()
+    for (rule, start), incident in sorted(by_point.items()):
+        if len(incident) != 1 or incident[0] in seen:
+            continue
+        uid = incident[0]
+        point = start
+        path, legs, keys = [], [], []
+        while True:
+            if uid in seen:
+                return {}
+            seen.add(uid)
+            _, a, b, contacts, key = edges[uid]
+            end = b if point == a else a
+            neighbors = set(by_point[rule, point] + by_point[rule, end]) - {uid}
+            if not neighbors.issubset(contacts) or (contacts & edges.keys()) != neighbors:
+                return {}
+            # Any intermediate attachment would split the electrical run.
+            # Its length could grow while another section gets shorter.
+            if contacts - neighbors and point != start and len(by_point[rule, end]) != 1:
+                return {}
+            direction = tuple((y > x) - (y < x) for x, y in zip(point, end))
+            legs.append((direction, tuple(sorted(contacts - neighbors))))
+            path.append((point, end))
+            keys.append(key)
+            onward = by_point[rule, end]
+            if len(onward) == 1:
+                runs[rule, start, end, tuple(legs)] = path, keys
+                break
+            if len(onward) != 2:
+                return {}
+            point, uid = end, next(other for other in onward if other != uid)
+    return runs
+
+
+def _match_width(boards, candidates, added):
+    try:
+        from dgloss.finish_geometry import grows_octilinear
+        old, new = [_width_runs(board, rows) for board, rows in zip(boards, candidates)]
+    except (ImportError, AttributeError, RuntimeError, OSError):
+        # A missing native reader is never evidence of equivalence.
+        return added
+    result = added.copy()
+    for identity, (path, keys) in new.items():
+        if identity not in old:
+            continue
+        prior = old[identity][0]
+        # Fixed bends inside a changed chain are also anchors. Never offset
+        # a length increase on one side with a saving on the other side.
+        start = 0
+        for stop, (a, b) in enumerate(zip(prior, path), 1):
+            if a[1] == b[1]:
+                if grows_octilinear(prior[start:stop], path[start:stop]):
+                    break
+                start = stop
+        else:
+            if start == len(path):
+                result.subtract(keys)
+    return +result
+
+
+def _global_width(row):
+    items = row.get("items", ())
+    return (row.get("type") == "track_width" and len(items) == 1
+            and items[0].get("uuid")
+            and re.fullmatch(r"Track width \(board setup constraints min width "
+                             r"[0-9]+[.][0-9]+ mm; actual [0-9]+[.][0-9]+ mm\)", row.get("description", "")))
+
+
 def residual(cli, boards, reports, strict):
     """Consume matched before/after witnesses once, preserving multiplicity."""
     from .final_drc import finding_key
 
     candidates = []
+    widths = []
     for report, delta in zip(reports, strict):
         rows = []
+        width_rows = []
         remaining = delta.copy()
         for section in ("violations", "unconnected_items"):
             for row in report[section]:
-                if row["type"] not in ("silk_overlap", "unconnected_items"):
+                is_width = section == "violations" and _global_width(row)
+                if not is_width and row["type"] not in ("silk_overlap", "unconnected_items"):
                     continue
                 key = finding_key(section, row)
                 if remaining[key]:
                     remaining[key] -= 1
-                    rows.append((key, row))
+                    (width_rows if is_width else rows).append((key, row))
         candidates.append(rows)
+        widths.append(width_rows)
+    added = _match_width(boards, widths, strict[1]) if all(widths) else strict[1]
     if not all(candidates):
-        return strict[1]
+        return added
     ids = {i["uuid"] for rows in candidates for _, r in rows for i in r["items"]}
     original, proposed = [fixed_records(b, ids) for b in boards]
     fixed = {u: val[0] for u, val in original.items() if proposed.get(u) == val}
@@ -77,7 +213,7 @@ def residual(cli, boards, reports, strict):
         return json.dumps([meta, sorted(ends, key=lambda x: json.dumps(x, sort_keys=True))], sort_keys=True)
 
     old = Counter(identity(row) for _, row in candidates[0])
-    result = strict[1].copy()
+    result = added.copy()
     for key, row in candidates[1]:
         witness = identity(row)
         if witness and old[witness]:

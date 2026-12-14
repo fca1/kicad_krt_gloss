@@ -121,9 +121,8 @@ class GlossSettingsDialog(wx.Dialog):
             size=(90, -1))
         self.budget_seconds.SetDigits(0)
         budget_help = (
-            "Search time shared by the initial pass and all repeat passes. "
-            "When enabled, track centering reserves 10% of the remaining "
-            "search time and can use any unused time. KRT validation, KiCad "
+            "Search time shared by the initial pass, repeat passes and optional "
+            "track centering. KRT validation, KiCad "
             "DRC and applying changes can take significant time beyond this budget.")
         budget_label.SetToolTip(budget_help)
         self.budget_seconds.SetToolTip(budget_help)

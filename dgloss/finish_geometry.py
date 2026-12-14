@@ -9,6 +9,29 @@ def native(point):
     return tuple(round(x * NM) for x in point)
 
 
+def grows_octilinear(before, after):
+    """Compare native lengths A + B sqrt(2) without rounding or a tolerance.
+
+    Each input lists pairs of endpoints in integer KiCad units. Non-octilinear
+    segments have no such proof and must not qualify for the width exception.
+    """
+    straight = diagonal = 0
+    for sign, edges in ((-1, before), (1, after)):
+        for a, b in edges:
+            dx, dy = (abs(u - v) for u, v in zip(a, b))
+            if dx == dy and dx:
+                diagonal += sign * dx
+            elif (dx == 0) != (dy == 0):
+                straight += sign * (dx + dy)
+            else:
+                return True
+    if straight >= 0 and diagonal >= 0:
+        return bool(straight or diagonal)
+    if straight <= 0 and diagonal <= 0:
+        return False
+    return (straight**2 > 2 * diagonal**2) == (straight > 0)
+
+
 def simplify(points):
     out = []
     for p in points:

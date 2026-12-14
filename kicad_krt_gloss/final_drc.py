@@ -16,7 +16,10 @@ from time import perf_counter
 def finding_key(section, finding):
     item = dict(finding)
     item["items"] = sorted(
-        ({k: v for k, v in obj.items() if k != "uuid"} for obj in item["items"]),
+        # A rebuilt track can share a rounded position and length with an
+        # unrelated one. Reconcile changed width witnesses on native copper.
+        ({k: v for k, v in obj.items() if k != "uuid" or finding["type"] == "track_width"}
+         for obj in item["items"]),
         key=lambda obj: json.dumps(obj, sort_keys=True),
     )
     return section, json.dumps(item, sort_keys=True)
@@ -145,7 +148,7 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
     All three directories already have the same project basename and rules.
     Keep the raw reports for KiCad's physical witness reconciliation.
     """
-    from .drc_witnesses import residual
+    from .drc_witnesses import finding_deltas, residual
     started = perf_counter()
     cli = cli_path()
 
@@ -167,11 +170,11 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
     initial, prior, after = _consistent_reports(
         cli, (source, baseline, candidate), (initial, prior, after))
     for path, before in ((baseline, prior), (source, initial)):
-        strict = after - before
+        boards = [path, candidate]
+        lost, strict = finding_deltas(boards, before, after)
         if strict:
-            boards = [path, candidate]
             reports = tuple(json.loads(p.with_suffix(".json").read_bytes()) for p in boards)
-            added = residual(cli, boards, reports, (before - after, strict))
+            added = residual(cli, boards, reports, (lost, strict))
             if added:
                 raise ValueError(f"KiCad DRC rejected {sum(added.values())} new or changed findings")
     if retain is not None:
@@ -199,7 +202,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
         with ThreadPoolExecutor(max_workers=2) as pool:
             before, after = pool.map(lambda board: run_drc(cli, board), boards)
         before, after = _consistent_reports(cli, boards, (before, after))
-        from .drc_witnesses import residual
+        from .drc_witnesses import finding_deltas, residual
 
         baseline_report = None
         audit = []
@@ -216,14 +219,14 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             # A later drift must never trigger another withdrawal cascade.
             if _library_warnings(after) != _library_warnings(before):
                 raise ValueError("KiCad footprint libraries changed during DRC recovery.")
-            strict = after - before
+            lost, strict = finding_deltas((boards[0], candidate), before, after)
             added = strict
             if strict:
                 if baseline_report is None:
                     baseline_report = json.loads(boards[0].with_suffix(".json").read_bytes())
                 proposal = json.loads(candidate.with_suffix(".json").read_bytes())
                 added = residual(cli, (boards[0], candidate), (baseline_report, proposal),
-                                 (before - after, strict))
+                                 (lost, strict))
             audit.append({"raw": counts(strict), "equivalent": counts(strict - added),
                           "unresolved": counts(added)})
             # Capture before a subsequent failed retry overwrites the files.
