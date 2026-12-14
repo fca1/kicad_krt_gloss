@@ -274,6 +274,30 @@ def _readmit(trials, verify):
     )
 
 
+def _cached_scan(cli):
+    """Reuse only byte-identical input within this single request."""
+    from threading import Lock
+    reports = {}
+    lock = Lock()
+
+    def scan(path):
+        key = _reference_key(cli, path)
+        report = path.with_suffix(".json")
+        with lock:
+            previous = reports.get(key)
+        if previous is not None:
+            report.write_bytes(previous)
+            return findings(json.loads(previous))
+        result = run_drc(cli, path)
+        if key != _reference_key(cli, path):
+            raise ValueError("KiCad DRC input changed during validation")
+        if report.exists():
+            with lock:
+                reports[key] = report.read_bytes()
+        return result
+    return scan
+
+
 def certify(source, save_before, save_after, *, trials=None, names=None, parallel_pads=False):
     """Retry without implicated nets; each retained board gets full DRC."""
     started = perf_counter()
@@ -296,6 +320,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
         before, after = _consistent_reports(cli, boards, (before, after))
         from .drc_witnesses import finding_deltas, residual
 
+        scan = _cached_scan(cli)
         baseline_report = None
         audit = []
 
@@ -335,6 +360,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             # only inside this immutable request, never across toolbar clicks.
             failed = set()
             witnesses = {}
+            original_findings = added.copy()
             accepted = pending = None
 
             def recall(keys):
@@ -381,7 +407,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                         from .pad_trials import scan_pair
                         report, pending = scan_pair(cli, boards, trials, save_after, run_drc)
                     else:
-                        report = run_drc(cli, candidate)
+                        report = scan(candidate)
                 unresolved = differences(report, candidate)
                 if unresolved:
                     witnesses[frozenset(rejected)] = unresolved
@@ -419,7 +445,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 else:
                     candidate = boards[1]
                     save_after(boards[0], candidate)
-                    report = run_drc(cli, candidate)
+                    report = scan(candidate)
                 remaining = differences(report, candidate)
                 audit[-1].update(excluded=sorted(excluded),
                                  layers={n: sorted(v) for n, v in layers.items()})
@@ -432,7 +458,15 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     f"[{names[n]}]" in desc for desc in descriptions
                 )}
 
+            from dgloss.finish_subset import NativeTrials
             named = implicated(added)
+            if isinstance(trials, NativeTrials):
+                # A zone can be KiCad's only witness for an aperture. Try
+                # withdrawing the closest edited copper in the same round.
+                from .drc_groups import implicated_rows
+                rows = trials.proposal.visual_changes["segments"]
+                suspect = set(implicated_rows(rows, [added], names))
+                named.update(row["new"].net_id for row in rows if id(row) in suspect)
             # If one named net has just one non-centered layer, try
             # dropping that layer directly. The only larger set (the full
             # proposal) has already failed. Require fresh G5 and native DRC.
@@ -509,7 +543,13 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 # subset the certificate of a whole-net trial or vice versa.
                 failed.add(frozenset())
 
-                _readmit(trials, verify)
+                if isinstance(trials, NativeTrials) and len(
+                        trials.outcome.stats["native_drc_rejected_nets"]) > 1:
+                    from .drc_groups import grouped
+                    grouped(trials, names, [original_findings, *witnesses.values()],
+                            failed, boards, save_after, scan, differences)
+                else:
+                    _readmit(trials, verify)
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
             report = boards[0].with_suffix(".json")

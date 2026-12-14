@@ -151,7 +151,7 @@ class NativeTrials:
                                for p in parts]
         return groups
 
-    def reject(self, nets, *, layers=None, blocks=None):
+    def reject(self, nets, *, layers=None, blocks=None, exact=False):
         self.withdrawal_path = []
         outcome = self.outcome
         for field in ("input_strip_segments", "input_strip_vias", "visual_changes", "changes"):
@@ -161,7 +161,8 @@ class NativeTrials:
         return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial,
-                                     withdrawal_path=self.withdrawal_path, layers=layers, blocks=blocks)
+                                     withdrawal_path=self.withdrawal_path, layers=layers, blocks=blocks,
+                                     exact=exact)
 
 
 def _same_items(left, right):
@@ -171,7 +172,7 @@ def _same_items(left, right):
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
                           reference_grades=None, previous_trial=None, withdrawal_path=None,
-                          layers=None, blocks=None):
+                          layers=None, blocks=None, exact=False):
     delta = outcome.visual_changes
 
     layers = layers or {}
@@ -237,6 +238,9 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
                     if not context.clearance_adapter.via_clears(v, ignored_via=v)
                 )
                 if invalid:
+                    # A readmission cannot drop any other accepted net.
+                    if exact:
+                        return False
                     rejected.update(invalid)
                     continue
                 if blocks:
@@ -253,6 +257,8 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
                 _certify_g5_copper(context, before, changes, grade=_g5_grade)
             break
         except (CopperClearanceChange, TopologyChange) as exc:
+            if exact:
+                return False
             if exc.net_id not in changed:
                 raise
             rejected.add(exc.net_id)
