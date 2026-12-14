@@ -3,6 +3,7 @@
 import math
 from collections import deque
 from dataclasses import replace
+from .via_nudger import allows_nudge, nudges
 from .rules import via_below_board_minimum
 from .execution import perf_counter
 from .topology import check_local_connectivity as check_net_connectivity
@@ -158,6 +159,7 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
     emitted_vias = []
     segment_strips = []
     added_segments = []
+    nudged = 0
     saved_mm = 0.0
     changed_net_ids = set()
 
@@ -204,15 +206,25 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             old_length = calculate_route_length(removed_segments)
             best = None
             before_grade = None
-            for position in _candidate_positions(
-                    context, anchors[0], anchors[1], (old_via.x, old_via.y)):
+
+            def layouts():
+                for point in _candidate_positions(
+                        context, anchors[0], anchors[1], (old_via.x, old_via.y)):
+                    if pos_key(*point) != via_key:
+                        legs = [_segment(anchor, point, segment)
+                                for anchor, segment in zip(anchors, incident)]
+                        yield point, legs, [s for s in legs if s is not None], False
+                # Préserver la priorité et les absorptions de la recherche historique.
+                if (best is None and full_chains
+                        and (deadline is None or perf_counter() < deadline)):
+                    for point, pair in nudges(
+                            context, old_via, chains, anchors, net_segments,
+                            old_length, deadline, lambda: best is not None):
+                        yield point, [side[0] for side in pair], pair[0] + pair[1], True
+
+            for position, legs, candidate, nudge in layouts():
                 if deadline is not None and perf_counter() >= deadline:
                     break
-                if pos_key(*position) == via_key:
-                    continue
-                legs = [_segment(anchors[index], position, incident[index])
-                        for index in range(2)]
-                candidate = [leg for leg in legs if leg is not None]
                 new_length = calculate_route_length(candidate)
                 if old_length - new_length <= context.coord.grid_step + 1e-12:
                     continue
@@ -238,7 +250,11 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                         moved_via, ignored_via=old_via):
                     continue
                 motion = getattr(context, "_reduction_motion", None)
-                if motion is not None and not motion.via(
+                if nudge:
+                    if not allows_nudge(context, chains, anchors, outside, old_via,
+                                        moved_via, candidate, motion, deadline):
+                        continue
+                elif motion is not None and not motion.via(
                         context, chains, anchors, old_via, moved_via, legs, deadline):
                     continue
                 if before_grade is None:
@@ -266,11 +282,12 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                 if watch and not watch.allows(context.pcb_data, net_id, outside + candidate,
                                               other_vias + [moved_via]):
                     continue
-                best = score, moved_via, candidate
+                best = score, moved_via, candidate, nudge
             if best is None:
                 continue
 
-            _score, moved_via, candidate = best
+            _score, moved_via, candidate, nudging = best
+            nudged += nudging
             # Remember actual terminal absorption across G3.1, G3.4 and
             # subsequent passes. Mere via/pad contact is not a stop event.
             if any(pos_key(moved_via.x, moved_via.y) == pos_key(*anchor) and
@@ -313,7 +330,7 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
     changes.segments = [change for change in changes.segments
                         if ("old" in change and id(change["old"]) in stage_segments) or
                         ("new" in change and id(change["new"]) in live_segments)]
-    stats = {"vias_moved": len(changes.vias),
+    stats = {"via_nudges_proposed": nudged, "vias_moved": len(changes.vias),
              "saved_mm": round(saved_mm, 4),
              "net_ids_changed": changed_net_ids,
              "algorithm_ms": round((perf_counter() - started) * 1000.0, 3),

@@ -1,5 +1,12 @@
 # Reprise du projet — KiCad KRT Gloss 5.3.0
 
+## Travail après la 5.3.0 — ViaNudger, lot 2
+
+Lire [l’architecture](ARCHITECTURE.md), les [tests](../tests/test_via_nudger.py)
+et le [contrôle sur copies](reports/VIA_NUDGER_2026_12_14.md). La référence
+de comparaison est le lot 1 à `9c99263`. Distinguer les propositions
+intermédiaires du cuivre enregistré et certifié.
+
 ## Travail après la 5.3.0 — StepSlider, lot 1
 
 Voir le [fonctionnement du glissement](ARCHITECTURE.md) et les [tests ciblés](../tests/test_step_slider.py).

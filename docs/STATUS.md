@@ -1,5 +1,12 @@
 # État au 14 décembre 2026
 
+## ViaNudger, lot 2 dans les sources
+
+1 051 tests réussis, dont 31 nouveaux. Le [contrôle ciblé](reports/VIA_NUDGER_2026_12_14.md)
+sur dix cartes donne neuf paires comparables, 1,067 mm gagnés et trois
+coudes ajoutés. Écart de sérigraphie non élucidé sur dawson_trigger.
+Aucune installation.
+
 ## StepSlider, lot 1 dans les sources
 
 Les 1 020 tests passent, dont 27 nouveaux cas de glissement. La

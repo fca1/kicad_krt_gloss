@@ -1,5 +1,11 @@
 # Smooth Gloss KRT
 
+## 14 décembre 2026 — lot 2 après StepSlider
+
+ViaNudger complète G3.4 pour les vias mobiles. La recherche admet un
+déplacement partiel et un coude par bras. La suppression de vias reste
+hors périmètre. Aucun changement de KRT, de version ni de déploiement.
+
 ## 14 décembre 2026 — lot 1 après la 5.3.0
 
 StepSlider complète les raccourcis de G3 sur une chaîne homogène de la

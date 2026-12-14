@@ -1,5 +1,11 @@
 # Journal des décisions
 
+## 14 décembre 2026 — ViaNudger, lot 2
+
+- Réserver cette recherche aux vias simples et mobiles après échec des raccordements directs de G3.4. Conserver les deux contacts et les attributs du via.
+- Exiger un gain total strictement supérieur au pas utile et respecter le profil cumulé des largeurs. La réduction peut ajouter un coude.
+- Ne pousser aucun voisin et ne supprimer aucun via. Garder les réglages existants et le budget partagé.
+
 ## 14 décembre 2026 — glissement des décrochements, lot 1
 
 - Conserver la priorité des réductions existantes. Chercher ensuite un glissement sur la même branche homogène, sans déplacement de cuivre voisin ni modification des vias.

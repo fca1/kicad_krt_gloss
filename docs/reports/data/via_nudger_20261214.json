@@ -1,0 +1,690 @@
+[
+  {
+    "carte": "set12/odmr_adf_board",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "3c818ac79733fcbc5c54558296e6f3b3cf1cab5524c9fd4574cc639007b194ff",
+      "mm": 694.397987149695,
+      "objects": 483,
+      "bends": 258,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 10.720932,
+      "engine_s": 3.207647100003669,
+      "total_s": 31.93097940000007,
+      "external_s": 3.220828299992718,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 1
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "92eadcd7917c95876a3c321eda584d6a921f6b55c0a8812c1936e824bd132a70",
+        ".kicad_pro": "79df9c310fbe4b5ebcc8fb69df2b6034826ce5265b462926c674ec37e304855a"
+      },
+      "nudged": 3,
+      "native_objects": 485,
+      "native_length_mm": 694.2358303289992,
+      "copper_sha256": "d9c17e76756ecafabd51b68c4143c9a8214b6b68ec44327be16f5cbf9c849ace",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          9
+        ]
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "edd1f76ca7ebd97eb684e9c0ec52e5edc4ea7fa67101a5474cf8580d29d2d0f1",
+          "mm": 705.1189189771321,
+          "segments": 521,
+          "bends": 290,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "b4a5b3731205c7df2851bcd38b61e708c409ac3cab567802f19a50e72c4fd415",
+          "mm": 694.2358303289993,
+          "segments": 485,
+          "bends": 260,
+          "sharp": 0
+        },
+        "saved_mm": 10.883089,
+        "bends_removed": 30,
+        "sharp_removed": 0,
+        "comparable": 130,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set17/rfswitch01",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "27b5419bd61eda6038c7f63ac250d347ad7eca61e8a125e7ed5ae843333bef29",
+      "mm": 281.96708854646107,
+      "objects": 134,
+      "bends": 41,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 3.840084,
+      "engine_s": 1.487191200023517,
+      "total_s": 4.96241719997488,
+      "external_s": 2.5416593000118155,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "e206ee93214503482470c0f354031cb5432c28d2cc939ce3f1ce8d02da2a2a22",
+        ".kicad_pro": "f3fde419245972ebf0a83a870835077425db802c348af1377794150a421f09a1"
+      },
+      "nudged": 1,
+      "native_objects": 135,
+      "native_length_mm": 281.0622807337064,
+      "copper_sha256": "bfe9e75b3e97bacc7db8c6ec089878b91413da1190fe9e8226cc9552870a3104",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "0a13f50faa7908fb65b0ab66b18c1b4a0baa57893b92e73310c63f097d7d30bd",
+          "mm": 285.80722291586557,
+          "segments": 144,
+          "bends": 45,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "65eded4d44c4e208732cd7cb13c82c568c732ce992a8e5a825fa1a9de25b543c",
+          "mm": 281.0623312882913,
+          "segments": 135,
+          "bends": 42,
+          "sharp": 0
+        },
+        "saved_mm": 4.744892,
+        "bends_removed": 3,
+        "sharp_removed": 0,
+        "comparable": 41,
+        "improved": 2,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set20/fsae_busbar_6l",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "52b12da0a2a1b6c4e3c3bfbef180ce3a826a3e82907f3cef368ca52dcc894431",
+      "mm": 2201.659913989219,
+      "objects": 180,
+      "bends": 53,
+      "sharp": 1,
+      "degraded": 0,
+      "saved": 4.90104,
+      "engine_s": 2.032916700001806,
+      "total_s": 4.96375279998756,
+      "external_s": 2.170789900003001,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "efe742f969dfea78eeec0658727e530002d31ae4561da2451f82a755ed445e27",
+        ".kicad_pro": "c8a820e8bddf5380487ec2bce41cb8cf1800f2778df675d4be59750158dcf665"
+      },
+      "nudged": 0,
+      "native_objects": 180,
+      "native_length_mm": 2201.659913989219,
+      "copper_sha256": "52b12da0a2a1b6c4e3c3bfbef180ce3a826a3e82907f3cef368ca52dcc894431",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "aa762ebd84794bd0d81ae3636f18df941dda6cdccea3a733bd7a7f3098b3f6ba",
+          "mm": 2206.5609539812845,
+          "segments": 189,
+          "bends": 57,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "9d88784f7099cbfe950f1c4ba729385a1ac70fb4d5ec947536c6a447ab8bb786",
+          "mm": 2201.6599139892155,
+          "segments": 180,
+          "bends": 53,
+          "sharp": 1
+        },
+        "saved_mm": 4.90104,
+        "bends_removed": 4,
+        "sharp_removed": 1,
+        "comparable": 39,
+        "improved": 3,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set20/mini_motor_ctrl",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "dff3933a7609f557034e65dc586125c2732bc072ce443abed2145d472fcc735e",
+      "mm": 384.8595657526208,
+      "objects": 266,
+      "bends": 165,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 1.437263,
+      "engine_s": 2.3550373000034597,
+      "total_s": 5.666242300008889,
+      "external_s": 3.6662419000058435,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "cffa6f777985f30c69f0cdaee22fc9c0a44c65b16bd55663d3be460c10173604",
+        ".kicad_pro": "6c2e3127cb7d8842c81c4821699cff1e66683d5e858a9754c6b680b732a3b30d"
+      },
+      "nudged": 0,
+      "native_objects": 266,
+      "native_length_mm": 384.8595657526208,
+      "copper_sha256": "dff3933a7609f557034e65dc586125c2732bc072ce443abed2145d472fcc735e",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "1168d42c5dfdf8871c92485c37129df77a229de7cc26f0d192088e689b39df0c",
+          "mm": 386.2968285103111,
+          "segments": 275,
+          "bends": 172,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "79d052a9b0a71e1b7c133fd3d7ba94e16f83736386c6195e3dd8b522e61be642",
+          "mm": 384.8595657526207,
+          "segments": 266,
+          "bends": 165,
+          "sharp": 0
+        },
+        "saved_mm": 1.437263,
+        "bends_removed": 7,
+        "sharp_removed": 0,
+        "comparable": 70,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set20/vvvf_bridge",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "8a9129e488004bcb2381ec8a9c123dd0253aeb195eccf225839c910b79fb85b3",
+      "mm": 558.7108263024758,
+      "objects": 125,
+      "bends": 60,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 10.695788,
+      "engine_s": 0.9961619999958202,
+      "total_s": 10.951877099985722,
+      "external_s": 4.404940900014481,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "3c3414179716119ba761a6312579f313d861fb8512e0019b84658059fc4e0052",
+        ".kicad_pro": "f83f673c27f636c602ee666f76bf31dcb42332f4eeb7c98574a8361f400ce265"
+      },
+      "nudged": 0,
+      "native_objects": 125,
+      "native_length_mm": 558.7108263024758,
+      "copper_sha256": "8a9129e488004bcb2381ec8a9c123dd0253aeb195eccf225839c910b79fb85b3",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "34649c4cf188b38d91f85df00ba366d7f747ce46050fd1ee61b58af95e3cd532",
+          "mm": 569.4066139329,
+          "segments": 142,
+          "bends": 72,
+          "sharp": 3
+        },
+        "output": {
+          "sha256": "7a9e645114d9be353d0103db226a297b2cd9f8fc86adf743ef66b916aea4ea35",
+          "mm": 558.710826302476,
+          "segments": 125,
+          "bends": 60,
+          "sharp": 0
+        },
+        "saved_mm": 10.695788,
+        "bends_removed": 12,
+        "sharp_removed": 3,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set24/bornhack_circle_badge",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "7163a3b8624e521a542803be3e3332a8f3200d4c8a71137ea48437382ee21606",
+      "mm": 1688.4669685899507,
+      "objects": 529,
+      "bends": 42,
+      "sharp": 1,
+      "degraded": 0,
+      "saved": 1.008493,
+      "engine_s": 3.4081912000256125,
+      "total_s": 9.261704500007909,
+      "external_s": 4.056944999989355,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "886a8cadb81b758929fddcc6513e4dff6d96dc7c044958e27a2602a4131297ad",
+        ".kicad_pro": "5ee9333d537d48f1055a1c7503b50c3c37cc842a3fbd3d17d88adae2c79f538b"
+      },
+      "nudged": 0,
+      "native_objects": 529,
+      "native_length_mm": 1688.4669685899507,
+      "copper_sha256": "7163a3b8624e521a542803be3e3332a8f3200d4c8a71137ea48437382ee21606",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "ed5f567e37dc6d711b2af2175a82fe1d42ccdde9d5d32927c1eaf98ab68f0b34",
+          "mm": 1689.4755712369777,
+          "segments": 531,
+          "bends": 44,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "c59245219949830892af5b62ec1a9aac19054569373bcf09565a5e5c1bee4aac",
+          "mm": 1688.4670783221807,
+          "segments": 529,
+          "bends": 42,
+          "sharp": 1
+        },
+        "saved_mm": 1.008493,
+        "bends_removed": 2,
+        "sharp_removed": 0,
+        "comparable": 78,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set24/dawson_trigger",
+    "serie": "final",
+    "retenu": false,
+    "lot1": {
+      "status": "validé",
+      "signature": "3d9076ceec7f423cb0158451d4c3d383ea2d37634eb9f0539a30e288d89f88b1",
+      "mm": 914.6542918444044,
+      "objects": 297,
+      "bends": 154,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 3.606362,
+      "engine_s": 3.922197400010191,
+      "total_s": 38.95149739997578,
+      "external_s": 4.785247399995569,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 1
+    },
+    "lot2": {
+      "accepted": false,
+      "stage": "external",
+      "sha256": {
+        ".kicad_pcb": "e5e677fcd55a37777869f05ef33e7a2a489a01aaeafe50d57c6769ee6d387b14",
+        ".kicad_pro": "5186ce9170adb01887bd28fcf85ea6a5c0ea831e671e282c57e5692de1f814e8",
+        ".kicad_dru": "9e5b6f5f2fd08b8f35bf3b620eee98d51b6102c5f8999a59d500d1ddb5a9dfba"
+      },
+      "nudged": 0,
+      "native_objects": 298,
+      "native_length_mm": 914.3714491319298,
+      "copper_sha256": "102052553228d07aaf9316d5f9da3659b08772191ed42e21c57133486ff5ad3e",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          5
+        ]
+      },
+      "error": "KiCad DRC rejected 1 new or changed findings: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)",
+      "geometry": null
+    }
+  },
+  {
+    "carte": "set26/ir_irradiance_probe",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "e775cb9434cb1fe084bac72a246feae25b2a112d163fa70a6f5107229f74fdd7",
+      "mm": 390.8100995009246,
+      "objects": 299,
+      "bends": 173,
+      "sharp": 5,
+      "degraded": 0,
+      "saved": 4.708158,
+      "engine_s": 3.11909699998796,
+      "total_s": 19.870704900007695,
+      "external_s": 5.1513936999836005,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "438dcff4e9a8fbf9a14f48c15598597b1c5893ddd56d645d7a7051559566923b",
+        ".kicad_pro": "52a572a8f1ddf0edafc31b9bcf2459034cad72b9aac31474916d54035f7b6c17"
+      },
+      "nudged": 0,
+      "native_objects": 299,
+      "native_length_mm": 390.8100995009246,
+      "copper_sha256": "e775cb9434cb1fe084bac72a246feae25b2a112d163fa70a6f5107229f74fdd7",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "aafca4ad7db9206e3bfee3dfee2d8b6da0ba7ed78a40fae45edaa0083c86b063",
+          "mm": 395.5182572414672,
+          "segments": 330,
+          "bends": 196,
+          "sharp": 7
+        },
+        "output": {
+          "sha256": "bf52d22ba2c07a13c22b8b9cfc6700e0ee05f291bcc8e7e22c6d0f29695dbf74",
+          "mm": 390.81009950092505,
+          "segments": 299,
+          "bends": 173,
+          "sharp": 5
+        },
+        "saved_mm": 4.708158,
+        "bends_removed": 23,
+        "sharp_removed": 2,
+        "comparable": 88,
+        "improved": 4,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set26/lz1_led_driver",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "3333181149db08b5e02793c4ce88f0ce4a71229f8278cc14c1d0b4c4ee15a2cc",
+      "mm": 272.58241983228135,
+      "objects": 149,
+      "bends": 87,
+      "sharp": 2,
+      "degraded": 0,
+      "saved": 6.285326,
+      "engine_s": 2.8646399999852292,
+      "total_s": 35.046656099992106,
+      "external_s": 3.6749948999786284,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 1
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "17597d3dd19123aa867f56e9882d0cae803ae94397591576992057e0baf70e06",
+        ".kicad_pro": "ac6bbadb8f39c9dc2fd46487675544fbbb0873df7359c4b722fbef18b7fe1731"
+      },
+      "nudged": 0,
+      "native_objects": 149,
+      "native_length_mm": 272.58241983228135,
+      "copper_sha256": "3333181149db08b5e02793c4ce88f0ce4a71229f8278cc14c1d0b4c4ee15a2cc",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          7
+        ]
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "88516676647132a0e70921e071ea358362b2c0f83e3e751d05125ac5147391d9",
+          "mm": 278.8677463105502,
+          "segments": 161,
+          "bends": 97,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "7e7a11a10f532dad564f7b71ce4386bca965e2d842074791d1a96417ac689f83",
+          "mm": 272.58241983228135,
+          "segments": 149,
+          "bends": 87,
+          "sharp": 2
+        },
+        "saved_mm": 6.285326,
+        "bends_removed": 10,
+        "sharp_removed": -1,
+        "comparable": 52,
+        "improved": 8,
+        "axial_gained": 4,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set26/myra_sip_interposer",
+    "serie": "final",
+    "retenu": true,
+    "lot1": {
+      "status": "validé",
+      "signature": "41e56490e75baf8336b893a60a0fc368be842fc7b7db7dea638d55340e66bce1",
+      "mm": 212.62273434905333,
+      "objects": 290,
+      "bends": 197,
+      "sharp": 1,
+      "degraded": 0,
+      "saved": 7.457009,
+      "engine_s": 3.1544312000041828,
+      "total_s": 7.997749800008023,
+      "external_s": 4.17140270001255,
+      "slides": 1,
+      "expired": false,
+      "g5": 0,
+      "drc": 0
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "9d12761cadcdc9a98f4778652ee607ada14d39d8550262fbf289416489971c8d",
+        ".kicad_pro": "ea41c2619bc6160ad3eba0394c7f0ef9b0b5aee5b1b042351119200eebb9a8e7"
+      },
+      "nudged": 0,
+      "native_objects": 290,
+      "native_length_mm": 212.62273434905333,
+      "copper_sha256": "41e56490e75baf8336b893a60a0fc368be842fc7b7db7dea638d55340e66bce1",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "ec0dc6bb6d5c0fd9f2739d0e6ae9ef22cd53200053a8c0791db3f9f5557c3521",
+          "mm": 220.07974340082893,
+          "segments": 354,
+          "bends": 258,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "8da32ac89c71de75ba22d167ae9ec8ecb17cdca1be99b914d7032b70528b1366",
+          "mm": 212.6227343490533,
+          "segments": 290,
+          "bends": 197,
+          "sharp": 1
+        },
+        "saved_mm": 7.457009,
+        "bends_removed": 61,
+        "sharp_removed": 0,
+        "comparable": 21,
+        "improved": 4,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  },
+  {
+    "carte": "set24/dawson_trigger",
+    "serie": "retry",
+    "retenu": false,
+    "lot1": {
+      "status": "validé",
+      "signature": "3d9076ceec7f423cb0158451d4c3d383ea2d37634eb9f0539a30e288d89f88b1",
+      "mm": 914.6542918444044,
+      "objects": 297,
+      "bends": 154,
+      "sharp": 0,
+      "degraded": 0,
+      "saved": 3.606362,
+      "engine_s": 3.922197400010191,
+      "total_s": 38.95149739997578,
+      "external_s": 4.785247399995569,
+      "slides": 0,
+      "expired": false,
+      "g5": 0,
+      "drc": 1
+    },
+    "lot2": {
+      "accepted": true,
+      "stage": "complete",
+      "sha256": {
+        ".kicad_pcb": "e5e677fcd55a37777869f05ef33e7a2a489a01aaeafe50d57c6769ee6d387b14",
+        ".kicad_pro": "5186ce9170adb01887bd28fcf85ea6a5c0ea831e671e282c57e5692de1f814e8",
+        ".kicad_dru": "9e5b6f5f2fd08b8f35bf3b620eee98d51b6102c5f8999a59d500d1ddb5a9dfba"
+      },
+      "nudged": 0,
+      "native_objects": 296,
+      "native_length_mm": 914.4804054093283,
+      "copper_sha256": "1c558986d8fe299b18798fbb4b58ef76c40ed21a623aa9afeb4f05f8cfdc9475",
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "error": null,
+      "geometry": {
+        "source": {
+          "sha256": "2d0856e0831834e0d81d16be9ca243ff1a37112c4e9ab0d33f9f34ceeed62d37",
+          "mm": 918.2606538736304,
+          "segments": 313,
+          "bends": 158,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "b99b0b181d9b6c270a2d396e7f461f5feb9c8cec68fd4b31ede4f7bd7ce3040f",
+          "mm": 914.4804054093266,
+          "segments": 296,
+          "bends": 154,
+          "sharp": 0
+        },
+        "saved_mm": 3.780248,
+        "bends_removed": 4,
+        "sharp_removed": 1,
+        "comparable": 89,
+        "improved": 2,
+        "axial_gained": 2,
+        "degraded": 0,
+        "lost": [],
+        "added": []
+      }
+    }
+  }
+]

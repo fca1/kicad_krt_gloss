@@ -1,5 +1,23 @@
 # Architecture du moteur Gloss
 
+## Déplacement partiel des vias après la 5.3.0
+
+Dans `via_mobile.py`, G3.4 conserve les intersections à deux bras droits.
+En cas d’échec, `via_nudger.py` prend les deux chaînes de largeur constante
+jusqu’aux ancres. Il examine le milieu des ancres, les coudes et les
+projections sur les deux chemins octilinéaires les plus courts. Les ancres
+servent aussi de directions pour les essais partiels. Après un niveau sans
+succès, il divise le déplacement par deux jusqu’au demi-pas ou à l’échéance.
+Il compare les solutions du premier niveau admissible, sans garantie d’optimalité.
+
+Chaque bras conserve sa couche et sa largeur et peut comporter un coude.
+Les deux bras et le via sont remplacés ensemble. Les nouveaux candidats
+exigent le balayage KRT du via. En mode corridor, le certificat commun
+emploie les polylignes réelles des bras. Les contrôles G3.4, G5 et natifs
+restent applicables. La finition qui rappelle G3.4 sur copie peut aussi
+essayer ce repli. Le compteur `via_nudges_proposed` mesure les propositions
+des passes principales G3.4 et G4 avant les retraits, hors essais de finition.
+
 ## Glissement local des décrochements après la 5.3.0
 
 La passe G3 de `optimization.py`, y compris ses répétitions G4, demande à
