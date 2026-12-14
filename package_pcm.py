@@ -77,10 +77,11 @@ def build(output_dir, *, stage_only=False):
         # Preserve the relative links in the public README after installation.
         readme_docs = plugins / "docs"
         readme_docs.mkdir()
-        shutil.copy2(ROOT / "docs" / "AUTHORS.md", readme_docs / "AUTHORS.md")
+        for name in ("AUTHORS.md", "V5.3.md", "ARCHITECTURE.md"):
+            shutil.copy2(ROOT / "docs" / name, readme_docs / name)
         reports = readme_docs / "reports"
         (reports / "data").mkdir(parents=True)
-        for name in ("V2_KICAD10.md", "V2_CHART_R2.png", "data/v2_pack0_kicad10.json"):
+        for name in ("V530_2026_12_14.md", "V2_KICAD10.md", "V2_CHART_R2.png", "data/v2_pack0_kicad10.json"):
             shutil.copy2(ROOT / "docs" / "reports" / name, reports / name)
         shutil.copy2(ROOT / "docs" / "PACK0.json", readme_docs / "PACK0.json")
         _copytree(ROOT / "docs" / "assets", readme_docs / "assets")

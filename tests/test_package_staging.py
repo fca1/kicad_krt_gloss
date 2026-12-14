@@ -24,6 +24,12 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "guarded_arcs.py").is_file()
     assert (plugin / "pad_trials.py").is_file()
     assert (plugin / "drc_groups.py").is_file()
+    import re
+    for name in ("README.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
+        guide = plugin / name
+        for link in re.findall(r"\]\(([^ )]+)", guide.read_text(encoding="utf-8")):
+            if ":" not in link:
+                assert (guide.parent / link.split("#")[0]).exists(), (name, link)
     assert (plugin / "preferences.py").is_file()
     for module in ("arc_fit", "arc_search", "batch_clearance", "zone_windows",
                    "alternatives", "physical", "profiles", "packing", "via_supports",

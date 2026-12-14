@@ -16,12 +16,7 @@ Le plugin KiCad charge une carte détachée, configure le moteur et applique
 uniquement son résultat certifié. KRT conserve la responsabilité des distances,
 obstacles, clearances et graphes électriques. La façade `dgloss/krt_api.py`
 résout les symboles une fois ; elle n'ajoute pas de dispatch par candidat.
-`kicad_krt_gloss/ipc_bridge.py` est la frontière inverse courante : elle lit
-la carte et les règles actives, prépare un instantané privé pour KRT et publie
-le résultat certifié dans une transaction IPC. `ipc_rules.py` adapte les règles
-et `ipc_snapshot.py` les poses d'empreintes KiCad 11, sans modifier KRT.
-`kicad_bridge.py` conserve la frontière historique SWIG pour les régressions
-KiCad 10. Voir [les capacités et limites IPC](IPC.md).
+Pour la V5.3.0 native, `kicad_bridge.py` est la frontière active entre KiCad 10 et les adaptateurs du plugin. Les fichiers `ipc_bridge.py`, `ipc_rules.py` et `ipc_snapshot.py` concernent une autre intégration, décrite dans `docs/IPC.md` du dépôt.
 
 ## Responsabilités
 
