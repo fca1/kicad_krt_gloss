@@ -241,6 +241,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 config = KICAD.build_krt_config(
                     board, pcb_data, values["grid_step"], net_ids=net_ids)
                 gloss_config = GlossConfig(
+                    center_tracks=values.get("center_tracks", False),
                     repeat_until_stable=values.get("repeat_until_stable", True),
                     g4_max_passes=int(values.get("g4_max_passes", 1)),
                     stay_in_corridor=values.get("stay_in_corridor", False),

@@ -135,6 +135,10 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         original = copy(pcb_data)
         original._plane_fill_models = {}
         original._foreign_seg_arr_cache = None
+        # Leave room for the optional final pass even on budget-bound boards.
+        final_deadline = deadline
+        if selected.center_tracks:
+            deadline -= max(0., deadline - perf_counter()) * 0.1
         initial = _run_optimization_pass(
             results, context, selected, scope_net_ids, deadline,
             emit_log=_emit_log,
@@ -240,6 +244,11 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                 for key in ("joints", "segs_removed", "segs_added", "rejected_nets"):
                     merge[key] = merge.get(key, 0) + details.get(key, 0)
                 joint_stats["merged"] = count
+        centered = set()
+        if selected.center_tracks:
+            from .centering import finish_spacing
+            deadline = final_deadline
+            centered = finish_spacing(context, selected, deadline, finish_by_net)
         final_visual = _final_visual_changes(
             visual_baseline_segments, visual_baseline_vias, pcb_data, changes)
         search_finished = perf_counter()
@@ -280,6 +289,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         changed_net_ids.update(g4["net_ids_changed"])
         changed_net_ids.update(pad_nets)
         changed_net_ids.update(joint_nets)
+        changed_net_ids.update(centered)
         changed_net_ids.difference_update(rejected)
         if _input_signatures is not None:
             changed_net_ids = {
@@ -295,6 +305,10 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         total_saved = round(input_before_length - after_length, 4)
         stats = dict(g3)
         stats['joint'] = joint_stats
+        if selected.center_tracks:
+            stats['centered_nets'] = sorted(centered - rejected)
+            if _emit_log:
+                print(f"Track centering: {len(stats['centered_nets'])} net(s) adjusted")
         stats.update({
             "g5_rejected_nets": sorted(rejected),
             "search_ms": (search_finished - (deadline - selected.budget_seconds)) * 1000,

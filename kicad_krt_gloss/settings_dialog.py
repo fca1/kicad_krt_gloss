@@ -18,6 +18,7 @@ GENERAL_DEFAULTS = {
 }
 
 GLOSS_DEFAULTS = {
+    "center_tracks": False,
     "move_vias": True,
     "stay_in_corridor": False,
     "repeat_until_stable": True,
@@ -121,9 +122,9 @@ class GlossSettingsDialog(wx.Dialog):
         self.budget_seconds.SetDigits(0)
         budget_help = (
             "Search time shared by the initial pass and all repeat passes. "
-            "KRT "
-            "validation, the KiCad DRC and applying the result may make "
-            "the total runtime longer.")
+            "When enabled, track centering reserves 10% of the remaining "
+            "search time and can use any unused time. KRT validation, KiCad "
+            "DRC and applying changes can take significant time beyond this budget.")
         budget_label.SetToolTip(budget_help)
         self.budget_seconds.SetToolTip(budget_help)
         budget_row.Add(self.budget_seconds, 0)
@@ -250,7 +251,7 @@ class GlossSettingsDialog(wx.Dialog):
         self._selection_actions.SetOrientation(wx.HORIZONTAL)
         self._wide_general_min = (self._general_left_column.CalcMin().width +
                                   self._general_right_column.CalcMin().width + self.FromDIP(32))
-        minimum_width = self._wide_general_min
+        minimum_width = max(self._wide_general_min, self._gloss_min_width)
         self.notebook.SetMinSize((minimum_width, self.FromDIP(460)))
         minimum = self.GetSizer().CalcMin()
         minimum = self.ClientToWindowSize(minimum)
@@ -334,9 +335,59 @@ class GlossSettingsDialog(wx.Dialog):
             repeat.Disable()
             self.g4_max_passes.Disable()
         content.Add(operations, 0, wx.EXPAND | wx.ALL, 8)
+        post = wx.StaticBoxSizer(wx.VERTICAL, panel, "Post-processing")
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        center = wx.CheckBox(post.GetStaticBox(), label="Center and spread tracks")
+        center.SetValue(bool(values["center_tracks"]))
+        tip = ("After Gloss, share spare clearance between parallel tracks and "
+               "nearby pads, vias or tracks. Keeps the same bends and fixed "
+               "endpoints. May slightly increase track length.")
+        center.SetToolTip(tip)
+        self.controls["center_tracks"] = center
+        row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
+        row.Add(self._spacing_preview(post.GetStaticBox(), tip), 0, wx.RIGHT, 8)
+        post.Add(row, 0, wx.EXPAND | wx.BOTTOM, 6)
+        content.Add(post, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
         content.AddStretchSpacer()
         panel.SetSizer(content)
+        self._gloss_min_width = content.CalcMin().width + self.FromDIP(12)
         self.notebook.AddPage(panel, "Gloss")
+
+    @staticmethod
+    def _spacing_preview(parent, tooltip):
+        """Draw at the display scale, using the same clearance for each gap."""
+        size = parent.FromDIP(wx.Size(292, 92))
+        bitmap = wx.Bitmap(size.width, size.height)
+        dc = wx.MemoryDC(bitmap)
+        dc.SetBackground(wx.Brush("#202B38"))
+        dc.Clear()
+        dc.SetUserScale(size.width / 328, size.height / 102)
+        dc.SetFont(wx.Font(wx.FontInfo(9).Bold()))
+        dc.SetTextForeground("#F2F6FB")
+        for x, label, rows in ((8, "Before", ((99,), (42, 63))),
+                               (184, "After", ((68,), (49, 87)))):
+            dc.DrawLabel(label, wx.Rect(x, 0, 136, 22), wx.ALIGN_CENTER)
+            for y, centers in zip((25, 65), rows):
+                dc.SetPen(wx.TRANSPARENT_PEN)
+                dc.SetBrush(wx.Brush("#CC4144"))
+                for edge in (x, x + 120):
+                    dc.DrawRoundedRectangle(edge, y, 16, 30, 2)
+                for pos in centers:
+                    dc.DrawRectangle(x + pos - 3, y - 2, 6, 34)
+                dc.SetPen(wx.Pen("#60D9E5", 1))
+                for a, b in zip((13,) + centers, centers + (123,)):
+                    left, right, h = x + a + 5, x + b - 5, y + 15
+                    dc.DrawLine(left, h, right, h)
+                    for end, sign in ((left, 1), (right, -1)):
+                        for dy in (-3, 3):
+                            dc.DrawLine(end, h, end + sign * 3, h + dy)
+        dc.SetPen(wx.Pen("#F2F6FB", 2))
+        dc.DrawLines([(154, 60), (173, 60), (166, 53)])
+        dc.DrawLine(173, 60, 166, 67)
+        dc.SelectObject(wx.NullBitmap)
+        diagram = wx.StaticBitmap(parent, bitmap=bitmap)
+        diagram.SetToolTip(tooltip)
+        return diagram
 
     @staticmethod
     def _create_gloss_illustration(parent, kind, tooltip):

@@ -298,6 +298,11 @@ def run_post_smooth_gloss(
                     extra += 1
                 if not touched:
                     break
+        # Rebalance after a detached SMD edit, before its own G5 / native DRC.
+        if options.center_tracks and (changed or not smd_only):
+            from .centering import finish_spacing
+            board_views(pcb_data).finish_thermals = thermals
+            changed.update(finish_spacing(context, options, deadline, per_net_metrics))
         search_finished = perf_counter()
         expired = search_finished >= deadline
         delta = _final_visual_changes(original, original_vias, pcb_data, history)
