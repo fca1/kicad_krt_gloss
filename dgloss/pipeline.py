@@ -3,7 +3,7 @@
 from copy import copy
 from .execution import GlossCancelled, perf_counter
 from .finish_search import fit_tracks
-from .finish_engine import certify_finished_nets
+from .finish_engine import certify_finished_nets, bisect_zone_edit
 from .finish_thermals import ThermalContacts
 from .board_views import board_views
 from .topology import terminal_partition as _terminal_partition
@@ -35,6 +35,25 @@ def _grade(pcb_data, net_id):
                                   views.vias(net_id))
 
 
+def _zone_candidate(initial, proposal, failure, deadline):
+    """Narrow a pass failure to a net for extra checks, never for acceptance."""
+    from .topology import _connectivity_worse
+
+    changed = set()
+    for old, new in ((initial.segments, proposal.segments),
+                     (initial.vias, proposal.vias)):
+        objects = {id(item): item.net_id for item in old}
+        current = {id(item): item.net_id for item in new}
+        changed.update(objects[key] for key in objects.keys() - current.keys())
+        changed.update(current[key] for key in current.keys() - objects.keys())
+
+    def accepts(trial):
+        trial._gloss_reference_grades = {}
+        return not _connectivity_worse(failure.before, _grade(trial, failure.net_id))
+
+    return bisect_zone_edit(initial, proposal, changed, deadline, accepts)
+
+
 def _merge_collinear_in_scope(results, context, net_ids):
     """KRT proposes; exact support and electrical checks authorize publication."""
     from .krt_merge import merge_in_scope
@@ -58,7 +77,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                           _input_before_length=None, _input_signatures=None,
                           _visual_baseline_segments=None,
                           _visual_baseline_vias=None, _total_started=None,
-                          _zone_watch=None, _search_deadline=None):
+                          _zone_watch=None, _search_deadline=None, _watched_net=None):
     """Transactional optimization engine (legacy entry-point name).
 
     krt_smooth_complete is accepted for compatibility, but never disables a
@@ -115,7 +134,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             not context.branch_scoped or context.only_arc_limits)
         if _zone_watch is not None:
             from .topology import ZoneGuard
-            context.zone_guard = ZoneGuard(pcb_data, _zone_watch)
+            context.zone_guard = ZoneGuard(pcb_data, _zone_watch, _watched_net)
             board_views(pcb_data).zone_guard = context.zone_guard
         context.finish_pad_gain = 0
         context.finish_extra_mm = 0.0
@@ -421,11 +440,22 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                                      config, g5_before_grades)
         return outcome
     except Exception as exc:
+        # Keep the failed geometry detached. Always roll back before probing it.
+        regression = isinstance(exc, certification.ConnectivityRegression)
+        proposal = copy(pcb_data) if regression else None
         _restore(results, baseline_count, baseline_results, pcb_data,
                  baseline_segments, baseline_vias)
-        if (isinstance(exc, certification.TopologyChange) and _zone_watch is None
-                and _editable_segment_ids is not None and perf_counter() < deadline
-                and exc.net_id in {z.net_id for z in pcb_data.zones}):
+        retry = ((regression or isinstance(exc, certification.TopologyChange))
+                 and _zone_watch is None and _editable_segment_ids is not None
+                 and perf_counter() < deadline
+                 and exc.net_id in {z.net_id for z in pcb_data.zones})
+        watched = None
+        if retry and regression:
+            watched = _zone_candidate(pcb_data, proposal, exc, deadline)
+            retry = watched is not None
+            if retry and _emit_log:
+                print(f"{exc} · reprise ciblée sur {pcb_data.nets[watched].name}")
+        if retry:
             return run_post_smooth_gloss(
                 results, pcb_data, config, selected, net_ids=net_ids,
                 krt_strips=krt_strips, krt_stats=krt_stats, krt_ms=krt_ms,
@@ -434,7 +464,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                 _branch_count=_branch_count, _input_before_length=_input_before_length,
                 _input_signatures=_input_signatures, _total_started=started if _total_started is None else _total_started,
                 _visual_baseline_segments=visual_baseline_segments, _visual_baseline_vias=visual_baseline_vias,
-                _zone_watch=exc.net_id, _search_deadline=deadline)
+                _zone_watch=exc.net_id, _search_deadline=deadline, _watched_net=watched)
         if isinstance(exc, GlossCancelled):
             raise
         if _emit_log:

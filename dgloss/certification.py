@@ -14,6 +14,40 @@ class CopperClearanceChange(RuntimeError):
         self.net_id = net_id
 
 
+class ConnectivityRegression(RuntimeError):
+    """Report the affected terminals without attributing the fault to their net."""
+
+    def __init__(self, pcb, net_id, before, after):
+        self.net_id = net_id
+        self.before = before
+        name = getattr(getattr(pcb, "nets", {}).get(net_id), "name", None) or net_id
+        pads = getattr(pcb, "pads_by_net", {}).get(net_id, ())
+        lost = []
+        if before.get("graph") and after.get("graph"):
+            previous = {item: group for group in _terminal_partition(before)
+                        for item in group}
+            for group in _terminal_partition(after):
+                if len(group) != 1:
+                    continue
+                item = next(iter(group))
+                kind, index = item
+                if kind == "pad" and len(previous.get(item, ())) > 1 and 0 <= index < len(pads):
+                    pad = pads[index]
+                    lost.append(f"{pad.component_ref}.{pad.pad_number}")
+        if lost:
+            reason = "pastille isolée" if len(lost) == 1 else "pastilles isolées"
+            reason += " " + ", ".join(sorted(lost))
+        elif (after.get("num_components") or 1) > (before.get("num_components") or 1):
+            reason = f"{before.get('num_components') or 1} → {after['num_components']} groupes"
+        elif len(after.get("disconnected_pads") or []) > len(before.get("disconnected_pads") or []):
+            reason = "davantage de pastilles déconnectées"
+        elif before.get("connected") and not after.get("connected"):
+            reason = "connexion perdue"
+        else:
+            reason = "connexions entre bornes modifiées"
+        super().__init__(f"G3.5 · {name} · {reason}")
+
+
 class TopologyChange(RuntimeError):
     def __init__(self, net_id):
         super().__init__(f"G5 topology changed on net {net_id}")
@@ -39,7 +73,7 @@ def _validate_final(context, before_grades, before_length, changes, *, grade):
     for net_id, before in before_grades.items():
         after = grade(context.pcb_data, net_id)
         if _connectivity_worse(before, after):
-            raise RuntimeError(f"G3.5 connectivity regression on net {net_id}")
+            raise ConnectivityRegression(context.pcb_data, net_id, before, after)
     final_segment_ids = {id(segment)
                          for segment in context.pcb_data.segments}
     for entry in changes.segments:

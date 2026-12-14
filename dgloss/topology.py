@@ -70,21 +70,28 @@ def reference_connectivity(pcb_data, net_id, segments, vias):
 class ZoneGuard:
     """Check a foreign filled zone on candidates after a final topology conflict."""
 
-    def __init__(self, pcb, zone_net):
+    def __init__(self, pcb, zone_net, watched_net=None):
         from .certification import _g5_grade
         self.zone = zone_net
+        self.watched_net = watched_net
         self.partition = terminal_partition(_g5_grade(pcb, zone_net))
 
     def allows(self, pcb, net, segments, vias):
         from copy import copy
         from .certification import _g5_grade
 
+        if self.watched_net is not None and net != self.watched_net:
+            return True
         trial = copy(pcb)
         trial.segments = [s for s in pcb.segments if s.net_id != net] + list(segments)
         trial.vias = [v for v in pcb.vias if v.net_id != net] + list(vias)
         trial._plane_fill_models = {}
         trial._foreign_seg_arr_cache = None
-        return terminal_partition(_g5_grade(trial, self.zone)) == self.partition
+        from .zone_models import reset_copper_models
+        try:
+            return terminal_partition(_g5_grade(trial, self.zone)) == self.partition
+        finally:
+            reset_copper_models(trial)
 
 
 class ReplacementGuard:

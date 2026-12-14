@@ -29,10 +29,20 @@ from .transaction import GlossOutcome, _result_snapshot, _restore
 
 
 def _isolate_zone_edit(initial, proposed, retained, witness, baseline, deadline):
-    """Bisect a passing/failing pair. Only a fresh full G5 can accept a subset."""
+    expected = terminal_partition(baseline[witness])
+
+    def accepts(trial):
+        return terminal_partition(_g5_grade(trial, witness)) == expected
+
+    return bisect_zone_edit(initial, proposed, retained, deadline, accepts)
+
+
+def bisect_zone_edit(initial, proposed, retained, deadline, accepts):
+    """Locate a passing/failing transition. Only full validation can accept a retry."""
     ids = sorted(retained)
     lo, hi = 0, len(ids)
-    expected = terminal_partition(baseline[witness])
+    if not ids:
+        return None
     while hi - lo > 1:
         if perf_counter() >= deadline:
             return None
@@ -46,13 +56,13 @@ def _isolate_zone_edit(initial, proposed, retained, witness, baseline, deadline)
         trial.vias = ([v for v in initial.vias if v.net_id not in selected] +
                       [v for v in proposed.vias if v.net_id in selected])
         try:
-            if terminal_partition(_g5_grade(trial, witness)) == expected:
+            if accepts(trial):
                 lo = mid
             else:
                 hi = mid
         finally:
             reset_copper_models(trial)
-    return ids[lo]
+    return ids[lo] if perf_counter() < deadline else None
 
 
 def certify_finished_nets(context, nets, initial, baseline, delta, changed, per_net_metrics):
