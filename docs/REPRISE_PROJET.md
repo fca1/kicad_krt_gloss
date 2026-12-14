@@ -1,3 +1,22 @@
+## 14 décembre 2026 — V3.4.3 sur copies
+
+Branche `codex/V3.4.3`, code `8cc419b`. Lire les
+[mesures et commandes de reproduction](reports/V343_2026_12_14.md).
+KRT reste à 0.24.18. KiCad 10 conserve les installations 0.1.6 et V3.4.2.
+
+- Partir de la topologie de branche et des contacts physiques réels. Préserver
+  les doublons, les profils de largeur, les ancrages et les limites de sélection.
+- La passe conjointe intervient après G4 et la finition des pistes, avant G5.
+  Distinguer une répétition G4, un lot résolu par SciPy et un nouveau clic.
+  La fermeture des dépendances partage le délai de recherche du moteur.
+- Contrôler les fenêtres manuelles isolées, les sélections successives, la carte
+  complète et le deuxième clic. Comparer les signatures de cuivre et les retraits
+  G5/DRC en plus des gains. Consulter `joint.incomplete` avant toute conclusion
+  sur la stabilité. Audio est sensible au budget, même à géométrie initiale fixe.
+- Les limites de temps décrites dans les entrées historiques se vérifient dans
+  `dgloss/pipeline.py` et `dgloss/passes.py`. Le moteur courant partage la même
+  échéance pour les recherches G3, G4 et conjointe. G5 et le DRC suivent.
+
 ## 13 décembre 2026 — V3.4.2
 
 Branche `codex/V3.4.2`, code `9e119ff`, issue de `ed731cf`.

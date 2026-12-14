@@ -1,5 +1,20 @@
 # Journal des décisions
 
+## 14 décembre 2026 — résolution conjointe V3.4.3
+
+- Comparer chaque fenêtre manuelle aux mêmes extrémités, avec le reste du
+  cuivre fixe. Ne pas attribuer à la V3.4.3 les résultats déjà obtenus en V3.4.2.
+- Autoriser l'allongement d'une branche de via à sa largeur maximale sous
+  contrainte de réduction totale et de respect du profil cumulé des deux côtés.
+- Garder les répétitions G4. Calculer ensuite des lots compatibles sur le
+  cuivre courant en privilégiant la longueur puis le nombre de coudes.
+  Une résolution discrète terminée ne certifie pas l'optimum du PCB.
+- Conserver les segments préexistants rendus à l'identique par KRT, même
+  inversés. Valider le reste avec les contrôles existants. Aucun assouplissement
+  des distances minimales ou de la connectivité.
+- Le [rapport](reports/V343_2026_12_14.md) conserve les essais interrompus
+  par le budget et les retraits DRC. La version reste en dépôt local.
+
 ## 12 décembre 2026 — V3.3 et V3.3.1
 
 La V3.3 garde les solutions non dominées en longueur et en nombre de coudes.

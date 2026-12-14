@@ -1,5 +1,16 @@
 # État au 14 décembre 2026
 
+## V3.4.3 validée sur copies, non installée
+
+Le [banc V3.4.3](reports/V343_2026_12_14.md) mesure 13,919642 mm et
+60 coudes gagnés sur la copie IPC de la carte ouverte. Deux exécutions depuis
+la source et une reprise du résultat ont la même empreinte de cuivre.
+Les sept comparaisons externes passent. Le temps cumulé augmente de 15,3 %.
+Les deux cartes les plus contraintes par le budget présentent des variations
+d'empreinte entre exécutions, dont une variation de longueur sur Audio.
+96 tests ciblés passent. Suite isolée avec 849 réussites, un échec attendu
+et les six échecs connus. La version installée reste la V3.4.2.
+
 ## V3.4.2
 
 Branche locale `codex/V3.4.2`, code `9e119ff`, KRT inchangé à

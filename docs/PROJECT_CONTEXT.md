@@ -1,5 +1,16 @@
 # Smooth Gloss KRT
 
+### 14 décembre 2026 — dépendances entre vias et pistes
+
+La base V3.4.2 possédait déjà les répétitions G4. Sur le connecteur étudié,
+la mobilité du via, les transitions de largeur et les supports de chaque
+couche doivent être examinés ensemble. Les sélections successives TRST3,
+TDI3 puis 1V8_3 ont confirmé expérimentalement cette dépendance.
+Les objectifs sont désormais confrontés à des tracés manuels à bornes fixes,
+aux résultats réalisables sur carte complète et à la version précédente.
+Voir [V3.4.3](reports/V343_2026_12_14.md) et
+[l'historique disponible](HISTORY/2026-12-14-gloss.md).
+
 ### Installation locale du 14 décembre 2026
 
 KiCad 10 charge la V3.4.2 à côté de la 0.1.6 via le dossier privé
