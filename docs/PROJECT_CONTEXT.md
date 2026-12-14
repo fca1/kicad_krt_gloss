@@ -13,7 +13,7 @@ Voir [V3.4.3](reports/V343_2026_12_14.md) et
 
 ### Installation locale du 14 décembre 2026
 
-KiCad 10 charge la V3.4.2 à côté de la 0.1.6 via le dossier privé
+KiCad 10 charge désormais la V3.4.3 à côté de la 0.1.6 via le dossier privé
 `kicad_krt_gloss_v33`. Conserver la classe `KiCadKrtGlossV33Plugin`,
 les imports qualifiés de dgloss et le moteur `_gloss_v33_embedded_krt`.
 Voir [l’état et la sauvegarde](STATUS.md).

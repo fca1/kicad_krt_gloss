@@ -1,6 +1,22 @@
 # État au 14 décembre 2026
 
-## V3.4.3 validée sur copies, non installée
+## V3.4.3 installée sur KiCad 10 aux côtés de la 0.1.6
+
+Le 14 décembre 2026, le paquet Windows issu de `8cc419b` et KRT `626719338`
+a remplacé la V3.4.2 dans `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`.
+Les empreintes SHA-256 des 313 fichiers installés correspondent à la préparation
+privée. Les 350 fichiers de la 0.1.6 sont inchangés. La V3.4.2 complète
+(318 fichiers, caches inclus) est sauvegardée sous
+`Documents/KiCad/Sauvegardes/KRT-Gloss-20261214-8cc419b/V3.4.2`.
+
+Les deux ordres de chargement et le solveur MILP fonctionnent dans des processus
+KiCad distincts. Les 18 tests de sélection passent. Sur copies de Bertin,
+13 pas deviennent un arc conservé aux deux clics suivants. Les essais successifs
+JTAG_TDO3 et JTAG_TMS0 donnent 3,8270 et 2,6627 mm à G5, avec un clic
+intermédiaire sans gain et sans fenêtre. Les deux contrôles DRC externes
+passent. Les processus masqués signalent les avertissements wx déjà connus
+à la fermeture. L'éditeur ouvert sur `interface` est resté intact. Relancer
+KiCad après sauvegarde pour charger la nouvelle version dans cet éditeur.
 
 Le [banc V3.4.3](reports/V343_2026_12_14.md) mesure 13,919642 mm et
 60 coudes gagnés sur la copie IPC de la carte ouverte. Deux exécutions depuis
@@ -9,7 +25,7 @@ Les sept comparaisons externes passent. Le temps cumulé augmente de 15,3 %.
 Les deux cartes les plus contraintes par le budget présentent des variations
 d'empreinte entre exécutions, dont une variation de longueur sur Audio.
 96 tests ciblés passent. Suite isolée avec 849 réussites, un échec attendu
-et les six échecs connus. La version installée reste la V3.4.2.
+et les six échecs connus.
 
 ## V3.4.2
 

@@ -13,7 +13,11 @@
   inversés. Valider le reste avec les contrôles existants. Aucun assouplissement
   des distances minimales ou de la connectivité.
 - Le [rapport](reports/V343_2026_12_14.md) conserve les essais interrompus
-  par le budget et les retraits DRC. La version reste en dépôt local.
+  par le budget et les retraits DRC.
+- Après accord de déploiement, installer la V3.4.3 dans le seul répertoire
+  privé de la V3.4.2. Réutiliser le binaire Rust Windows de même empreinte,
+  conserver le chargeur privé et contrôler les deux ordres de chargement avec
+  la 0.1.6. Voir les [vérifications](STATUS.md).
 
 ## 12 décembre 2026 — V3.3 et V3.3.1
 

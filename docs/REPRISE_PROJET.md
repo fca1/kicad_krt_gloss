@@ -1,8 +1,10 @@
-## 14 décembre 2026 — V3.4.3 sur copies
+## 14 décembre 2026 — V3.4.3 installée sur KiCad 10
 
 Branche `codex/V3.4.3`, code `8cc419b`. Lire les
 [mesures et commandes de reproduction](reports/V343_2026_12_14.md).
-KRT reste à 0.24.18. KiCad 10 conserve les installations 0.1.6 et V3.4.2.
+KRT reste à 0.24.18. La V3.4.3 remplace la V3.4.2 dans le dossier privé
+`kicad_krt_gloss_v33`. La 0.1.6 reste en place. Voir les [contrôles après
+installation](STATUS.md) et la [sauvegarde](HISTORY/2026-12-14-gloss.md).
 
 - Partir de la topologie de branche et des contacts physiques réels. Préserver
   les doublons, les profils de largeur, les ancrages et les limites de sélection.
