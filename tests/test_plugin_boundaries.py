@@ -99,6 +99,9 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             _settings = settings
             _last_log = ""
 
+            def _remember_settings(self, values):
+                calls.append(("remember", values))
+
             def _prepare_selection(self, board, parent):
                 calls.append(("prepare",))
                 return prepared
@@ -134,6 +137,7 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             not any(call[0] == "dialog" for call in calls))
         assert ("prepare",) in calls if len(net_ids) != 1 else (
             ("prepare",) not in calls)
+        assert (("remember", settings) in calls) == (len(net_ids) != 1)
         run_call = next(call for call in calls if call[0] == "run")
         assert run_call[1] == ([3] if len(net_ids) != 1 else net_ids)
         if len(net_ids) != 1:
@@ -597,7 +601,7 @@ def test_dialog_exposes_the_integrated_gloss_options_by_public_name():
     assert "For a direct KRT API call" not in source
     assert '"budget_seconds": 20.0' in source
     assert 'label="Time budget:"' in source
-    assert "min=10.0, max=240.0" in source
+    assert "**BUDGET" in source
     assert "inc=10.0" in source
 
     action = (ROOT / "kicad_krt_gloss" / "action_plugin.py").read_text(

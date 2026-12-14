@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import wx
 import wx.adv
 
+from .preferences import GRID, BUDGET, PASSES
 from .version import __version__
 
 
@@ -98,7 +99,7 @@ class GlossSettingsDialog(wx.Dialog):
         grid_label = wx.StaticText(panel, label="KRT grid step (mm):")
         row.Add(grid_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.grid_step = wx.SpinCtrlDouble(
-            panel, min=0.01, max=2.0, initial=float(values["grid_step"]),
+            panel, **GRID, initial=float(values["grid_step"]),
             inc=0.01, size=(100, -1))
         self.grid_step.SetDigits(3)
         grid_help = (
@@ -116,7 +117,7 @@ class GlossSettingsDialog(wx.Dialog):
         budget_label = wx.StaticText(panel, label="Time budget:")
         budget_row.Add(budget_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.budget_seconds = wx.SpinCtrlDouble(
-            panel, min=10.0, max=240.0,
+            panel, **BUDGET,
             initial=float(values["budget_seconds"]), inc=10.0,
             size=(90, -1))
         self.budget_seconds.SetDigits(0)
@@ -322,7 +323,7 @@ class GlossSettingsDialog(wx.Dialog):
         g4_passes.Add(wx.StaticText(panel, label="G4 passes:"), 0,
                       wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.g4_max_passes = wx.SpinCtrl(
-            panel, min=1, max=10, initial=int(values["g4_max_passes"]),
+            panel, **PASSES, initial=int(values["g4_max_passes"]),
             size=(70, -1))
         g4_passes_help = (
             "Maximum number of additional whole-board G4 passes after the "

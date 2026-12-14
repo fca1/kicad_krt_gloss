@@ -5,6 +5,7 @@ import io
 import json
 import os
 import traceback
+from pathlib import Path
 
 if os.environ.get('KRG_IPC') == '1':
     pcbnew = None
@@ -12,6 +13,7 @@ else:
     import pcbnew
 import wx
 
+from . import preferences
 from .version import __version__
 from .kicad_bridge import KiCadBoardBridge
 from .runtime import configure_krt_runtime, ensure_krt_dependencies
@@ -47,7 +49,22 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
     _last_log = ""
     _settings_dialog = None
 
+    _preferences_path = None
+
+    def _remember_settings(self, values):
+        self.__class__._settings = dict(values)
+        if self._preferences_path is not None:
+            try:
+                preferences.save(self._preferences_path, values, DEFAULTS)
+            except OSError as exc:
+                wx.LogWarning(f"Gloss settings saved for this session only. {exc}")
+
     def defaults(self):
+        if pcbnew is not None:
+            profile = pcbnew.SETTINGS_MANAGER.GetUserSettingsPath()
+            if profile:
+                self._preferences_path = Path(profile) / "kicad_krt_gloss.json"
+                self.__class__._settings = preferences.load(self._preferences_path, DEFAULTS)
         self.name = f"KiCad KRT Gloss V{__version__}"
         self.category = "Routing"
         self.description = f"V{__version__} - Pareto track simplification and SMD finishing"
@@ -88,7 +105,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if net_id in prepared[0].nets}
 
             def run_from_dialog(new_values, selected_names, append_log):
-                self.__class__._settings = dict(new_values)
+                self._remember_settings(new_values)
                 ready, checked_ids = self._prepare_checked_nets(
                     board, dialog, selected_names)
                 if ready is None:
@@ -122,7 +139,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 event.Skip()
 
             def on_dialog_close(event):
-                self.__class__._settings = dialog.values()
+                self._remember_settings(dialog.values())
                 self.__class__._last_log = dialog.log_value()
                 self._settings_dialog = None
                 highlight_names(())

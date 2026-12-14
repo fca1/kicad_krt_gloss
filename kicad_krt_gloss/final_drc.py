@@ -62,6 +62,8 @@ def run_drc(cli, board):
             str(report),
             str(board),
         ],
+        # KiCad runs without a console. Avoid opening one for every DRC.
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         capture_output=True,
         check=True,
     )

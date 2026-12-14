@@ -58,7 +58,7 @@ def build(output_dir, *, stage_only=False):
                      "drc_witnesses.py", "file_finish.py",
                      "debug_overlay.py", "gloss_visualization.py", "runtime.py", "selection.py",
                      "branch_selection_prototype.py", "branch_scope_list.py", "native_branch_selection.py",
-                     "settings_dialog.py", "progress_dialog.py", "version.py", "icon_24.png", "icon_64.png",
+                     "settings_dialog.py", "preferences.py", "progress_dialog.py", "version.py", "icon_24.png", "icon_64.png",
                      "icon_24_dark.png"):
             shutil.copy2(PLUGIN / name, plugins / name)
         dialog_images = plugins / "img_dlg"
