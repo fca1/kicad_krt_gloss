@@ -15,6 +15,7 @@ import sys
 
 # Local API name -> (KRT module, attribute); None exposes a module.
 _EXPORTS = {
+    'arc_chords': ('kicad_parser', '_arc_to_segments'),
     'BoardInfo': ('kicad_parser', 'BoardInfo'),
     'Net': ('kicad_parser', 'Net'),
     'Pad': ('kicad_parser', 'Pad'),
@@ -36,6 +37,7 @@ _EXPORTS = {
     'Segment': ('kicad_parser', 'Segment'),
     'SpatialIndex': ('check_drc', 'SpatialIndex'),
     'UnionFind': ('geometry_utils', 'UnionFind'),
+    'component_labels': ('grid_router', 'component_labels'),
     '_FOREIGN_PAD_WINDOW': ('single_ended_routing', '_FOREIGN_PAD_WINDOW'),
     '_foreign_seg_arrays': ('single_ended_routing', '_foreign_seg_arrays'),
     '_foreign_pad_arrays': ('single_ended_routing', '_foreign_pad_arrays'),
@@ -76,6 +78,10 @@ _EXPORTS = {
     'derive_groups': ('placement.groups', 'derive_groups'),
     'describe_scope': ('group_routing', 'describe_scope'),
     'expand_net_patterns': ('net_queries', 'expand_net_patterns'),
+    'iter_zone_blocks': ('kicad_parser', '_iter_zone_blocks'),
+    'uuid_or_tstamp': ('kicad_parser', 'uuid_or_tstamp'),
+    'read_board_text': ('kicad_parser', 'read_board_text'),
+    'pad_zone_connection': ('kicad_parser', 'pad_zone_connection'),
     'find_matching_paren': ('kicad_parser', 'find_matching_paren'),
     'generate_gr_line_sexpr': ('kicad_writer', 'generate_gr_line_sexpr'),
     'install_layer_clearances': ('kicad_dru', 'install_layer_clearances'),
@@ -104,10 +110,15 @@ _EXPORTS = {
     'resolved_name': ('group_routing', 'resolved_name'),
     'routing_defaults': ('routing_defaults', None),
     'segment_to_rect_distance': ('check_drc', 'segment_to_rect_distance'),
+    'generate_segment_sexpr': ('kicad_writer', 'generate_segment_sexpr'),
+    'segment_pad_gap': ('check_drc', 'segment_pad_gap'),
     'segments_intersect': ('geometry_utils', 'segments_intersect'),
     'short_name': ('placement.groups', 'short_name'),
     'smooth_octolinear_chains': ('pcb_modification', 'smooth_octolinear_chains'),
     'suggest_component_refs': ('net_queries', 'suggest_component_refs'),
+    'via_on_layer': ('geometry_utils', 'via_on_layer'),
+    'via_paste_penetration': ('paste_apertures', 'via_paste_penetration'),
+    'fab_notes': ('fab_notes', None),
     'via_copper_layers': ('connectivity', 'via_copper_layers'),
     'write_routed_output': ('output_writer', 'write_routed_output'),
 }

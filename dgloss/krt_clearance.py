@@ -15,7 +15,7 @@ from dgloss.krt_api import (board_edge_geometry, check_pad_drill_via_overlap,
                        pads_shared_layer_clearance, _point_on_board,
                        _segment_to_rings_distance)
 from dgloss.krt_api import point_in_polygon, point_to_polygon_edge_distance
-from dgloss.krt_api import (Segment, FP_EPS_MM, check_segment_overlap,
+from dgloss.krt_api import (Segment, FP_EPS_MM, check_segment_overlap, segments_intersect,
                            pad_drill_capsule)
 from .krt_sweep import pad_axis_distance
 from dgloss.krt_api import HOLE_TO_HOLE_CLEARANCE, NPTH_TO_TRACK_CLEARANCE
@@ -133,7 +133,8 @@ class KrtClearanceAdapter:
     def __init__(self, pcb_data, config):
         self.pcb = pcb_data
         self.config = config
-        self.clearance = config.clearance
+        self.board_minimum = (getattr(getattr(config, "rules", None), "board_min", {}) or {}).get("min_clearance", 0.0) or 0.0
+        self.clearance = max(config.clearance, self.board_minimum)
         self.net_clearances = getattr(config, "net_clearances", None) or None
         self.track_clearances = getattr(config, "track_clearances", None) or None
         self.npth_clearance = max(self.clearance, NPTH_TO_TRACK_CLEARANCE)
@@ -142,6 +143,7 @@ class KrtClearanceAdapter:
         self.edge_rings, self.edge_outer, self.edge_cutouts = \
             board_edge_geometry(pcb_data.board_info, rect_ring=True)
         self._rect = _rectangle_bounds(self.edge_rings, self.edge_outer, self.edge_cutouts)
+        self._edge_radius = lru_cache(maxsize=4096)(self._interior_radius)
         self.board_bounds = pcb_data.board_info.board_bounds
         self.keepouts = self._collect_keepouts()
         self.via_keepouts = self._collect_keepouts(for_vias=True)
@@ -220,8 +222,15 @@ class KrtClearanceAdapter:
         if self.net_clearances:
             base = max(base, self.net_clearances.get(net_id, base))
         if hasattr(self.config, "layer_clearance"):
-            return self.config.layer_clearance(layer, base)
+            return max(self.board_minimum, self.config.layer_clearance(layer, base))
         return base
+
+    def _interior_radius(self, x, y):
+        if not _point_on_board(x, y, self.edge_outer, self.edge_cutouts):
+            return 0.0
+        # The probe contains its centre, so KRT's distance from this short
+        # segment to any ring is a lower bound on the centre's clearance.
+        return _segment_to_rings_distance(x - .01, y, x + .01, y, self.edge_rings)
 
     def _edge_clears(self, seg, clearance=None):
         required = (self.edge_clearance if clearance is None else clearance) + seg.width / 2.0 - FP_EPS_MM
@@ -237,6 +246,15 @@ class KrtClearanceAdapter:
                 return True
         endpoints = ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y))
         if self.edge_rings:
+            if not self._rect and required >= 0:
+                # The whole capsule lies in a single convex interior disc
+                # if both ends, including the margin, fit strictly inside.
+                x = 4 * round((seg.start_x + seg.end_x) / 8)
+                y = 4 * round((seg.start_y + seg.end_y) / 8)
+                radius = self._edge_radius(x, y)
+                if all(math.hypot(u-x, v-y) + required + 1e-6 < radius
+                       for u, v in endpoints):
+                    return True
             return (all(_point_on_board(x, y, self.edge_outer, self.edge_cutouts)
                         for x, y in endpoints) and
                     _segment_to_rings_distance(
@@ -377,6 +395,11 @@ class KrtClearanceAdapter:
                 continue
             pair = self.config.stack_clearance(max(
                 own, (self.net_clearances or {}).get(seg.net_id, self.clearance)))
+            # Endpoint projections miss a proper interior crossing. Its axis
+            # distance is zero regardless of angle or direction of movement.
+            if segments_intersect(old.x, old.y, new.x, new.y,
+                                  seg.start_x, seg.start_y, seg.end_x, seg.end_y):
+                return False
             if check_segment_overlap(sweep(old.size, seg.layer), seg, pair, 0.)[0]:
                 return False
         for via in self.pcb.vias:
@@ -394,6 +417,8 @@ class KrtClearanceAdapter:
             for pad in pads:
                 if getattr(pad, 'drill', 0.) > 0:
                     a, b, radius = pad_drill_capsule(pad)
+                    if segments_intersect(old.x, old.y, new.x, new.y, *a, *b):
+                        return False
                     fixed_drill = Segment(*a, *b, 2*radius, 'F.Cu', net_id)
                     if check_segment_overlap(drill, fixed_drill, hole_clearance, 0.)[0]:
                         return False

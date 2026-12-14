@@ -3,6 +3,7 @@
 import math
 from collections import deque
 from dataclasses import replace
+from .rules import via_below_board_minimum
 from .execution import perf_counter
 from .topology import check_local_connectivity as check_net_connectivity
 from dgloss.krt_api import (Segment, SpatialIndex, calculate_route_length,
@@ -167,7 +168,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
         for old_via in _progressing_vias(context, net_id):
             if deadline is not None and perf_counter() >= deadline:
                 break
-            if old_via.net_id != net_id or getattr(old_via, "locked", False):
+            if (old_via.net_id != net_id or getattr(old_via, "locked", False)
+                    or via_below_board_minimum(context.config, old_via)):
                 continue
             via_key = pos_key(old_via.x, old_via.y)
             net_segments = [segment for segment in context.pcb_data.segments
@@ -249,6 +251,20 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                     context.pcb_data.pads_by_net.get(net_id, []), [],
                     pcb_data=context.pcb_data)
                 if _connectivity_worse(before_grade, after_grade):
+                    continue
+                if hasattr(context, "thermal_contacts"):
+                    from .finish_paste import PasteDomain
+                    from .finish_terminals import entries_allow
+                    if not hasattr(context, "paste_domain"):
+                        context.paste_domain = PasteDomain(context.pcb_data)
+                    if (not context.paste_domain.allows(moved_via)
+                            or not context.thermal_contacts.allows(candidate, moved_via)
+                            or not entries_allow(context.pcb_data.pads_by_net.get(net_id, ()),
+                                                 net_segments, outside + candidate)):
+                        continue
+                watch = getattr(context, "zone_guard", None)
+                if watch and not watch.allows(context.pcb_data, net_id, outside + candidate,
+                                              other_vias + [moved_via]):
                     continue
                 best = score, moved_via, candidate
             if best is None:

@@ -19,7 +19,7 @@ class _Board:
     (100., [9., 5.], 2, 10., 'marginal_gain', 1),
     (100., [10.001, 5.], 2, 10., 'max_passes', 2),
 ])
-def test_g4_limits_and_unrounded_gain_with_expired_initial_budget(
+def test_g4_limits_and_unrounded_gain_within_remaining_budget(
         monkeypatch, initial, gains, limit, threshold, expected, count):
     length = [100.]
     calls = []
@@ -39,7 +39,7 @@ def test_g4_limits_and_unrounded_gain_with_expired_initial_budget(
     out = run_multinet_passes(
         SimpleNamespace(pcb_data=_Board(), net_ids=[1]),
         GlossConfig(g4_max_passes=limit, g4_min_gain_percent=threshold),
-        [1], [], 0., run, initial_gain=initial)
+        [1], [], float("inf"), run, initial_gain=initial)
     assert out['stop_reason'] == expected
     assert out['passes_completed'] == count
 

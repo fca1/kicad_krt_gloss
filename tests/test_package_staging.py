@@ -21,6 +21,20 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "KRT/rust_router/Cargo.toml").read_bytes() == (
         package_pcm.KRT / "rust_router/Cargo.toml").read_bytes()
     assert (plugin / "isolated_krt.py").is_file()
+    assert (plugin / "guarded_arcs.py").is_file()
+    assert (plugin / "pad_trials.py").is_file()
+    assert (plugin / "drc_groups.py").is_file()
+    import re
+    for name in ("README.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
+        guide = plugin / name
+        for link in re.findall(r"\]\(([^ )]+)", guide.read_text(encoding="utf-8")):
+            if ":" not in link:
+                assert (guide.parent / link.split("#")[0]).exists(), (name, link)
+    assert (plugin / "preferences.py").is_file()
+    for module in ("arc_fit", "arc_search", "batch_clearance", "zone_windows",
+                   "alternatives", "physical", "profiles", "packing", "via_supports",
+                   "milp_process", "milp_worker"):
+        assert (plugin / "dgloss" / (module + ".py")).is_file()
     for name in package_pcm.BINARIES:
         assert (plugin / "KRT/rust_router" / name).is_file()
     assert not (plugin / "KRT/rust_router/grid_router.pyd").exists()
@@ -29,7 +43,9 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "KRT/requirements.txt").is_file()
     assert (plugin / "KRT/kicad_routing_plugin/deps_check.py").is_file()
     assert (plugin / "dgloss/krt_api.py").is_file()
-    for pattern in ("*centering*", "interpad*", "support_prototype*"):
+    # V5 ships the production centering pass, never its prototypes.
+    assert list((plugin / "dgloss").rglob("*centering*")) == [plugin / "dgloss/centering.py"]
+    for pattern in ("interpad*", "support_prototype*"):
         assert not list((plugin / "dgloss").rglob(pattern))
     assert not (plugin / "img_dlg/centering_illustration.png").exists()
 

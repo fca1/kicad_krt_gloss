@@ -245,8 +245,25 @@ def activate(action_module, *, board_provider=None):
                     changed = {name for name in before.keys() | after.keys()
                                if before.get(name, empty) != after.get(name, empty)}
                     self.scope_net_panel.net_list.reveal_first_changed(changed)
+                return bool(incoming)
             except StaleBranches as exc:
                 self.scope_status.SetLabel(str(exc))
+                return False
+
+        def run_native_selection(self, board, net_ids):
+            """Toolbar clicks explicitly replace the scope. The dialog keeps Add/Replace."""
+            self._show_action_tab("General")
+            if (board is not self._branch_board and
+                    getattr(board, "this", None) != getattr(self._branch_board, "this", self._branch_board)):
+                self.scope_status.SetLabel("Carte modifiée. Rouvrir Gloss.")
+                return
+            if not self._capture_branches(add=False):
+                if not self.scope_net_panel.get_selected_nets():
+                    self.scope_status.SetLabel("Aucune piste modifiable dans la sélection.")
+                return
+            self.scope_status.SetLabel("")
+            if len(net_ids) == 1:
+                self._on_gloss(None)
 
         def _on_import_scope(self, add):
             self._capture_branches(add=add)
@@ -276,14 +293,18 @@ def activate(action_module, *, board_provider=None):
             return None, []
         try:
             needs_branches = parent._eb_enabled() and any(parent._branch_memory.by_net.get(name) for name in names)
-            index = bridge.branch_track_index(board, data) if needs_branches else {}
-            seeds = parent._branch_memory.resolve(data, names, index, enabled=parent._eb_enabled())
+            if not needs_branches and len(chosen) > 1 and chosen == {code for _, code in rows}:
+                # All eligible nets, without any restricted branch. Supplying every
+                # segment as a seed would disable whole-board certification.
+                seeds = []
+            else:
+                index = bridge.branch_track_index(board, data) if needs_branches else {}
+                seeds = parent._branch_memory.resolve(data, names, index, enabled=parent._eb_enabled())
         except StaleBranches as exc:
             parent.append_log('\nEB scope cancelled: '+str(exc)+'\n')
             parent.scope_status.SetLabel(str(exc))
             parent._preview_branches(names)
             return None, []
-        parent.append_log('\nRemembered scope: '+parent._branch_memory.describe(names, parent._eb_enabled())+'\n')
         return (data, seeds), sorted(chosen)
 
     action_module.GlossSettingsDialog = BranchDialog

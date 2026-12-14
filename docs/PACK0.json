@@ -1,7 +1,7 @@
 {
   "pack_id": "PACK0",
   "created": "2026-09-07",
-  "corpus_root": "C:/Users/frant/Documents/kicad_track_gloss_stress/sources",
+  "corpus_root": "./sources",
   "initial_report": "reports/FIVE_REFERENCE_BOARDS_2026_09_07.md",
   "initial_measurements": "reports/data/five_reference_boards_2026_09_07.json",
   "boards": [

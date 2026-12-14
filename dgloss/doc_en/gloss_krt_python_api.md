@@ -1,5 +1,11 @@
 # Track Gloss — KRT integration Python API
 
+## 5.3.0 contract
+
+Configure the private runtime before importing dgloss. Use classes from the same KRT 0.24.18 instance. The compatibility argument `krt_smooth_complete` never disables a search family. Underscore-prefixed keywords are internal.
+
+`GlossConfig(center_tracks=True)` enables centering. Use `g4_max_passes=1` to match the initial dialog value instead of the Python default of 2. `g5_valid` covers engine certification. The Python engine alone does not run the plugin's native DRC. Native readmission statistics come from the adapter after board validation.
+
 This document defines the Python entry point that KRT may call directly. The
 API remains independent of the plugin, `pcbnew`, and KiCad presentation.
 
@@ -49,7 +55,7 @@ standalone `kicad_krt_gloss` repository.
 | `krt_stats` | KRT | Statistics from the preceding KRT stage |
 | `krt_ms` | KRT | KRT time kept separate from dgloss time |
 | `excluded_net_ids` | caller | Additional input-boundary exclusions, especially native arcs |
-| `krt_smooth_complete` | KRT | Certifies that final smooth is already complete |
+| `krt_smooth_complete` | KRT | Compatibility argument with no effect on search |
 | `seed_segments` | KRT or plugin | Final `Segment` instances seeding elementary branches |
 
 Without `seed_segments`, selection covers complete nets. With seeds, G0

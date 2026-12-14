@@ -15,7 +15,6 @@ from kicad_krt_gloss.runtime import configure_krt_runtime
 configure_krt_runtime()
 
 from dgloss.krt_api import routing_defaults as defaults
-from dgloss.krt_api import copy_board
 from dgloss import GlossConfig, run_final_gloss
 from dgloss.rules import install_gloss_rules
 from dgloss.krt_api import parse_kicad_pcb
@@ -24,7 +23,6 @@ from dgloss.krt_api import (board_default_netclass_clearance,
                        net_clearance_map_by_id, resolve_cli_floor)
 from dgloss.krt_api import (expand_net_patterns, nets_for_components,
                          suggest_component_refs)
-from dgloss.krt_api import write_routed_output
 from dgloss.krt_api import resolve_net_ids
 from dgloss.krt_api import GridRouteConfig
 from dgloss.krt_api import POWER_NET_EXCLUSION_PATTERNS
@@ -248,15 +246,6 @@ def make_summary(args, names, outcome, wall_ms, debug_layer=None):
     }
 
 
-def write_output(args, pcb_data, results, outcome):
-    wrote = write_routed_output(
-        args.input_file, args.output_file, results, [], [], [], [], [], pcb_data,
-        segments_to_remove=outcome.input_strip_segments,
-        vias_to_remove=outcome.input_strip_vias)
-    if not wrote and os.path.abspath(args.input_file) != os.path.abspath(args.output_file):
-        copy_board(args.input_file, args.output_file)
-
-
 def main(argv=None):
     try:
         from dgloss.krt_api import record_invocation
@@ -293,30 +282,29 @@ def main(argv=None):
         enable_g3_3=not args.no_g3_3, enable_g3_4=not args.no_g3_4,
         budget_seconds=max(0.0, args.budget_seconds),
         enable_noncollinear_t_rails=not args.no_noncollinear_t_rails,
-        enable_multipasses=not args.no_multipasses,
+        enable_multipasses=not args.no_multipasses, g4_max_passes=1,
         stay_in_corridor=args.stay_in_corridor)
     results = []
+    from copy import copy
+    original = copy(pcb_data)
     started = perf_counter()
     outcome = run_final_gloss(
         results, pcb_data, config, gloss_config, net_ids=net_ids)
-    wall_ms = (perf_counter() - started) * 1000.0
     debug_layer = None
-    if not args.preview:
-        write_output(args, pcb_data, results, outcome)
-        if args.debug_layer:
-            from kicad_krt_gloss.debug_overlay import write_cli_debug_overlay
-            try:
-                debug_layer = write_cli_debug_overlay(
-                    args.output_file, outcome.visual_changes, args.debug_layer)
-            except Exception as exc:
-                print(f"Track Gloss: {exc}; debug overlay skipped")
+    if not args.preview and outcome.stats.get("g5_valid"):
+        from kicad_krt_gloss.file_finish import publish
+        try:
+            debug_layer = publish(args, original, config, results, outcome)
+        except Exception as exc:
+            outcome.stats.update(gloss_errors=1, native_drc_valid=False, error=str(exc))
+            print(f"Track Gloss V2 output withheld: {exc}")
+    wall_ms = (perf_counter()-started)*1000
 
     summary = make_summary(args, names, outcome, wall_ms, debug_layer)
     print("\n=== TRACK GLOSS SUMMARY ===")
     print(f"Nets: {summary['nets_processed']} processed, "
           f"{summary['nets_changed']} improved")
-    gain = (f"-{summary['saved_mm']:.4f}"
-            if summary["saved_mm"] > 0.0 else "0.0000")
+    gain = f"{-summary['saved_mm']:+.4f}"
     print(f"Length: {summary['before_mm']:.4f} -> {summary['after_mm']:.4f} mm "
           f"({gain} mm, {summary['saved_percent']:.4f}%)")
     print(f"Changes: {summary['segment_changes']} segment, "

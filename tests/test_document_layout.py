@@ -10,7 +10,8 @@ DOC_EN = ROOT / "dgloss" / "doc_en"
 def _project_markdown_files():
     for path in ROOT.rglob("*.md"):
         relative = path.relative_to(ROOT)
-        if relative.parts[0] == "KRT":
+        # Ignored build trees contain complete copies of the report archive.
+        if relative.parts[0] in {"KRT", ".build"}:
             continue
         yield path, relative
 

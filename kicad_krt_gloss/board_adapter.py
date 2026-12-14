@@ -1,6 +1,6 @@
 """Thin pcbnew boundary around KRT data and dgloss structured changes."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 
 POSITION_DECIMALS = 6
@@ -92,9 +92,16 @@ def _native_segment_key(board, pcbnew, track):
          round(_mm(pcbnew, track.GetStart().y), POSITION_DECIMALS))
     b = (round(_mm(pcbnew, track.GetEnd().x), POSITION_DECIMALS),
          round(_mm(pcbnew, track.GetEnd().y), POSITION_DECIMALS))
-    return (frozenset((a, b)), board.GetLayerName(track.GetLayer()),
+    return (frozenset((a, b)), pcbnew.LayerName(track.GetLayer()),
             int(track.GetNetCode()),
             round(_mm(pcbnew, track.GetWidth()), POSITION_DECIMALS))
+
+
+def _native_arc_key(pcbnew, item):
+    def point(p):
+        return int(p.x), int(p.y)
+    return ("arc", point(item.GetStart()), point(item.GetMid()), point(item.GetEnd()),
+            int(item.GetWidth()), pcbnew.LayerName(item.GetLayer()), int(item.GetNetCode()))
 
 
 def _layer_map(pcbnew):
@@ -113,8 +120,8 @@ def _native_via_key(board, pcbnew, via):
         diameter = via.GetFrontWidth()
     except Exception:
         diameter = via.GetWidth()  # Compatibility with older native bindings.
-    layers = tuple(sorted((board.GetLayerName(via.TopLayer()),
-                           board.GetLayerName(via.BottomLayer()))))
+    layers = tuple(sorted((pcbnew.LayerName(via.TopLayer()),
+                           pcbnew.LayerName(via.BottomLayer()))))
     return (round(_mm(pcbnew, via.GetPosition().x), POSITION_DECIMALS),
             round(_mm(pcbnew, via.GetPosition().y), POSITION_DECIMALS),
             int(via.GetNetCode()),
@@ -131,7 +138,45 @@ def _krt_via_key(via):
             tuple(sorted(via.layers)))
 
 
-def apply_gloss(board, results, outcome):
+def _copper_delta(results, outcome):
+    """Signed multiset of changes at the precision actually written by KiCad."""
+    from dgloss.krt_api import mm_to_iu
+
+    def mm(value):
+        return mm_to_iu(value) / 1e6
+
+    delta = Counter()
+    for segment in {id(s): s for s in outcome.input_strip_segments}.values():
+        delta[_segment_key(segment)] -= 1
+    for result in results:
+        for arc in result.get("new_arcs", ()):
+            points = tuple(tuple(mm_to_iu(x) for x in p) for p in (arc.start, arc.mid, arc.end))
+            delta[("arc", *points, mm_to_iu(arc.width), arc.layer, int(arc.net_id))] += 1
+        for s in result.get("new_segments") or ():
+            ends = frozenset(((mm(s.start_x), mm(s.start_y)), (mm(s.end_x), mm(s.end_y))))
+            delta[ends, s.layer, int(s.net_id), mm(s.width)] += 1
+    for move in outcome.changes.get("vias", ()):
+        old, new = move["old"], move["new"]
+        key = _krt_via_key(old)
+        delta[(mm(old.x), mm(old.y)) + key[2:]] -= 1
+        delta[(mm(new.x), mm(new.y)) + key[2:]] += 1
+    return {key: count for key, count in delta.items() if count}
+
+
+def _verify_copper(board, pcbnew, expected):
+    for item in board.GetTracks():
+        if item.Type() == pcbnew.PCB_TRACE_T:
+            expected[_native_segment_key(board, pcbnew, item)] -= 1
+        elif item.Type() == pcbnew.PCB_VIA_T:
+            expected[_native_via_key(board, pcbnew, item)] -= 1
+        elif item.GetClass() == "PCB_ARC":
+            expected[_native_arc_key(pcbnew, item)] -= 1
+    if any(expected.values()):
+        raise RuntimeError("Le cuivre relu dans KiCad diffère du résultat validé. "
+                           "Vérifier la carte avant de continuer.")
+
+
+def apply_gloss(board, results, outcome, *, preview=False):
     """Apply prevalidated KRT objects to the live board and render overlays."""
     import pcbnew
     from dgloss.krt_api import mm_to_iu
@@ -141,15 +186,26 @@ def apply_gloss(board, results, outcome):
 
     tracks = defaultdict(list)
     vias = {}
+    expected = Counter()
     for item in board.GetTracks():
         if item.Type() == pcbnew.PCB_TRACE_T:
-            tracks[_native_segment_key(board, pcbnew, item)].append(item)
+            key = _native_segment_key(board, pcbnew, item)
+            tracks[key].append(item)
         elif item.Type() == pcbnew.PCB_VIA_T:
-            vias[_native_via_key(board, pcbnew, item)] = item
+            key = _native_via_key(board, pcbnew, item)
+            vias[key] = item
+        elif item.GetClass() == "PCB_ARC":
+            key = _native_arc_key(pcbnew, item)
+        else:
+            continue
+        expected[key] += 1
+    expected.update(_copper_delta(results, outcome))
 
     remove = []
     seen_segments = set()
     for segment in outcome.input_strip_segments:
+        if getattr(segment, "gloss_arc_fixed", False):
+            raise RuntimeError("Attempted to replace a protected arc or tangent")
         if id(segment) in seen_segments:
             continue
         seen_segments.add(id(segment))
@@ -184,6 +240,16 @@ def apply_gloss(board, results, outcome):
     moved = []
     removed = []
     try:
+        for arc in (a for result in results for a in result.get("new_arcs", ())):
+            track = pcbnew.PCB_ARC(board)
+            for setter, point in ((track.SetStart, arc.start), (track.SetMid, arc.mid),
+                                  (track.SetEnd, arc.end)):
+                setter(pcbnew.VECTOR2I(*(mm_to_iu(x) for x in point)))
+            track.SetWidth(mm_to_iu(arc.width))
+            track.SetLayer(layers[arc.layer])
+            track.SetNetCode(arc.net_id)
+            board.Add(track)
+            created.append(track)
         for segment in additions:
             track = pcbnew.PCB_TRACK(board)
             track.SetStart(pcbnew.VECTOR2I(
@@ -217,6 +283,10 @@ def apply_gloss(board, results, outcome):
             raise RuntimeError("Partial native removal; use KiCad Undo")
         raise
 
+    if preview:
+        _verify_copper(board, pcbnew, expected)
+        return len(remove), len(created), len(via_moves), None
+
     # Visualisation is optional and must never affect the validated copper.
     debug_layer = None
     try:
@@ -233,4 +303,68 @@ def apply_gloss(board, results, outcome):
     except Exception as exc:
         print(f"Track Gloss: debug overlay skipped: {exc}")
     _refill_and_rebuild(board, pcbnew)
+    _verify_copper(board, pcbnew, expected)
     return len(remove), len(created), len(via_moves), debug_layer
+
+
+def render_native_outcome(source, target, names, results, outcome):
+    import pcbnew
+    from copy import copy
+    io = pcbnew.PCB_IO_KICAD_SEXPR()
+    detached = pcbnew.LoadBoard(str(source))
+    nets = detached.GetNetsByName()
+    name_map = {
+        net: nets[name].GetNetCode() for net, name in names.items() if name in nets
+    }
+
+    def translate(obj):
+        mapped = copy(obj)
+        mapped.net_id = name_map[obj.net_id]
+        return mapped
+
+    staged = copy(outcome)
+    staged.input_strip_segments = [
+        translate(s) for s in outcome.input_strip_segments
+    ]
+    staged.changes = {
+        "segments": [],
+        "vias": [
+            {"old": translate(r["old"]), "new": translate(r["new"])}
+            for r in outcome.changes["vias"]
+        ],
+    }
+    staged.visual_changes = {"segments": [], "vias": []}
+    stages = [
+        {"new_segments": [translate(s) for s in r["new_segments"]],
+         "new_arcs": [translate(a) for a in r.get("new_arcs", ())]} for r in results
+    ]
+    apply_gloss(detached, stages, staged, preview=True)
+    io.SaveBoard(str(target), detached)
+
+
+def check_board(board, pcb_data, config, results, outcome):
+    import pcbnew
+    from .final_drc import certify
+    from dgloss.finish_subset import NativeTrials
+
+    path = board.GetFileName()
+    if not path:
+        raise ValueError("Save the board once so KiCad can resolve its project rules")
+    io = pcbnew.PCB_IO_KICAD_SEXPR()
+
+    def before(path):
+        io.SaveBoard(str(path), board)
+
+    def after(source, target):
+        render_native_outcome(source, target, names, results, outcome)
+
+    names = {net: obj.name for net, obj in pcb_data.nets.items()}
+    outcome.stats["native_drc_ms"] = certify(
+        path,
+        before,
+        after,
+        names=names,
+        trials=NativeTrials(pcb_data, config, results, outcome), parallel_pads=True,
+    )
+    if getattr(outcome, "_drc_board", None):
+        outcome._drc_delta = _copper_delta(results, outcome)

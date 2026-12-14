@@ -39,4 +39,8 @@ gain too small to distinguish from the grid is rejected.
 
 ## Result
 
-The result is shorter, simpler, or unchanged when no admissible improvement is found.
+**Center and spread tracks** may lengthen a track to balance space on its own layer. A front track between front pads can be centered. Front SMD pads cannot guide a back track that appears between them. Anchors still apply.
+
+Gloss tries to retain independent edits if KiCad rejects part of the proposal. The log distinguishes modified, partial and excluded nets. Unchanged copper does not imply a globally optimal route.
+
+The busy cursor indicates synchronous work. Checks can continue after the multi-net progress window closes. Wait for the Gloss button to return. See the [user guide](gloss_dsheet.md).

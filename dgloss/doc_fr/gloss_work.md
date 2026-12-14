@@ -19,83 +19,27 @@ techniques. `gloss_rules.md` reste l'autorité : en cas d'écart, ce document do
 - Pour les phases de réduction, accepter uniquement un gain strictement
   supérieur au pas de grille utile.
 
-## Liaison post-smooth
+## Entrées et reprise en V5.3.0
 
-Deux entrées sont séparées :
+Le plugin et le CLI appellent `run_final_gloss()`, qui délègue à `run_post_smooth_gloss()`. Aucun lissage préalable n’est imposé. L’[API KRT](gloss_krt_python_api.md) accepte aussi un routage déjà lissé. Résoudre les exclusions sur le cuivre courant et garder les objets hors portée comme obstacles. Les arcs non représentables excluent leur net. Les arcs pris en charge restent fixes pendant la recherche sur segments.
 
-1. `run_final_gloss()` est l'adaptateur du plugin. Il demande le dernier
-   `smooth_octolinear_chains()` à KRT, puis transmet ce résultat au gloss.
-2. `run_post_smooth_gloss()` reçoit un résultat déjà smoothé. Cette entrée ne
-   relance jamais le smooth. Elle reste une API Python publique compatible KRT,
-   afin que KRT puisse appeler dgloss à la fin de son dernier smooth ou
-   l'intégrer ultérieurement plus étroitement à son processus d'autoroutage.
+G0 partage le contexte au sein d’une tentative. Après un refus local, rétablir l’état de référence, reconstruire le sous-ensemble puis le certifier. Les références ne sont valides que pour le cuivre et les règles qui les ont produites. Le centrage facultatif intervient en fin de recherche, avant la validation.
 
-Le contrat détaillé de cette seconde entrée est défini dans
-[`gloss_krt_python_api.md`](gloss_krt_python_api.md). Son maintien ne dépend pas
-de la création d'un CLI.
+### Branches et obstacles
 
-Le gloss n'est appelé qu'une fois, après tous les smooth intermédiaires et la
-réconciliation finale. G0 résout alors une fois la sélection et les exclusions,
-puis `build_gloss_context()` reconstruit, depuis le cuivre final, les couches,
-caches, obstacles et grilles nécessaires avec les constructeurs KRT. Les nets
-protégés par KRT et les nets à arcs sont retirés de la portée modifiable avant
-cette construction ; ils restent présents comme obstacles. Un via verrouillé
-protège son net complet, conformément à la politique KRT.
+G0 construit l’union des branches des segments sélectionnés à partir de la topologie KRT. Le parcours s’arrête aux pads, extrémités libres et jonctions. Une différence de largeur seule n’interrompt pas la connexion. Le net entier reste présent pour les contrôles. Chaque remplacement met à jour les identités de segments modifiables. Une fusion colinéaire proposée par KRT doit conserver le support du cuivre et la connectivité.
 
-Le même `GlossContext` est transmis à toute la chaîne et à G4. Les mises à jour
-ultérieures remplacent seulement le cache KRT du net effectivement modifié ;
-elles ne reconstruisent ni la grille, ni la base d'obstacles. Les modules issus
-des jalons G3.x fournissent uniquement leurs recherches géométriques internes :
-ils ne résolvent plus leur propre sélection et ne recalculent plus de liste de
-nets verrouillés. `KrtClearanceAdapter` reste une couche d'adaptation mince vers
-les contrôles KRT ; il ne recrée pas un moteur de clearance parallèle.
-
-### Portée par branche élémentaire
-
-Lorsqu'un appelant fournit des segments graines, G0 construit une seule fois
-leur union de branches élémentaires depuis la topologie KRT finale. Le parcours
-s'arrête aux pads, extrémités libres et jonctions ; il emploie les primitives
-KRT de géométrie des pads et de portée des vias. Le net complet reste présent
-pour les obstacles et les contrôles de connectivité.
-
-Le contexte transporte l'ensemble des identités de segments modifiables. À
-chaque remplacement accepté, il retire les anciennes identités et ajoute les
-nouvelles. Les étapes G3 à G3.5 filtrent sur cet ensemble commun au lieu de
-reconstruire la branche. Le dernier smooth et la fusion collinéaire restent les
-fonctions KRT : un résultat temporaire limité à la branche active leur option
-`keep_input_copper`, puis l'adaptateur réconcilie leurs ajouts et suppressions
-avec le résultat réel. Aucun changement de KRT ou de Rust n'est nécessaire.
-
-Dans un T à rail collinéaire, la branche sélectionnée peut déplacer son point
-de raccordement sur le rail car le cuivre du rail demeure géométriquement
-inchangé. La variante sans rail collinéaire n'est tentée que si toutes les
-branches qu'elle devrait réécrire appartiennent à la portée modifiable.
-
-La vue d'obstacles étrangers est également unique pour toute l'exécution. Elle
-est clonée une seule fois depuis la grille KRT persistante, puis l'exclusion
-passe d'un net au suivant avec les opérations batch d'ajout et de retrait déjà
-fournies par KRT. Lorsqu'un net change, son cache recalculé remplace l'ancien
-dans la grille persistante et dans cette vue réutilisable. Cette organisation
-évite une copie profonde de la grille pour chaque couple étape/net sans changer
-son contenu observable ni les règles de clearance.
+Dans un T à rail colinéaire, la branche peut glisser si le rail ne change pas géométriquement. Sans rail colinéaire, toutes les branches à réécrire doivent être modifiables. La vue des obstacles étrangers suit les changements de net et les mises à jour de la grille. Les modèles affectés par une modification ou une restauration sont invalidés.
 
 ## Décomposition des étapes
 
-### G0 — intégration transparente
+### G0 — intégration
 
-Brancher le gloss après le dernier smooth, reconstruire son contexte depuis le
-résultat final et rendre une sortie identique lorsque le gloss ne transforme
-rien. Aucun traitement spécifique à l'absence de sélection de nets n'est
-introduit.
+Partir du cuivre transmis, résoudre la sélection et les protections et conserver une sortie inchangée sans transformation retenue. L’absence de coche dans la boîte interdit le lancement. Une liste de nets vide dans l’API moteur peut au contraire désigner toute la carte.
 
 ### G1 — visualisation
 
-Afficher uniquement les changements : ancien cuivre en pointillés, nouveau
-cuivre en trait continu, anciennes et nouvelles positions des vias mobiles.
-La visualisation est aval du calcul et ne peut ni permettre, ni interdire une
-transformation. Elle appartient exclusivement à l'adaptateur du plugin : le
-cœur `dgloss` ne connaît ni `pcbnew`, ni les couches User. `add_layer_user()`
-active et nomme une couche User libre sans écraser une couche occupée.
+L’ancien tracé apparaît en pointillés, le nouveau en trait continu. Les adaptateurs fournissent cette visualisation, facultative en CLI via `--debug-layer`. Une couche User indisponible ne doit pas bloquer le traitement du cuivre. Le moteur reste indépendant de pcbnew.
 
 ### G2 — essai d'intégration supprimé
 
@@ -175,38 +119,15 @@ création de cuivre. À l'échec, restaurer exactement le résultat KRT.
 G3.5 agrège une instance `GlossStats`, conserve le gain du smooth KRT séparé du
 gain dgloss et produit une vue cumulée de debug sans dupliquer le cuivre.
 
-### G4 — passes de convergence
+### G4 — passes supplémentaires
 
-Lorsque `enable_multipasses` est actif, G4 rappelle la chaîne G3.5 complète une
-fois par passe avec toute la liste de nets. Une liste vide signifie tous les
-nets. L'ordre déterministe alterne entre croissant et décroissant à chaque
-passe ; le résultat accepté d'un net est immédiatement visible par le suivant.
-Les passes s'arrêtent à la première passe complète sans transformation ou à
-l'expiration du budget global. G4 ne possède aucun algorithme géométrique
-propre : il orchestre exclusivement G3.5 et ses options.
+`passes.run_multinet_passes` alterne l’ordre des nets sur la portée autorisée. Arrêt au premier critère atteint parmi le budget partagé, la limite de passes, l’absence de transformation et le gain marginal. Par défaut, un gain au plus égal à 10 % du gain positif précédent arrête la répétition. Cette règle d’arrêt ne règle aucune distance physique.
 
-G4 appelle directement le noyau interne `_run_g3_5_pass()` une seule fois par
-passe, avec la liste complète dans l'ordre retenu et le `GlossContext` unique
-préparé par G0. Il ne rappelle ni l'entrée publique G0, ni
-`build_gloss_context()`. Après une transformation, seul le cache d'obstacles du
-net concerné est remplacé. Une erreur remonte sans être convertie en résultat
-vide ; G0 restaure alors atomiquement tout le gloss.
+### G5 et validation native
 
-À partir de G4, une seule couche User présente l'écart entre l'entrée du gloss
-et son résultat final.
+G5 contrôle le cuivre proposé, ses contacts, les partitions électriques et les attributs des vias. Le balayage tient compte des intersections en milieu de trajet. `recovery.py` regroupe les changements liés par leurs extrémités, y compris les anciennes et nouvelles positions d’un via. Une erreur interne ne doit pas être interprétée comme un refus géométrique récupérable.
 
-### G5 — certification de conformité
-
-G5 ne génère aucune géométrie. Après G4, il réutilise le graphe de connectivité
-KRT pour vérifier que la partition des pads et des zones de chaque net est
-strictement inchangée. Il revalide ensuite, avec l'adaptateur de règles KRT,
-chaque segment final effectivement déplacé et chaque via final mobile.
-
-Les dimensions, couches, net, verrouillage et attributs de fabrication d'un via
-mobile sont comparés avant/après. Les segments seulement réémis par la fusion
-colinéaire KRT sont identifiés comme géométriquement conservés et ne sont pas
-confondus avec du cuivre déplacé. Toute non-conformité déclenche le repli
-atomique déjà possédé par G0.
+`final_drc.py` compare l’entrée et la proposition avec KiCad. `drc_groups.py` utilise les constats pour classer les essais. `finish_subset.py` repart de la proposition immuable. Le mode exact écarte une tentative dès que G5 imposerait de retirer un autre net. Les variantes indépendantes utilisent des répertoires séparés. Seuls les contrôles externes sont parallélisés. Chaque extension acceptée remplace le dernier état certifié avec son rapport propre. La finition facultative doit garder la version antérieure si sa variante échoue.
 
 ## Modules et responsabilités
 

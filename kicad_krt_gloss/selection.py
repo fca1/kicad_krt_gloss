@@ -3,8 +3,6 @@
 from collections import defaultdict
 
 
-POSITION_DECIMALS = 6
-
 
 class NetHighlighter:
     """Dialog-owned copper brightening, read directly by KiCad's painter.
@@ -60,33 +58,18 @@ def selected_seed_segments(board, pcb_data):
     """Map selected native straight tracks to their KRT Segment objects."""
     import pcbnew
 
-    def mm(value):
-        return round(float(pcbnew.ToMM(value)), POSITION_DECIMALS)
-
-    def native_key(track):
-        a = (mm(track.GetStart().x), mm(track.GetStart().y))
-        b = (mm(track.GetEnd().x), mm(track.GetEnd().y))
-        return (frozenset((a, b)), board.GetLayerName(track.GetLayer()),
-                int(track.GetNetCode()), mm(track.GetWidth()))
-
-    def segment_key(segment):
-        a = (round(segment.start_x, POSITION_DECIMALS),
-             round(segment.start_y, POSITION_DECIMALS))
-        b = (round(segment.end_x, POSITION_DECIMALS),
-             round(segment.end_y, POSITION_DECIMALS))
-        return (frozenset((a, b)), segment.layer, int(segment.net_id),
-                round(float(segment.width), POSITION_DECIMALS))
+    from .board_adapter import _segment_key, _native_segment_key
 
     segments = defaultdict(list)
     for segment in pcb_data.segments:
         if not getattr(segment, "graphic", False):
-            segments[segment_key(segment)].append(segment)
+            segments[_segment_key(segment)].append(segment)
 
     selected = []
     for track in board.GetTracks():
         if not track.IsSelected() or track.GetClass() != "PCB_TRACK":
             continue
-        bucket = segments.get(native_key(track))
+        bucket = segments.get(_native_segment_key(board, pcbnew, track))
         if bucket:
             selected.append(bucket.pop())
     return selected
@@ -105,3 +88,27 @@ def native_arc_net_ids(board):
             if net_id > 0:
                 net_ids.add(net_id)
     return sorted(net_ids)
+
+
+def protect_native_arcs(board, data):
+    """Keep KRT chords as obstacles and pin both tangents of each native arc."""
+    native = {item.m_Uuid.AsString(): int(item.GetNetCode()) for item in board.GetTracks()
+              if item.GetClass() == "PCB_ARC"}
+    if not native:
+        return
+    counts = defaultdict(int)
+    ends = set()
+    for seg in data.segments:
+        uid = getattr(seg, "uuid", None)
+        if uid in native and seg.net_id == native[uid]:
+            counts[uid] += 1
+            seg.gloss_arc_fixed = True
+            ends.update((seg.net_id, seg.layer, round(x, 6), round(y, 6))
+                        for x, y in ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y)))
+    for seg in data.segments:
+        if any((seg.net_id, seg.layer, round(x, 6), round(y, 6)) in ends
+               for x, y in ((seg.start_x, seg.start_y), (seg.end_x, seg.end_y))):
+            seg.gloss_arc_fixed = True
+    # Missing/degenerate imports must retain the old whole-net exclusion.
+    data.gloss_unsafe_arc_nets = {net for uid, net in native.items() if counts[uid] < 2}
+    data.gloss_native_arc_ids = frozenset(native)

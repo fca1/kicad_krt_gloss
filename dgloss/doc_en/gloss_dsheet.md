@@ -7,8 +7,8 @@ This guide explains how to use and observe Track Gloss. Requirements are in
 ## Component status
 
 - Development branch: `main`
-- Plugin version: `0.1.3`
-- Integrated stage: G5
+- Plugin version: `5.3.0`
+- Integrated stage: G5 + DRC KiCad 10
 - Plugin scope: elementary branches seeded by selected straight tracks; other
   selected objects choose complete nets; an empty dialog selection means no
   checked nets and disabled actions
@@ -48,6 +48,7 @@ options:
 | `Use elementary branches` | Selected segments designate their BEs; unchecked, they designate their complete nets |
 | `KRT grid step (mm)` | Sets KRT resolution and the minimum useful gain |
 | `Time budget` | 10–240 second optimization budget, in 10-second increments |
+| `Center and spread tracks` | Optional illustrated post-processing, off by default. May add length. |
 | `Movable vias` | Allows movement of eligible mobile vias |
 | `Stay in corridor` | Enforces the admissible corridor for Gloss |
 | `G4 — Repeat Gloss until stable` | Enables additional G4 passes |
@@ -76,8 +77,7 @@ selection. These are plugin-only choices: the CLI always selects complete nets.
 
 The plugin budget defaults to 20 seconds and can be set from 10 to 240 seconds
 in 10-second increments. It cooperatively limits dgloss searches, not total
-runtime including certification and KiCad application. G4 may continue after
-the initial budget expires.
+runtime including certification and KiCad application. G4 shares the search deadline. Certification and DRC may continue after it expires.
 
 ## Python library use
 
@@ -94,6 +94,8 @@ options = GlossConfig(
     budget_seconds=20.0,
     enable_noncollinear_t_rails=True,
     enable_multipasses=True,
+    g4_max_passes=1,
+    center_tracks=False,
 )
 outcome = run_final_gloss(
     results, pcb_data, krt_config, options,
@@ -117,14 +119,7 @@ outcome = run_post_smooth_gloss(
 it, objects must be the `Segment` instances present in final `pcb_data`; their
 identity strictly limits changes without copying copper.
 
-The second form is strictly post-smooth: it rebuilds context but never reruns
-`smooth_octolinear_chains()`. `krt_smooth_complete=True` prevents duplication
-of canonical families just processed by final smooth. This is the public API
-for direct KRT integration. The standalone CLI does not set this certificate.
-
-G0 builds context once, including with G4. It first excludes length/timing
-groups, coupled differential pairs, impedance nets, nets containing locked
-copper, and nets containing arcs. Excluded nets remain obstacles.
+Both entry points use the same search without implicit smoothing. The compatibility argument `krt_smooth_complete` does not suppress any search family. KRT protections, explicit exclusions and unsupported arcs remain obstacles. Recovery reconstructs each trial.
 
 ## Configuration
 
@@ -133,6 +128,8 @@ options.
 
 | Field | Default | Meaning |
 |---|---:|---|
+| `center_tracks` | `False` | Optional same-layer centering |
+| `g4_max_passes` | `2` | Python default. The dialog defaults to 1. |
 | `enable_g3_1` | `True` | Enable G3.1 |
 | `enable_g3_2` | `True` | Enable G3.2 |
 | `enable_g3_3` | `True` | Enable G3.3 |
@@ -182,8 +179,8 @@ The CLI creates no visualization by default. `--debug-layer auto` applies the
 same selection rule; `--debug-layer User.N` requests a specific free layer from
 User.1 to User.9. If none is available, only visualization is skipped.
 
-## Failure behavior
+## Feedback and rejection
 
-If a stage fails or final certification rejects the result, all dgloss changes
-from the call are rolled back. Input copper is preserved and the plugin can
-return it to KiCad.
+The active KiCad profile stores settings in `kicad_krt_gloss.json`. A busy cursor covers preparation, single-net search, DRC, finishing and application. The multi-net progress window keeps Pause and Cancel interactive. Wait until the Gloss button returns.
+
+A local rejection can trigger subset recovery. The combined result must preserve connectivity and pass full DRC without new or worsened findings. Otherwise no copper is applied. Inspect the board before saving if an error occurred during native application.

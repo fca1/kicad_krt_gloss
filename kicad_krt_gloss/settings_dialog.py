@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import wx
 import wx.adv
 
+from .preferences import GRID, BUDGET, PASSES
 from .version import __version__
 
 
@@ -18,6 +19,7 @@ GENERAL_DEFAULTS = {
 }
 
 GLOSS_DEFAULTS = {
+    "center_tracks": False,
     "move_vias": True,
     "stay_in_corridor": False,
     "repeat_until_stable": True,
@@ -34,13 +36,15 @@ class GlossSettingsDialog(wx.Dialog):
                  initial_log="", on_import_scope=None,
                  on_net_selection_changed=None):
         super().__init__(
-            parent, title="KiCad KRT Gloss",
+            parent, title=f"KiCad KRT Gloss V{__version__}",
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.STAY_ON_TOP)
         values = dict(values or {})
         if "move_vias" not in values and "enable_g3_1" in values:
             values["move_vias"] = values["enable_g3_1"]
         values = dict(DEFAULTS, **values)
+        self._owns_busy_cursor = False
         self._on_gloss_callback = on_gloss
+        self.gloss_running = False
         self._on_import_scope_callback = on_import_scope
         self._selected_count = selected_count
         self._on_net_selection_changed = on_net_selection_changed
@@ -96,7 +100,7 @@ class GlossSettingsDialog(wx.Dialog):
         grid_label = wx.StaticText(panel, label="KRT grid step (mm):")
         row.Add(grid_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.grid_step = wx.SpinCtrlDouble(
-            panel, min=0.01, max=2.0, initial=float(values["grid_step"]),
+            panel, **GRID, initial=float(values["grid_step"]),
             inc=0.01, size=(100, -1))
         self.grid_step.SetDigits(3)
         grid_help = (
@@ -114,15 +118,14 @@ class GlossSettingsDialog(wx.Dialog):
         budget_label = wx.StaticText(panel, label="Time budget:")
         budget_row.Add(budget_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.budget_seconds = wx.SpinCtrlDouble(
-            panel, min=10.0, max=240.0,
+            panel, **BUDGET,
             initial=float(values["budget_seconds"]), inc=10.0,
             size=(90, -1))
         self.budget_seconds.SetDigits(0)
         budget_help = (
-            "Maximum time allocated to the initial Gloss optimization pass, "
-            "excluding G4. G4 uses its own pass-count and convergence limits. KRT "
-            "preprocessing, final validation and applying the result may make "
-            "the total runtime longer.")
+            "Search time shared by the initial pass, repeat passes and optional "
+            "track centering. KRT validation, KiCad "
+            "DRC and applying changes can take significant time beyond this budget.")
         budget_label.SetToolTip(budget_help)
         self.budget_seconds.SetToolTip(budget_help)
         budget_row.Add(self.budget_seconds, 0)
@@ -249,7 +252,7 @@ class GlossSettingsDialog(wx.Dialog):
         self._selection_actions.SetOrientation(wx.HORIZONTAL)
         self._wide_general_min = (self._general_left_column.CalcMin().width +
                                   self._general_right_column.CalcMin().width + self.FromDIP(32))
-        minimum_width = self._wide_general_min
+        minimum_width = max(self._wide_general_min, self._gloss_min_width)
         self.notebook.SetMinSize((minimum_width, self.FromDIP(460)))
         minimum = self.GetSizer().CalcMin()
         minimum = self.ClientToWindowSize(minimum)
@@ -311,8 +314,8 @@ class GlossSettingsDialog(wx.Dialog):
         repeat.SetValue(bool(values["repeat_until_stable"]))
         repeat.SetToolTip(
             "Run additional Gloss passes until no further change is found, "
-            "within the configured G4 pass limit and gain threshold. "
-            "Each additional whole-board pass can take significant time. "
+            "within the G4 pass limit and the shared search budget. "
+            ""
             "Local autogloss remains active when "
             "this option is disabled.")
         self.controls["repeat_until_stable"] = repeat
@@ -321,7 +324,7 @@ class GlossSettingsDialog(wx.Dialog):
         g4_passes.Add(wx.StaticText(panel, label="G4 passes:"), 0,
                       wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.g4_max_passes = wx.SpinCtrl(
-            panel, min=1, max=10, initial=int(values["g4_max_passes"]),
+            panel, **PASSES, initial=int(values["g4_max_passes"]),
             size=(70, -1))
         g4_passes_help = (
             "Maximum number of additional whole-board G4 passes after the "
@@ -333,9 +336,59 @@ class GlossSettingsDialog(wx.Dialog):
             repeat.Disable()
             self.g4_max_passes.Disable()
         content.Add(operations, 0, wx.EXPAND | wx.ALL, 8)
+        post = wx.StaticBoxSizer(wx.VERTICAL, panel, "Post-processing")
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        center = wx.CheckBox(post.GetStaticBox(), label="Center and spread tracks")
+        center.SetValue(bool(values["center_tracks"]))
+        tip = ("After Gloss, share spare clearance between parallel tracks and "
+               "nearby pads, vias or tracks. Keeps the same bends and fixed "
+               "endpoints. May slightly increase track length.")
+        center.SetToolTip(tip)
+        self.controls["center_tracks"] = center
+        row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
+        row.Add(self._spacing_preview(post.GetStaticBox(), tip), 0, wx.RIGHT, 8)
+        post.Add(row, 0, wx.EXPAND | wx.BOTTOM, 6)
+        content.Add(post, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
         content.AddStretchSpacer()
         panel.SetSizer(content)
+        self._gloss_min_width = content.CalcMin().width + self.FromDIP(12)
         self.notebook.AddPage(panel, "Gloss")
+
+    @staticmethod
+    def _spacing_preview(parent, tooltip):
+        """Draw at the display scale, using the same clearance for each gap."""
+        size = parent.FromDIP(wx.Size(292, 92))
+        bitmap = wx.Bitmap(size.width, size.height)
+        dc = wx.MemoryDC(bitmap)
+        dc.SetBackground(wx.Brush("#202B38"))
+        dc.Clear()
+        dc.SetUserScale(size.width / 328, size.height / 102)
+        dc.SetFont(wx.Font(wx.FontInfo(9).Bold()))
+        dc.SetTextForeground("#F2F6FB")
+        for x, label, rows in ((8, "Before", ((99,), (42, 63))),
+                               (184, "After", ((68,), (49, 87)))):
+            dc.DrawLabel(label, wx.Rect(x, 0, 136, 22), wx.ALIGN_CENTER)
+            for y, centers in zip((25, 65), rows):
+                dc.SetPen(wx.TRANSPARENT_PEN)
+                dc.SetBrush(wx.Brush("#CC4144"))
+                for edge in (x, x + 120):
+                    dc.DrawRoundedRectangle(edge, y, 16, 30, 2)
+                for pos in centers:
+                    dc.DrawRectangle(x + pos - 3, y - 2, 6, 34)
+                dc.SetPen(wx.Pen("#60D9E5", 1))
+                for a, b in zip((13,) + centers, centers + (123,)):
+                    left, right, h = x + a + 5, x + b - 5, y + 15
+                    dc.DrawLine(left, h, right, h)
+                    for end, sign in ((left, 1), (right, -1)):
+                        for dy in (-3, 3):
+                            dc.DrawLine(end, h, end + sign * 3, h + dy)
+        dc.SetPen(wx.Pen("#F2F6FB", 2))
+        dc.DrawLines([(154, 60), (173, 60), (166, 53)])
+        dc.DrawLine(173, 60, 166, 67)
+        dc.SelectObject(wx.NullBitmap)
+        diagram = wx.StaticBitmap(parent, bitmap=bitmap)
+        diagram.SetToolTip(tooltip)
+        return diagram
 
     @staticmethod
     def _create_gloss_illustration(parent, kind, tooltip):
@@ -404,7 +457,7 @@ class GlossSettingsDialog(wx.Dialog):
     def _sync_net_selection(self):
         names = self.scope_net_panel.get_selected_nets()
         self.selected_net_label.SetLabel(f"Selected Nets: {len(names)}")
-        self.gloss_button.Enable(bool(names))
+        self.gloss_button.Enable(bool(names) and not self.gloss_running)
         self.controls["repeat_until_stable"].Enable(len(names) > 1)
         self.g4_max_passes.Enable(len(names) > 1)
         if self._on_net_selection_changed is not None:
@@ -485,7 +538,23 @@ class GlossSettingsDialog(wx.Dialog):
                 self.notebook.Update()
                 break
 
+    def set_gloss_phase(self, label):
+        """Own one cursor level only outside the interactive progress loop."""
+        if label and not self._owns_busy_cursor:
+            wx.BeginBusyCursor()
+            self._owns_busy_cursor = True
+        elif not label and self._owns_busy_cursor:
+            wx.EndBusyCursor()
+            self._owns_busy_cursor = False
+        self.gloss_button.SetLabel(label or "Gloss")
+        # Flush paint only. Yielding all events would allow a second run or
+        # a close callback to enter while the board transaction is in flight.
+        self.gloss_button.Refresh()
+        self.gloss_button.Update()
+
     def _on_gloss(self, _event):
+        if self.gloss_running:
+            return
         self._show_action_tab("Gloss")
         names = self.scope_net_panel.get_selected_nets()
         if not names:
@@ -493,14 +562,16 @@ class GlossSettingsDialog(wx.Dialog):
         if self._on_gloss_callback is None:
             self.EndModal(wx.ID_OK)
             return
+        self.gloss_running = True
         self.gloss_button.Disable()
         try:
-            completed = self._on_gloss_callback(
-                self.values(), names, self.append_log)
-            if completed:
-                self._show_action_tab("Log")
+            self.set_gloss_phase("Préparation…")
+            self._on_gloss_callback(self.values(), names, self.append_log)
+            self._show_action_tab("Log")
         finally:
-            self.gloss_button.Enable()
+            self.set_gloss_phase(None)
+            self.gloss_running = False
+            self.gloss_button.Enable(bool(self.scope_net_panel.get_selected_nets()))
 
 
     def append_log(self, text):

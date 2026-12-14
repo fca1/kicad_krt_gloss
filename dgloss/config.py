@@ -26,6 +26,7 @@ class GlossConfig:
     # From the first G4 pass, compare its gain with the previous pass's gain.
     g4_min_gain_percent: float = 10.0
     g4_max_passes: int = 2
+    center_tracks: bool = False
 
     def __post_init__(self):
         import math

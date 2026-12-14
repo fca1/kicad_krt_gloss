@@ -3,7 +3,8 @@
 from collections import defaultdict
 
 from dgloss.krt_api import point_to_pad_distance
-from dgloss.krt_api import COINCIDENCE_TOL, via_copper_layers
+from dgloss.krt_api import COINCIDENCE_TOL
+from .physical import contacts
 
 
 def _endpoint_key(x, y):
@@ -50,28 +51,14 @@ def elementary_branch_segment_ids(pcb_data, seed_segments):
                 adjacency[node].append(segment)
                 actual[(id(segment), node)] = point
 
-        copper_layers = getattr(pcb_data.board_info, "copper_layers", None)
-        vias_at_position = defaultdict(list)
-        for via in pcb_data.vias:
-            if via.net_id == net_id:
-                vias_at_position[_endpoint_key(via.x, via.y)].append(via)
-        nodes_at_position = defaultdict(list)
-        for node in adjacency:
-            nodes_at_position[node[0]].append(node)
+        graph = contacts(pcb_data, net_id, net_segments, pcb_data.vias)
 
         def incident(node):
-            reached_layers = {node[1]}
-            for via in vias_at_position.get(node[0], ()):
-                layers = via_copper_layers(via, copper_layers)
-                if node[1] in layers:
-                    reached_layers.update(layers)
-            nodes = [candidate for candidate in nodes_at_position[node[0]]
-                     if candidate[1] in reached_layers]
-            unique = {}
-            for linked in nodes:
-                for segment in adjacency[linked]:
-                    unique[id(segment)] = segment
-            return list(unique.values())
+            if node in graph.links:
+                return adjacency[node] + [graph.links[node][1]]
+            if node in graph.stops:
+                return ()
+            return adjacency[node]
 
         def walk(seed, start_node):
             found = {id(seed)}
@@ -90,11 +77,15 @@ def elementary_branch_segment_ids(pcb_data, seed_segments):
                                   if item is not segment), None)
                 if following is None or id(following) in found:
                     break
+                # One physical arc becomes many KRT chords. They have no
+                # separate selectable native UUIDs and form a branch boundary.
+                if getattr(following, "uuid", None) in getattr(pcb_data, "gloss_native_arc_ids", ()):
+                    break
                 a = (_endpoint_key(following.start_x, following.start_y),
                      following.layer)
                 b = (_endpoint_key(following.end_x, following.end_y),
                      following.layer)
-                entry = a if a[0] == node[0] else b
+                entry = (graph.links[node][0] if node in graph.links else node)
                 # A pad terminal is a boundary from either direction, even
                 # when only the wider segment (or the other via layer) touches.
                 point = actual[(id(following), entry)]

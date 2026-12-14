@@ -38,6 +38,31 @@ def same_copper_support(first, second):
     return bool(first and second) and covered(first, second) and covered(second, first)
 
 
+def changed_members(old, new):
+    """Cancel exact multiset matches before passing replacements to G5.
+
+    KRT may return a whole run including untouched short members in reverse
+    order. Keep the original UUIDs. Even a one-nanometre shift is a change.
+    """
+    from collections import defaultdict
+    from .physical import ends
+
+    def identity(s):
+        return s.net_id, s.layer, s.width, tuple(sorted(ends(s)))
+
+    available = defaultdict(list)
+    for s in old:
+        available[identity(s)].append(s)
+    retained, added = set(), []
+    for s in new:
+        pool = available.get(identity(s))
+        if pool:
+            retained.add(id(pool.pop()))
+        else:
+            added.append(s)
+    return [s for s in old if id(s) not in retained], added
+
+
 def merge_in_scope(results, context, net_ids, propose):
     pcb = context.pcb_data
     scope = set(net_ids)
@@ -56,6 +81,9 @@ def merge_in_scope(results, context, net_ids, propose):
     for net_id in sorted({s.net_id for s in removed}):
         old = [s for s in removed if s.net_id == net_id]
         new = [s for s in proposed if s.net_id == net_id]
+        old, new = changed_members(old, new)
+        if not old and not new:
+            continue
         reason = None
         if not all(_octolinear_points((s.start_x, s.start_y), (s.end_x, s.end_y)) for s in new):
             reason = 'non_octolinear'

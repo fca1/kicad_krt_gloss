@@ -1,5 +1,7 @@
 # PACK0 — cartes de référence
 
+La [comparaison V5.2 / V5.3](reports/V530_2026_12_14.md) complète les cinq cartes du manifeste par Interface et carte B. Ces deux cas de terrain ne changent ni la composition ni les empreintes de PACK0.
+
 PACK0 désigne durablement les cinq cartes retenues le 7 septembre 2026 pour
 les mesures de temps et les contrôles de non-régression de Smooth Gloss KRT.
 Toute demande de test sur « PACK0 » se rapporte à cette liste, dans cet ordre.
@@ -13,7 +15,7 @@ Toute demande de test sur « PACK0 » se rapporte à cette liste, dans cet ordre
 | tildagon_base | Complexe | set15/tildagon_base.kicad_pcb |
 
 Racine locale du corpus :
-`C:/Users/frant/Documents/kicad_track_gloss_stress/sources`.
+`./sources`.
 Le [manifeste PACK0](PACK0.json) conserve les chemins relatifs et les SHA256
 des cartes originales. Vérifier les empreintes avant une comparaison ; une
 carte modifiée ne doit pas remplacer silencieusement la référence.

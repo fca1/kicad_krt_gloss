@@ -11,7 +11,7 @@ from .krt_clearance import stable_copper_search
 from .same_net_index import SameNetSegments
 from dgloss.krt_api import point_to_pad_distance
 from dgloss.krt_api import calculate_route_length
-from dgloss.krt_api import pos_key, FP_EPS_MM
+from dgloss.krt_api import pos_key, FP_EPS_MM, SpatialIndex
 
 from .algorithm import (_candidate_clearance)
 from .route_geometry import (_connector_families, _edge_directions, _right_angle, _touches_other_same_net)
@@ -41,9 +41,16 @@ def _walk_terminal_chain(pcb_data, net_id, pad):
                     if segment.net_id == net_id and
                     not getattr(segment, "graphic", False)]
     contacts = []
+    rx, ry = SpatialIndex._pad_half_extents(pad)
     for segment in net_segments:
+        margin = segment.width / 2 + 2e-6
+        if (min(abs(segment.start_x - pad.global_x), abs(segment.end_x - pad.global_x)) > rx + margin
+                or min(abs(segment.start_y - pad.global_y), abs(segment.end_y - pad.global_y)) > ry + margin):
+            continue
         for point in _endpoint_in_pad(segment, pad):
             contacts.append((segment, point))
+    if not contacts:
+        return None
     # Count independent entries, not endpoints: a short terminal segment can
     # lie entirely inside the pad and share its next joint with the exit leg.
     total_incidence = defaultdict(int)
@@ -160,7 +167,10 @@ def _best_pad_connector(context, pad, chain, points, outside, net_vias, foreign,
     dx, dy = abs(anchor[0] - centre[0]), abs(anchor[1] - centre[1])
     lower_bound = max(dx, dy) + (math.sqrt(2.0) - 1.0) * min(dx, dy)
     gain_margin = 1e-7 * max(1.0, old_length, lower_bound)
-    if old_length - lower_bound < context.coord.grid_step - gain_margin:
+    compact = (not stay_in_corridor and len(chain) > 1 and
+               getattr(context, "certify_whole_board", False))
+    threshold = 0. if compact else context.coord.grid_step
+    if old_length - lower_bound < threshold - gain_margin:
         return None
     outside = SameNetSegments(outside)
     best, score = None, None
@@ -173,7 +183,16 @@ def _best_pad_connector(context, pad, chain, points, outside, net_vias, foreign,
             if score is not None and candidate_score >= score:
                 break
             if old_length - length <= context.coord.grid_step + 1e-12:
-                break
+                if not compact or length > old_length + 1e-9 or len(candidate) > len(chain):
+                    break
+                if len(candidate) == len(chain):
+                    # A prefix can become collinear with its fixed suffix.
+                    # Accept equal record counts only for a real bend reduction.
+                    from .finish_refine import turns
+                    pads = context.pcb_data.pads_by_net.get(chain[0].net_id, ())
+                    if (turns(outside + tuple(candidate), net_vias, pads)[1] >=
+                            turns(outside + tuple(chain), net_vias, pads)[1]):
+                        continue
             if not _candidate_clearance(context, foreign, candidate, source, chain, defer_exact=True):
                 continue
             if (_touches_other_same_net(candidate, outside, net_vias, (centre, anchor)) or
@@ -220,12 +239,10 @@ def optimize_pad_terminals(context, results, deadline=None, *, net_ids,
             if not context.segments_editable(chain):
                 continue
             removed_ids = {id(segment) for segment in chain}
-            current = [segment for segment in context.pcb_data.segments
-                       if segment.net_id == net_id]
+            current = board_views(context.pcb_data).segments(net_id)
             outside = [segment for segment in current
                        if id(segment) not in removed_ids]
-            net_vias = [via for via in context.pcb_data.vias
-                        if via.net_id == net_id]
+            net_vias = board_views(context.pcb_data).vias(net_id)
             cache = getattr(context, "search_cache", None)
             cache_key = None
             if cache is not None:

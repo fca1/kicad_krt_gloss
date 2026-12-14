@@ -1,5 +1,7 @@
 # Gloss IPC — development version 0.1.6
 
+This page documents the separate IPC integration. The [5.3.0 KiCad 10 release](V5.3.md) uses the native ActionPlugin. Its installation does not update the IPC service or its manifest.
+
 The IPC action runs outside PCB Editor. All live board operations use
 `kicad-python` 0.8.0. KRT 0.24.2 remains unmodified and supplies geometry,
 clearance and electrical validation. There is no pcbnew fallback in this action.

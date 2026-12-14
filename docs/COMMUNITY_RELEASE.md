@@ -1,8 +1,6 @@
 # Community testing release — 0.1.4
 
-Historical release procedure. Current development is **0.1.5 / IPC / KRT
-0.23.1** for recent KiCad 10.99/11; see [IPC installation](IPC.md).
-The commands below now stage the current version, not the historical release.
+Historical release procedure for 0.1.4 only. For native KiCad 10 version 5.3.0 use the [current guide](V5.3.md) and [deployment checklist](REPRISE_PROJET.md). IPC is a separate integration. Commands run from a newer checkout use that checkout's version.
 
 Updated 12 October 2026. This procedure describes the repository tools; it does
 not establish that a GitHub release or PCM catalogue entry has been published.
@@ -54,7 +52,7 @@ download four official binaries matching `KRT/VERSION`. The local untracked
    directory outside KiCad's plugin discovery paths and record its location.
 2. Copy the **contents** of `unpacked/plugins/` into the plugin installation
    directory. The validated workstation uses
-   `C:/Users/frant/Documents/KiCad/10.0/3rdparty/plugins/com_github_fca1_kicadkrtgloss`.
+   `<Documents>/KiCad/10.0/3rdparty/plugins/com_github_fca1_kicadkrtgloss`.
    Resolve the actual user path on other machines. Do not copy the entire
    `unpacked/` directory or leave duplicate plugin installations.
 3. Compare installed files with staging, excluding Python caches. Verify the

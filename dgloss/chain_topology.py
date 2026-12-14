@@ -22,7 +22,7 @@ def _via_anchors(pcb_data, vias, layers):
             for layer in (via_copper_layers(via, stack) if stack else layers)}
 
 
-def _simple_chains(pcb_data, net_id, allowed_segment_ids=None):
+def _simple_chains(pcb_data, net_id, allowed_segment_ids=None, *, include_single=False):
     """Return conservative same-layer/width chains; pads, vias and nodes anchor."""
     views = board_views(pcb_data)
     all_segments = views.segments(net_id)
@@ -32,9 +32,10 @@ def _simple_chains(pcb_data, net_id, allowed_segment_ids=None):
                     not getattr(s, "locked", False) and
                     (allowed_segment_ids is None or
                      id(s) in allowed_segment_ids)]
-    if len(net_segments) < 2:
+    minimum_size = 1 if include_single else 2
+    if len(net_segments) < minimum_size:
         return []
-    key = (tuple(map(id, all_segments)), tuple(map(id, net_segments)),
+    key = (minimum_size, tuple(map(id, all_segments)), tuple(map(id, net_segments)),
            tuple(map(id, net_vias)))
     cached = views.chains.get(net_id)
     if cached is not None and cached[0] == key:
@@ -94,7 +95,7 @@ def _simple_chains(pcb_data, net_id, allowed_segment_ids=None):
                     if not following:
                         break
                     seg = following[0]
-                if current != anchor and len(ordered) >= 2:
+                if current != anchor and len(ordered) >= minimum_size:
                     chains.append(_Chain(ordered, points, layer, width))
     views.chains[net_id] = key, chains, tuple(all_segments), tuple(net_vias)
     return chains

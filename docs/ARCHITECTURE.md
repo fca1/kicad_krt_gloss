@@ -1,15 +1,22 @@
 # Architecture du moteur Gloss
 
+## Chemin de production V5.3.0
+
+1. `settings_dialog.py` ouvre le sablier avant la préparation. `action_plugin.py` suspend son indication pendant `GlossProgressDialog.ShowModal()`, la réactive pour les phases synchrones et la libère dans `finally`. Seule la mise en peinture du bouton est forcée, sans boucle générale de traitement des événements. Le parcours direct sans dialogue garde son propre compteur de curseur.
+2. `branch_selection_prototype.py` résout les branches mémorisées à partir des objets natifs. `pipeline.py` reconstruit la portée, garde les protections KRT et partage le délai de recherche. `centering.py` regroupe les segments par couche et direction, vérifie les limites communes et conserve les ancrages.
+3. `certification.py`, `topology.py` et `recovery.py` séparent les refus récupérables des erreurs techniques. Le regroupement suit les extrémités, les deux positions d’un via et ses couches. Après retrait d’une transformation, recalculer la connectivité et les contrôles du cuivre retenu. Les zones concernées font partie de la vérification.
+4. `board_adapter.py` produit les cartes natives détachées. `final_drc.py` et `drc_witnesses.py` comparent les constats physiques à la référence, y compris les défauts préexistants. KiCad reçoit `--severity-all --all-track-errors --refill-zones`. Les fichiers de projet et de règles accompagnent la carte.
+5. `drc_groups.py` classe les changements à partir des nets, couches, extrémités et ouvertures de masque désignés. Une zone peut apparaître à la place de la piste responsable. Cette proximité oriente les essais sans autoriser de cuivre. `finish_subset.py` élimine les variantes qui perdraient un net déjà accepté. Tester ensemble les changements compatibles puis subdiviser en cas de refus. Une branche retrouvée ne vaut pas une couche entière.
+6. Seuls les processus CLI travaillent simultanément pour ces essais, au plus deux à la fois pour la reprise groupée, dans des dossiers distincts. KRT et pcbnew restent sur le fil appelant pour construire les variantes. Le cache des rapports est local à l’appel. Sa clé inclut le chemin et les métadonnées du CLI, le nom de carte et les empreintes de la carte, du projet et des règles. Un changement d’entrée pendant une analyse invalide l’essai. Les rapports de deux variantes ne se combinent jamais.
+7. Chaque succès conserve ensemble le cuivre, les résultats et le rapport correspondant. Une tentative refusée restaure le dernier état certifié. La finition facultative dispose de ses propres contrôles. Le pont applique uniquement le résultat retenu et vérifie le cuivre natif.
+
+Les sections datées décrivent l’évolution du moteur. Les [règles générales](../dgloss/doc_fr/gloss_rules.md) et la [recette V5.3](reports/V530_2026_12_14.md) fixent la référence actuelle.
+
 Le plugin KiCad charge une carte détachée, configure le moteur et applique
 uniquement son résultat certifié. KRT conserve la responsabilité des distances,
 obstacles, clearances et graphes électriques. La façade `dgloss/krt_api.py`
 résout les symboles une fois ; elle n'ajoute pas de dispatch par candidat.
-`kicad_krt_gloss/ipc_bridge.py` est la frontière inverse courante : elle lit
-la carte et les règles actives, prépare un instantané privé pour KRT et publie
-le résultat certifié dans une transaction IPC. `ipc_rules.py` adapte les règles
-et `ipc_snapshot.py` les poses d'empreintes KiCad 11, sans modifier KRT.
-`kicad_bridge.py` conserve la frontière historique SWIG pour les régressions
-KiCad 10. Voir [les capacités et limites IPC](IPC.md).
+Pour la V5.3.0 native, `kicad_bridge.py` est la frontière active entre KiCad 10 et les adaptateurs du plugin. Les fichiers `ipc_bridge.py`, `ipc_rules.py` et `ipc_snapshot.py` concernent une autre intégration, décrite dans `docs/IPC.md` du dépôt.
 
 ## Responsabilités
 

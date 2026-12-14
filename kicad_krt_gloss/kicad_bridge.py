@@ -6,6 +6,15 @@ one place, so the orchestration can be tested without a live editor.
 """
 
 
+from contextlib import contextmanager
+import json
+import shutil
+import tempfile
+from pathlib import Path
+import subprocess
+import sys
+
+
 class KiCadBoardBridge:
     """Adapt native board access without duplicating KRT's responsibilities."""
 
@@ -17,6 +26,15 @@ class KiCadBoardBridge:
             import pcbnew
             return pcbnew
         return self._pcbnew_module
+
+    def profile_path(self):
+        return self._pcbnew().SETTINGS_MANAGER.GetUserSettingsPath()
+
+    @staticmethod
+    def changed_nets(results, outcome):
+        from .board_adapter import _copper_delta
+        return {key[-1] if key[0] == "arc" else key[2]
+                for key in _copper_delta(results, outcome)}
 
     def active_board(self):
         """Return the board currently owned by KiCad, if any."""
@@ -30,7 +48,18 @@ class KiCadBoardBridge:
     def build_pcb_data(board):
         """Delegate native-board import to KRT through the dgloss façade."""
         from dgloss.krt_api import build_pcb_data_from_board
-        return build_pcb_data_from_board(board)
+        from .debug_overlay import LAYER_NAME
+        # The previous comparison can contain thousands of disconnected
+        # dashes. These are not routing guides. Keep every other layer intact.
+        user_layer = board.GetLayerID("User.1")
+        owned = user_layer >= 0 and board.GetLayerName(user_layer) == LAYER_NAME
+        data = (build_pcb_data_from_board(board, guide_layer="")
+                if owned else build_pcb_data_from_board(board))
+        data.gloss_live_fills = list(_live_fill_rings(board))
+        if getattr(data, "segments", None):
+            from .selection import protect_native_arcs
+            protect_native_arcs(board, data)
+        return data
 
     @staticmethod
     def selected_net_ids(board):
@@ -81,6 +110,147 @@ class KiCadBoardBridge:
         return build_krt_config(board, pcb_data, grid_step, net_ids=net_ids)
 
     @staticmethod
+    def check_board(board, pcb_data, config, results, outcome):
+        from .board_adapter import check_board
+        return check_board(board, pcb_data, config, results, outcome)
+
+    @staticmethod
+    def has_copper_delta(results, outcome):
+        from .board_adapter import _copper_delta
+        return bool(_copper_delta(results, outcome))
+
+    def clear_overlay(self, board):
+        from .gloss_visualization import add_changes_to_board
+        add_changes_to_board(board, {})
+        self.refresh()
+
+    @staticmethod
     def apply_outcome(board, results, outcome):
         from .board_adapter import apply_gloss
         return apply_gloss(board, results, outcome)
+
+
+@contextmanager
+def detached_finish(board, initial, results, baseline, stages, combined):
+    """Render a finish and both references with identical project rules."""
+    import pcbnew
+    from .board_adapter import render_native_outcome, _copper_delta
+
+    if not board.GetFileName():
+        raise ValueError("Save the board once so KiCad can resolve its project rules")
+    project = Path(board.GetFileName())
+    names = {net: obj.name for net, obj in initial.nets.items()}
+    with tempfile.TemporaryDirectory(prefix="krg-finish-") as directory:
+        paths = []
+        for label in ("source", "previous", "candidate"):
+            folder = Path(directory) / label
+            folder.mkdir()
+            paths.append(folder / project.name)
+            for ext in (".kicad_pro", ".kicad_dru"):
+                rule = project.with_suffix(ext)
+                if rule.is_file():
+                    shutil.copyfile(rule, folder / rule.name)
+        source, previous, candidate = paths
+        pcbnew.PCB_IO_KICAD_SEXPR().SaveBoard(str(source), board)
+        from .final_drc import restore_previous
+        if not restore_previous(source, previous, baseline, _copper_delta(results, baseline)):
+            render_native_outcome(source, previous, names, results, baseline)
+        render_native_outcome(source, candidate, names, stages, combined)
+        combined._drc_delta = _copper_delta(stages, combined)
+        # A shallow copy inherited its parent's certificate, not its own.
+        vars(combined).pop("_drc_board", None)
+        yield source, previous, candidate
+
+
+def _live_fill_rings(board):
+    """Detach polygon coordinates before the background gloss worker starts."""
+    import pcbnew
+
+    def ring(chain):
+        return [(p.x / 1e6, p.y / 1e6) for p in chain.CPoints()]
+
+    for zone in board.Zones():
+        if zone.GetIsRuleArea() or zone.IsTeardropArea():
+            continue
+        for lid in zone.GetLayerSet().Seq():
+            if not pcbnew.IsCopperLayer(lid) or not zone.HasFilledPolysForLayer(lid):
+                continue
+            polygons = zone.GetFilledPolysList(lid)
+            for i in range(polygons.OutlineCount()):
+                yield (zone.m_Uuid.AsString(), pcbnew.LayerName(lid),
+                       ring(polygons.COutline(i)),
+                       [ring(polygons.CHole(i, j)) for j in range(polygons.HoleCount(i))])
+
+
+def width_edges(board_path, rows):
+    import pcbnew
+    if not pcbnew.GetBuildVersion().startswith("10.0."):
+        return {}
+    board = pcbnew.LoadBoard(str(board_path))
+    minimum = int(board.GetDesignSettings().m_TrackMinWidth)
+    graph = board.GetConnectivity()
+    tracks = {s.m_Uuid.AsString(): s for s in board.GetTracks()
+              if s.GetClass() == "PCB_TRACK"}
+    edges = {}
+    for key, row in rows:
+        uid = row["items"][0]["uuid"]
+        track = tracks.get(uid)
+        if track is None or uid in edges:
+            return {}
+        width = int(track.GetWidth())
+        if not track.GetNetname() or not 0 < width < minimum:
+            return {}
+        a, b = track.GetStart(), track.GetEnd()
+        meta = json.dumps({k: v for k, v in row.items() if k != "items"}, sort_keys=True)
+        rule = (track.GetNetname(), track.GetLayerName(), minimum, width, meta)
+        contacts = {t.m_Uuid.AsString() for t in graph.GetConnectedTracks(track)}
+        contacts.update(p.m_Uuid.AsString() for p in graph.GetConnectedPads(track))
+        edges[uid] = (rule, (a.x, a.y), (b.x, b.y), contacts, key)
+    return edges
+
+
+def islands(board, ids):
+    import pcbnew
+
+    if not pcbnew.GetBuildVersion().startswith("10.0."):
+        return {}
+    pcb = pcbnew.LoadBoard(str(board))
+    pcb.BuildConnectivity()
+    zones = {z.GetNetCode() for z in pcb.Zones()}
+    connectivity = pcb.GetConnectivity()
+    result = {}
+    for item in [*pcb.GetTracks(), *pcb.GetPads()]:
+        uid = item.m_Uuid.AsString()
+        if uid not in ids or item.GetNetCode() in zones:
+            continue
+        members = list(connectivity.GetConnectedItems(item))
+        # Include every pad, via and alternative witness. Segment subdivision
+        # elsewhere in the island may change between the two native boards.
+        witnesses = sorted({uid} | {
+            m.m_Uuid.AsString() for m in members
+            if m.GetClass() in ("PAD", "PCB_VIA") or m.m_Uuid.AsString() in ids
+        })
+        result[uid] = [item.GetNetname(), witnesses]
+    return result
+
+
+def native_islands(cli, boards, ids):
+    if not ids:
+        return {}, {}
+    try:
+        import pcbnew
+    except ImportError:
+        python = Path(cli).with_name("python.exe")
+        if not python.is_file():
+            return {}, {}
+        data = subprocess.run(
+            [str(python), str(Path(__file__).resolve()), *map(str, boards)],
+            input=json.dumps(sorted(ids)), text=True, capture_output=True, check=True,
+        )
+        return json.loads(data.stdout.splitlines()[-1])
+    return [islands(p, ids) for p in boards]
+
+
+if __name__ == "__main__":
+    probes = set(json.load(sys.stdin))
+    print(json.dumps([islands(board, probes) for board in sys.argv[1:]]))

@@ -4,6 +4,7 @@ from collections import defaultdict, Counter
 from dataclasses import dataclass, replace
 import math
 from .execution import perf_counter
+from .finish_geometry import NM
 from .topology import ReplacementGuard
 from dgloss.krt_api import calculate_route_length
 from dgloss.krt_api import _segment_fits_wide
@@ -35,7 +36,9 @@ def _last_positive_chamfer_index(a, b, layer, width, net_id, grid_step,
                                  order, old_length):
     """Find the least-gain useful position without materializing the family."""
     diagonal_max = min(abs(b[0] - a[0]), abs(b[1] - a[1]))
-    upper = max(0, int((diagonal_max - 1e-9) // grid_step))
+    # The diagonal must itself span at least a grid step. Starting on
+    # a shorter residual would mistake an invalid shape for an obstacle.
+    upper = max(0, math.floor(diagonal_max / grid_step - 1 / math.sqrt(2)))
     if upper < 1:
         return 0
 
@@ -61,14 +64,7 @@ def _last_positive_chamfer_index(a, b, layer, width, net_id, grid_step,
 
 def _adaptive_chamfer_candidates(context, obstacles, a, b, layer, width,
                                  net_id, old_length, deadline=None):
-    """Search sampled chamfer positions, five KRT cells at a time.
-
-    The search starts next to the existing geometry and moves toward the
-    shortest connector. A grid rejection gets KRT's exact confirmation; a
-    confirmed first obstruction ends that family. Only the last five-cell
-    interval is refined at the actual KRT grid step.
-    """
-    stride = 5
+    """Follow consecutive KRT cells up to the first certified obstruction."""
     orders = (("x", "d", "y"), ("y", "d", "x"))
 
     def candidate(index, order):
@@ -96,32 +92,15 @@ def _adaptive_chamfer_candidates(context, obstacles, a, b, layer, width,
         if not last:
             continue
 
-        probe = max(1, last - stride)
-        first = candidate(probe, order)
-        if not clears(first):
-            continue
-        best = probe
-
-        while best > 1:
+        best = None
+        for index in range(last, 0, -1):
             if deadline is not None and perf_counter() >= deadline:
                 return
-            probe = max(1, best - stride)
-            tested = candidate(probe, order)
-            if clears(tested):
-                best = probe
-                continue
-
-            # Move back from the first obstruction one real grid cell at a
-            # time. Stop at the first valid point: anything beyond the
-            # obstruction belongs to another local basin.
-            for index in range(probe + 1, best):
-                if deadline is not None and perf_counter() >= deadline:
-                    return
-                tested = candidate(index, order)
-                if clears(tested):
-                    best = index
-                    break
-            break
+            if not clears(candidate(index, order)):
+                break
+            best = index
+        if best is None:
+            continue
         yield candidate(best, order)
 
 
@@ -204,9 +183,8 @@ def _reachable_segment_slides(context, source, outside, net_vias, anchors,
         gain_margin = 1e-7 * max(1.0, old_length, abs(rate))
         if (high is not None and max_steps is None and
                 abs(rate) * high >= step - gain_margin):
-            for _ in range(24):
-                if (high-low <= 1e-7 or
-                        (deadline is not None and perf_counter() >= deadline)):
+            while (high - low) * NM > 1:
+                if deadline is not None and perf_counter() >= deadline:
                     break
                 middle = (low+high)/2
                 segments = probe(middle)
@@ -265,56 +243,90 @@ def _candidate_geometry_valid(context, segments):
         for segment in segments)
 
 
-def _shortest_path(edges, points, excluded, prepared=None):
-    """Select the best G3 DAG path, ignoring exact-KRT rejected edges."""
-    # The caller may reuse this preparation only for this immutable graph.
-    # Exact rejections change ``excluded``, never the edge geometry or order.
+def _insert_label(front, cost, parent, step):
+    """Prune only interchangeable prefixes with identical continuation rules."""
+    distance, bends, records = cost
+    for other, _, _ in front:
+        if other[0] <= distance + 1e-12 and other[1] <= bends and (
+                other[0] < distance - 1e-12 or other[1:] <= (bends, records)):
+            return
+    front[:] = [label for label in front if not (
+        distance <= label[0][0] + 1e-12 and bends <= label[0][1] and
+        (distance < label[0][0] - 1e-12 or (bends, records) <= label[0][1:]))]
+    front.append((cost, parent, step))
+
+
+def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0.):
+    """Keep the length/bend Pareto front at each incoming direction."""
     if prepared is None:
         prepared = {}
     n = len(points) - 1
     best = [dict() for _ in range(n + 1)]
-    previous = {}
-    best[0][(None, False)] = (0.0, 0)
+    best[0][(None, False)] = [((0., 0, 0), None, None)]
     for i in range(n):
         if not best[i]:
             continue
         if i not in prepared:
             prepared[i] = [(edge, _edge_directions(edge[1], points[i], points[edge[0]]))
                            for edge in sorted(edges[i], key=lambda item: (item[0], item[3]))]
-        for state, cost in list(best[i].items()):
-            prior_direction, prior_changed = state
-            for edge, (first_direction, last_direction) in prepared[i]:
+        for (prior, modified), labels in best[i].items():
+            for edge, (first, last) in prepared[i]:
                 j, candidate, changed, length, edge_id = edge
                 if edge_id in excluded:
                     continue
-                if (prior_direction is not None and
-                        _right_angle(prior_direction, first_direction) and
-                        (prior_changed or changed)):
+                if (prior is not None and _right_angle(prior, first)
+                        and (modified or changed)):
                     continue
-                next_state = (last_direction, changed)
-                score = (cost[0] + length, cost[1] + len(candidate))
-                current_score = best[j].get(next_state)
-                better = (current_score is None or
-                          score[0] < current_score[0] - 1e-12 or
-                          (abs(score[0] - current_score[0]) <= 1e-12 and
-                           score[1] < current_score[1]))
-                if better:
-                    best[j][next_state] = score
-                    previous[(j, next_state)] = (i, state, edge)
-
+                turns = len(candidate) - 1 + int(prior is not None and prior != first)
+                front = best[j].setdefault((last, changed), [])
+                for label in labels:
+                    distance, bends, records = label[0]
+                    _insert_label(front, (distance + length, bends + turns,
+                                          records + len(candidate)), label, (i, edge))
     if not best[n]:
         return []
+    choices = [label for front in best[n].values() for label in front]
+    shortest = min(label[0][0] for label in choices)
+    # Spend only a fraction of this chain's saving. Recompute the bound
+    # after each exact KRT rejection, never against a blocked route.
+    allowance = 0.
+    if tradeoff:
+        original = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+        allowance = tradeoff * max(0., original - shortest)
+    chosen = min((label for label in choices
+                  if label[0][0] <= shortest + allowance + 1e-12),
+                 key=lambda label: (label[0][1], round(label[0][0], 12), label[0][2]))
     selected = []
-    cursor = n
-    state = min(best[n], key=lambda item: (
-        round(best[n][item][0], 12), best[n][item][1]))
-    while cursor:
-        i, prior_state, edge = previous[(cursor, state)]
-        selected.append((i, edge))
-        cursor = i
-        state = prior_state
-    selected.reverse()
-    return selected
+    while chosen[2] is not None:
+        selected.append(chosen[2])
+        chosen = chosen[1]
+    return selected[::-1]
+
+
+def _split_connectors(a, b, layer, width, net, step, guides=()):
+    """Split either shortest support across both ends, retaining exact anchors."""
+    for pair in _candidate_segments(a, b, layer, width, net):
+        if len(pair) != 2:
+            continue
+        dx, dy = pair[0].end_x - a[0], pair[0].end_y - a[1]
+        span = math.hypot(dx, dy)
+        if span < 2 * step or calculate_route_length(pair[1:]) < step:
+            continue
+        # Translate the middle leg through existing vertices. Both bends
+        # slide together and the outer legs keep their total length.
+        vx, vy = b[0] - pair[0].end_x, b[1] - pair[0].end_y
+        det = dx * vy - dy * vx
+        limit = step / span
+        weights = dict.fromkeys((.5, limit, 1 - limit))
+        if det:
+            for x, y in guides:
+                weights[((x - a[0]) * vy - (y - a[1]) * vx) / det] = None
+        for weight in weights:
+            if not limit <= weight <= 1 - limit:
+                continue
+            p = a[0] + weight*dx, a[1] + weight*dy
+            q = b[0] - (1-weight)*dx, b[1] - (1-weight)*dy
+            yield _segments_for_points([a, p, q, b], layer, width, net)
 
 
 @stable_copper_search
@@ -324,9 +336,50 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                             stay_in_corridor=False, accept_replacement=None):
     """Shortest valid path through a chain's ordered vertices (DAG dynamic program)."""
     n = len(chain.segments)
+    min_gain = context.coord.grid_step
+    # A monotone octilinear path cannot beat the octile metric. Bound the
+    # whole search before building the same-net index or probing KRT.
+    prefix = [0.0]
+    for s in chain.segments:
+        prefix.append(prefix[-1] + calculate_route_length([s]))
+    def lower_bound(a, b):
+        x, y = abs(b[0]-a[0]), abs(b[1]-a[1])
+        return max(x, y) + (math.sqrt(2) - 1) * min(x, y)
+
+    start, end = chain.points[0], chain.points[-1]
+    slack = 1e-6 * max(n, prefix[-1])
+    possible = prefix[-1] - lower_bound(start, end)
+    compact = (objective == "shorter" and include_canonical and not stay_in_corridor
+               and getattr(context, "certify_whole_board", False))
+    simplify_optimal = compact and n >= 2 and -1e-9 <= possible <= min_gain + slack
+    if objective == "shorter" and possible < min_gain - slack and not simplify_optimal:
+        return None
+    if objective == "fewer_segments" and n <= 2:
+        return None
     span_ids = {id(seg) for seg in chain.segments}
     from .same_net_index import SameNetSegments
     outside = SameNetSegments(seg for seg in net_segments if id(seg) not in span_ids)
+    # A direct connector or a split along its two supports is octile-optimal.
+    # Keep the general search for blocked or electrically unsafe candidates.
+    if (objective == "shorter" and include_canonical and not stay_in_corridor
+            and (possible > min_gain + slack or simplify_optimal)):
+        from itertools import chain as concatenate
+        for candidate in concatenate(
+                _candidate_segments(start, end, chain.layer, chain.width, net_id),
+                _split_connectors(start, end, chain.layer, chain.width, net_id, min_gain,
+                                  chain.points[1:-1] if compact and n > 3 else ())):
+            if deadline is not None and perf_counter() >= deadline:
+                return None
+            if simplify_optimal and (len(candidate) >= n or
+                                     calculate_route_length(candidate) > prefix[-1] + 1e-9):
+                continue
+            if (_candidate_geometry_valid(context, candidate)
+                    and not _touches_other_same_net(candidate, outside, net_vias, (start, end))
+                    and context.clearance_adapter.connector_clears(candidate)
+                    and (not accept_replacement or accept_replacement(chain.segments, candidate))):
+                return list(chain.segments), candidate
+        if simplify_optimal and n <= 3:
+            return None
     edges = defaultdict(list)
 
     # Keeping an original edge is always a valid option.
@@ -334,7 +387,6 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
         edges[i].append((i + 1, [seg], False,
                          calculate_route_length([seg]), None))
 
-    min_gain = context.coord.grid_step
     next_edge_id = 0
     next_family_id = 0
     family_edges = {}
@@ -349,12 +401,19 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
         for j in range(i + 2, n + 1):
             if deadline is not None and perf_counter() >= deadline:
                 break
-            old_length = calculate_route_length(chain.segments[i:j])
+            if objective == "fewer_segments" and j == i + 2:
+                continue
+            old_length = prefix[j] - prefix[i]
             families = []
             if include_canonical:
                 families.append(("canonical", _candidate_segments(
                     chain.points[i], chain.points[j], chain.layer,
                     chain.width, net_id)))
+                if (objective == "shorter" and (i == 0 or j == n) and j-i >= 3
+                        and old_length > lower_bound(chain.points[i], chain.points[j]) + slack):
+                    families.append(("split", _split_connectors(
+                        chain.points[i], chain.points[j], chain.layer, chain.width,
+                        net_id, min_gain)))
             if objective == "shorter" and stay_in_corridor:
                 # Try progressively longer connectors when the shortest one
                 # cannot be reached. A failed deformation is not a barrier
@@ -363,7 +422,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                                 _chamfer_candidate_families(
                                     chain.points[i], chain.points[j], chain.layer,
                                     chain.width, net_id, context.coord.grid_step))
-            if objective == "shorter":
+            if objective == "shorter" and (not compact or
+                    old_length > lower_bound(chain.points[i], chain.points[j]) + slack):
                 families.append(("chamfer_exact", _adaptive_chamfer_candidates(
                     context, foreign_obstacles, chain.points[i], chain.points[j],
                     chain.layer, chain.width, net_id, old_length, deadline)))
@@ -376,9 +436,7 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
             for _source, family in families:
                 if deadline is not None and perf_counter() >= deadline:
                     break
-                family_id = next_family_id
-                next_family_id += 1
-                family_edges[family_id] = []
+                family_id = None
                 for candidate in family:
                     if deadline is not None and perf_counter() >= deadline:
                         break
@@ -388,7 +446,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                         if (len(candidate) == 1 or abs(gain) > 1e-9 or
                                 len(candidate) >= j - i):
                             continue
-                    elif gain <= 1e-12:
+                    elif gain <= 1e-12 and not (
+                            compact and gain >= -1e-9 and len(candidate) < j - i):
                         break
                     if not _candidate_clearance(
                             context, foreign_obstacles, candidate, _source,
@@ -402,6 +461,12 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                     next_edge_id += 1
                     edges[i].append(
                         (j, candidate, True, new_length, edge_id))
+                    # The two shortest forms can have different directions
+                    # at BOTH joins. Neither dominates before composition.
+                    if family_id is None or (compact and _source in ("canonical", "split")):
+                        family_id = next_family_id
+                        next_family_id += 1
+                        family_edges[family_id] = []
                     family_edges[family_id].append(edge_id)
                     edge_families[edge_id] = family_id
                     edge_candidates[edge_id] = candidate
@@ -415,9 +480,19 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     excluded = set()
     exact_status = {}
     prepared_paths = {}
+    attempts = 0
     while True:
         if deadline is not None and perf_counter() >= deadline:
             return None
+        attempts += 1
+        if attempts == 3 and len(edge_candidates) >= 16:
+            # Only pay for a bulk query when the lazy solver keeps hitting
+            # obstacles. Do not disturb precedence inside viable families.
+            from .batch_clearance import blocked_edges
+            blocked = blocked_edges(context.clearance_adapter, edge_candidates)
+            for family in family_edges.values():
+                if all(key in blocked for key in family):
+                    excluded.update(family)
         selected = _shortest_path(edges, chain.points, excluded, prepared_paths)
         if not selected:
             return None
@@ -490,7 +565,7 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     if objective == "fewer_segments":
         if abs(gain) > 1e-9 or len(added) >= len(removed):
             return None
-    elif gain <= min_gain:
+    elif gain <= min_gain and not (compact and gain >= -1e-9 and len(added) < len(removed)):
         return None
     return removed, added
 
@@ -509,9 +584,23 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
     added_all = []
     per_net = []
     totals = {"nets_changed": 0, "segments_removed": 0,
+              "early_equal_removed": 0, "early_equal_added": 0,
               "segments_added": 0, "saved_mm": 0.0,
               "algorithm_ms": 0.0, "per_net": per_net}
-    for net_id in net_ids:
+    end = deadline
+    distribute = (end is not None and objective == "shorter" and not local_only
+                  and not stay_in_corridor and getattr(context, "certify_whole_board", False))
+    if distribute:
+        # A local edit of a plane owner can require rebuilding the plane.
+        # Visit cheaper nets first, retaining the supplied order for ties.
+        zones = Counter(z.net_id for z in context.pcb_data.zones)
+        net_ids = sorted(net_ids, key=lambda net: zones[net])
+    for index, net_id in enumerate(net_ids):
+        if distribute:
+            # Share the remaining time, recycling unused slices. Certification
+            # stays atomic even when a single probe overshoots its slice.
+            now = perf_counter()
+            deadline = now + (end - now) / (len(net_ids) - index)
         if deadline is not None and perf_counter() >= deadline:
             break
         started = perf_counter()
@@ -575,10 +664,17 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
             if objective == "fewer_segments":
                 if abs(gain) > 1e-9 or len(trial) >= len(current):
                     continue
-            elif use_local and abs(gain) <= 1e-7 and len(added) < len(removed):
-                pass
+            elif abs(gain) <= (1e-7 if use_local else 1e-9) and len(added) < len(removed):
+                if not use_local:
+                    totals["early_equal_removed"] += len(removed)
+                    totals["early_equal_added"] += len(added)
             elif gain <= (1e-7 if use_local else context.coord.grid_step):
-                continue
+                # The grid step limits new segment lengths. A smaller saving
+                # is still useful if it also simplifies the copper.
+                if (use_local or not include_canonical or gain <= 0 or
+                        not getattr(context, "certify_whole_board", False) or
+                        len(added) >= len(removed)):
+                    continue
             context.apply_replacement(removed, added)
             removed_net.extend(removed)
             added_net.extend(added)

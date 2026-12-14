@@ -16,7 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 PLUGIN = ROOT / "kicad_krt_gloss"
 KRT = ROOT / "KRT"
-VERSION = "0.1.6"
+VERSION = "5.3.0"
 KRT_VERSION = (KRT / "VERSION").read_text(encoding="utf-8").strip()
 BINARIES = (
     "grid_router-linux-x86_64.so",
@@ -54,13 +54,11 @@ def build(output_dir, *, stage_only=False):
         plugins = stage / "plugins"
         plugins.mkdir()
         for name in ("__init__.py", "action_plugin.py", "board_adapter.py", "kicad_bridge.py",
-                     "ipc_entry.py", "ipc_bridge.py", "ipc_rules.py", "ipc_snapshot.py", "ipc_protocol.pb",
-                     "ipc_overlay.py",
-                     "IPC_PROTOCOL_NOTICE.txt", "COPYING-IPC-GPL3.txt", "COPYING-PROTOBUF.txt",
-                     "plugin.json", "requirements.txt",
+                     "final_drc.py", "drc_groups.py", "pad_trials.py", "guarded_smd.py", "guarded_arcs.py",
+                     "drc_witnesses.py", "file_finish.py",
                      "debug_overlay.py", "gloss_visualization.py", "runtime.py", "selection.py",
                      "branch_selection_prototype.py", "branch_scope_list.py", "native_branch_selection.py",
-                     "settings_dialog.py", "progress_dialog.py", "version.py", "icon_24.png", "icon_64.png",
+                     "settings_dialog.py", "preferences.py", "progress_dialog.py", "version.py", "icon_24.png", "icon_64.png",
                      "icon_24_dark.png"):
             shutil.copy2(PLUGIN / name, plugins / name)
         dialog_images = plugins / "img_dlg"
@@ -79,9 +77,13 @@ def build(output_dir, *, stage_only=False):
         # Preserve the relative links in the public README after installation.
         readme_docs = plugins / "docs"
         readme_docs.mkdir()
-        shutil.copy2(ROOT / "docs" / "AUTHORS.md", readme_docs / "AUTHORS.md")
-        shutil.copy2(ROOT / "docs" / "IPC.md", readme_docs / "IPC.md")
-        _copytree(PLUGIN / "ipc_protocol_sources", plugins / "ipc_protocol_sources")
+        for name in ("AUTHORS.md", "V5.3.md", "ARCHITECTURE.md"):
+            shutil.copy2(ROOT / "docs" / name, readme_docs / name)
+        reports = readme_docs / "reports"
+        (reports / "data").mkdir(parents=True)
+        for name in ("V530_2026_12_14.md", "V2_KICAD10.md", "V2_CHART_R2.png", "data/v2_pack0_kicad10.json"):
+            shutil.copy2(ROOT / "docs" / "reports" / name, reports / name)
+        shutil.copy2(ROOT / "docs" / "PACK0.json", readme_docs / "PACK0.json")
         _copytree(ROOT / "docs" / "assets", readme_docs / "assets")
         _copytree(ROOT / "dgloss", plugins / "dgloss")
 

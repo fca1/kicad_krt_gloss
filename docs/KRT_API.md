@@ -1,11 +1,8 @@
 # Interface Gloss / KRT
 
-Référence du 19 octobre 2026 : KRT 0.23.1, commit
-`295f9ee197517e8323726853361eb137cc08ba9e`. Le plugin 0.1.5 utilise IPC ;
-voir [IPC.md](IPC.md). Le parseur, les modèles et les règles restent ceux de
-KRT, isolés dans `_gloss_embedded_krt`. Les fixtures de tests doivent utiliser
-ces mêmes classes : mélanger des Pad publics et privés casse les `isinstance`
-du SpatialIndex et produisait cinq échecs de tests artificiels.
+La V5.3.0 native repose sur KRT 0.24.18, révision `626719338b7e6ef401f19aed9d91685761d5b319`. Initialiser `configure_krt_runtime()` avant les imports du moteur. Utiliser les types privés KRT de la même instance et ne pas mélanger les classes du routeur chargé séparément. Le binaire chargé depuis le cache privé est identifié par son contenu. Les tests exercent les deux ordres d’import.
+
+Voir le [contrat Python](../dgloss/doc_fr/gloss_krt_python_api.md) et la [frontière native](ARCHITECTURE.md). Le document [IPC](IPC.md) concerne une intégration distincte. Les références datées ci-dessous décrivent les interfaces antérieures.
 
 Les imports KRT du moteur `dgloss`, de la CLI `gloss.py` et du plugin
 passent par `dgloss/krt_api.py`. KRT reste inchangé et conserve l'autorité

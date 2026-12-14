@@ -99,6 +99,9 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             _settings = settings
             _last_log = ""
 
+            def _remember_settings(self, values):
+                calls.append(("remember", values))
+
             def _prepare_selection(self, board, parent):
                 calls.append(("prepare",))
                 return prepared
@@ -134,11 +137,13 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             not any(call[0] == "dialog" for call in calls))
         assert ("prepare",) in calls if len(net_ids) != 1 else (
             ("prepare",) not in calls)
+        assert (("remember", settings) in calls) == (len(net_ids) != 1)
         run_call = next(call for call in calls if call[0] == "run")
         assert run_call[1] == ([3] if len(net_ids) != 1 else net_ids)
         if len(net_ids) != 1:
             assert run_call[2].get("prepared") == prepared
-            assert "show_progress" not in run_call[2]
+            # The dialog was opened with multiple nets but only N3 is checked.
+            assert run_call[2]["show_progress"] is False
             assert calls.count(('fresh',)) == 1
         else:
             assert run_call[2] == {"show_progress": False}
@@ -250,13 +255,13 @@ def test_selected_straight_track_maps_to_its_krt_segment_seed():
 
     track = Track(7)
     board = types.SimpleNamespace(
-        GetTracks=lambda: [track], GetLayerName=lambda _layer: "F.Cu")
+        GetTracks=lambda: [track], GetLayerName=lambda _layer: "Custom outer layer")
     segment = types.SimpleNamespace(
         start_x=3.0, start_y=4.0, end_x=1.0, end_y=2.0,
         layer="F.Cu", net_id=7, width=0.2, graphic=False)
     pcb_data = types.SimpleNamespace(segments=[segment])
 
-    with patch.dict(sys.modules, {"pcbnew": types.SimpleNamespace(ToMM=float)}):
+    with patch.dict(sys.modules, {"pcbnew": types.SimpleNamespace(ToMM=float, LayerName=lambda layer: "F.Cu")}):
         assert selected_seed_segments(board, pcb_data) == [segment]
 
 
@@ -486,8 +491,13 @@ def test_dialog_keeps_a_post_run_log_with_krt_style_controls():
     assert "on_import_scope=import_scope_selection" in action
     assert "parent.Bind(wx.EVT_CLOSE, close_dialog_with_parent)" in action
     assert "dialog = GlossSettingsDialog(\n                None" in action
-    assert 'print("\\n=== Track Gloss result ===")' in action
-    assert 'stats.get(\'krt_after_mm\'' in action
+    assert "append_log(text)" in action
+    assert "append_log(detail)" not in action
+    assert "_last_debug = captured.getvalue()" in action
+    assert "_last_log = text" in action
+    assert "Remembered scope:" not in (ROOT / "kicad_krt_gloss" /
+        "branch_selection_prototype.py").read_text(encoding="utf-8")
+
 
 def _dialog_method(name, namespace=None):
     """Load one dialog method without importing wx or constructing a dialog."""
@@ -591,7 +601,7 @@ def test_dialog_exposes_the_integrated_gloss_options_by_public_name():
     assert "For a direct KRT API call" not in source
     assert '"budget_seconds": 20.0' in source
     assert 'label="Time budget:"' in source
-    assert "min=10.0, max=240.0" in source
+    assert "**BUDGET" in source
     assert "inc=10.0" in source
 
     action = (ROOT / "kicad_krt_gloss" / "action_plugin.py").read_text(
@@ -661,7 +671,10 @@ def test_cli_exposes_optional_auto_or_explicit_debug_layer():
     source = (ROOT / "gloss.py").read_text(encoding="utf-8")
     assert '"--debug-layer"' in source
     assert 'choices=("auto",)' in source
-    assert 'write_cli_debug_overlay(' in source
+    assert 'publish(args, original, config, results, outcome)' in source
+    publisher = (ROOT / 'kicad_krt_gloss' / 'file_finish.py').read_text(encoding='utf-8')
+    assert 'write_cli_debug_overlay(' in publisher
+    assert 'target, outcome.visual_changes, args.debug_layer' in publisher
 
 
 def test_cli_public_corridor_and_whole_net_only_contract():
@@ -744,8 +757,8 @@ def test_rule_installation_retains_live_table_after_file_channels():
 
 
 def test_native_keys_distinguish_width_and_via_geometry():
-    pcbnew = types.SimpleNamespace(ToMM=float)
-    board = types.SimpleNamespace(GetLayerName=lambda layer: layer)
+    pcbnew = types.SimpleNamespace(ToMM=float, LayerName=lambda layer: layer)
+    board = types.SimpleNamespace(GetLayerName=lambda layer: "Renamed copper")
 
     class Track:
         def __init__(self, width): self.width = width

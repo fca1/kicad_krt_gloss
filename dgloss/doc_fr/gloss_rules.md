@@ -65,6 +65,16 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
+## Règles générales de validation — V5.3.0
+
+- L’optimisation porte sur le routage existant. Les positions candidates dérivent des formes de cuivre, des ancrages, des distances applicables et de la résolution native. Ne pas introduire de distance arbitraire propre à un connecteur ou à une direction.
+- Le pas utile guide les réductions. Une simplification à longueur égale, une entrée de pastille autorisée et le centrage facultatif ont leurs propres critères. Le centrage peut allonger le trajet. Il intervient après la réduction, ne modifie ni les largeurs ni les points fixes et ne doit pas annuler un contact de via.
+- **Center and spread tracks** recherche deux limites en regard sur un intervalle commun de la couche de la piste. La marge libre est calculée après déduction des largeurs et de l’isolement requis. À règles identiques, une piste isolée vise des espaces égaux. Un faisceau doit rester admissible dans son ensemble. Les pads CMS de la face opposée ne sont pas projetés. Le centrage actuel déplace la partie centrale de trois segments raccordés. Cette option ne déplace pas elle-même une terminaison sur via.
+- Vérifier le balayage des vias, y compris les croisements en milieu de trajet et les perçages oblongs. L’absence de conflit aux deux extrémités ne suffit pas.
+- Préserver les connexions existantes entre pastilles, vias et zones, y compris hors de la portée modifiable. Aucun nouveau défaut DRC ni aggravation d’un défaut existant n’est admis. Comparer les constats physiques avec le cuivre d’entrée. Un simple décompte ne permet pas de conclure.
+- Un refus local peut déclencher une reprise par net, couche ou groupe de modifications solidaires. Ne jamais séparer un via déplacé de ses raccordements. Revalider le résultat combiné par G5 puis par le DRC KiCad complet, avec remplissage des zones. Les résultats d’essais indépendants ne sont pas cumulables sans nouvelle validation.
+- Le budget limite la recherche. Il ne justifie aucune réduction des contrôles. Avant application, une annulation ou l’absence de candidat certifié laisse le cuivre intact. Un incident technique ne vaut jamais autorisation d’appliquer un résultat.
+
 ## Exclusion
 
 Avant toute transformation, les nets suivants sont exclus intégralement de la
@@ -74,21 +84,16 @@ portée modifiable :
 2. paires différentielles couplées ;
 3. nets avec contrainte d'impédance ;
 4. nets contenant du cuivre verrouillé, piste ou via ;
-5. nets contenant des arcs.
+5. nets dont les arcs ne peuvent pas être représentés en sécurité. Les arcs pris en charge restent des ancrages pour la recherche sur segments.
 
 Ces exclusions restent des obstacles pour les autres nets. Une sélection
 explicite ne lève pas leur protection.
 
-Les mesures publiées pour une action Gloss couvrent toute l'action, depuis le
-cuivre reçu en entrée jusqu'au cuivre final. La longueur initiale, le nombre de
-nets modifiés et le gain total incluent donc le lissage KRT préliminaire. Le
-rapport peut détailler séparément le gain du lissage KRT et celui des phases
-suivantes, mais ce détail ne remplace jamais le total complet.
+Le bilan compare le cuivre reçu et le cuivre finalement retenu. Le plugin ne lance pas de lissage KRT préalable implicite. Distinguer une proposition intermédiaire des changements effectivement appliqués.
 
 ## Portée
 
-- Le gloss traite une ou plusieurs branches élémentaires explicitement
-  désignées.
+- Le gloss traite des nets complets ou les branches élémentaires désignées.
 - Hors portée, le reste du net est conservé et participe aux mêmes contrôles
   de topologie et d'obstacles que le cuivre des autres nets.
 - Une connexion est considérée de pad fixe à pad fixe et reste continue à
