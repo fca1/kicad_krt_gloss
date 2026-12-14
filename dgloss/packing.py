@@ -6,7 +6,6 @@ nor a lack of new columns proves optimality of the continuous PCB problem.
 
 from collections import Counter, defaultdict
 from copy import copy
-from math import isfinite
 
 from .alternatives import candidates
 from .board_views import board_views
@@ -14,20 +13,17 @@ from .context import build_gloss_context
 from .execution import perf_counter
 from .finish_refine import turns
 from .finish_terminals import entries_allow
+from .milp_process import Solver, SolverUnavailable
 from .topology import _connectivity_worse, check_local_connectivity
 from .route_geometry import _touches_other_same_net
 
 
-def select(edits, cuts, deadline, stats):
+def select(edits, cuts, deadline, stats, solver=None):
     """Solve set packing at nanometre resolution, then minimize bend count."""
     if not edits:
         return []
     if len(edits) == 1:
         return [] if cuts else [0]
-    import numpy as np
-    from scipy.optimize import Bounds, LinearConstraint, milp
-    from scipy.sparse import coo_matrix
-
     resources = defaultdict(set)
     for i, edit in enumerate(edits):
         for tag in edit.resources():
@@ -40,29 +36,15 @@ def select(edits, cuts, deadline, stats):
     costs = [-(round(e.gain * 1e6) * scale + e.turns) for e in edits]
     if not groups:
         return [i for i, c in enumerate(costs) if c < 0]
-    rows, cols = zip(*((j, k) for j, g in enumerate(groups) for k in g))
-    mat = coo_matrix(
-        (np.ones(len(rows)), (rows, cols)), shape=(len(groups), len(edits))
-    )
-    left = deadline - perf_counter()
-    if left <= 0:
-        stats["incomplete"] += 1
-        return []
-    opt = {"mip_rel_gap": 0.0}
-    if isfinite(left):
-        opt["time_limit"] = left
-    result = milp(
-        costs,
-        integrality=1,
-        bounds=Bounds(0, 1),
-        constraints=LinearConstraint(mat, ub=limits),
-        options=opt,
-    )
+    if solver is None:
+        with Solver() as single:
+            chosen = single.solve(costs, groups, limits, deadline)
+    else:
+        chosen = solver.solve(costs, groups, limits, deadline)
     stats["solves"] += 1
-    if not result.success:
+    if chosen is None:
         stats["incomplete"] += 1
         return []
-    chosen = list(map(int, np.flatnonzero(result.x > 0.5)))
     # Never trust a fractional assignment or a tolerance on a cardinality.
     chosen_set = set(chosen)
     if any(len(chosen_set.intersection(g)) > k for g, k in zip(groups, limits)):
@@ -152,23 +134,24 @@ def conflicts(context, batch):
 
 
 def refine(context, options, history, deadline):
-    stats = Counter()
-    changed = set()
     if (
         options.stay_in_corridor
         or perf_counter() >= deadline
         or not options.enable_g3_4
         or getattr(context, "zone_guard", None)
     ):
-        return changed, dict(stats)
+        return set(), {}
     # Plane-owner copper requires fill-aware routing. Keep its existing
     # specialized passes and still regrade every affected zone at G5.
     zones = {z.net_id for z in context.pcb_data.zones}
     nets = sorted(set(context.net_ids) - zones)
-    try:
-        from scipy.optimize import milp  # noqa: F401
-    except ImportError:
-        return changed, {"missing_milp": 1}
+    with Solver() as solver:
+        return _refine_batches(context, options, history, deadline, nets, solver)
+
+
+def _refine_batches(context, options, history, deadline, nets, solver):
+    stats = Counter()
+    changed = set()
     started = perf_counter()
     # Resolve dependencies on vacated copper inside the joint transaction.
     # G4 remains independent and uses its original pass count.
@@ -184,7 +167,14 @@ def refine(context, options, history, deadline):
             break
         cuts = set()
         while True:
-            chosen = select(edits, cuts, deadline, stats)
+            try:
+                chosen = select(edits, cuts, deadline, stats, solver)
+            except SolverUnavailable:
+                # The child explicitly reported the optional dependency missing.
+                # A crash or malformed response instead aborts the transaction.
+                print("HiGHS indisponible, sélection MILP ignorée.")
+                stats["missing_milp"] += 1
+                chosen = []
             if not chosen:
                 break
             batch = [edits[i] for i in chosen]
