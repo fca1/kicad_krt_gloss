@@ -1,5 +1,11 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — lots 3A et 3B
+
+Branche parallèle issue du lot 2. La mobilité autorise les suppressions
+simples sur cette branche. Aucune poussée, aucune nouvelle option, aucune
+installation. Le lot 2B reste indépendant.
+
 ## 14 décembre 2026 — lot 2 après StepSlider
 
 ViaNudger complète G3.4 pour les vias mobiles. La recherche admet un

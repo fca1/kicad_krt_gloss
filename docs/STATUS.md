@@ -1,5 +1,12 @@
 # État au 14 décembre 2026
 
+## 15 décembre 2026 — branche 3A et 3B
+
+1 089 tests réussis, dont 38 spécifiques. Sur dix cartes ciblées,
+cinq vias retirés par 3B, aucune paire retenue en 3A. Les deux opérations
+sont validées sur carte synthétique KiCad. [Résultats et limites](reports/VIA_3AB_2026_12_15.md).
+Branche non fusionnée et non installée.
+
 ## ViaNudger, lot 2 dans les sources
 
 1 051 tests réussis, dont 31 nouveaux. Le [contrôle ciblé](reports/VIA_NUDGER_2026_12_14.md)

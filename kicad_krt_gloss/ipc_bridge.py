@@ -203,7 +203,7 @@ class IpcBoardBridge:
         via_positions = {(round(v.position.x / 1e6, 6), round(v.position.y / 1e6, 6), v.net.name): v
                          for v in self.vias}
         for change in outcome.changes.get('vias', []):
-            old, new = change['old'], change['new']
+            old, new = change['old'], change.get('new')
             name = self.data.nets[old.net_id].name
             key = round(old.x, 6), round(old.y, 6), name
             original = via_positions.pop(key)
@@ -212,6 +212,11 @@ class IpcBoardBridge:
             if (round(via.diameter / 1e6, 6) != round(old.size, 6) or
                     round(via.drill_diameter / 1e6, 6) != round(old.drill, 6)):
                 raise RuntimeError('Via padstack differs from the KRT snapshot')
+            if new is None:
+                if change.get("stage") not in ("3A", "3B"):
+                    raise RuntimeError("Uncertified via removal")
+                remove.append(original)
+                continue
             via.position = Vector2.from_xy(mm_to_iu(new.x), mm_to_iu(new.y))
             moved[_uid(via)] = via
             via_positions[round(new.x, 6), round(new.y, 6), name] = via

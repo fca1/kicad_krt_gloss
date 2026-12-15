@@ -129,6 +129,21 @@ de repli valide.
 
 ![Le déplacement d'un via n'est retenu que lorsqu'il raccourcit les deux portions de piste qui y aboutissent.](../../docs/assets/mobile-via-reduces-length.png)
 
+### Suppression de vias sur la branche expérimentale 3A et 3B
+
+L’option de mobilité des vias autorise aussi deux réductions sur cette
+branche. Une paire peut disparaître si une connexion simple revient sur
+sa couche initiale. Un via peut disparaître si un pad traversant métallisé
+du même net assure déjà la transition au bout du trajet. Les raccordements
+restent sur une seule couche, à largeur constante, sans allongement. À
+longueur égale, le nombre de segments doit diminuer.
+
+La suppression exige la portée complète, deux contacts simples par via,
+le contrôle des obstacles, des entrées de pads, des connexions et le DRC.
+Elle est exclue avec corridor actif, pour les nets propriétaires de zones
+et les vias borgnes, enterrés, microvias, libres ou protégés. Les contrôles
+reprennent le net entier en cas de rejet d’une suppression.
+
 ### Transitions de largeur
 
 Une transition sans pad, via, verrou ni ramification n'est pas une ancre imposée.

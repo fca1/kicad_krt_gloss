@@ -1,5 +1,13 @@
 # Reprise du projet — KiCad KRT Gloss 5.3.0
 
+## 15 décembre 2026 — branche expérimentale codex/lot3-vias
+
+Parent `b616fea`, sans le lot 2B. Consulter la [recette 3A et 3B](reports/VIA_3AB_2026_12_15.md),
+les [tests](../tests/test_via_reduction.py) et la [carte témoin](../tests/fixtures/lot3_pair_pth.kicad_pcb).
+Une suppression est une entrée « old » seule dans les vias. Garder les
+deux côtés du transfert solidaires pendant les reprises G5 et natives.
+Ne pas confondre proposition et retrait après réouverture.
+
 ## Travail après la 5.3.0 — ViaNudger, lot 2
 
 Lire [l’architecture](ARCHITECTURE.md), les [tests](../tests/test_via_nudger.py)

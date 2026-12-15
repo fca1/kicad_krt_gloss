@@ -50,4 +50,13 @@ def _final_visual_changes(baseline_segments, baseline_vias, pcb_data,
             for via in pcb_data.vias
             if id(via) in roots and id(via) in final_via_ids
             for old in [roots[id(via)]]]
+    # Only explicit removals of original copper survive. An intermediate
+    # move disappearing during recovery must never imply deletion.
+    removed = {}
+    for r in history.vias:
+        if "new" not in r and r.get("stage") in ("3A", "3B"):
+            original = roots.get(id(r["old"]), r["old"])
+            removed[id(original)] = dict(r, old=original)
+    vias.extend(removed[id(v)] for v in baseline_vias
+                if id(v) in removed and id(v) not in final_via_ids)
     return GlossChanges(segments=segments, vias=vias)

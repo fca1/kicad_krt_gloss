@@ -126,7 +126,15 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
                       "tenting_attrs")
     for entry in changes.vias:
         old, via = entry.get("old"), entry.get("new")
-        if (old is None or via is None or id(via) not in final_via_ids or
+        if via is None:
+            # Missing destinations are allowed only for explicit atomic reductions.
+            from .via_reduction import _protected
+            if (entry.get("stage") not in ("3A", "3B") or old is None
+                    or "new" in entry or id(old) in final_via_ids or _protected(old)
+                    or old.via_type != "through" or old.net_id not in before_grades):
+                raise CandidateRejected("G5 unverified via removal")
+            continue
+        if (old is None or id(via) not in final_via_ids or
                 id(via) in via_ids):
             continue
         via_ids.add(id(via))

@@ -1,5 +1,27 @@
 # Architecture du moteur Gloss
 
+## 15 décembre 2026 — suppression de transitions 3A et 3B
+
+Dans `pipeline.py`, après les passes de pistes et avant G5, `via_reduction.py`
+parcourt le cuivre courant par net. Le graphe associe des extrémités exactes.
+Les vérifications physiques excluent les contacts parasites hors axe, les
+vias empilés, les pads intermédiaires et les changements de largeur. La
+fenêtre comprend le bras amont, la chaîne sur l’autre couche et, pour 3A,
+le bras aval. En 3B, elle se termine au centre de cuivre d’un pad métallisé
+desservant les deux couches. La recherche compare les raccords octilinéaires
+minimaux de KRT et conserve le premier admissible. Chaque succès actualise
+le graphe, la sélection et les obstacles.
+
+`outcome_geometry.py` rattache les retraits explicites aux vias originaux,
+y compris après plusieurs déplacements. Les entrées n’ont alors pas de
+champ « new ». Le compteur `vias_removed` les distingue des déplacements.
+Les nets avec retraits ne sont pas divisés en blocs ou en couches. Le pont
+pcbnew peut réessayer la proposition antérieure si le DRC retire toutes
+les suppressions. Le repli est un résultat indépendant soumis à G5, au DRC
+natif et à une comparaison des gains. Il garde ses propres objets, ses
+statistiques et son certificat. Les autres voies de publication ne font
+pas ce second essai.
+
 ## Déplacement partiel des vias après la 5.3.0
 
 Dans `via_mobile.py`, G3.4 conserve les intersections à deux bras droits.

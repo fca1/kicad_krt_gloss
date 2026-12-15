@@ -1,5 +1,12 @@
 # Journal des décisions
 
+## 15 décembre 2026 — traitements 3A et 3B
+
+- Garder le cuivre optimisé comme point de départ. Le placement initial en amont de G3 modifiait les choix sur des nets voisins.
+- Interdire la suppression quand le corridor est actif. Le certificat de balayage plan ne justifie pas un transfert de couche.
+- Exiger une transition prouvée vers un pad traversant métallisé. Aucune recherche par rayon de proximité.
+- Retirer les vias en même temps que leurs raccordements. Réessayer le tracé antérieur sur pcbnew quand tous les retraits sont écartés, sans réutiliser un certificat différent.
+
 ## 14 décembre 2026 — ViaNudger, lot 2
 
 - Réserver cette recherche aux vias simples et mobiles après échec des raccordements directs de G3.4. Conserver les deux contacts et les attributs du via.
