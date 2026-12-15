@@ -54,7 +54,7 @@ _EXPORTS = {
     '_segment_fits_wide': ('single_ended_routing', '_segment_fits_wide'),
     '_segment_to_polys_distance': ('check_drc', '_segment_to_polys_distance'),
     '_segment_to_rings_distance': ('check_drc', '_segment_to_rings_distance'),
-    '_smooth_skip_net_ids': ('cleanup_pipeline', '_smooth_skip_net_ids'),
+    'protected_nets': ('protected_nets', None),
     'add_net_obstacles_from_cache': ('obstacle_cache', 'add_net_obstacles_from_cache'),
     'block_net_names': ('group_routing', 'block_net_names'),
     'block_refs': ('group_routing', 'block_refs'),

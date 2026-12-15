@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from collections import Counter
 
-from dgloss.krt_api import _smooth_skip_net_ids
+from dgloss.krt_api import protected_nets
 from dgloss.krt_api import (build_working_obstacle_map,
                             precompute_all_net_obstacles,
                             add_net_obstacles_from_cache,
@@ -139,6 +139,26 @@ def _linearized_arc_net_ids(pcb_data):
     repeated.difference_update(getattr(pcb_data, "gloss_native_arc_ids", ()))
     return {segment.net_id for segment in pcb_data.segments
             if getattr(segment, "uuid", "") in repeated and segment.net_id}
+
+
+def _smooth_skip_net_ids(pcb_data):
+    """Keep KRT smoothing protections except the exact diff-pair reason."""
+    # KRT's aggregate skip set loses the reasons. Filter each source before
+    # taking their union so a pair marker cannot cancel another protection.
+    # protection_map also accounts for held groups and locked copper.
+    pending = protected_nets._notes
+    names = {
+        name
+        for records in (protected_nets.protection_map(pcb_data),
+                        pending.get(protected_nets.PRO_KEY) or {})
+        for name, reason in records.items()
+        if reason != "diff-pair"
+    }
+    for specs in (protected_nets.read_impedance_for_pcb_data(pcb_data),
+                  pending.get(protected_nets.IMPEDANCE_KEY) or {}):
+        names.update(name for name, spec in specs.items()
+                     if protected_nets.impedance_reapplies(spec))
+    return {nid for nid, net in pcb_data.nets.items() if net.name in names}
 
 
 def resolve_gloss_scope(pcb_data, net_ids=None, excluded_net_ids=None):

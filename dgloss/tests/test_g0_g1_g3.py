@@ -210,6 +210,43 @@ def test_empty_net_list_means_all_and_nonempty_list_filters_complete_nets():
     assert math.isclose(selected.stats["after_mm"], 6.0)
 
 
+def test_diff_pair_selected_branch_shortens_without_its_partner():
+    pcb, config, segments = _staircase_board()
+    records = {"protected_nets": {"N1": "diff-pair", "N2": "diff-pair"}}
+    pcb.live_records_provider = lambda: records
+    outcome = run_final_gloss([], pcb, config, GlossConfig(), seed_segments=[segments[1]])
+    assert outcome.stats["excluded_net_ids"] == []
+    assert calculate_route_length(pcb.segments) < 4.0
+    assert len(pcb.segments) < 3
+    assert records["protected_nets"] == {"N1": "diff-pair", "N2": "diff-pair"}
+
+
+def test_diff_pair_global_and_selected_scope_keep_other_exclusions():
+    from dgloss.context import resolve_gloss_scope
+    pcb, _, _, _ = _parallel_board()
+    records = {"protected_nets": {"N1": "diff-pair", "N2": "diff-pair"}}
+    pcb.live_records_provider = lambda: records
+    assert resolve_gloss_scope(pcb) == ([1, 2], set(), {})
+    assert resolve_gloss_scope(pcb, [1]) == ([1], set(), {})
+    assert resolve_gloss_scope(pcb, [1], [1]) == ([], {1}, {1: "arc"})
+    records["net_impedance"] = {"N1": {"ohms": 50}}
+    pcb.vias.append(Via(3.0, 6.0, 0.5, 0.2, ["F.Cu", "B.Cu"], 2, locked=True))
+    assert resolve_gloss_scope(pcb)[1] == {1, 2}
+
+
+def test_diff_pair_pending_notes_do_not_override_other_protections():
+    from dgloss.context import resolve_gloss_scope
+    from dgloss.krt_api import protected_nets
+    pcb, _, _, _ = _parallel_board()
+    pcb.live_records_provider = lambda: {"protected_nets": {"N2": "length-match"}}
+    pending = {"N1": "diff-pair", "N2": "diff-pair"}
+    with patch.dict(protected_nets._notes, {protected_nets.PRO_KEY: pending}):
+        assert resolve_gloss_scope(pcb)[0] == [1]
+        assert pending == {"N1": "diff-pair", "N2": "diff-pair"}
+        pending["N1"] = "time-match"
+        assert resolve_gloss_scope(pcb)[0] == []
+
+
 def test_g0_excludes_krt_protected_nets_once_for_every_gloss_stage():
     pcb, config, first, second = _parallel_board()
     with patch("dgloss.context._smooth_skip_net_ids", return_value={1}):
