@@ -185,3 +185,28 @@ def test_validated_level_survives_deadline(monkeypatch):
     stats = refine_mobile_vias(ctx, [], net_ids=[1], deadline=1.)[3]
     assert stats["via_nudges_proposed"] == 1
     assert (pcb.vias[0].x, pcb.vias[0].y) == (4, 3)
+
+
+def test_via_cache_ends_before_commit(monkeypatch):
+    pcb, ctx = setup_case(corridor=False)
+    adapter = ctx.clearance_adapter
+    restrict(ctx, monkeypatch, lambda x, y: (x, y) == (5, 3))
+    commit = ctx.apply_replacement
+    def apply(*args, **kwargs):
+        assert adapter._copper_batch is None
+        return commit(*args, **kwargs)
+    monkeypatch.setattr(ctx, "apply_replacement", apply)
+    assert refine_mobile_vias(ctx, [], net_ids=[1])[3]["via_nudges_proposed"]
+    assert adapter._copper_batch is None
+    assert adapter.copper_data_stats["reuses"] > 0
+
+
+def test_via_cache_discarded_on_error(monkeypatch):
+    _, ctx = setup_case(corridor=False)
+    def abort(*args):
+        assert ctx.clearance_adapter._copper_batch is not None
+        raise RuntimeError("interrupted")
+    monkeypatch.setattr(ctx.clearance_adapter, "connector_clears", abort)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        refine_mobile_vias(ctx, [], net_ids=[1])
+    assert ctx.clearance_adapter._copper_batch is None

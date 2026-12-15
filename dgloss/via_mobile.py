@@ -223,71 +223,74 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                             old_length, deadline, lambda: best is not None):
                         yield point, [side[0] for side in pair], pair[0] + pair[1], True
 
-            for position, legs, candidate, nudge in layouts():
-                if deadline is not None and perf_counter() >= deadline:
-                    break
-                if nudge and position in blocked_positions:
-                    continue
-                new_length = calculate_route_length(candidate)
-                if old_length - new_length <= context.coord.grid_step + 1e-12:
-                    continue
-                score = (new_length, len(candidate),
-                         math.hypot(position[0] - old_via.x,
-                                    position[1] - old_via.y),
-                         position[0], position[1])
-                if best is not None and score >= best[0]:
-                    continue
-                if any(calculate_route_length([leg]) <
-                       context.coord.grid_step - 1e-9 for leg in candidate):
-                    continue
-                if (_creates_boundary_right_angle(legs[0], anchors[0], outside) or
-                        _creates_boundary_right_angle(legs[1], anchors[1], outside)):
-                    continue
-                if candidate and not context.clearance_adapter.connector_clears(candidate):
-                    continue
-                if _touches_other_same_net(candidate, outside, other_vias,
-                                           tuple(anchors)):
-                    continue
-                moved_via = replace(old_via, x=position[0], y=position[1], uuid="")
-                if not context.clearance_adapter.via_clears(
-                        moved_via, ignored_via=old_via):
-                    if nudge:
-                        blocked_positions.add(position)
-                    continue
-                motion = getattr(context, "_reduction_motion", None)
-                if nudge:
-                    if not allows_nudge(context, chains, anchors, outside, old_via,
-                                        moved_via, candidate, motion, deadline):
+            # All alternatives for this via see the same copper. Close the
+            # batch before applying a winner (also on timeout or exception).
+            with context.clearance_adapter.stable_copper():
+                for position, legs, candidate, nudge in layouts():
+                    if deadline is not None and perf_counter() >= deadline:
+                        break
+                    if nudge and position in blocked_positions:
                         continue
-                elif motion is not None and not motion.via(
-                        context, chains, anchors, old_via, moved_via, legs, deadline):
-                    continue
-                if before_grade is None:
-                    before_grade = check_net_connectivity(
-                        net_id, net_segments, other_vias + [old_via],
+                    new_length = calculate_route_length(candidate)
+                    if old_length - new_length <= context.coord.grid_step + 1e-12:
+                        continue
+                    score = (new_length, len(candidate),
+                             math.hypot(position[0] - old_via.x,
+                                        position[1] - old_via.y),
+                             position[0], position[1])
+                    if best is not None and score >= best[0]:
+                        continue
+                    if any(calculate_route_length([leg]) <
+                           context.coord.grid_step - 1e-9 for leg in candidate):
+                        continue
+                    if (_creates_boundary_right_angle(legs[0], anchors[0], outside) or
+                            _creates_boundary_right_angle(legs[1], anchors[1], outside)):
+                        continue
+                    if candidate and not context.clearance_adapter.connector_clears(candidate):
+                        continue
+                    if _touches_other_same_net(candidate, outside, other_vias,
+                                               tuple(anchors)):
+                        continue
+                    moved_via = replace(old_via, x=position[0], y=position[1], uuid="")
+                    if not context.clearance_adapter.via_clears(
+                            moved_via, ignored_via=old_via):
+                        if nudge:
+                            blocked_positions.add(position)
+                        continue
+                    motion = getattr(context, "_reduction_motion", None)
+                    if nudge:
+                        if not allows_nudge(context, chains, anchors, outside, old_via,
+                                            moved_via, candidate, motion, deadline):
+                            continue
+                    elif motion is not None and not motion.via(
+                            context, chains, anchors, old_via, moved_via, legs, deadline):
+                        continue
+                    if before_grade is None:
+                        before_grade = check_net_connectivity(
+                            net_id, net_segments, other_vias + [old_via],
+                            context.pcb_data.pads_by_net.get(net_id, []), [],
+                            pcb_data=context.pcb_data)
+                    after_grade = check_net_connectivity(
+                        net_id, outside + candidate, other_vias + [moved_via],
                         context.pcb_data.pads_by_net.get(net_id, []), [],
                         pcb_data=context.pcb_data)
-                after_grade = check_net_connectivity(
-                    net_id, outside + candidate, other_vias + [moved_via],
-                    context.pcb_data.pads_by_net.get(net_id, []), [],
-                    pcb_data=context.pcb_data)
-                if _connectivity_worse(before_grade, after_grade):
-                    continue
-                if hasattr(context, "thermal_contacts"):
-                    from .finish_paste import PasteDomain
-                    from .finish_terminals import entries_allow
-                    if not hasattr(context, "paste_domain"):
-                        context.paste_domain = PasteDomain(context.pcb_data)
-                    if (not context.paste_domain.allows(moved_via)
-                            or not context.thermal_contacts.allows(candidate, moved_via)
-                            or not entries_allow(context.pcb_data.pads_by_net.get(net_id, ()),
-                                                 net_segments, outside + candidate)):
+                    if _connectivity_worse(before_grade, after_grade):
                         continue
-                watch = getattr(context, "zone_guard", None)
-                if watch and not watch.allows(context.pcb_data, net_id, outside + candidate,
-                                              other_vias + [moved_via]):
-                    continue
-                best = score, moved_via, candidate, nudge
+                    if hasattr(context, "thermal_contacts"):
+                        from .finish_paste import PasteDomain
+                        from .finish_terminals import entries_allow
+                        if not hasattr(context, "paste_domain"):
+                            context.paste_domain = PasteDomain(context.pcb_data)
+                        if (not context.paste_domain.allows(moved_via)
+                                or not context.thermal_contacts.allows(candidate, moved_via)
+                                or not entries_allow(context.pcb_data.pads_by_net.get(net_id, ()),
+                                                     net_segments, outside + candidate)):
+                            continue
+                    watch = getattr(context, "zone_guard", None)
+                    if watch and not watch.allows(context.pcb_data, net_id, outside + candidate,
+                                                  other_vias + [moved_via]):
+                        continue
+                    best = score, moved_via, candidate, nudge
             if best is None:
                 continue
 
