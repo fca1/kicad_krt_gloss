@@ -61,11 +61,26 @@ def _merge_collinear_in_scope(results, context, net_ids):
 
 
 def run_final_gloss(results, pcb_data, config, gloss_config=None, *,
-                    net_ids=None, excluded_net_ids=None, seed_segments=None):
+                    net_ids=None, excluded_net_ids=None, seed_segments=None,
+                    wall_deadline=None):
     """Shared transactional entry point for plugin and command-line callers."""
-    return run_post_smooth_gloss(
-        results, pcb_data, config, gloss_config, net_ids=net_ids,
-        excluded_net_ids=excluded_net_ids, seed_segments=seed_segments)
+    from .execution import wall_limit
+    try:
+        with wall_limit(wall_deadline):
+            outcome = run_post_smooth_gloss(
+                results, pcb_data, config, gloss_config, net_ids=net_ids,
+                excluded_net_ids=excluded_net_ids, seed_segments=seed_segments)
+            if wall_deadline is None or outcome.stats.get("g5_valid"):
+                return outcome
+            perf_counter()  # distinguish a timeout caught during rollback
+            return outcome
+    except TimeoutError:
+        if wall_deadline is None:
+            raise
+        # The native controller discards this trial and can still center the input.
+        length = calculate_route_length(pcb_data.segments)
+        return GlossOutcome(stats=dict(before_mm=length, after_mm=length,
+                                       budget_expired=True, native_timeout=True, g5_valid=False))
 
 
 def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,

@@ -1,5 +1,6 @@
 """Cooperative pause/cancel and a detached, transactional Gloss worker."""
 
+from contextlib import contextmanager
 from copy import copy
 from threading import Condition, Event, Thread, local
 from time import perf_counter as _wall_time
@@ -50,13 +51,27 @@ class RunControl:
                 raise GlossCancelled("Gloss cancelled; input preserved")
 
 
+@contextmanager
+def wall_limit(deadline):
+    """Bound a native click, including pauses, at every solver checkpoint."""
+    previous = getattr(_thread, "deadline", None)
+    _thread.deadline = deadline
+    try:
+        yield
+    finally:
+        _thread.deadline = previous
+
+
 def perf_counter():
     """Search clock: pauses do not consume the active optimization budget."""
     control = getattr(_thread, "control", None)
-    if control is None:
-        return _wall_time()
-    control.checkpoint()
-    return _wall_time() - control.paused_seconds
+    if control is not None:
+        control.checkpoint()
+    now = _wall_time()
+    limit = getattr(_thread, "deadline", None)
+    if limit is not None and now >= limit:
+        raise TimeoutError("Gloss budget exhausted")
+    return now if control is None else now - control.paused_seconds
 
 
 class GlossSession:

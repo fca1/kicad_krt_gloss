@@ -1,4 +1,11 @@
-# Reprise du projet — KiCad KRT Gloss 5.6.0 de test
+# Reprise du projet — KiCad KRT Gloss 5.7.0 de test
+
+## 15 décembre 2026 — KRGloss 5.7.0 en développement
+
+Lire le [guide 5.7](V5.7.md). Le banc sur copie passe par l'action native
+sans fenêtre de progression. Le budget inclut la validation, à l'exception
+du dernier centrage et de ses contrôles. Vérifier le gain résiduel à la relance
+et les cas où aucun cycle ne termine le DRC dans le temps imparti.
 
 ## 15 décembre 2026 — KRGloss 5.6.0
 

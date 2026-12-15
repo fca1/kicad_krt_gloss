@@ -68,7 +68,7 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
-## Version de test 5.6.0
+## Version de test 5.7.0
 
 Avec les vias mobiles activés et le corridor désactivé, un seul via peut
 disparaître si le changement de couche est assuré par le pad traversant
@@ -89,7 +89,7 @@ résultat est déjà certifié. Aucun contrôle obligatoire ne peut être omis.
 - Vérifier le balayage des vias, y compris les croisements en milieu de trajet et les perçages oblongs. L’absence de conflit aux deux extrémités ne suffit pas.
 - Préserver les connexions existantes entre pastilles, vias et zones, y compris hors de la portée modifiable. Aucun nouveau défaut DRC ni aggravation d’un défaut existant n’est admis. Comparer les constats physiques avec le cuivre d’entrée. Un simple décompte ne permet pas de conclure.
 - Un refus local peut déclencher une reprise par net, couche ou groupe de modifications solidaires. Ne jamais séparer un via déplacé de ses raccordements. Revalider le résultat combiné par G5 puis par le DRC KiCad complet, avec remplissage des zones. Les résultats d’essais indépendants ne sont pas cumulables sans nouvelle validation.
-- Le budget limite la recherche. Il ne justifie aucune réduction des contrôles. Avant application, une annulation ou l’absence de candidat certifié laisse le cuivre intact. Un incident technique ne vaut jamais autorisation d’appliquer un résultat.
+- Le budget couvre les cycles, leurs centrages, les finitions et les contrôles. Seuls le dernier centrage et sa validation peuvent le dépasser. Il ne justifie aucune réduction des contrôles. Avant application, une annulation ou l’absence de candidat certifié laisse le cuivre intact. Un incident technique ne vaut jamais autorisation d’appliquer un résultat.
 
 ## Exclusion
 

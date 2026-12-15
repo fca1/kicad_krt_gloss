@@ -7,7 +7,7 @@ This guide explains how to use and observe Track Gloss. Requirements are in
 ## Component status
 
 - Development branch: `codex/V3.4.4`
-- Plugin version: `5.6.0`
+- Plugin version: `5.7.0`
 - Integrated stage: G5 + DRC KiCad 10
 - Plugin scope: elementary branches seeded by selected straight tracks; other
   selected objects choose complete nets; an empty dialog selection means no
@@ -24,7 +24,7 @@ Without a selection it processes all routed nets. CLI selections always mean
 complete nets.
 Never expose an EB option in the CLI: this choice belongs to the dialog.
 The CLI runs Gloss and does not expose the
-dialog's G4 pass limit. `--stay-in-corridor` is available in public help.
+dialog's G4 threshold. `--stay-in-corridor` is available in public help.
 
 ```text
 python gloss.py input.kicad_pcb output.kicad_pcb --nets "/Cpu/*"
@@ -48,11 +48,11 @@ options:
 | `Use elementary branches` | Selected segments designate their BEs; unchecked, they designate their complete nets |
 | `KRT grid step (mm)` | Sets KRT resolution and the minimum useful gain |
 | `Time budget` | 10–240 second optimization budget, in 10-second increments |
-| `Center and spread tracks` | Optional illustrated post-processing, off by default. May add length. |
+| `Center and spread tracks` | Center during each cycle and once at the end, off by default. May add length. |
 | `Movable vias` | Allows movement of eligible mobile vias |
 | `Stay in corridor` | Enforces the admissible corridor for Gloss |
 | `G4 — Repeat Gloss until stable` | Enables additional G4 passes |
-| `G4 passes` | Limits additional G4 passes from 1 to 10 |
+| `G4 convergence (%)` | Relative threshold from 5 to 40% |
 
 G3.2, G3.3 with its non-collinear variant, G3.4 and G5 are not public choices
 and remain enabled. Corridor is exposed in Gloss and public CLI help.
@@ -75,9 +75,10 @@ processing starts immediately with the remembered settings; initial settings
 use BEs. A read-only label shows the checked-net count, zero without a
 selection. These are plugin-only choices: the CLI always selects complete nets.
 
-The plugin budget defaults to 20 seconds and can be set from 10 to 240 seconds
-in 10-second increments. It cooperatively limits dgloss searches, not total
-runtime including certification and KiCad application. G4 shares the search deadline. Certification and DRC may continue after it expires.
+The shared deadline (20 s by default) includes preparation, cycles,
+intermediate centering, finishing and DRC. Only final centering and its checks
+may continue past it. The threshold compares successive length savings.
+The last validated improvement is kept when the threshold stops the loop.
 
 ## Python library use
 
@@ -94,7 +95,7 @@ options = GlossConfig(
     budget_seconds=20.0,
     enable_noncollinear_t_rails=True,
     enable_multipasses=True,
-    g4_max_passes=1,
+    g4_min_gain_percent=10,
     center_tracks=False,
 )
 outcome = run_final_gloss(
@@ -129,7 +130,7 @@ options.
 | Field | Default | Meaning |
 |---|---:|---|
 | `center_tracks` | `False` | Optional same-layer centering |
-| `g4_max_passes` | `2` | Python default. The dialog defaults to 1. |
+| `g4_min_gain_percent` | `10` | Relative convergence threshold |
 | `enable_g3_1` | `True` | Enable G3.1 |
 | `enable_g3_2` | `True` | Enable G3.2 |
 | `enable_g3_3` | `True` | Enable G3.3 |

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import wx
 import wx.adv
 
-from .preferences import GRID, BUDGET, PASSES
+from .preferences import GRID, BUDGET, CONVERGENCE
 from .version import __version__
 
 
@@ -23,7 +23,7 @@ GLOSS_DEFAULTS = {
     "move_vias": True,
     "stay_in_corridor": False,
     "repeat_until_stable": True,
-    "g4_max_passes": 1,
+    "g4_min_gain_percent": 10,
 }
 
 DEFAULTS = GENERAL_DEFAULTS | GLOSS_DEFAULTS
@@ -123,9 +123,9 @@ class GlossSettingsDialog(wx.Dialog):
             size=(90, -1))
         self.budget_seconds.SetDigits(0)
         budget_help = (
-            "Search time shared by the initial pass, repeat passes and optional "
-            "track centering. KRT validation, KiCad "
-            "DRC and applying changes can take significant time beyond this budget.")
+            "Shared time limit for Gloss cycles, intermediate centering, DRC and finishing. "
+            "Only final centering and its mandatory checks can take significant time "
+            "beyond this limit.")
         budget_label.SetToolTip(budget_help)
         self.budget_seconds.SetToolTip(budget_help)
         budget_row.Add(self.budget_seconds, 0)
@@ -313,34 +313,32 @@ class GlossSettingsDialog(wx.Dialog):
         repeat = wx.CheckBox(panel, label="G4 — Repeat Gloss until stable")
         repeat.SetValue(bool(values["repeat_until_stable"]))
         repeat.SetToolTip(
-            "Run additional Gloss passes until no further change is found, "
-            "within the G4 pass limit and the shared search budget. "
-            ""
-            "Local autogloss remains active when "
-            "this option is disabled.")
+            "Repeat complete Gloss cycles, including intermediate centering when enabled. "
+            "Stop on convergence, repeated geometry or the shared time limit.")
         self.controls["repeat_until_stable"] = repeat
         operations.Add(repeat, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
-        g4_passes = wx.BoxSizer(wx.HORIZONTAL)
-        g4_passes.Add(wx.StaticText(panel, label="G4 passes:"), 0,
-                      wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
-        self.g4_max_passes = wx.SpinCtrl(
-            panel, **PASSES, initial=int(values["g4_max_passes"]),
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(wx.StaticText(panel, label="G4 convergence (%):"), 0,
+                wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
+        self.g4_min_gain_percent = wx.SpinCtrl(
+            panel, **CONVERGENCE, initial=int(values["g4_min_gain_percent"]),
             size=(70, -1))
-        g4_passes_help = (
-            "Maximum number of additional whole-board G4 passes after the "
-            "initial Gloss pass. The G4 checkbox must be enabled.")
-        self.g4_max_passes.SetToolTip(g4_passes_help)
-        g4_passes.Add(self.g4_max_passes, 0)
-        operations.Add(g4_passes, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+        self.g4_min_gain_percent.SetToolTip(
+            "5 to 40%. Stop when the latest length saving is at most this percentage "
+            "of the previous cycle's saving. Lower values allow more cycles.")
+        row.Add(self.g4_min_gain_percent, 0)
+        operations.Add(row, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
         if self._selected_count == 1:
             repeat.Disable()
-            self.g4_max_passes.Disable()
+        self.g4_min_gain_percent.Enable(repeat.IsEnabled() and repeat.GetValue())
+        repeat.Bind(wx.EVT_CHECKBOX, lambda event:
+                    self.g4_min_gain_percent.Enable(repeat.IsEnabled() and repeat.GetValue()))
         content.Add(operations, 0, wx.EXPAND | wx.ALL, 8)
-        post = wx.StaticBoxSizer(wx.VERTICAL, panel, "Post-processing")
+        post = wx.StaticBoxSizer(wx.VERTICAL, panel, "Spacing")
         row = wx.BoxSizer(wx.HORIZONTAL)
         center = wx.CheckBox(post.GetStaticBox(), label="Center and spread tracks")
         center.SetValue(bool(values["center_tracks"]))
-        tip = ("After Gloss, share spare clearance between parallel tracks and "
+        tip = ("During each cycle and once at the end, share spare clearance between parallel tracks and "
                "nearby pads, vias or tracks. Keeps the same bends and fixed "
                "endpoints. May slightly increase track length.")
         center.SetToolTip(tip)
@@ -459,7 +457,7 @@ class GlossSettingsDialog(wx.Dialog):
         self.selected_net_label.SetLabel(f"Selected Nets: {len(names)}")
         self.gloss_button.Enable(bool(names) and not self.gloss_running)
         self.controls["repeat_until_stable"].Enable(len(names) > 1)
-        self.g4_max_passes.Enable(len(names) > 1)
+        self.g4_min_gain_percent.Enable(len(names) > 1 and self.controls["repeat_until_stable"].GetValue())
         if self._on_net_selection_changed is not None:
             self._on_net_selection_changed(names)
 
@@ -601,5 +599,5 @@ class GlossSettingsDialog(wx.Dialog):
                 for key, control in self.controls.items()} | {
                     "grid_step": self.grid_step.GetValue(),
                     "budget_seconds": self.budget_seconds.GetValue(),
-                    "g4_max_passes": self.g4_max_passes.GetValue(),
+                    "g4_min_gain_percent": self.g4_min_gain_percent.GetValue(),
                 }

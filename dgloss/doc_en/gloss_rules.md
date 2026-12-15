@@ -62,7 +62,7 @@ deformation exists.
 
 ![A continuous admissible movement goes around obstacles; a direct route through them is rejected.](../../docs/assets/admissible-corridor.png)
 
-## Test release 5.6.0
+## Test release 5.7.0
 
 With movable vias enabled and corridor mode off, a single simple via may
 be removed if a plated through pad on the same net terminates the chain
@@ -79,7 +79,7 @@ retries may stop once a certified result exists. All checks still apply.
 - Check the entire via sweep, including intermediate crossings and slotted drills. Clear endpoints alone are insufficient.
 - Preserve pad, via and zone connectivity, including copper outside the editable scope. Never create a DRC defect or worsen an existing one. Compare physical findings against the input. Equal totals alone prove nothing.
 - Recover individual nets, layers or connected edits where possible. Keep moving vias with their incident tracks. Recheck the combined result with G5 and full KiCad DRC including zone refill. Separate certificates cannot authorize their union.
-- Search limits never relax validation. Cancellation or absence of a certified candidate before native application leaves copper unchanged. An internal error cannot authorize publication.
+- Cycles, intermediate centering, finishing and checks share one deadline. Only final centering and its checks may exceed it. Time limits never relax validation. Cancellation or absence of a certified candidate before native application leaves copper unchanged. An internal error cannot authorize publication.
 
 ## Exclusion
 

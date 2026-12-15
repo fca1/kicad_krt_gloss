@@ -34,7 +34,8 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
     previous_gain = initial_gain
 
     while base_order:
-        if pass_index >= gloss_config.g4_max_passes:
+        if (gloss_config.g4_max_passes is not None and
+                pass_index >= gloss_config.g4_max_passes):
             stop_reason = "max_passes"
             break
         if perf_counter() >= deadline:

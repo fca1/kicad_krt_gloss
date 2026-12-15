@@ -1,5 +1,13 @@
 # Journal des décisions
 
+## 15 décembre 2026 — KRGloss 5.7.0 en développement
+
+Le centrage intermédiaire est maintenu dans chaque cycle pour dégager de
+l'espace avant la réduction suivante. Seul le centrage final avec sa validation
+est hors budget. Le [seuil historique](reports/G4_LIMITS_2026_09_08.md)
+de 10 % devient réglable entre 5 et 40 %. Le gain du dernier cycle validé
+reste acquis. Les refus DRC valent pour le clic en cours.
+
 ## 15 décembre 2026 — KRGloss 5.6.0
 
 Charger automatiquement le module géométrique du paquet sur Windows et Linux x86-64. Conserver Python comme référence, KRT comme autorité et les contrôles KiCad. Limiter le cache du cuivre à une révision stable.

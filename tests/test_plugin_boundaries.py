@@ -129,6 +129,7 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
                                         EVT_CLOSE=object()),
             "KICAD": kicad,
             "GlossSettingsDialog": Dialog,
+            "perf_counter": lambda: 10.,
         }
         exec(compile(ast.Module(body=[run], type_ignores=[]),
                      "action_plugin.Run", "exec"), namespace)
@@ -142,6 +143,7 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
         assert run_call[1] == ([3] if len(net_ids) != 1 else net_ids)
         if len(net_ids) != 1:
             assert run_call[2].get("prepared") == prepared
+            assert run_call[2]["started_at"] == 10.
             # The dialog was opened with multiple nets but only N3 is checked.
             assert run_call[2]["show_progress"] is False
             assert calls.count(('fresh',)) == 1
@@ -575,13 +577,13 @@ def test_dialog_exposes_the_integrated_gloss_options_by_public_name():
     source = (ROOT / "kicad_krt_gloss" / "settings_dialog.py").read_text(
         encoding="utf-8")
     assert '\"move_vias\": True' in source
-    assert '\"g4_max_passes\": 1' in source
+    assert '\"g4_min_gain_percent\": 10' in source
     assert "enable_g4" not in source
     assert source.count("SetToolTip(") >= 2
     assert 'label="Use elementary branches"' in source
     assert '"move_vias", "Movable vias"' in source
     assert '"stay_in_corridor", "Stay in corridor (prototype)"' not in source
-    assert 'label="G4 passes:"' in source
+    assert 'label="G4 convergence (%):"' in source
     assert "can take significant time" in source
     assert "self._selected_count = selected_count" in source
     assert "if self._selected_count == 1:" in source

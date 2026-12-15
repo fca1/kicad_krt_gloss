@@ -8,8 +8,8 @@ from tempfile import NamedTemporaryFile
 
 GRID = dict(min=0.01, max=2.0)
 BUDGET = dict(min=10.0, max=240.0)
-PASSES = dict(min=1, max=10)
-_LIMITS = {"grid_step": GRID, "budget_seconds": BUDGET, "g4_max_passes": PASSES}
+CONVERGENCE = dict(min=5, max=40)
+_LIMITS = {"grid_step": GRID, "budget_seconds": BUDGET, "g4_min_gain_percent": CONVERGENCE}
 
 
 def validated(data, defaults):

@@ -115,9 +115,13 @@ class KiCadBoardBridge:
         return check_board(board, pcb_data, config, results, outcome)
 
     @staticmethod
-    def has_copper_delta(results, outcome):
+    def copper_signature(results, outcome):
         from .board_adapter import _copper_delta
-        return bool(_copper_delta(results, outcome))
+        return frozenset((k, v) for k, v in _copper_delta(results, outcome).items() if v)
+
+    @staticmethod
+    def has_copper_delta(results, outcome):
+        return bool(KiCadBoardBridge.copper_signature(results, outcome))
 
     def clear_overlay(self, board):
         from .gloss_visualization import add_changes_to_board

@@ -13,7 +13,7 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.6.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+**KiCad KRT Gloss 5.7.0** targets PCB Editor 10.0.x with KRT 0.24.18.
 Windows and Linux x86-64 packages include the optional Rust geometry
 accelerator. It loads automatically and falls back to Python if unavailable.
 KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
@@ -34,7 +34,7 @@ rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.6.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[Guide français](docs/V5.7.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
 [5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
@@ -54,10 +54,12 @@ off, this test version can also remove a simple via feeding a plated
 through-hole pad on the same net. The pad must be the actual endpoint.
 Via pairs are preserved.
 **Stay in corridor** requires a continuous-motion certificate.
-**Repeat Gloss until stable** uses the configured pass count within the shared
-search budget. Grid step still bounds the shortest new segment. KiCad's final
-DRC runs on temporary copies with the project settings, custom rules and zone
-refill. Validation and application time are additional to the search budget.
+**Repeat Gloss until stable** repeats validated cycles until the latest gain
+falls to the selected fraction of the previous gain (5–40%, default 10%).
+Grid step still bounds the shortest new segment. Intermediate centering, finishing
+and KiCad DRC share one deadline. DRC uses temporary copies, project settings,
+custom rules and zone refill. Only final centering and its checks may continue
+after the deadline. KiCad then applies the accepted copper once.
 The short log shows the outcome and DRC time. Diagnostic timings are separate.
 
 For file-based use, `python gloss.py input.kicad_pcb output.kicad_pcb` writes

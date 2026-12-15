@@ -7,7 +7,7 @@ défini dans [`gloss_rules.md`](gloss_rules.md) et sa réalisation dans
 ## État du composant
 
 - Branche de développement : `codex/V3.4.4`
-- Version du plugin : `5.6.0`
+- Version du plugin : `5.7.0`
 - Étape intégrée : G5 + DRC KiCad 10
 - Portée plugin : branches élémentaires des pistes droites sélectionnées ; les
   autres objets sélectionnent des nets complets ; dialogue sans sélection :
@@ -23,8 +23,8 @@ Le CLI reprend les conventions KRT : noms et motifs de nets, `--nets`,
 Sans sélection, tous les nets routés sont traités. Une sélection désigne
 toujours des nets complets.
 Ne jamais exposer d'option EB dans le CLI : ce choix est réservé au dialogue.
-Le CLI exécute Gloss et n'expose pas la limite
-de passes G4 du dialogue. `--stay-in-corridor` est disponible dans l'aide.
+Le CLI exécute Gloss et n'expose pas le seuil
+de convergence G4 du dialogue. `--stay-in-corridor` est disponible dans l'aide.
 
 ```text
 python gloss.py input.kicad_pcb output.kicad_pcb --nets "/Cpu/*"
@@ -49,11 +49,11 @@ suivants :
 | `Use elementary branches` | Les segments sélectionnés désignent leurs BE ; décochée, ils désignent leurs nets complets |
 | `KRT grid step (mm)` | Définit la résolution KRT et le gain minimal utile |
 | `Time budget` | Budget d'optimisation de 10 à 240 secondes, par pas de 10 |
-| `Center and spread tracks` | Post-traitement facultatif illustré dans Gloss, désactivé par défaut. Peut allonger les pistes. |
+| `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Peut allonger les pistes. |
 | `Movable vias` | Autorise le déplacement des vias mobiles éligibles |
 | `Stay in corridor` | Impose le corridor admissible au Gloss |
 | `G4 — Repeat Gloss until stable` | Active les passes supplémentaires G4 |
-| `G4 passes` | Limite les passes supplémentaires G4 de 1 à 10 |
+| `G4 convergence (%)` | Seuil relatif de 5 à 40 % |
 
 G3.2, G3.3 avec sa variante non colinéaire, G3.4 et G5 ne sont pas présentés
 comme des choix et restent actifs. Le corridor est exposé dans Gloss et dans
@@ -81,9 +81,11 @@ lecture seule le nombre de nets cochés, zéro sans sélection. Ces
 options sont propres au plugin : le CLI continue toujours à désigner des nets
 complets.
 
-Le budget du plugin vaut 20 secondes par défaut et se règle de 10 à 240
-secondes, par pas de 10. Il limite coopérativement les recherches dgloss, pas le
-temps total comprenant la certification et l'application dans KiCad. G4 partage le budget de recherche. La certification et le DRC peuvent continuer après son expiration.
+Le budget commun (20 s par défaut) inclut la préparation, les cycles,
+les centrages intermédiaires, les finitions et le DRC. Seuls le centrage final
+et ses contrôles peuvent se poursuivre après l'échéance. Le seuil compare
+les économies de longueur de deux cycles consécutifs. Le dernier gain validé
+est conservé même si le seuil arrête la boucle.
 
 ## Emploi comme bibliothèque Python
 
@@ -100,7 +102,7 @@ options = GlossConfig(
     budget_seconds=20.0,
     enable_noncollinear_t_rails=True,
     enable_multipasses=True,
-    g4_max_passes=1,
+    g4_min_gain_percent=10,
     center_tracks=False,
 )
 outcome = run_final_gloss(
@@ -137,7 +139,7 @@ ses options.
 | Champ | Défaut | Signification |
 |---|---:|---|
 | `center_tracks` | `False` | Centrage facultatif sur la même couche |
-| `g4_max_passes` | `2` | Valeur Python. Le dialogue fixe 1 par défaut. |
+| `g4_min_gain_percent` | `10` | Seuil relatif de convergence |
 | `enable_g3_1` | `True` | Active G3.1 |
 | `enable_g3_2` | `True` | Active G3.2 |
 | `enable_g3_3` | `True` | Active G3.3 |

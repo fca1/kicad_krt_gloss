@@ -11,6 +11,30 @@ import subprocess
 import sys
 import tempfile
 from time import perf_counter
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import partial
+
+
+# subprocess.run waits for termination and closes pipes on timeout. Leave
+# 100 ms for that cleanup inside the shared deadline, including on Windows.
+_DRC_CLEANUP_SECONDS = 0.1
+_deadline = ContextVar("gloss_native_deadline", default=None)
+
+
+@contextmanager
+def time_limit(deadline):
+    token = _deadline.set(deadline)
+    try:
+        yield
+    finally:
+        _deadline.reset(token)
+
+
+def _limited_scan():
+    # A worker thread does not inherit ContextVars on all supported Pythons.
+    deadline = _deadline.get()
+    return run_drc if deadline is None else partial(run_drc, deadline=deadline)
 
 
 def finding_key(section, finding):
@@ -44,7 +68,12 @@ def cli_path():
     raise RuntimeError("KiCad 10 CLI unavailable for final DRC")
 
 
-def run_drc(cli, board):
+def run_drc(cli, board, *, deadline=None):
+    if deadline is None:
+        deadline = _deadline.get()
+    remaining = None if deadline is None else deadline - perf_counter() - _DRC_CLEANUP_SECONDS
+    if remaining is not None and remaining <= 0:
+        raise TimeoutError("Gloss DRC budget exhausted")
     report = board.with_suffix(".json")
     subprocess.run(
         [
@@ -66,6 +95,7 @@ def run_drc(cli, board):
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         capture_output=True,
         check=True,
+        **({"timeout": remaining} if remaining is not None else {}),
     )
     data = json.loads(report.read_text(encoding="utf-8"))
     if not data["kicad_version"].startswith("10.0."):
@@ -154,6 +184,8 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
     started = perf_counter()
     cli = cli_path()
 
+    limited_scan = _limited_scan()
+
     def checked(path):
         if path == source and reference and reference[0] == _reference_key(cli, path):
             # Witness comparisons consume the full report including item UUIDs.
@@ -162,7 +194,7 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
         if path == baseline and previous and previous.key == _reference_key(cli, path):
             path.with_suffix(".json").write_bytes(previous.report)
             return findings(json.loads(previous.report))
-        return run_drc(cli, path)
+        return limited_scan(cli, path)
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         checks = pool.map(checked, (source, baseline, candidate))
@@ -330,7 +362,8 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
         save_before(boards[0])
         save_after(boards[0], boards[1])
         with ThreadPoolExecutor(max_workers=2) as pool:
-            before, after = pool.map(lambda board: run_drc(cli, board), boards)
+            scan_drc = _limited_scan()
+            before, after = pool.map(lambda board: scan_drc(cli, board), boards)
         before, after = _consistent_reports(cli, boards, (before, after))
         from .drc_witnesses import finding_deltas, residual
 
@@ -421,7 +454,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     save_after(boards[0], candidate)
                     if speculate:
                         from .pad_trials import scan_pair
-                        report, pending = scan_pair(cli, boards, trials, save_after, run_drc)
+                        report, pending = scan_pair(cli, boards, trials, save_after, scan_drc)
                     else:
                         report = scan(candidate)
                 unresolved = differences(report, candidate)

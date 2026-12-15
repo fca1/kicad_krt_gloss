@@ -22,18 +22,19 @@ class GlossConfig:
     optimize_pad_approaches: bool = None
     move_junctions: bool = None
     repeat_until_stable: bool = None
-    # Internal G4 limits: additional passes after the time-budgeted first pass.
-    # From the first G4 pass, compare its gain with the previous pass's gain.
+    # None selects full native cycles. Integer limits only replay historical benches.
     g4_min_gain_percent: float = 10.0
-    g4_max_passes: int = 2
+    g4_max_passes: int | None = None
     center_tracks: bool = False
 
     def __post_init__(self):
         import math
+        if self.g4_max_passes is None and not 5 <= self.g4_min_gain_percent <= 40:
+            raise ValueError("G4 convergence must be between 5 and 40 percent")
         if (not math.isfinite(self.g4_min_gain_percent) or
                 not 0 <= self.g4_min_gain_percent <= 100):
             raise ValueError("g4_min_gain_percent must be between 0 and 100")
-        if (isinstance(self.g4_max_passes, bool) or
+        if self.g4_max_passes is not None and (isinstance(self.g4_max_passes, bool) or
                 not isinstance(self.g4_max_passes, int) or self.g4_max_passes < 0):
             raise ValueError("g4_max_passes must be a non-negative integer")
         if not math.isfinite(self.budget_seconds) or self.budget_seconds < 0:

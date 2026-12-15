@@ -1,6 +1,8 @@
 """Standalone KiCad ActionPlugin orchestrating KRT followed by dgloss."""
 
 from contextlib import redirect_stdout
+from dataclasses import replace
+from time import perf_counter
 import io
 import json
 import os
@@ -37,6 +39,17 @@ def _summary(nets, scope, stats, changed, rejected):
         lines.append(f"{change} · DRC validé en {duration:.1f} s".replace(".", ","))
     else:
         lines = [f"Gloss · {label} · Cuivre inchangé"]
+    if "global_stop" in stats:
+        reason = {"budget": "temps écoulé", "stable": "stable", "cycle": "oscillation",
+                  "no_gain": "sans gain", "marginal_gain": "seuil atteint",
+                  "disabled": "passe unique", "validation": "contrôle interrompu"}
+        lines.append((f"Cycles validés {stats['global_cycles']} · {reason[stats['global_stop']]} "
+                      f"· {stats['global_seconds']:.2f} s "
+                      f"· centrage final {stats['center_seconds']:.2f} s").replace(".", ","))
+        if stats.get("final_centered"):
+            lines.append(f"Effet du centrage final {stats['center_delta_mm']:+.4f} mm".replace(".", ","))
+        if "final_center_error" in stats:
+            lines.append("Centrage final écarté après contrôle.")
     for net, layers in stats.get("native_drc_partial_layers", {}).items():
         lines.append(f"{nets[net].name} modifié sur {', '.join(layers)} uniquement.")
     partial = changed.intersection(stats.get("partial_nets", ()))
@@ -108,6 +121,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if net_id in prepared[0].nets}
 
             def run_from_dialog(new_values, selected_names, append_log):
+                started_at = perf_counter()
                 self._remember_settings(new_values)
                 ready, checked_ids = self._prepare_checked_nets(
                     board, dialog, selected_names)
@@ -115,7 +129,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     return False
                 return self._run_gloss(
                     board, dialog, new_values, checked_ids, append_log=append_log,
-                    prepared=ready, show_progress=len(checked_ids) > 1)
+                    prepared=ready, started_at=started_at, show_progress=len(checked_ids) > 1)
 
 
             def import_scope_selection():
@@ -212,8 +226,11 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
             wx.EndBusyCursor()
 
     def _run_gloss(self, board, parent, values, net_ids, *, append_log=None,
-                   prepared=None, show_progress=True):
+                   prepared=None, started_at=None, show_progress=True):
         """Run once and retain the same concise statistics shown by KRT."""
+        if started_at is None:
+            started_at = perf_counter()
+        deadline = started_at + values["budget_seconds"]
         captured = io.StringIO()
         busy_cursor_started = False
         dialog_phase = getattr(parent, "set_gloss_phase", None)
@@ -270,7 +287,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 gloss_config = GlossConfig(
                     center_tracks=values.get("center_tracks", False),
                     repeat_until_stable=values.get("repeat_until_stable", True),
-                    g4_max_passes=int(values.get("g4_max_passes", 1)),
+                    g4_min_gain_percent=int(values.get("g4_min_gain_percent", 10)),
                     stay_in_corridor=values.get("stay_in_corridor", False),
                     move_vias=values.get("move_vias",
                                          values.get("enable_g3_1", True)),
@@ -283,25 +300,19 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     "seed_segments": seed_segments,
                 }
                 from copy import copy
-                reservation_seconds = 0.0
                 if (seed_segments and not gloss_config.stay_in_corridor
                         and gloss_config.budget_seconds > 0):
                     from dgloss.arc_search import reserve_selected_bends
-                    from time import perf_counter
-                    from dataclasses import replace
-                    started = perf_counter()
-                    reserve_selected_bends(
-                        pcb_data, deadline=started + gloss_config.budget_seconds, **run_kwargs)
-                    reservation_seconds = perf_counter() - started
-                    gloss_config = replace(gloss_config, budget_seconds=max(
-                        0., gloss_config.budget_seconds - reservation_seconds))
+                    reserve_selected_bends(pcb_data, deadline=deadline, **run_kwargs)
+                gloss_config = replace(gloss_config, budget_seconds=max(
+                    0., deadline - perf_counter()))
                 initial_data = copy(pcb_data)
                 if show_progress:
                     from dgloss.execution import GlossSession
                     from .progress_dialog import GlossProgressDialog
 
                     session = GlossSession(
-                        pcb_data, config, gloss_config, **run_kwargs)
+                        pcb_data, config, gloss_config, wall_deadline=deadline, **run_kwargs)
                     progress = GlossProgressDialog(parent, session)
                     try:
                         # Pause and Cancel must keep a normal pointer.
@@ -321,31 +332,23 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 else:
                     results = []
                     outcome = run_final_gloss(
-                        results, pcb_data, config, gloss_config, **run_kwargs)
-                if not outcome.stats.get("g5_valid", False):
+                        results, pcb_data, config, gloss_config, wall_deadline=deadline, **run_kwargs)
+                if (not outcome.stats.get("g5_valid", False)
+                        and not outcome.stats.get("native_timeout")):
                     reason = outcome.stats.get("error", "G5")
                     summary.append(f"Gloss refusé, cuivre inchangé. {reason}")
                     self._unchanged(board, append_log, summary[-1], rejected=True)
                     return False
-                if KICAD.has_copper_delta(results, outcome):
-                    try:
-                        phase("Validation DRC en cours…")
-                        KICAD.check_board(board, initial_data, config, results, outcome)
-                    except ValueError as exc:
-                        summary.append(f"Gloss refusé, cuivre inchangé. {exc}")
-                        self._unchanged(board, append_log, summary[-1], rejected=True)
-                        return False
-                    print(f"KiCad 10 DRC: {outcome.stats['native_drc_ms']:.0f} ms")
+                from .convergence import complete
                 try:
-                    phase("Finition et contrôles…")
-                    from .guarded_smd import finish
-                    results, outcome = finish(board, initial_data, config, gloss_config,
-                                              results, outcome, **run_kwargs)
-                except Exception:
-                    # Only the optional, detached pass failed. V1 already passed
-                    # the native gate and still owns the original result lists.
-                    summary.append("Finition SMD interrompue. Résultat déjà validé conservé.")
-                    print(traceback.format_exc())
+                    results, outcome = complete(
+                        KICAD, board, initial_data, config, gloss_config,
+                        results, outcome, run_kwargs, started_at, deadline, phase)
+                except ValueError as exc:
+                    summary.append(f"Gloss refusé, cuivre inchangé. {exc}")
+                    self._unchanged(board, append_log, summary[-1], rejected=True)
+                    return False
+                print("Convergence", outcome.stats["global_history"], outcome.stats["global_stop"])
                 stats = outcome.stats
                 changed = KICAD.changed_nets(results, outcome)
                 rejected = set(stats.get("g5_rejected_nets", ()))

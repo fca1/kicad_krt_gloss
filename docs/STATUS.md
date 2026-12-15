@@ -1,5 +1,12 @@
 # État au 15 décembre 2026
 
+## 15 décembre 2026 — KRGloss 5.7.0 en développement
+
+La [V5.7.0](V5.7.md) est en développement local. Sur copie avec 42 nets,
+20 s et 10 %, deux cycles ont économisé 26,1028 mm. Le centrage final a
+rallongé le tracé de 0,5907 mm. Le solde est de −25,5121 mm. Une relance
+économise encore 0,3437 mm. La convergence absolue n'est donc pas acquise.
+
 ## 15 décembre 2026 — KRGloss 5.6.0
 
 Version de test 5.6.0, module Rust livré pour Windows et Linux x86-64. [Guide](V5.6.md) et [mesures de développement](reports/LOT6B_2026_12_15.md).

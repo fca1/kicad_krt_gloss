@@ -1,5 +1,13 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — KRGloss 5.7.0 en développement
+
+Le dialogue pilote la [convergence 5.7](V5.7.md) dans
+`kicad_krt_gloss/convergence.py`. Le moteur travaille sur des copies,
+valide les états intermédiaires avec KiCad et applique une seule transaction.
+Pour reproduire la sélection complète du dialogue, ne fournir aucune amorce
+de branche. Le banc correspondant est `tools/benchmark_convergence.py`.
+
 ## 15 décembre 2026 — KRGloss 5.6.0
 
 Le module facultatif gloss_core accélère quatre contrôles géométriques. La campagne 6B sur une carte donne une médiane moteur de 7,89 s contre 14,48 s. Voir [le guide](V5.6.md).

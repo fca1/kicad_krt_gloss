@@ -1,6 +1,7 @@
 """Track Gloss V2. Detached search, one deadline, final certified delta."""
 
 from collections import Counter
+from itertools import count
 from copy import copy
 from .topology import terminal_partition
 from .zone_models import reset_copper_models
@@ -189,9 +190,8 @@ def run_post_smooth_gloss(
         # Complete the pad-entry and junction pass over the board before a
         # difficult branch can consume the remaining shortening budget.
         for polish in ((False,) if smd_only else (False, True)):
-            for iteration in range(
-                1 + (options.g4_max_passes if options.repeat_until_stable else 0)
-            ):
+            limit = options.g4_max_passes if options.repeat_until_stable else 0
+            for iteration in (count() if limit is None else range(1 + limit)):
                 touched = False
                 if perf_counter() >= deadline:
                     break

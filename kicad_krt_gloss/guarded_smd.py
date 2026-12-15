@@ -44,10 +44,12 @@ def _after_v1(initial, baseline):
     return data, added, via_edits
 
 
-def finish(board, initial, config, options, results, baseline, **scope):
+def finish(board, initial, config, options, results, baseline, *, deadline=None, **scope):
     """Keep the last certified proposal if optional arc fitting is unavailable."""
-    # Charge searches to the click, excluding KRT and KiCad certification.
+    # Native calls share the original deadline, including KiCad validation.
     def remaining():
+        if deadline is not None:
+            return max(0., deadline - perf_counter())
         return max(0., options.budget_seconds - baseline.stats.get("search_ms", 0.) / 1000)
 
     available = remaining()
@@ -56,7 +58,7 @@ def finish(board, initial, config, options, results, baseline, **scope):
     phase = options if available == options.budget_seconds else replace(
         options, budget_seconds=available)
     results, baseline = _finish_smd(board, initial, config, phase, results, baseline, **scope)
-    if options.stay_in_corridor:
+    if options.stay_in_corridor or (deadline is not None and not remaining()):
         return results, baseline
     try:
         from .guarded_arcs import finish_arcs
