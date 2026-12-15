@@ -19,6 +19,7 @@ GENERAL_DEFAULTS = {
 }
 
 GLOSS_DEFAULTS = {
+    "protect_diff_pairs": True,
     "center_tracks": False,
     "move_vias": True,
     "stay_in_corridor": False,
@@ -283,7 +284,8 @@ class GlossSettingsDialog(wx.Dialog):
 
     def _create_gloss_tab(self, values):
         """Build the page containing options used only by the Gloss action."""
-        panel = wx.Panel(self.notebook)
+        panel = wx.ScrolledWindow(self.notebook, style=wx.VSCROLL)
+        panel.SetScrollRate(0, self.FromDIP(12))
         content = wx.BoxSizer(wx.VERTICAL)
         operations_box = wx.StaticBox(panel, label="Gloss Operations")
         operations = wx.StaticBoxSizer(operations_box, wx.VERTICAL)
@@ -300,17 +302,32 @@ class GlossSettingsDialog(wx.Dialog):
              "and connectivity checks.", "via"),
         )
         for key, label, tooltip, illustration in visible_options:
-            control = wx.CheckBox(panel, label=label)
+            control = wx.CheckBox(operations_box, label=label)
             control.SetValue(bool(values[key]))
             control.SetToolTip(tooltip)
             self.controls[key] = control
             row = wx.BoxSizer(wx.HORIZONTAL)
             row.Add(control, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
             row.Add(self._create_gloss_illustration(
-                panel, illustration, tooltip), 0,
+                operations_box, illustration, tooltip), 0,
                 wx.ALIGN_CENTER_VERTICAL | wx.LEFT | wx.RIGHT, 8)
             operations.Add(row, 0, wx.EXPAND | wx.BOTTOM, 8)
-        repeat = wx.CheckBox(panel, label="G4 — Repeat Gloss until stable")
+        protect = wx.CheckBox(operations_box, label="Protect differential pairs")
+        protect.SetValue(values["protect_diff_pairs"])
+        tip = ("Skip nets marked diff-pair by KRT, even when selected. "
+               "Uncheck to optimize each selected track independently. "
+               "Applies to the whole board too. Other protections remain active.")
+        protect.SetToolTip(tip)
+        self.controls["protect_diff_pairs"] = protect
+        preview = wx.StaticBitmap(operations_box, bitmap=self._pair_bitmap(panel, protect.GetValue()))
+        preview.SetToolTip(tip)
+        protect.Bind(wx.EVT_CHECKBOX, lambda event:
+                     preview.SetBitmap(self._pair_bitmap(panel, event.IsChecked())))
+        pair_row = wx.BoxSizer(wx.HORIZONTAL)
+        pair_row.Add(protect, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
+        pair_row.Add(preview, 0, wx.LEFT | wx.RIGHT, 8)
+        operations.Add(pair_row, 0, wx.EXPAND | wx.BOTTOM, 8)
+        repeat = wx.CheckBox(operations_box, label="G4 — Repeat Gloss until stable")
         repeat.SetValue(bool(values["repeat_until_stable"]))
         repeat.SetToolTip(
             "Repeat complete Gloss cycles, including intermediate centering when enabled. "
@@ -318,10 +335,10 @@ class GlossSettingsDialog(wx.Dialog):
         self.controls["repeat_until_stable"] = repeat
         operations.Add(repeat, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
         row = wx.BoxSizer(wx.HORIZONTAL)
-        row.Add(wx.StaticText(panel, label="G4 convergence (%):"), 0,
+        row.Add(wx.StaticText(operations_box, label="G4 convergence (%):"), 0,
                 wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
         self.g4_min_gain_percent = wx.SpinCtrl(
-            panel, **CONVERGENCE, initial=int(values["g4_min_gain_percent"]),
+            operations_box, **CONVERGENCE, initial=int(values["g4_min_gain_percent"]),
             size=(70, -1))
         self.g4_min_gain_percent.SetToolTip(
             "5 to 40%. Stop when the latest length saving is at most this percentage "
@@ -349,8 +366,40 @@ class GlossSettingsDialog(wx.Dialog):
         content.Add(post, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
         content.AddStretchSpacer()
         panel.SetSizer(content)
-        self._gloss_min_width = content.CalcMin().width + self.FromDIP(12)
+        panel.FitInside()
+        self._gloss_min_width = content.CalcMin().width + self.FromDIP(26)
         self.notebook.AddPage(panel, "Gloss")
+
+    @staticmethod
+    def _pair_bitmap(parent, protected):
+        """Only the highlighted track is selected. Its endpoints stay fixed."""
+        size = parent.FromDIP(wx.Size(292, 72))
+        bitmap = wx.Bitmap(size.width, size.height)
+        dc = wx.MemoryDC(bitmap)
+        dc.SetBackground(wx.Brush("#202B38"))
+        dc.Clear()
+        dc.SetUserScale(size.width / 292, size.height / 72)
+        dc.SetFont(wx.Font(wx.FontInfo(9).Bold()))
+        dc.SetTextForeground("#F2F6FB")
+        for x, label in ((10, "Before"), (168, "Protected" if protected else "Optimized")):
+            dc.DrawText(label, x, 3)
+            for y, color in ((41, "#CC4144"), (59, "#60D9E5")):
+                start, end = (x, y), (x + 112, y)
+                points = [start, (x + 24, y), (x + 40, y - 16),
+                          (x + 72, y - 16), (x + 88, y), end]
+                if x == 168 and not protected and y == 59:
+                    points = [start, end]
+                dc.SetPen(wx.Pen(color, 4))
+                dc.DrawLines(points)
+                dc.SetBrush(wx.Brush(color))
+                dc.SetPen(wx.TRANSPARENT_PEN)
+                for point in (start, end):
+                    dc.DrawCircle(*point, 4)
+        dc.SetPen(wx.Pen("#F2F6FB", 2))
+        dc.DrawLines([(134, 43), (155, 43), (148, 36)])
+        dc.DrawLine(155, 43, 148, 50)
+        dc.SelectObject(wx.NullBitmap)
+        return bitmap
 
     @staticmethod
     def _spacing_preview(parent, tooltip):

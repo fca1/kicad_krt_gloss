@@ -5,7 +5,7 @@ import pytest
 from kicad_krt_gloss import preferences
 
 
-DEFAULTS = dict(center_tracks=False, move_vias=True, grid_step=0.1,
+DEFAULTS = dict(center_tracks=False, move_vias=True, grid_step=0.1, protect_diff_pairs=True,
                 budget_seconds=20.0, g4_min_gain_percent=10, stay_in_corridor=False,
                 selection_uses_elementary_branches=True, repeat_until_stable=True)
 

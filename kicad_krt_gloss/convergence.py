@@ -108,8 +108,8 @@ def _last_center(board, initial, config, options, results, baseline, scope):
     data, added, _ = _after_v1(initial, baseline)
     before = copy(data)
     before.segments = list(data.segments)
-    ids, excluded, reasons = resolve_gloss_scope(data, scope.get("net_ids"),
-                                                scope.get("excluded_net_ids"))
+    ids, excluded, reasons = resolve_gloss_scope(
+        data, scope.get("net_ids"), scope.get("excluded_net_ids"), options.protect_diff_pairs)
     # Arc chords are for visualization, never replacements for real arcs.
     protected = {arc.net_id for row in results for arc in row.get("new_arcs", ())}
     protected.update(baseline.stats.get("native_drc_rejected_nets", ()))

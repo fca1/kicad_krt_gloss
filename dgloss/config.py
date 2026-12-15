@@ -26,6 +26,7 @@ class GlossConfig:
     g4_min_gain_percent: float = 10.0
     g4_max_passes: int | None = None
     center_tracks: bool = False
+    protect_diff_pairs: bool = True
 
     def __post_init__(self):
         import math

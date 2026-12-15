@@ -134,7 +134,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                     "selected seeds do not belong to the requested nets")
         if _resolved_scope is None:
             scope_net_ids, excluded, exclusion_reasons = resolve_gloss_scope(
-                pcb_data, net_ids, excluded_net_ids)
+                pcb_data, net_ids, excluded_net_ids, selected.protect_diff_pairs)
         else:
             scope_net_ids, excluded, exclusion_reasons = _resolved_scope
         if seed_segments and _editable_segment_ids is None:

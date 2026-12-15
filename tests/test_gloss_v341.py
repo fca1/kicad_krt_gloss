@@ -99,6 +99,19 @@ def test_native_arc_chords_are_not_straight_replacements():
     assert _copper_delta(stages, result) != expected
 
 
+def test_diff_pair_option_controls_arc_reservation_and_search():
+    _, edges = staircase()
+    data = board(edges)
+    data.live_records_provider = lambda: {"protected_nets": {"A": "diff-pair"}}
+    scope = dict(net_ids=[1], excluded_net_ids=[], seed_segments=[edges[2]])
+    reserve_selected_bends(data, **scope)
+    assert not getattr(data, "gloss_reserved_bends", None)
+    assert not candidates(data, data, [1], [], [edges[2]], math.inf)
+    reserve_selected_bends(data, **scope, protect_diff_pairs=False)
+    assert data.gloss_reserved_bends == set(map(id, edges))
+    assert candidates(data, data, [1], [], [edges[2]], math.inf, protect_diff_pairs=False)
+
+
 def test_selected_bend_is_reserved_without_widening_to_another_branch():
     _, first = staircase()
     _, second = staircase(lambda p: p + 10j)

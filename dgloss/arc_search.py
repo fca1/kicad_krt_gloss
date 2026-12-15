@@ -54,8 +54,9 @@ def _chains(board, allowed):
                 yield points, edges
 
 
-def candidates(board, initial, net_ids, excluded_net_ids, seeds, deadline):
-    nets, _, _ = resolve_gloss_scope(initial, net_ids, excluded_net_ids)
+def candidates(board, initial, net_ids, excluded_net_ids, seeds, deadline,
+               protect_diff_pairs=True):
+    nets, _, _ = resolve_gloss_scope(initial, net_ids, excluded_net_ids, protect_diff_pairs)
     scope = set(nets)
     # Operate only on untouched native straights. A prior SMD change or a
     # replacement from this click must never be removed a second time.
@@ -93,7 +94,7 @@ def _detached(board):
 
 
 def reserve_selected_bends(data, *, net_ids, excluded_net_ids, seed_segments,
-                           deadline=float("inf")):
+                           deadline=float("inf"), protect_diff_pairs=True):
     """Keep a selected stair-step intact until the native finishing pass.
 
     On a short selection G3 can consume the whole bend before it is fitted.
@@ -102,7 +103,7 @@ def reserve_selected_bends(data, *, net_ids, excluded_net_ids, seed_segments,
     """
     selected = {id(s) for s in seed_segments}
     bends = candidates(data, data, net_ids, excluded_net_ids, seed_segments,
-                       deadline=deadline)
+                       deadline=deadline, protect_diff_pairs=protect_diff_pairs)
     reserved = set()
     for bend in bends:
         ids = {id(s) for s in bend.removed}

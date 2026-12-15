@@ -33,10 +33,10 @@ def _combine(results, baseline, bends):
 
 
 def plan_arcs(data, initial, config, *, net_ids, excluded_net_ids, seed_segments,
-              deadline=float("inf"), stats=None):
+              deadline=float("inf"), stats=None, protect_diff_pairs=True):
     started = perf_counter()
     proposed = candidates(data, initial, net_ids, excluded_net_ids, seed_segments,
-                          deadline=deadline)
+                          deadline=deadline, protect_diff_pairs=protect_diff_pairs)
     if stats is not None:
         stats["search_ms"] = stats.get("search_ms", 0.) + (perf_counter() - started) * 1000
     return checked_bends(data, config, proposed)

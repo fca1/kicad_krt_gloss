@@ -458,6 +458,8 @@ def test_dialog_configuration_is_partitioned_by_action_scope():
     assert '"grid_step"' in general
     assert '"budget_seconds"' in general
     assert '"move_vias"' in gloss
+    assert '"protect_diff_pairs": True' in gloss
+    assert 'label="Protect differential pairs"' in source
     assert '"stay_in_corridor": False' in gloss
     assert source.index('AddPage(panel, "General")') < source.index(
         'AddPage(panel, "Gloss")')

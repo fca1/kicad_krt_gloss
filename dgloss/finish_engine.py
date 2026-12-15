@@ -148,7 +148,7 @@ def run_post_smooth_gloss(
                     "Selected branches no longer match the requested copper"
                 )
         nets, excluded, reasons = resolve_gloss_scope(
-            pcb_data, net_ids, excluded_net_ids
+            pcb_data, net_ids, excluded_net_ids, options.protect_diff_pairs
         )
         context = build_gloss_context(
             pcb_data,

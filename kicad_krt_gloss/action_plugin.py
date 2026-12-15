@@ -196,12 +196,13 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
 
     @staticmethod
     def _modifiable_net_rows(board, pcb_data):
-        """Return only nets the shared Gloss scope considers mutable."""
+        """Keep pairs selectable when the option changes in the open dialog."""
         from dgloss.context import resolve_gloss_scope
 
         active, _excluded, _reasons = resolve_gloss_scope(
-            pcb_data, excluded_net_ids=getattr(pcb_data, "gloss_unsafe_arc_nets",
-                                               KICAD.native_arc_net_ids(board)))
+            pcb_data, protect_diff_pairs=False,
+            excluded_net_ids=getattr(pcb_data, "gloss_unsafe_arc_nets",
+                                     KICAD.native_arc_net_ids(board)))
         return [(pcb_data.nets[net_id].name, net_id) for net_id in active
                 if net_id in pcb_data.nets and pcb_data.nets[net_id].name]
 
@@ -285,6 +286,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 config = KICAD.build_krt_config(
                     board, pcb_data, values["grid_step"], net_ids=net_ids)
                 gloss_config = GlossConfig(
+                    protect_diff_pairs=values.get("protect_diff_pairs", True),
                     center_tracks=values.get("center_tracks", False),
                     repeat_until_stable=values.get("repeat_until_stable", True),
                     g4_min_gain_percent=int(values.get("g4_min_gain_percent", 10)),
@@ -303,7 +305,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if (seed_segments and not gloss_config.stay_in_corridor
                         and gloss_config.budget_seconds > 0):
                     from dgloss.arc_search import reserve_selected_bends
-                    reserve_selected_bends(pcb_data, deadline=deadline, **run_kwargs)
+                    reserve_selected_bends(
+                        pcb_data, deadline=deadline,
+                        protect_diff_pairs=gloss_config.protect_diff_pairs, **run_kwargs)
                 gloss_config = replace(gloss_config, budget_seconds=max(
                     0., deadline - perf_counter()))
                 initial_data = copy(pcb_data)

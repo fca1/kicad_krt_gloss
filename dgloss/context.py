@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from collections import Counter
 
-from dgloss.krt_api import protected_nets
+from dgloss.krt_api import protected_nets, _smooth_skip_net_ids
 from dgloss.krt_api import (build_working_obstacle_map,
                             precompute_all_net_obstacles,
                             add_net_obstacles_from_cache,
@@ -141,7 +141,7 @@ def _linearized_arc_net_ids(pcb_data):
             if getattr(segment, "uuid", "") in repeated and segment.net_id}
 
 
-def _smooth_skip_net_ids(pcb_data):
+def _skip_except_diff_pairs(pcb_data):
     """Keep KRT smoothing protections except the exact diff-pair reason."""
     # KRT's aggregate skip set loses the reasons. Filter each source before
     # taking their union so a pair marker cannot cancel another protection.
@@ -161,13 +161,15 @@ def _smooth_skip_net_ids(pcb_data):
     return {nid for nid, net in pcb_data.nets.items() if net.name in names}
 
 
-def resolve_gloss_scope(pcb_data, net_ids=None, excluded_net_ids=None):
+def resolve_gloss_scope(pcb_data, net_ids=None, excluded_net_ids=None,
+                        protect_diff_pairs=True):
     """G0: resolve the requested scope and every immutable net exactly once."""
     present = {segment.net_id for segment in pcb_data.segments
                if segment.net_id}
     requested = set(net_ids or ())
     scope = present if not requested else present.intersection(requested)
-    protected = set(_smooth_skip_net_ids(pcb_data))
+    skip = _smooth_skip_net_ids if protect_diff_pairs else _skip_except_diff_pairs
+    protected = set(skip(pcb_data))
     arcs = _linearized_arc_net_ids(pcb_data)
     external = set(excluded_net_ids or ())
     excluded = scope.intersection(protected | arcs | external)

@@ -67,6 +67,7 @@ def finish(board, initial, config, options, results, baseline, *, deadline=None,
             return results, baseline
         data = _after_v1(initial, baseline)[0] if prepared is None else None
         return finish_arcs(board, initial, data, config, results, baseline,
+                           protect_diff_pairs=getattr(options, "protect_diff_pairs", True),
                            prepared=prepared, deadline=perf_counter() + remaining(),
                            **scope)
     except Exception as exc:
@@ -152,6 +153,7 @@ def _finish_smd(
                 view, _, _ = _after_v1(initial, combined)
                 combined._prepared_arcs = plan_arcs(
                     view, initial, config, net_ids=net_ids,
+                    protect_diff_pairs=getattr(options, "protect_diff_pairs", True),
                     deadline=perf_counter() + arc_budget, stats=baseline.stats,
                     excluded_net_ids=excluded_net_ids, seed_segments=seed_segments)
             except Exception as exc:
