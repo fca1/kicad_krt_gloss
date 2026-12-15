@@ -1,5 +1,31 @@
 # Architecture du moteur Gloss
 
+## Version de test 5.4.0
+
+La recherche autour de chaque via utilise un contexte KRT `stable_copper`
+limité aux candidats sur le même cuivre. Le contexte est fermé avant
+application. Les capsules de perçage exposé utilisent aussi le minimum du
+projet. G5 détecte une extrémité de piste conservée qui perd le contact
+avec un support retiré. Sur les nets propriétaires de zones, le DRC après
+remplissage reste nécessaire pour conclure.
+
+Après la recherche et avant G5, `via_reduction.py` peut reporter la
+transition d'un via simple sur une pastille traversante métallisée du
+même net. La chaîne sans branche garde sa largeur. Un second via arrête
+le parcours. Un retrait produit une ligne `old` sans `new`, marquée
+`3B`. Les couches du net restent solidaires en reprise. Si le contrôle
+natif écarte toutes les suppressions, un tracé antérieur disponible peut
+être revalidé une fois avec ses propres certificats.
+
+Après certification d'un premier sous-ensemble, les reprises groupées
+essaient les gains importants en priorité. Une amélioration d'entrée de
+pad sur le net, un angle vif, un coude ou un via supprimé, ou une économie
+supérieure au pas protègent une tentative. Quatre refus successifs bornent
+les essais individuels marginaux, avec remise à zéro après succès. La
+recherche groupée initiale a son propre périmètre. La reprise d'un seul
+net borne également les essais de branches indépendantes. Les compteurs
+de propositions peuvent différer du cuivre conservé.
+
 ## 15 décembre 2026 — classement des déplacements de ViaNudger
 
 Dans `via_nudger.py`, chaque niveau de déplacement examine aussi les milieux

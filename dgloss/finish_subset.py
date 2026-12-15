@@ -172,11 +172,14 @@ def _same_items(left, right):
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
                           reference_grades=None, previous_trial=None, withdrawal_path=None,
-                          layers=None, blocks=None, exact=False):
+                          layers=None, blocks=None, exact=False, recheck=False):
     delta = outcome.visual_changes
 
     layers = layers or {}
     blocks = blocks or {}
+    if any("new" not in r and r["old"].net_id in (layers.keys() | blocks.keys())
+           for r in delta["vias"]):
+        return False
 
     def keep(row):
         item = row.get("new", row.get("old"))
@@ -200,14 +203,14 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
             [r for r in delta["segments"] if keep(r)],
             [r for r in delta["vias"] if keep(r)],
         )
-        if len(changes.segments) == len(delta["segments"]) and len(changes.vias) == len(
+        if not recheck and len(changes.segments) == len(delta["segments"]) and len(changes.vias) == len(
             delta["vias"]
         ):
             return False
         removed = [r["old"] for r in changes.segments if "old" in r]
         added = [r["new"] for r in changes.segments if "new" in r]
         old_vias = [r["old"] for r in changes.vias]
-        new_vias = [r["new"] for r in changes.vias]
+        new_vias = [r["new"] for r in changes.vias if "new" in r]
         pcb = copy(original)
         pcb._plane_fill_models = {}
         pcb._foreign_seg_arr_cache = None
@@ -243,7 +246,7 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
                         return False
                     rejected.update(invalid)
                     continue
-                if blocks:
+                if blocks or recheck:
                     # A split can invalidate a previously certified movement.
                     # Only complete nets keep their original length allowance.
                     from .certification import _validate_final, CandidateRejected
@@ -309,7 +312,8 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
         post_krt_saved_mm=saved,
         after_mm=outcome.stats["before_mm"] - saved,
         segment_changes=len(changes.segments),
-        via_changes=len(new_vias),
+        via_changes=len(old_vias),
+        vias_removed=len(old_vias) - len(new_vias),
         vias_moved=len(new_vias),
         g5_segments_certified=len(added),
         g5_vias_certified=len(new_vias),

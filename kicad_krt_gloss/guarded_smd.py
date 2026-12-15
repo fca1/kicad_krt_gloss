@@ -32,10 +32,11 @@ def _after_v1(initial, baseline):
         for r in edits["segments"]
         if "new" in r
     ]
-    via_edits = [dict(r, new=native_copy(r["new"], ("x", "y"))) for r in edits["vias"]]
-    moves = {id(r["old"]): r["new"] for r in via_edits}
+    via_edits = [dict(r, new=native_copy(r["new"], ("x", "y"))) if "new" in r else r
+                 for r in edits["vias"]]
+    moves = {id(r["old"]): r.get("new") for r in via_edits}
     data.segments = [s for s in initial.segments if id(s) not in removed] + added
-    data.vias = [moves.get(id(v), v) for v in initial.vias]
+    data.vias = [u for v in initial.vias if (u := moves.get(id(v), v)) is not None]
     data._plane_fill_models = {}
     data._foreign_seg_arr_cache = None
     data._gloss_views = None
@@ -122,7 +123,7 @@ def _finish_smd(
     stages = [
         dict(
             new_segments=[r["new"] for r in delta.segments if "new" in r],
-            new_vias=[r["new"] for r in delta.vias],
+            new_vias=[r["new"] for r in delta.vias if "new" in r],
         )
     ]
     with detached_finish(board, initial, results, baseline, stages, combined) as paths:

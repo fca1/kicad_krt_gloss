@@ -1,5 +1,16 @@
 # Journal des décisions
 
+## 15 décembre 2026 — version de test 5.4.0
+
+À gain peu manifeste, conserver le cuivre certifié et limiter le temps
+de calcul. Abandon du lot 3A. Intégration de 3B avec le classement 2B.
+Quatre refus consécutifs limitent les essais individuels marginaux une
+fois un résultat certifié disponible. Ce seuil est un choix de test,
+sans effet sur la validation obligatoire. Le regroupement initial est
+distinct du décompte individuel pour conserver la récupération par
+branche. Ne jamais prolonger la durée d’un certificat KRT au-delà de
+la recherche sur cuivre inchangé.
+
 ## 15 décembre 2026 — compromis du lot 2B
 
 Exiger un pas utile de gain plus un pas par coude ajouté, exclusivement

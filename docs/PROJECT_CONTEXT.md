@@ -1,5 +1,13 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — V5.4.0 de test
+
+Fusion de StepSlider, ViaNudger et 2B avec les seuls retraits vers
+pastilles traversantes 3B. Optimisations 4A à 4C détaillées dans
+[l’architecture](ARCHITECTURE.md). Les règles de sécurité, le budget
+de recherche et les commandes publiques sont conservés. Les mesures
+historiques 3A/3B concernent le prototype avant abandon de 3A.
+
 ## 15 décembre 2026 — lot 2B
 
 Le classement local de ViaNudger tient compte des coudes aux raccords.

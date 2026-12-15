@@ -37,7 +37,10 @@ def render(source, target, pcb, outcome):
     raw = Path(source).read_bytes()
     text = raw.decode("utf-8")
     removed = {s.uuid for s in outcome.input_strip_segments}
-    moves = {r["old"].uuid: r["new"] for r in outcome.changes["vias"]}
+    if any("new" not in r and r.get("stage") != "3B"
+           for r in outcome.changes["vias"]):
+        raise ValueError("Unverified via removal")
+    moves = {r["old"].uuid: r.get("new") for r in outcome.changes["vias"]}
     if "" in removed or "" in moves:
         raise ValueError("Cannot identify a native copper record")
     chunks = []
@@ -51,6 +54,9 @@ def render(source, target, pcb, outcome):
             continue
         if kind == "segment" and uid[1] in removed:
             removed.remove(uid[1])
+            replacement = ""
+        elif kind == "via" and uid[1] in moves and moves[uid[1]] is None:
+            moves.pop(uid[1])
             replacement = ""
         elif kind == "via" and uid[1] in moves:
             via = moves.pop(uid[1])

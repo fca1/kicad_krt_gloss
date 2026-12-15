@@ -149,6 +149,9 @@ def run(source, dest, result, root=None):
     else:
         outcome = dgloss.run_final_gloss(changes, data, config, options, **scope)
     result["engine"] = perf_counter() - t
+    result["via_in"] = len(original.vias)
+    result["stats"] = {k: v for k, v in outcome.stats.items()
+                       if k.endswith("_ms") or k in ("via_nudges_proposed", "vias_removed")}
     result["joint"] = outcome.stats.get("joint", {})
     if not outcome.stats.get("g5_valid"):
         raise ValueError(outcome.stats.get("error", "G5 failed"))
@@ -170,6 +173,10 @@ def run(source, dest, result, root=None):
     # KRT measures an arc as a series of chords. Keep native object counts
     # and true track lengths alongside the historical chord-based metrics.
     tracks = [t for t in board.GetTracks() if t.GetClass() in ("PCB_TRACK", "PCB_ARC")]
+    # Retained copper may differ from the engine proposal after native retries.
+    result["via_out"] = sum(t.GetClass() == "PCB_VIA" for t in board.GetTracks())
+    result["post"] = {k: v for k, v in outcome.stats.items()
+                      if k in ("recovery_marginal_skipped", "restored_before_transfers")}
     result["native_objects"] = len(tracks)
     result["native_arc_count"] = sum(t.GetClass() == "PCB_ARC" for t in tracks)
     result["native_length_mm"] = sum(t.GetLength() for t in tracks) / 1e6

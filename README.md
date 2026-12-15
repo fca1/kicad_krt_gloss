@@ -13,7 +13,7 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.3.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+**KiCad KRT Gloss 5.4.0** targets PCB Editor 10.0.x with KRT 0.24.18.
 Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
 The local installation uses the historical `kicad_krt_gloss_v33` directory
 and matching private import names. Keep the staged package and its imports
@@ -32,8 +32,8 @@ rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.3.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
-[Validation and timings](docs/reports/V530_2026_12_14.md)
+[Guide français](docs/V5.4.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
 the list. With **Use elementary branches** enabled, the dialog remembers the
@@ -47,7 +47,10 @@ diagonal combinations derived from endpoints and pad dimensions. If a whole
 span is obstructed, it can examine subspans between existing bends. The search
 uses a bounded family and may miss legal improvements.
 
-**Movable vias** permits eligible two-layer joints to move.
+**Movable vias** permits eligible two-layer joints to move. With the corridor
+off, this test version can also remove a simple via feeding a plated
+through-hole pad on the same net. The pad must be the actual endpoint.
+Via pairs are preserved.
 **Stay in corridor** requires a continuous-motion certificate.
 **Repeat Gloss until stable** uses the configured pass count within the shared
 search budget. Grid step still bounds the shortest new segment. KiCad's final

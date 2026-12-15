@@ -1,4 +1,15 @@
-# Reprise du projet — KiCad KRT Gloss 5.3.0
+# Reprise du projet — KiCad KRT Gloss 5.4.0 de test
+
+## 15 décembre 2026 — intégration sélective
+
+Branche `codex/V5.4.0-test`, issue de `70ff4ec` et de la branche vias
+`5db23c6`. Conserver StepSlider, ViaNudger, 2B et le seul retrait 3B.
+La suppression des paires est abandonnée. Lire le [guide](V5.4.md),
+les [règles](../dgloss/doc_fr/gloss_rules.md) et l’[architecture](ARCHITECTURE.md).
+Les essais du témoin `tests/fixtures/lot3_pair_pth.kicad_pcb` doivent
+conserver la paire et supprimer seulement le via du net PTH. Vérifier la
+présence de `retry_gain.py` dans le paquet. La V5.3.0 reste la référence
+installée. Aucune publication.
 
 ## 15 décembre 2026 — ViaNudger, lot 2B
 

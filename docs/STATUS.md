@@ -1,4 +1,11 @@
-# État au 14 décembre 2026
+# État au 15 décembre 2026
+
+## V5.4.0 de test
+
+Les lots 1, 2, 2B, 3B et 4A à 4C sont intégrés. Le témoin mixte
+conserve les deux vias de la paire, retire celui de la terminaison
+traversante et garde 52 mm. Les douze premières cartes passent les
+contrôles natif et externe. Version de test locale, sans déploiement.
 
 ## 15 décembre 2026 — lot 2B
 

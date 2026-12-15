@@ -65,6 +65,19 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
+## Version de test 5.4.0
+
+Avec les vias mobiles activés et le corridor désactivé, un seul via peut
+disparaître si le changement de couche est assuré par le pad traversant
+métallisé qui termine exactement la chaîne du même net. La proximité
+seule ne suffit pas. Préserver les paires de vias, les éléments protégés,
+les contacts supplémentaires et les nets propriétaires de zones.
+La suppression et le raccordement sont indivisibles. Exiger un gain
+supérieur au pas ou moins de segments à longueur égale.
+
+Une reprise facultative de faible intérêt peut être abandonnée quand un
+résultat est déjà certifié. Aucun contrôle obligatoire ne peut être omis.
+
 ## Règles générales de validation — V5.3.0
 
 - L’optimisation porte sur le routage existant. Les positions candidates dérivent des formes de cuivre, des ancrages, des distances applicables et de la résolution native. Ne pas introduire de distance arbitraire propre à un connecteur ou à une direction.

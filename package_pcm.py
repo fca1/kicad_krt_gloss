@@ -16,7 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 PLUGIN = ROOT / "kicad_krt_gloss"
 KRT = ROOT / "KRT"
-VERSION = "5.3.0"
+VERSION = "5.4.0"
 KRT_VERSION = (KRT / "VERSION").read_text(encoding="utf-8").strip()
 BINARIES = (
     "grid_router-linux-x86_64.so",
@@ -54,7 +54,7 @@ def build(output_dir, *, stage_only=False):
         plugins = stage / "plugins"
         plugins.mkdir()
         for name in ("__init__.py", "action_plugin.py", "board_adapter.py", "kicad_bridge.py",
-                     "final_drc.py", "drc_groups.py", "pad_trials.py", "guarded_smd.py", "guarded_arcs.py",
+                     "final_drc.py", "drc_groups.py", "retry_gain.py", "pad_trials.py", "guarded_smd.py", "guarded_arcs.py",
                      "drc_witnesses.py", "file_finish.py",
                      "debug_overlay.py", "gloss_visualization.py", "runtime.py", "selection.py",
                      "branch_selection_prototype.py", "branch_scope_list.py", "native_branch_selection.py",
@@ -77,7 +77,7 @@ def build(output_dir, *, stage_only=False):
         # Preserve the relative links in the public README after installation.
         readme_docs = plugins / "docs"
         readme_docs.mkdir()
-        for name in ("AUTHORS.md", "V5.3.md", "ARCHITECTURE.md"):
+        for name in ("AUTHORS.md", "V5.4.md", "V5.3.md", "ARCHITECTURE.md"):
             shutil.copy2(ROOT / "docs" / name, readme_docs / name)
         reports = readme_docs / "reports"
         (reports / "data").mkdir(parents=True)
