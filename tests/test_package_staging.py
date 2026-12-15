@@ -26,7 +26,7 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "drc_groups.py").is_file()
     assert (plugin / "retry_gain.py").is_file()
     import re
-    for name in ("README.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
+    for name in ("README.md", "docs/V5.5.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
         guide = plugin / name
         for link in re.findall(r"\]\(([^ )]+)", guide.read_text(encoding="utf-8")):
             if ":" not in link:
@@ -34,7 +34,7 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "preferences.py").is_file()
     for module in ("arc_fit", "arc_search", "batch_clearance", "zone_windows",
                    "alternatives", "physical", "profiles", "packing", "via_supports",
-                   "milp_process", "milp_worker", "tip_support", "via_reduction", "via_nudger", "step_slider"):
+                   "milp_process", "milp_worker", "tip_support", "via_reduction", "via_nudger", "step_slider", "via_holes"):
         assert (plugin / "dgloss" / (module + ".py")).is_file()
     for name in package_pcm.BINARIES:
         assert (plugin / "KRT/rust_router" / name).is_file()

@@ -7,7 +7,7 @@ This guide explains how to use and observe Track Gloss. Requirements are in
 ## Component status
 
 - Development branch: `codex/V3.4.4`
-- Plugin version: `5.4.0`
+- Plugin version: `5.5.0`
 - Integrated stage: G5 + DRC KiCad 10
 - Plugin scope: elementary branches seeded by selected straight tracks; other
   selected objects choose complete nets; an empty dialog selection means no

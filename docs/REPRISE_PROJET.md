@@ -1,4 +1,12 @@
-# Reprise du projet — KiCad KRT Gloss 5.4.0 de test
+# Reprise du projet — KiCad KRT Gloss 5.5.0 de test
+
+## 15 décembre 2026 — lots 5A à 5H retenus pour la V5.5.0
+
+Voir [le guide](V5.5.md). Pour les contrôles courants sur copies, retenir
+`set11/meshbot_v1` (quatre retraits 3B), `set22/crazyflie_fpga_deck`
+(reprise DRC, angles des pads et microsegments) et `set17/rfswitch01`
+(arcs et vias). Adapter la sélection au changement traité. Réserver les
+grandes campagnes à une demande explicite. Le dialogue et KRT restent inchangés.
 
 ## 15 décembre 2026 — comparaison de 100 cartes
 
