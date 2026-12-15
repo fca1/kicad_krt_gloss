@@ -1,5 +1,11 @@
 # Reprise du projet — KiCad KRT Gloss 5.3.0
 
+## 15 décembre 2026 — ViaNudger, lot 2B
+
+Base `b616fea`. Lire les [résultats ciblés](reports/VIA_2B_2026_12_15.md)
+et les [tests](../tests/test_via_nudger.py). Le lot de suppression de vias
+est développé indépendamment sur `codex/lot3-vias`. Aucun déploiement.
+
 ## Travail après la 5.3.0 — ViaNudger, lot 2
 
 Lire [l’architecture](ARCHITECTURE.md), les [tests](../tests/test_via_nudger.py)

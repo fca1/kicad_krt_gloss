@@ -1,5 +1,11 @@
 # État au 14 décembre 2026
 
+## 15 décembre 2026 — lot 2B
+
+1 058 tests réussis. Sur quatre copies, 5,494 mm et deux coudes économisés
+en cumul face au lot 2. Régression sur gb_cart256k. [Détail](reports/VIA_2B_2026_12_15.md).
+Aucun changement installé.
+
 ## ViaNudger, lot 2 dans les sources
 
 1 051 tests réussis, dont 31 nouveaux. Le [contrôle ciblé](reports/VIA_NUDGER_2026_12_14.md)

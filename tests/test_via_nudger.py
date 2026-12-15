@@ -128,3 +128,60 @@ def test_pipeline_with_real_obstacle_and_fixed_via_option():
         assert result.stats["via_nudges_proposed"] == int(enabled)
         assert len(pcb.vias) == 1
         assert (pcb.vias[0].x < 8) == enabled
+
+
+@pytest.mark.parametrize("extra", [0, 1, 2])
+def test_one_step_per_added_bend(extra):
+    from dgloss.via_nudger import _rank
+    lines = (((0, 0), (1, 1), (2, 1)), ((4, 2), (3, 1), (2, 1)))
+    length = 2 + 2 * 2**.5
+    def score(gain):
+        return _rank(lines, ((), ()), 2-extra, length+gain, .1, (4, 0), (2, 1))
+    assert score(.1 * (1 + extra)) is None
+    assert score(.1 * (1 + extra) + .000001) is not None
+
+
+def test_seam_charged_even_when_both_arms_straight():
+    from dgloss.via_nudger import _rank
+    lines = (((0, 0), (1, 1)), ((2, 1), (1, 1)))
+    args = (0, 1 + 2**.5 + .15, .1, (4, 0), (1, 1))
+    assert _rank(lines, ((), ()), *args)
+    assert _rank(lines, (((-1, 0),), ()), *args) is None
+
+
+def test_shortest_support_prefers_one_elbow(monkeypatch):
+    pcb, ctx = setup_case()
+    restrict(ctx, monkeypatch, lambda x, y: (x, y) in {(5, 3), (4, 3)})
+    _, _, _, stats = refine_mobile_vias(ctx, [], net_ids=[1])
+    assert stats["via_nudges_proposed"] == 1
+    assert len(pcb.segments) == 3
+    assert (pcb.vias[0].x, pcb.vias[0].y) == (4, 3)
+
+
+def test_one_failed_via_check_per_position(monkeypatch):
+    pcb, ctx = setup_case()
+    seen = []
+    restrict(ctx, monkeypatch, lambda x, y: seen.append((x, y)))
+    refine_mobile_vias(ctx, [], net_ids=[1])
+    assert seen.count((5, 3)) == 1
+    assert (pcb.vias[0].x, pcb.vias[0].y) == (8, 5)
+
+
+def test_validated_level_survives_deadline(monkeypatch):
+    from dgloss import via_mobile, via_nudger
+    pcb, ctx = setup_case(corridor=False)
+    restrict(ctx, monkeypatch, lambda x, y: (x, y) == (4, 3))
+    clock = [0.]
+    monkeypatch.setattr(via_mobile, "perf_counter", lambda: clock[0])
+    monkeypatch.setattr(via_nudger, "perf_counter", lambda: clock[0])
+    certify = via_mobile.check_net_connectivity
+
+    def close_budget(*args, **kwargs):
+        grade = certify(*args, **kwargs)
+        clock[0] = 2.
+        return grade
+
+    monkeypatch.setattr(via_mobile, "check_net_connectivity", close_budget)
+    stats = refine_mobile_vias(ctx, [], net_ids=[1], deadline=1.)[3]
+    assert stats["via_nudges_proposed"] == 1
+    assert (pcb.vias[0].x, pcb.vias[0].y) == (4, 3)

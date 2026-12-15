@@ -1,5 +1,12 @@
 # Journal des décisions
 
+## 15 décembre 2026 — compromis du lot 2B
+
+Exiger un pas utile de gain plus un pas par coude ajouté, exclusivement
+dans le repli ViaNudger. Il s’agit d’un choix d’implémentation interne.
+Le premier niveau admissible reste prioritaire. Aucune modification du
+corridor, des coordonnées d’ancrage, du budget ou de la certification.
+
 ## 14 décembre 2026 — ViaNudger, lot 2
 
 - Réserver cette recherche aux vias simples et mobiles après échec des raccordements directs de G3.4. Conserver les deux contacts et les attributs du via.

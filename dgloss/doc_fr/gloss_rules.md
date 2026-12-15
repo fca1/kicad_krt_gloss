@@ -129,6 +129,11 @@ de repli valide.
 
 ![Le déplacement d'un via n'est retenu que lorsqu'il raccourcit les deux portions de piste qui y aboutissent.](../../docs/assets/mobile-via-reduces-length.png)
 
+Pour le repli ViaNudger de G3.4, le gain de longueur doit dépasser le pas
+utile augmenté d’un pas par coude supplémentaire. Le calcul inclut le
+raccord à un prolongement unique. Ce seuil local ne garantit pas une
+diminution du nombre de coudes sur toute la carte.
+
 ### Transitions de largeur
 
 Une transition sans pad, via, verrou ni ramification n'est pas une ancre imposée.

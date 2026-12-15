@@ -1,5 +1,17 @@
 # Architecture du moteur Gloss
 
+## 15 décembre 2026 — classement des déplacements de ViaNudger
+
+Dans `via_nudger.py`, chaque niveau de déplacement examine aussi les milieux
+des tronçons minimaux. Les chemins avec un seul coude peuvent ainsi remplacer
+deux raccords coudés. Le classement ajoute un pas de grille par coude net
+supplémentaire à la longueur. La direction du prolongement unique participe
+au calcul. À coût égal, minimiser les coudes puis les segments, puis le
+déplacement. Au premier succès validé, arrêter ce niveau et conserver ce
+candidat. Les autres passes gardent leurs propres critères. Le cache des
+positions refusées dans `via_mobile.py` est local au via, aux obstacles
+courants et au seul contrôle KRT du corps de via.
+
 ## Déplacement partiel des vias après la 5.3.0
 
 Dans `via_mobile.py`, G3.4 conserve les intersections à deux bras droits.

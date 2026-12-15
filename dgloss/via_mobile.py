@@ -206,6 +206,7 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             old_length = calculate_route_length(removed_segments)
             best = None
             before_grade = None
+            blocked_positions = set()
 
             def layouts():
                 for point in _candidate_positions(
@@ -225,6 +226,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             for position, legs, candidate, nudge in layouts():
                 if deadline is not None and perf_counter() >= deadline:
                     break
+                if nudge and position in blocked_positions:
+                    continue
                 new_length = calculate_route_length(candidate)
                 if old_length - new_length <= context.coord.grid_step + 1e-12:
                     continue
@@ -248,6 +251,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                 moved_via = replace(old_via, x=position[0], y=position[1], uuid="")
                 if not context.clearance_adapter.via_clears(
                         moved_via, ignored_via=old_via):
+                    if nudge:
+                        blocked_positions.add(position)
                     continue
                 motion = getattr(context, "_reduction_motion", None)
                 if nudge:

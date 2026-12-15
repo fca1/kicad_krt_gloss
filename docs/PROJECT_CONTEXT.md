@@ -1,5 +1,11 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — lot 2B
+
+Le classement local de ViaNudger tient compte des coudes aux raccords.
+Les lots 3A et 3B restent sur une branche distincte. La campagne
+exhaustive du lot 2 a été interrompue sur demande.
+
 ## 14 décembre 2026 — lot 2 après StepSlider
 
 ViaNudger complète G3.4 pour les vias mobiles. La recherche admet un
