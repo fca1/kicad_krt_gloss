@@ -1,6 +1,14 @@
 # Smooth Gloss KRT
 
-## 15 décembre 2026 — KRGloss 5.7.0 en développement
+## 15 décembre 2026 — KRGloss 5.8.0 candidate
+
+La 5.7.1 (`13c51d5`) compare les composantes connectées pour les témoins
+de connexion manquante. La [candidate 5.8](V5.8.md) étend le contrôle aux
+zones avec empreinte du remplissage. Le pont KiCad partage les identifiants
+des pistes entre les copies de contrôle et l'application pendant un clic.
+La limite du calcul est propagée aux contrôles DRC en parallèle.
+
+## 15 décembre 2026 — historique du développement 5.7.0
 
 Le dialogue pilote la [convergence 5.7](V5.7.md) dans
 `kicad_krt_gloss/convergence.py`. Le moteur travaille sur des copies,

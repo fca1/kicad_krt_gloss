@@ -1,6 +1,13 @@
-# Reprise du projet — KiCad KRT Gloss 5.7.0 de test
+# Reprise du projet — KiCad KRT Gloss 5.8.0 candidate
 
-## 15 décembre 2026 — KRGloss 5.7.0 en développement
+## 15 décembre 2026 — KRGloss 5.8.0 candidate
+
+Lire le [guide 5.8](V5.8.md) et le [bilan sur dix cartes](reports/V580_2026_12_15.md).
+La 5.7.1 reste installée. Vérifier les deux modes de géométrie, les nets avec
+zones et les deux seuils 0 et 10 %. Distinguer une nouvelle connexion manquante
+d'un changement de témoin et garder les refus DRC inexpliqués.
+
+## 15 décembre 2026 — historique du développement 5.7.0
 
 Lire le [guide 5.7](V5.7.md). Le banc sur copie passe par l'action native
 sans fenêtre de progression. Le budget inclut la validation, à l'exception

@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import shutil
+from time import perf_counter
 
 from dgloss.certification import CandidateRejected
 from dgloss.finish_geometry import native, NM
@@ -55,7 +56,7 @@ def implicated_rows(rows, reports, names):
                 break
 
 
-def grouped(trials, names, reports, failed, boards, render, scan, differences):
+def grouped(trials, names, reports, failed, boards, render, scan, differences, *, stop_at=None):
     """Grow one certified state. Never merge certificates from sibling runs."""
     missing = set(trials.outcome.stats["native_drc_rejected_nets"])
     initial = missing.copy()
@@ -105,6 +106,8 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
     prepared = {}
 
     def geometry(ids):
+        if stop_at is not None and perf_counter() >= stop_at:
+            return None
         if ids in prepared:
             prepared.pop(ids).restore(trials)
             return True
@@ -179,6 +182,8 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
         return assemble(batch[mid:], assemble(batch[:mid], seed))
 
     def grow(batch):
+        if stop_at is not None and perf_counter() >= stop_at:
+            return
         # A failed group says nothing about either half, including when G5
         # refuses it before a native board is rendered.
         if not batch or check([batch]) or len(batch) == 1:
@@ -201,7 +206,7 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
         failures = 0
         # Revisit whole nets and individual parts after each gain. A sibling
         # success is only valid on its own base, never on a changed winner.
-        while True:
+        while stop_at is None or perf_counter() < stop_at:
             pending = []
             for n in order:
                 for piece in [all_ids[n], *by_layer[n].values()]:
@@ -226,7 +231,7 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
             # Do not speculate on a marginal sibling beyond the limit. A
             # successful extension resets the streak and changes all gains.
             i = 0
-            while i < len(ranked):
+            while i < len(ranked) and (stop_at is None or perf_counter() < stop_at):
                 marginal = ranked[i][0][0]
                 if marginal and failures >= MARGINAL_FAILURE_LIMIT:
                     skipped = len(ranked) - i

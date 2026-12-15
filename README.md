@@ -13,7 +13,7 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.7.1** targets PCB Editor 10.0.x with KRT 0.24.18.
+**KiCad KRT Gloss 5.8.0** targets PCB Editor 10.0.x with KRT 0.24.18.
 Windows and Linux x86-64 packages include the optional Rust geometry
 accelerator. It loads automatically and falls back to Python if unavailable.
 KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
@@ -29,12 +29,12 @@ Cancel are available in the multi-net search window. After it closes, wait
 for DRC, optional finishing and application to complete.
 
 **Center and spread tracks** optionally balances clearance on the same copper
-layer. It may add length. Recovery rechecks independent changes after local
+layer. Each slide must preserve or reduce local route length. Recovery rechecks independent changes after local
 rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.7.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[Guide français](docs/V5.8.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
 [5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
@@ -55,7 +55,8 @@ through-hole pad on the same net. The pad must be the actual endpoint.
 Via pairs are preserved.
 **Stay in corridor** requires a continuous-motion certificate.
 **Repeat Gloss until stable** repeats validated cycles until the latest gain
-falls to the selected fraction of the previous gain (5–40%, default 10%).
+falls to the selected fraction of the previous gain (1–40%, default 10%).
+At 0%, small gains alone do not stop the search. The time limit still applies.
 Grid step still bounds the shortest new segment. Intermediate centering, finishing
 and KiCad DRC share one deadline. DRC uses temporary copies, project settings,
 custom rules and zone refill. Only final centering and its checks may continue

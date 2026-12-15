@@ -57,6 +57,23 @@ def findings(report):
     )
 
 
+def rejection_message(added):
+    """Keep the original count and identify the copper in every unresolved row."""
+    lines = []
+    for (_, key), count in added.items():
+        row = json.loads(key)
+        details = []
+        for item in row.get("items", ()):
+            text = item.get("description") or item.get("uuid", "?")
+            pos = item.get("pos", {})
+            if "x" in pos and "y" in pos:
+                text += f" ({pos['x']}, {pos['y']} mm)"
+            details.append(text)
+        label = row["description"] + (" × " + str(count) if count > 1 else "")
+        lines.append(label + (" — " + " ↔ ".join(details) if details else ""))
+    return f"KiCad DRC rejected {sum(added.values())} new or changed findings: " + "\n".join(lines)
+
+
 def cli_path():
     for path in (
         Path(sys.executable).with_name("kicad-cli.exe"),
@@ -210,7 +227,7 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
             reports = tuple(json.loads(p.with_suffix(".json").read_bytes()) for p in boards)
             added = residual(cli, boards, reports, (lost, strict))
             if added:
-                raise ValueError(f"KiCad DRC rejected {sum(added.values())} new or changed findings")
+                raise ValueError(rejection_message(added))
     if retain is not None:
         retain._drc_board = CertifiedBoard.capture(cli, candidate)
     return round((perf_counter() - started) * 1000, 1)
@@ -323,6 +340,8 @@ def _readmit(trials, verify):
 def _cached_scan(cli):
     """Reuse only byte-identical input within this single request."""
     from threading import Lock
+    # Capture on the caller thread: grouped retries execute on pool workers.
+    limited_scan = _limited_scan()
     reports = {}
     lock = Lock()
 
@@ -334,7 +353,7 @@ def _cached_scan(cli):
         if previous is not None:
             report.write_bytes(previous)
             return findings(json.loads(previous))
-        result = run_drc(cli, path)
+        result = limited_scan(cli, path)
         if key != _reference_key(cli, path):
             raise ValueError("KiCad DRC input changed during validation")
         if report.exists():
@@ -361,10 +380,12 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             boards.append(parent / source.name)
         save_before(boards[0])
         save_after(boards[0], boards[1])
+        scan_started = perf_counter()
         with ThreadPoolExecutor(max_workers=2) as pool:
             scan_drc = _limited_scan()
             before, after = pool.map(lambda board: scan_drc(cli, board), boards)
         before, after = _consistent_reports(cli, boards, (before, after))
+        scan_seconds = perf_counter() - scan_started
         from .drc_witnesses import finding_deltas, residual
 
         scan = _cached_scan(cli)
@@ -595,8 +616,13 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 if isinstance(trials, NativeTrials) and len(
                         trials.outcome.stats["native_drc_rejected_nets"]) > 1:
                     from .drc_groups import grouped
+                    # The current subset already passed. Leave enough time
+                    # for the controller to accept it instead of losing it
+                    # while probing another optional group.
+                    deadline = _deadline.get()
                     grouped(trials, names, [original_findings, *witnesses.values()],
-                            failed, boards, save_after, scan, differences)
+                            failed, boards, save_after, scan, differences,
+                            stop_at=None if deadline is None else deadline - scan_seconds - 0.25)
                 else:
                     _readmit(trials, verify)
         if trials is not None:
@@ -606,9 +632,5 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             if not added and report.exists():
                 trials.outcome._drc_reference = (_reference_key(cli, boards[0]), report.read_bytes())
         if added:
-            _, sample = next(iter(added))
-            raise ValueError(
-                f"KiCad DRC rejected {sum(added.values())} new or changed findings: "
-                + json.loads(sample)["description"]
-            )
+            raise ValueError(rejection_message(added))
     return round((perf_counter() - started) * 1000, 1)

@@ -1,6 +1,14 @@
 # Journal des décisions
 
-## 15 décembre 2026 — KRGloss 5.7.0 en développement
+## 15 décembre 2026 — KRGloss 5.8.0 candidate
+
+Conserver 10 % par défaut. Autoriser 0 % pour rechercher de petits gains.
+Interdire à chaque glissement de centrage de rallonger les trois segments
+concernés. Exiger une preuve de connectivité et de remplissage pour les zones.
+Conserver les contrôles de masque malgré les variations observées sur un
+fichier identique. Voir le [rapport](reports/V580_2026_12_15.md).
+
+## 15 décembre 2026 — historique du développement 5.7.0
 
 Le centrage intermédiaire est maintenu dans chaque cycle pour dégager de
 l'espace avant la réduction suivante. Seul le centrage final avec sa validation

@@ -100,7 +100,7 @@ connexion.
 
 ## 4. Comprendre le résultat
 
-Avec **Center and spread tracks**, la piste peut s’allonger pour équilibrer l’espace entre deux obstacles de sa couche. Sur J4, une piste en F.Cu entre deux pastilles en F.Cu peut ainsi se recentrer. Sur J5, une piste en B.Cu vue entre deux pastilles CMS en F.Cu n’est pas guidée par ces pastilles. Le centrage reste soumis aux ancrages.
+Avec **Center and spread tracks**, la piste peut se déplacer sans s’allonger pour équilibrer l’espace entre deux obstacles de sa couche. Sur J4, une piste en F.Cu entre deux pastilles en F.Cu peut ainsi se recentrer. Sur J5, une piste en B.Cu vue entre deux pastilles CMS en F.Cu n’est pas guidée par ces pastilles. Le centrage reste soumis aux ancrages.
 
 Si KiCad refuse une modification, Gloss essaie de conserver les autres. Le journal distingue les nets modifiés, partiels et écartés. Un résultat inchangé signifie qu’aucune proposition admissible n’a été appliquée dans les conditions de cet essai.
 

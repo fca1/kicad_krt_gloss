@@ -1,9 +1,41 @@
 """Thin pcbnew boundary around KRT data and dgloss structured changes."""
 
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 
 POSITION_DECIMALS = 6
+_new_ids = ContextVar("gloss_new_ids", default=None)
+
+
+@contextmanager
+def copper_identities():
+    """Keep KiCad-generated IDs across previews and apply for this click only."""
+    token = _new_ids.set({})
+    try:
+        yield
+    finally:
+        _new_ids.reset(token)
+
+
+def _reuse_identity(track, pcbnew, occurrences):
+    # KiCad orders items by UUID on save. Recreating IDs after DRC can change
+    # which item witnesses a mask conflict. Net codes can change on reload.
+    cache = _new_ids.get()
+    if cache is None:
+        return
+    points = [track.GetStart(), track.GetEnd()]
+    if track.GetClass() == "PCB_ARC":
+        points.insert(1, track.GetMid())
+    key = (track.GetNetname(), track.GetLayer(), track.GetWidth(),
+           tuple((p.x, p.y) for p in points))
+    occurrences[key] += 1
+    slot = (key, occurrences[key])
+    if slot in cache:
+        track.SetUuidDirect(pcbnew.KIID(cache[slot]))
+    else:
+        cache[slot] = track.m_Uuid.AsString()
 
 
 def _mm(pcbnew, value):
@@ -244,6 +276,7 @@ def apply_gloss(board, results, outcome, *, preview=False):
     additions = [segment for result in results
                  for segment in (result.get("new_segments") or [])]
     created = []
+    occurrences = Counter()
     moved = []
     removed = []
     try:
@@ -255,6 +288,7 @@ def apply_gloss(board, results, outcome, *, preview=False):
             track.SetWidth(mm_to_iu(arc.width))
             track.SetLayer(layers[arc.layer])
             track.SetNetCode(arc.net_id)
+            _reuse_identity(track, pcbnew, occurrences)
             board.Add(track)
             created.append(track)
         for segment in additions:
@@ -266,6 +300,7 @@ def apply_gloss(board, results, outcome, *, preview=False):
             track.SetWidth(mm_to_iu(segment.width))
             track.SetLayer(layers[segment.layer])
             track.SetNetCode(segment.net_id)
+            _reuse_identity(track, pcbnew, occurrences)
             board.Add(track)
             created.append(track)
         for native, before, new in via_moves:

@@ -48,11 +48,11 @@ options:
 | `Use elementary branches` | Selected segments designate their BEs; unchecked, they designate their complete nets |
 | `KRT grid step (mm)` | Sets KRT resolution and the minimum useful gain |
 | `Time budget` | 10–240 second optimization budget, in 10-second increments |
-| `Center and spread tracks` | Center during each cycle and once at the end, off by default. May add length. |
+| `Center and spread tracks` | Center during each cycle and once at the end, off by default. No local length increase. |
 | `Movable vias` | Allows movement of eligible mobile vias |
 | `Stay in corridor` | Enforces the admissible corridor for Gloss |
 | `G4 — Repeat Gloss until stable` | Enables additional G4 passes |
-| `G4 convergence (%)` | Relative threshold from 5 to 40% |
+| `G4 convergence (%)` | Relative threshold from 0 to 40% (0 disables the small-gain cutoff) |
 
 G3.2, G3.3 with its non-collinear variant, G3.4 and G5 are not public choices
 and remain enabled. Corridor is exposed in Gloss and public CLI help.

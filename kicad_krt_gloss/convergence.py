@@ -213,7 +213,7 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
                 history.append(dict(gain_mm=gain, seconds=perf_counter() - started))
                 if not options.repeat_until_stable or outcome.stats.get("nets_in_scope", 0) < 2:
                     break
-                if previous_gain is not None and previous_gain > 1e-9 and (
+                if options.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and (
                         gain <= previous_gain * options.g4_min_gain_percent / 100):
                     stop = "marginal_gain"
                     break

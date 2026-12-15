@@ -369,7 +369,7 @@ class KrtClearanceAdapter:
         return clear
 
     def _segment_clears(self, seg):
-        if native_geometry.core is not None and self._copper_batch is not None:
+        if native_geometry.core is not None and getattr(self, "_copper_batch", None) is not None:
             result = native_geometry.check(self, [seg])
             if result is not None:
                 return result
@@ -377,7 +377,7 @@ class KrtClearanceAdapter:
         return early_segment(self, seg)
 
     def connector_clears(self, segments):
-        if (native_geometry.core is not None and self._copper_batch is not None
+        if (native_geometry.core is not None and getattr(self, "_copper_batch", None) is not None
                 and isinstance(segments, (list, tuple)) and len(segments) > 1):
             result = native_geometry.check(self, segments)
             if result is not None:

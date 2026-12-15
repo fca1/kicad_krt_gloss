@@ -1,6 +1,12 @@
 # État au 15 décembre 2026
 
-## 15 décembre 2026 — KRGloss 5.7.0 en développement
+## 15 décembre 2026 — KRGloss 5.8.0 candidate
+
+La [5.8.0](V5.8.md) est une candidate locale. La 5.7.1 reste installée.
+Les tests passent en Rust et Python. Les limites de convergence, les refus
+et les variations du DRC sont détaillés dans le [bilan](reports/V580_2026_12_15.md).
+
+## 15 décembre 2026 — historique du développement 5.7.0
 
 La [V5.7.0](V5.7.md) est en développement local. Sur copie avec 42 nets,
 20 s et 10 %, deux cycles ont économisé 26,1028 mm. Le centrage final a

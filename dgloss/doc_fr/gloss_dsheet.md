@@ -49,11 +49,11 @@ suivants :
 | `Use elementary branches` | Les segments sélectionnés désignent leurs BE ; décochée, ils désignent leurs nets complets |
 | `KRT grid step (mm)` | Définit la résolution KRT et le gain minimal utile |
 | `Time budget` | Budget d'optimisation de 10 à 240 secondes, par pas de 10 |
-| `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Peut allonger les pistes. |
+| `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Sans allongement local. |
 | `Movable vias` | Autorise le déplacement des vias mobiles éligibles |
 | `Stay in corridor` | Impose le corridor admissible au Gloss |
 | `G4 — Repeat Gloss until stable` | Active les passes supplémentaires G4 |
-| `G4 convergence (%)` | Seuil relatif de 5 à 40 % |
+| `G4 convergence (%)` | Seuil relatif de 0 à 40 % (0 désactive l’arrêt sur faible gain) |
 
 G3.2, G3.3 avec sa variante non colinéaire, G3.4 et G5 ne sont pas présentés
 comme des choix et restent actifs. Le corridor est exposé dans Gloss et dans

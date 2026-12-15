@@ -213,8 +213,37 @@ def width_edges(board_path, rows):
     return edges
 
 
+def copper_identities():
+    """Share KiCad object identities during one Gloss operation."""
+    from .board_adapter import copper_identities as session
+    return session()
+
+
+def _filled_zones(pcbnew, pcb, zones):
+    """Rebuild the DRC fill and fingerprint each layer, including holes."""
+    import hashlib
+    try:
+        if not pcbnew.ZONE_FILLER(pcb).Fill(pcb.Zones()):
+            return {}
+        pcb.BuildConnectivity()
+        signatures = {}
+        for zone in zones:
+            if not zone.IsFilled():
+                return {}
+            uid = zone.m_Uuid.AsString()
+            layers = [(layer, zone.GetFilledPolysList(layer).Format())
+                      for layer in zone.GetLayerSet().Seq()]
+            if not layers or uid in signatures:
+                return {}
+            signatures[uid] = hashlib.sha256(json.dumps(layers).encode()).hexdigest()
+        return signatures
+    except (AttributeError, RuntimeError, TypeError):
+        # Older bindings may not expose all filled shapes. Never assume equality.
+        return {}
+
+
 def islands(board, ids):
-    """Identify each witness and the full partition of its zone-free net."""
+    """Identify each witness and the full partition of its net."""
     import hashlib
     import pcbnew
 
@@ -222,10 +251,13 @@ def islands(board, ids):
         return {}
     pcb = pcbnew.LoadBoard(str(board))
     pcb.BuildConnectivity()
-    zones = {z.GetNetCode() for z in pcb.Zones()}
-    connectivity = pcb.GetConnectivity()
     items = [(item.m_Uuid.AsString(), item) for item in [*pcb.GetTracks(), *pcb.GetPads()]]
-    wanted = {item.GetNetCode() for uid, item in items if uid in ids} - zones - {0}
+    wanted = {item.GetNetCode() for uid, item in items if uid in ids} - {0}
+    zones = [z for z in pcb.Zones() if z.GetNetCode() in wanted]
+    fills = _filled_zones(pcbnew, pcb, zones) if zones else {}
+    if zones and not fills:
+        wanted.difference_update(z.GetNetCode() for z in zones)
+    connectivity = pcb.GetConnectivity()
     nets = {code: {} for code in wanted}
     for uid, item in items:
         code = item.GetNetCode()
@@ -235,15 +267,18 @@ def islands(board, ids):
             nets[code][uid] = item
 
     result = {}
-    for net in nets.values():
+    for code, net in nets.items():
+        zone_ids = {z.m_Uuid.AsString() for z in zones if z.GetNetCode() == code}
         # KiCad may choose different edges of the ratsnest. Visit each
         # connected component once, including those absent from both reports.
         remaining = set(net)
         components = []
         while remaining:
             uid = next(iter(remaining))
-            group = {uid} | {m.m_Uuid.AsString()
-                             for m in connectivity.GetConnectedItems(net[uid])}
+            # One zone UUID may own disconnected pours. Never use that UUID
+            # to merge components identified by KiCad.
+            group = {uid} | ({m.m_Uuid.AsString()
+                              for m in connectivity.GetConnectedItems(net[uid])} - zone_ids)
             if not group <= remaining:
                 # Unsupported copper or ambiguous connectivity: keep the DRC finding.
                 break
@@ -252,7 +287,8 @@ def islands(board, ids):
         if remaining:
             continue
         components.sort()
-        signature = hashlib.sha256(json.dumps(components).encode()).hexdigest()
+        geometry = [components, sorted((z, fills[z]) for z in zone_ids)]
+        signature = hashlib.sha256(json.dumps(geometry).encode()).hexdigest()
         for index, group in enumerate(components):
             for uid in ids.intersection(group):
                 result[uid] = [net[uid].GetNetname(), index, signature]

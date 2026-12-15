@@ -8,12 +8,12 @@ from dgloss.transaction import GlossOutcome
 from kicad_krt_gloss import convergence as loop, preferences, final_drc
 
 
-@pytest.mark.parametrize("threshold", [5, 40, 4, 41])
+@pytest.mark.parametrize("threshold", [0, 4, 5, 40, -1, 41])
 def test_threshold_and_migration(threshold):
     profile = dict(g4_min_gain_percent=threshold, g4_max_passes=3)
     saved = preferences.validated(profile, {"g4_min_gain_percent": 10})
-    assert saved == {"g4_min_gain_percent": threshold if 5 <= threshold <= 40 else 10}
-    if not 5 <= threshold <= 40:
+    assert saved == {"g4_min_gain_percent": threshold if 0 <= threshold <= 40 else 10}
+    if not 0 <= threshold <= 40:
         with pytest.raises(ValueError):
             GlossConfig(g4_min_gain_percent=threshold)
 
@@ -39,7 +39,7 @@ def run(monkeypatch):
 
 @pytest.mark.parametrize("threshold,lengths,reason", [
     (10, [89.], "marginal_gain"), (40, [86.], "marginal_gain"),
-    (5, [89., 89.], "stable"), (5, [89., 90.], "cycle")])
+    (0, [89.9, 89.9], "stable"), (5, [89., 89.], "stable"), (5, [89., 90.], "cycle")])
 def test_keep_validated_gain_and_stop(run, threshold, lengths, reason):
     solve, _, adapter = run
     stats = solve(*map(trial, lengths), threshold=threshold)
@@ -82,6 +82,15 @@ def test_native_scan_keeps_absolute_deadline_in_worker(monkeypatch, tmp_path):
         scan = final_drc._limited_scan()
     with pytest.raises(TimeoutError):
         scan("cli", tmp_path / "board.kicad_pcb")
+
+
+def test_recovery_worker_stops_at_same_deadline(monkeypatch, tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    monkeypatch.setattr(final_drc, "perf_counter", lambda: 21.)
+    with final_drc.time_limit(20.):
+        scan = final_drc._cached_scan("cli")
+    with ThreadPoolExecutor(1) as pool, pytest.raises(TimeoutError):
+        pool.submit(scan, tmp_path / "board.kicad_pcb").result()
 
 
 def test_first_cycle_can_expire_before_search():

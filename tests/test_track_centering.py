@@ -256,13 +256,13 @@ def test_j6_geometry_keeps_the_existing_off_axis_via():
     assert not apply(pcb, config)
 
 
-def test_adjacent_slides_use_updated_anchors():
+@pytest.mark.parametrize("height, expected", [(2.28, 2.), (2., 1.86)])
+def test_adjacent_slides_use_updated_anchors(height, expected):
     from dgloss.krt_api import Via
     pcb, config = example()
-    # Vertical and diagonal legs share a bend. Their two support lines
-    # must both move within one pass, without duplicating that bend.
+    # The second slide shares an anchor and must not increase length.
     pcb.pads_by_net[1] = []
-    points = [(-1., -3.), (.14, -1.86), (.14, 2.), (3.14, 5.), (5., 5.)]
+    points = [(-1., -3.), (.14, -1.86), (.14, height), (3.14, height+3), (5., height+3)]
     pcb.segments = _segments_for_points(points, 'F.Cu', .2, 1)
     pcb.vias = [Via(1., 4., .4, .15, ['F.Cu'], 8),
                 Via(2., 3., .4, .15, ['F.Cu'], 9)]
@@ -270,5 +270,5 @@ def test_adjacent_slides_use_updated_anchors():
     assert len(pcb.segments) == 4
     vertical = next(s for s in pcb.segments if s.start_x == s.end_x)
     assert vertical.start_x == 0.
-    assert 2. in (vertical.start_y, vertical.end_y)
+    assert expected in (vertical.start_y, vertical.end_y)
     assert not apply(pcb, config)

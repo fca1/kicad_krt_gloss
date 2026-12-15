@@ -18,7 +18,7 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--budget", type=int, default=20, choices=range(10, 241))
-    parser.add_argument("--threshold", type=int, default=10, choices=range(5, 41))
+    parser.add_argument("--threshold", type=int, default=10, choices=range(0, 41))
     parser.add_argument("--all-seeds", action="store_true")
     parser.add_argument("--runs", type=int, default=1)
     args = parser.parse_args()

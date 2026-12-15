@@ -4,6 +4,32 @@ from kicad_krt_gloss import drc_witnesses as witness
 from kicad_krt_gloss.final_drc import findings
 
 
+def test_preview_uuids_are_stable_per_occurrence_and_click():
+    from collections import Counter
+    from types import SimpleNamespace
+    from kicad_krt_gloss.board_adapter import copper_identities, _reuse_identity
+
+    def render(prefix):
+        ids = []
+        occurrences = Counter()
+        for i in range(2):
+            point = SimpleNamespace(x=1, y=2)
+            track = SimpleNamespace(
+                GetStart=lambda: point, GetEnd=lambda: point,
+                GetClass=lambda: "PCB_TRACK", GetNetname=lambda: "signal",
+                GetLayer=lambda: 0, GetWidth=lambda: 125000,
+                m_Uuid=SimpleNamespace(AsString=lambda: prefix + str(i)),
+                SetUuidDirect=lambda value: setattr(track, "assigned", value))
+            _reuse_identity(track, SimpleNamespace(KIID=str), occurrences)
+            ids.append(getattr(track, "assigned", track.m_Uuid.AsString()))
+        return ids
+
+    with copper_identities():
+        assert render("preview") == render("apply") == ["preview0", "preview1"]
+    with copper_identities():
+        assert render("next") == ["next0", "next1"]
+
+
 def report(rows, section="violations"):
     data = {"violations": [], "unconnected_items": [], "schematic_parity": []}
     data[section] = rows
@@ -79,6 +105,35 @@ def test_native_partition_includes_components_absent_from_report(monkeypatch):
     assert islands("board", {"a", "b"})["a"][2] != before["a"][2]
     zones.append(a)
     assert islands("board", {"a", "b"}) == {}
+
+    # One zone UUID can represent separate islands. A changed fill invalidates
+    # the proof even if all the pads and tracks are unchanged.
+    zone = item("zone")
+    zones[:] = [zone]
+    zone.IsFilled = lambda: True
+    zone.GetLayerSet = lambda: NS(Seq=lambda: [0, 2])
+    polygons = {0: "island A", 2: "island B"}
+    zone.GetFilledPolysList = lambda layer: NS(Format=lambda: polygons[layer])
+    graph.GetConnectedItems = lambda t: next(g for g in groups if t in g) + [zone]
+    sys.modules["pcbnew"].ZONE_FILLER = lambda board: NS(Fill=lambda items: True)
+    filled = islands("board", {"a", "b"})
+    assert filled["a"][1] != filled["b"][1]
+    assert filled == islands("board", {"a", "b"})
+    polygons[2] = "changed"
+    assert filled["a"][2] != islands("board", {"a", "b"})["a"][2]
+    zone.IsFilled = lambda: False
+    assert islands("board", {"a", "b"}) == {}
+
+
+def test_rejection_shows_each_affected_net_and_location():
+    from kicad_krt_gloss.final_drc import rejection_message
+    rows = [dict(description="Missing connection between items", type="unconnected_items",
+                 items=[dict(description=f"Track [{name}]", pos=dict(x=1, y=2))])
+            for name in ("A", "B", "B")]
+    message = rejection_message(findings(report(rows, "unconnected_items")))
+    assert "3 new or changed" in message
+    assert "[A]" in message and "[B]" in message
+    assert "1, 2 mm" in message and "× 2" in message
 
 
 def test_airwire_can_change_islands_only_with_proven_full_partition(tmp_path, monkeypatch):

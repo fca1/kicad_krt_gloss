@@ -74,7 +74,7 @@ retries may stop once a certified result exists. All checks still apply.
 ## General validation rules — 5.3.0
 
 - Derive candidates from copper geometry, anchors, applicable clearances and native precision. Avoid connector-specific distances and preferred directions.
-- Reduction, equal-length simplification, approved pad entry finishing and optional centering have separate goals. Centering may add length. Preserve widths, fixed anchors and via contacts.
+- Reduction, equal-length simplification, approved pad entry finishing and optional centering have separate goals. Centering must preserve or reduce local length. Preserve widths, fixed anchors and via contacts.
 - **Center and spread tracks** balances spare clearance between opposing boundaries over a common interval on the track layer. Account for widths and required clearance. Equal rules give equal gaps for one track. Validate bundles together. Opposite-side SMD pads are not projected. The current algorithm shifts the middle of three connected segments and does not itself relocate an endpoint via.
 - Check the entire via sweep, including intermediate crossings and slotted drills. Clear endpoints alone are insufficient.
 - Preserve pad, via and zone connectivity, including copper outside the editable scope. Never create a DRC defect or worsen an existing one. Compare physical findings against the input. Equal totals alone prove nothing.

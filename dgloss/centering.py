@@ -189,6 +189,10 @@ def _try_move(context, source, points, offset, options, deadline):
             dist(*ends(s)) < context.coord.grid_step - FP_EPS_MM
             or not _octolinear_points(*ends(s)) for s in new):
         return None
+    # Evaluate the two leads as well as the shifted span. A gain on another
+    # track must never pay for a longer detour here, even in a bundle.
+    if calculate_route_length(new) > calculate_route_length(source) + 1e-9:
+        return None
     # Do not let length savings elsewhere hide a longer under-width run.
     # This prefilter never replaces KiCad's independent final comparison.
     rules = getattr(context.config, "rules", None)

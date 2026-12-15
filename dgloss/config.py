@@ -30,8 +30,8 @@ class GlossConfig:
 
     def __post_init__(self):
         import math
-        if self.g4_max_passes is None and not 5 <= self.g4_min_gain_percent <= 40:
-            raise ValueError("G4 convergence must be between 5 and 40 percent")
+        if self.g4_max_passes is None and not 0 <= self.g4_min_gain_percent <= 40:
+            raise ValueError("G4 convergence must be between 0 and 40 percent")
         if (not math.isfinite(self.g4_min_gain_percent) or
                 not 0 <= self.g4_min_gain_percent <= 100):
             raise ValueError("g4_min_gain_percent must be between 0 and 100")

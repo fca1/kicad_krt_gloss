@@ -45,14 +45,23 @@ def _load():
 core = _load()
 
 
+def _index(ids, columns, adapter, is_pad):
+    # KRT infers the dtype independently on each axis. Integral coordinates
+    # are valid, but the Rust interface requires i64 IDs and f64 geometry.
+    import numpy as np
+    return core.Index(np.asarray(ids, dtype=np.int64),
+                      [np.asarray(c, dtype=np.float64) for c in columns],
+                      adapter.net_clearances or {},
+                      {} if is_pad else (adapter.track_clearances or {}), is_pad)
+
+
 def pads(adapter, layer):
     from .krt_sweep import _foreign_pad_arrays
     cache = adapter.__dict__.setdefault("_native_pads", {})
     if layer not in cache:
         ids, *columns, custom = _foreign_pad_arrays(adapter.pcb, layer)
         # Custom polygons require KRT's complete polygon predicate.
-        cache[layer] = None if custom else core.Index(
-            ids, columns, adapter.net_clearances or {}, {}, True)
+        cache[layer] = None if custom else _index(ids, columns, adapter, True)
     return cache[layer]
 
 
@@ -61,8 +70,10 @@ def tracks(adapter, layer):
     cache = adapter._copper_batch.setdefault("_native_tracks", {})
     if layer not in cache:
         arrays, _ = adapter._prepared_copper(layer)
-        cache[layer] = core.Index(arrays[0], arrays[1:], adapter.net_clearances or {},
-                                  adapter.track_clearances or {}, False)
+        cache[layer] = _index(arrays[0], arrays[1:], adapter, False)
+    else:
+        # A native index hit reuses the same copper without asking NumPy again.
+        adapter.copper_data_stats["reuses"] += 1
     return cache[layer]
 
 

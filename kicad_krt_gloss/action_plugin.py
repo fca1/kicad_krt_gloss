@@ -49,7 +49,7 @@ def _summary(nets, scope, stats, changed, rejected):
         if stats.get("final_centered"):
             lines.append(f"Effet du centrage final {stats['center_delta_mm']:+.4f} mm".replace(".", ","))
         if "final_center_error" in stats:
-            lines.append("Centrage final écarté après contrôle.")
+            lines.append("Centrage final écarté après contrôle. " + stats["final_center_error"])
     for net, layers in stats.get("native_drc_partial_layers", {}).items():
         lines.append(f"{nets[net].name} modifié sur {', '.join(layers)} uniquement.")
     partial = changed.intersection(stats.get("partial_nets", ()))
@@ -254,7 +254,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 phase("Calcul en cours…")
             else:
                 phase("Préparation…")
-            with redirect_stdout(captured):
+            from .kicad_bridge import copper_identities
+            with redirect_stdout(captured), copper_identities():
                 print("\n=== Track Gloss run ===")
                 print("Options: " + json.dumps(dict(DEFAULTS, **values),
                                                sort_keys=True, ensure_ascii=False))

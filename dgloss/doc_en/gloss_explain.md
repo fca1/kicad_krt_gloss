@@ -39,7 +39,7 @@ gain too small to distinguish from the grid is rejected.
 
 ## Result
 
-**Center and spread tracks** may lengthen a track to balance space on its own layer. A front track between front pads can be centered. Front SMD pads cannot guide a back track that appears between them. Anchors still apply.
+**Center and spread tracks** can slide a track without increasing its length to balance space on its own layer. A front track between front pads can be centered. Front SMD pads cannot guide a back track that appears between them. Anchors still apply.
 
 Gloss tries to retain independent edits if KiCad rejects part of the proposal. The log distinguishes modified, partial and excluded nets. Unchanged copper does not imply a globally optimal route.
 

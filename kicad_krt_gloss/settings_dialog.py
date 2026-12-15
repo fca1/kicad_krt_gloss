@@ -341,7 +341,7 @@ class GlossSettingsDialog(wx.Dialog):
             operations_box, **CONVERGENCE, initial=int(values["g4_min_gain_percent"]),
             size=(70, -1))
         self.g4_min_gain_percent.SetToolTip(
-            "5 to 40%. Stop when the latest length saving is at most this percentage "
+            "0 disables the early stop. At 1 to 40%, stop when the latest length saving is at most this percentage "
             "of the previous cycle's saving. Lower values allow more cycles.")
         row.Add(self.g4_min_gain_percent, 0)
         operations.Add(row, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
@@ -357,7 +357,7 @@ class GlossSettingsDialog(wx.Dialog):
         center.SetValue(bool(values["center_tracks"]))
         tip = ("During each cycle and once at the end, share spare clearance between parallel tracks and "
                "nearby pads, vias or tracks. Keeps the same bends and fixed "
-               "endpoints. May slightly increase track length.")
+               "endpoints. Skip moves that would lengthen the track.")
         center.SetToolTip(tip)
         self.controls["center_tracks"] = center
         row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)

@@ -107,7 +107,9 @@ def test_shared_drc_still_compares_both_references(tmp_path, monkeypatch):
         def check(cli, path):
             calls.append(path)
             path.with_suffix(".json").write_text("{}")
-            return final_drc.Counter() if path == clean else final_drc.Counter({"issue": 1})
+            issue = final_drc.finding_key("violations", {
+                "description": "test clearance", "type": "clearance", "items": []})
+            return final_drc.Counter() if path == clean else final_drc.Counter({issue: 1})
 
         monkeypatch.setattr(final_drc, "run_drc", check)
         with pytest.raises(ValueError, match="rejected 1"):

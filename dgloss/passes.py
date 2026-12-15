@@ -100,7 +100,7 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
             break
         # From the first G4 pass, compare with the initial Gloss gain;
         # later passes compare with the preceding G4 pass's unrounded gain.
-        if (previous_gain is not None and previous_gain > 1e-9 and
+        if (gloss_config.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and
                 gain <= previous_gain * gloss_config.g4_min_gain_percent / 100):
             stop_reason = "marginal_gain"
             break
