@@ -4,8 +4,10 @@
 
 Les lots 1, 2, 2B, 3B et 4A à 4C sont intégrés. Le témoin mixte
 conserve les deux vias de la paire, retire celui de la terminaison
-traversante et garde 52 mm. Les douze premières cartes passent les
-contrôles natif et externe. Version de test locale, sans déploiement.
+traversante et garde 52 mm. Les 14 cartes comparées passent les
+contrôles natif et externe. 1 108 tests réussis. Le gain de temps cumulé
+est de 1,1 % et la médiane augmente. [Bilan et limites](reports/V540_2026_12_15.md).
+Version de test locale, sans déploiement.
 
 ## 15 décembre 2026 — lot 2B
 

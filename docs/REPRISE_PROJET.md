@@ -9,7 +9,9 @@ les [règles](../dgloss/doc_fr/gloss_rules.md) et l’[architecture](ARCHITECTUR
 Les essais du témoin `tests/fixtures/lot3_pair_pth.kicad_pcb` doivent
 conserver la paire et supprimer seulement le via du net PTH. Vérifier la
 présence de `retry_gain.py` dans le paquet. La V5.3.0 reste la référence
-installée. Aucune publication.
+installée. Aucune publication. Voir la [qualification de la 5.4.0](reports/V540_2026_12_15.md).
+Le code testé et préparé est `fdefd74`. Le lot 4C borne uniquement les
+reprises marginales. Les objectifs de vitesse initiaux ne sont pas atteints.
 
 ## 15 décembre 2026 — ViaNudger, lot 2B
 
