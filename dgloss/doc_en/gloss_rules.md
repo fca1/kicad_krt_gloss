@@ -9,17 +9,14 @@ Track Gloss is a final treatment of an existing route. It improves route
 geometry without autorouting and without changing the design beyond this final
 treatment.
 
-The mandatory order of objectives is:
+Geometry is the objective. Shorter routing can result from removing detours.
+Keep mandatory electrical and geometric checks. Compare certified cycles by
+sharp turns, then net improvements in bends, jogs, sub-grid segments, vias
+and visible pad entries, then balance at comparable anchors. Use length to
+break ties. An improved SMD entry may use up to half the short pad dimension
+per correction without adding bends. Centering may extend the leads.
 
-1. respect the input data and every applicable rule;
-2. during length-reduction phases, reduce length with a gain strictly greater
-   than the useful grid step;
-3. at equal length, reduce the segment count;
-4. keep an exclusively octilinear output: 0, 45, or 90 degrees;
-5. create no micro-segment, jog, or unnecessary detour.
-
-Length reduction may increase the segment count: the secondary objective must
-not block the primary one. An unreachable shorter destination in the corridor
+An unreachable shorter destination in the corridor
 does not prove that an intermediate reduction is impossible. Joints must be
 examined as well as individual segment directions. Via, pad or junction changes
 may expose another local reduction; affected nets are revisited before final
@@ -62,7 +59,7 @@ deformation exists.
 
 ![A continuous admissible movement goes around obstacles; a direct route through them is rejected.](../../docs/assets/admissible-corridor.png)
 
-## Test release 5.7.0
+## Test release 5.8.0
 
 With movable vias enabled and corridor mode off, a single simple via may
 be removed if a plated through pad on the same net terminates the chain
@@ -74,7 +71,7 @@ retries may stop once a certified result exists. All checks still apply.
 ## General validation rules — 5.3.0
 
 - Derive candidates from copper geometry, anchors, applicable clearances and native precision. Avoid connector-specific distances and preferred directions.
-- Reduction, equal-length simplification, approved pad entry finishing and optional centering have separate goals. Centering must preserve or reduce local length. Preserve widths, fixed anchors and via contacts.
+- Reduction, equal-length simplification, approved pad entry finishing and optional centering have separate goals. Improved spacing can justify extra length. Preserve widths, fixed anchors and via contacts.
 - **Center and spread tracks** balances spare clearance between opposing boundaries over a common interval on the track layer. Account for widths and required clearance. Equal rules give equal gaps for one track. Validate bundles together. Opposite-side SMD pads are not projected. The current algorithm shifts the middle of three connected segments and does not itself relocate an endpoint via.
 - Check the entire via sweep, including intermediate crossings and slotted drills. Clear endpoints alone are insufficient.
 - Preserve pad, via and zone connectivity, including copper outside the editable scope. Never create a DRC defect or worsen an existing one. Compare physical findings against the input. Equal totals alone prove nothing.
@@ -87,7 +84,7 @@ Before any transformation, the following nets are excluded in full from the
 modifiable scope:
 
 1. length- or timing-constrained groups;
-2. coupled differential pairs;
+2. detected differential pairs when **Protect differential pairs** is enabled;
 3. impedance-constrained nets;
 4. nets containing locked copper, whether track or via;
 5. nets with arcs that cannot be represented safely. Supported arcs remain anchors during straight-track search.

@@ -182,12 +182,12 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             ):
                 continue
             candidate_score = score(route)
-            # When polishing a 0.1.6 reduction, keep its length and its
-            # bend count, including turns across the fixed span boundaries.
+            # Keep both boundary turns. A better entry may use the short
+            # half-width of the pad whose exit actually improves.
             if entries_only and (
                 candidate_score[2] >= baseline[2]
                 or candidate_score[3] > baseline[3]
-                or path_grows(original, route)
+                or candidate_score[:2] > baseline[:2]
             ):
                 continue
             if (
@@ -199,6 +199,10 @@ def fit_chain(context, chain, net, options, deadline, *, entries_only=False):
             ):
                 continue
             excess = length(route) - length(original)
+            if entries_only:
+                allowance = max((t[2] for t, a, b in zip(terminals, exits(original), exits(route))
+                                 if t and a is not None and b is not None and a > b + 1e-9),
+                                default=0)
             if path_grows(original, route) and (
                 excess > allowance or candidate_score[2] >= baseline[2]
             ):

@@ -60,6 +60,28 @@ def test_blocked_entry_preserves_safe_approach():
     assert geometry(pcb) == original
 
 
+def test_visible_entry_can_spend_only_the_improved_pad_half_width():
+    from dgloss.context import build_gloss_context
+    from dgloss.finish_search import fit_tracks
+    from dgloss.finish_thermals import ThermalContacts
+    for slack, allowed in ((.6, True), (.3, False)):
+        pcb, config = connector()
+        points = [(4-slack, 2), (5-slack, 3), (5, 3), (8, 6)]
+        pcb.segments = [Segment(*a, *b, .2, "F.Cu", 1) for a, b in zip(points, points[1:])]
+        original = geometry(pcb)
+        ctx = build_gloss_context(pcb, config, [1])
+        ctx.finish_pad_gain = ctx.finish_extra_mm = 0
+        ctx.thermal_contacts = ThermalContacts(pcb, ctx.clearance_adapter)
+        fit_tracks(ctx, 1, GlossConfig(), float("inf"), entries_only=True)
+        if allowed:
+            assert 0 < ctx.finish_extra_mm <= .4
+            assert ctx.finish_pad_gain == 1
+            assert len(pcb.segments) == 3
+            assert pcb.segments[-1].start_y == pcb.segments[-1].end_y == 6.
+        else:
+            assert geometry(pcb) == original
+
+
 def test_native_segmentation_does_not_change_fit():
     outputs = []
     for split in (False, True):

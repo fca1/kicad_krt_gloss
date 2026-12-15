@@ -12,6 +12,7 @@ from dgloss.context import build_gloss_context, resolve_gloss_scope
 from dgloss.finish_subset import retain_certified_nets
 from dgloss.outcome_geometry import _final_visual_changes
 from dgloss.pipeline import run_post_smooth_gloss
+from dgloss.route_quality import Quality, compare, measure, preference
 from dgloss.transaction import GlossOutcome
 from .final_drc import time_limit, certify_finish
 from .guarded_smd import _after_v1, finish
@@ -71,8 +72,6 @@ def _cycle(initial, config, options, previous, scope, deadline):
     if not extra.stats.get("g5_valid"):
         print("Cycle refused", extra.stats.get("error"))
         return None
-    if extra.stats["after_mm"] > extra.stats["before_mm"] + 1e-6:
-        return "no_gain"
     history = GlossChanges(vias=via_edits + extra.visual_changes["vias"])
     delta = _final_visual_changes(initial.segments, initial.vias, data, history)
     preserved = {id(r["new"]) for r in extra.visual_changes["segments"]
@@ -164,6 +163,14 @@ def _last_center(board, initial, config, options, results, baseline, scope):
     return stages, out
 
 
+def _quality(initial, config, options, scope, outcome=None):
+    if initial is None:
+        return Quality()
+    data = initial if outcome is None else _after_v1(initial, outcome)[0]
+    return measure(data, config.grid_step, nets=scope.get("net_ids"),
+                   config=config if options.center_tracks else None)
+
+
 def complete(adapter, board, initial, config, options, results, outcome, scope,
              started, deadline, phase=lambda label: None):
     """Keep the last certified result if the clock expires during a later trial."""
@@ -176,6 +183,7 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
     stop = "disabled"
     native_ms = 0.
     original_length = outcome.stats["before_mm"]
+    prior = None
     try:
         with time_limit(deadline), wall_limit(deadline):
             while True:
@@ -187,9 +195,6 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
                     break
                 if key in seen:
                     stop = "stable" if key == last else "cycle"
-                    break
-                if best and outcome.stats["after_mm"] > best[1].stats["after_mm"] + 1e-6:
-                    stop = "no_gain"
                     break
                 seen.add(key)
                 phase("Validation DRC en cours…")
@@ -206,14 +211,24 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
                 last = final
                 old_length = original_length if not best else best[1].stats["after_mm"]
                 gain = old_length - outcome.stats["after_mm"]
-                if best and gain < -1e-6:
+                # Recovery can remove part of a candidate. Judge only the
+                # surviving copper against the last certified geometry.
+                if prior is None:
+                    prior = _quality(initial, config, options, scope)
+                current = _quality(initial, config, options, scope, outcome)
+                delta = compare(prior, current)
+                rank = preference(delta)
+                print("Certified cycle quality", delta)
+                _remaining(deadline)
+                if rank < (0, 0, 0) or (rank == (0, 0, 0) and gain < -1e-6):
                     stop = "no_gain"
                     break
+                prior = current
                 best = results, outcome
-                history.append(dict(gain_mm=gain, seconds=perf_counter() - started))
+                history.append(dict(gain_mm=gain, quality=delta, seconds=perf_counter() - started))
                 if not options.repeat_until_stable or outcome.stats.get("nets_in_scope", 0) < 2:
                     break
-                if options.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and (
+                if rank == (0, 0, 0) and options.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and (
                         gain <= previous_gain * options.g4_min_gain_percent / 100):
                     stop = "marginal_gain"
                     break
@@ -227,9 +242,6 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
                 phase(f"Gloss · cycle {len(history)+1}…")
                 with wall_limit(search_end):
                     trial = _cycle(initial, config, options, outcome, scope, search_end)
-                if trial == "no_gain":
-                    stop = "no_gain"
-                    break
                 if not trial:
                     stop = "validation"
                     break

@@ -256,11 +256,11 @@ def test_j6_geometry_keeps_the_existing_off_axis_via():
     assert not apply(pcb, config)
 
 
-@pytest.mark.parametrize("height, expected", [(2.28, 2.), (2., 1.86)])
+@pytest.mark.parametrize("height, expected", [(2.28, 2.), (2., 2.)])
 def test_adjacent_slides_use_updated_anchors(height, expected):
     from dgloss.krt_api import Via
     pcb, config = example()
-    # The second slide shares an anchor and must not increase length.
+    # Both slides improve spacing, even when the second needs longer leads.
     pcb.pads_by_net[1] = []
     points = [(-1., -3.), (.14, -1.86), (.14, height), (3.14, height+3), (5., height+3)]
     pcb.segments = _segments_for_points(points, 'F.Cu', .2, 1)
@@ -271,4 +271,19 @@ def test_adjacent_slides_use_updated_anchors(height, expected):
     vertical = next(s for s in pcb.segments if s.start_x == s.end_x)
     assert vertical.start_x == 0.
     assert expected in (vertical.start_y, vertical.end_y)
+    assert not apply(pcb, config)
+
+
+def test_spacing_improvement_can_spend_length_and_keeps_terminals():
+    from dgloss.route_quality import measure, compare
+    from dgloss.krt_api import calculate_route_length
+    pcb, config = example()
+    pcb.pads_by_net[1] = []
+    pcb.segments = _segments_for_points(
+        [(1, -3), (.14, -2.14), (.14, 2.14), (1, 3)], 'F.Cu', .2, 1)
+    prior = measure(pcb, .05, config=config)
+    old_length = calculate_route_length(pcb.segments)
+    assert apply(pcb, config)
+    assert calculate_route_length(pcb.segments) > old_length
+    assert compare(prior, measure(pcb, .05, config=config))["balanced"] == 1
     assert not apply(pcb, config)

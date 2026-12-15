@@ -105,8 +105,8 @@ class GlossSettingsDialog(wx.Dialog):
             inc=0.01, size=(100, -1))
         self.grid_step.SetDigits(3)
         grid_help = (
-            "Set the KRT search-grid resolution in millimetres. Length-reduction "
-            "operations must save strictly more than this value, and generated "
+            "Set the KRT search-grid resolution in millimetres. The step guides "
+            "shortcut selection and bend scoring. Generated "
             "micro-segments shorter than one grid step are rejected. A smaller "
             "step can find finer improvements but may take longer.")
         grid_label.SetToolTip(grid_help)
@@ -341,8 +341,8 @@ class GlossSettingsDialog(wx.Dialog):
             operations_box, **CONVERGENCE, initial=int(values["g4_min_gain_percent"]),
             size=(70, -1))
         self.g4_min_gain_percent.SetToolTip(
-            "0 disables the early stop. At 1 to 40%, stop when the latest length saving is at most this percentage "
-            "of the previous cycle's saving. Lower values allow more cycles.")
+            "0 disables the early stop. At 1 to 40%, small length savings stop the search "
+            "only when routing quality no longer improves. The threshold is relative to the previous saving.")
         row.Add(self.g4_min_gain_percent, 0)
         operations.Add(row, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
         if self._selected_count == 1:
@@ -357,7 +357,7 @@ class GlossSettingsDialog(wx.Dialog):
         center.SetValue(bool(values["center_tracks"]))
         tip = ("During each cycle and once at the end, share spare clearance between parallel tracks and "
                "nearby pads, vias or tracks. Keeps the same bends and fixed "
-               "endpoints. Skip moves that would lengthen the track.")
+               "endpoints. Better spacing can require longer tracks.")
         center.SetToolTip(tip)
         self.controls["center_tracks"] = center
         row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)

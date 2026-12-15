@@ -5,6 +5,7 @@ from .execution import perf_counter
 from dgloss.krt_api import calculate_route_length
 
 from .changes import GlossChanges
+from .route_quality import compare, measure, preference
 
 
 def _collect(target, source, pass_index=1):
@@ -44,6 +45,8 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
         order = (base_order if pass_index % 2 == 0
                  else list(reversed(base_order)))
         before = calculate_route_length(pcb_data.segments)
+        step = getattr(getattr(context, "coord", None), "grid_step", .1)
+        prior = measure(pcb_data, step)
         pass_started = perf_counter()
         outcome = run_g3_5(
             results, context, gloss_config, order, deadline, emit_log=False)
@@ -73,7 +76,8 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
 
         after = calculate_route_length(pcb_data.segments)
         elapsed_ms = (perf_counter() - pass_started) * 1000.0
-        gain = max(0.0, before - after)
+        gain = before - after
+        quality = compare(prior, measure(pcb_data, step))
         passes.append({
             "index": pass_index + 1,
             "direction": "forward" if pass_index % 2 == 0 else "reverse",
@@ -81,6 +85,7 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
             "changes": pass_changes,
             "segment_reduction": pass_segment_reduction,
             "saved_mm": round(gain, 4),
+            "quality": quality,
             "elapsed_ms": round(elapsed_ms, 3),
             "completed": completed,
             "operations": stage_rows,
@@ -89,7 +94,7 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
             print(f"Track Gloss G4 pass {pass_index + 1} "
                   f"({'forward' if pass_index % 2 == 0 else 'reverse'}): "
                   f"{pass_changes} transformations, "
-                  f"-{pass_segment_reduction} segments, -{gain:.4f} mm, "
+                  f"-{pass_segment_reduction} segments, {-gain:+.4f} mm, "
                   f"{elapsed_ms:.1f} ms")
         total_changes += pass_changes
         total_segment_reduction += pass_segment_reduction
@@ -100,7 +105,8 @@ def run_multinet_passes(context, gloss_config, net_ids, results,
             break
         # From the first G4 pass, compare with the initial Gloss gain;
         # later passes compare with the preceding G4 pass's unrounded gain.
-        if (gloss_config.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and
+        if (preference(quality) <= (0, 0, 0) and
+                gloss_config.g4_min_gain_percent > 0 and previous_gain is not None and previous_gain > 1e-9 and
                 gain <= previous_gain * gloss_config.g4_min_gain_percent / 100):
             stop_reason = "marginal_gain"
             break

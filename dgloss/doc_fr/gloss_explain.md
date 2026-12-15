@@ -1,6 +1,6 @@
 # Gloss
 
-## 1. Raccourcir et simplifier
+## 1. Améliorer le routage
 
 Une piste routée est une suite de segments reliant des points fixes, tels que
 des pads, des vias immobiles ou des jonctions. Elle doit rester connectée et
@@ -10,7 +10,7 @@ Le **Gloss** améliore cette géométrie :
 
 | Action | But | Effet possible sur la longueur |
 |---|---|---|
-| Gloss | Raccourcir et simplifier le chemin | La réduit, ou la conserve en supprimant un détour inutile |
+| Gloss | Simplifier le tracé et soigner les raccords | Peut raccourcir la piste ou allonger un raccord pour mieux le placer |
 
 Le Gloss ne redessine pas librement une connexion. Il travaille sur le cuivre
 déjà routé, seulement là où une modification est autorisée.
@@ -50,9 +50,8 @@ aux jonctions lorsqu'ils sont mobiles.
 
 ### 3.1 Son but
 
-Le Gloss rend un routage existant plus direct. Il cherche d'abord les portions
-qui peuvent être raccourcies, puis les formes de même longueur utilisant moins
-de segments. S'il n'existe aucune amélioration sûre, la piste est conservée.
+Le Gloss vise un tracé régulier, avec moins de détours et de coudes parasites,
+des entrées de pastilles mieux orientées et, si demandé, des espaces équilibrés.
 
 ![Un détour est remplacé par une liaison directe.](../../docs/assets/gloss-before-after.png)
 
@@ -71,15 +70,10 @@ et des règles communes.
 ### 3.3 Choisir une amélioration
 
 Pour chaque mouvement possible, le Gloss reconstruit la portion concernée et
-vérifie qu'elle est réalisable. Parmi les candidats valides, il privilégie :
-
-1. une réduction de longueur utile ;
-2. à longueur équivalente, une réduction du nombre de segments ;
-3. à résultat équivalent, la géométrie la plus simple.
-
-Un gain trop petit pour être distingué de la résolution de la grille n'est pas
-retenu. Cela évite les changements invisibles, instables ou créant de très
-petits segments.
+vérifie qu'elle est réalisable. Le graphe de réduction valorise un coude
+supprimé à hauteur d’un pas de grille. Le bilan des cycles privilégie les
+améliorations géométriques. Une économie de longueur seule ne compense pas
+une dégradation de ce bilan. Voir les [critères détaillés](gloss_rules.md).
 
 #### Illustration — Même connexion, moins de segments
 
@@ -100,7 +94,7 @@ connexion.
 
 ## 4. Comprendre le résultat
 
-Avec **Center and spread tracks**, la piste peut se déplacer sans s’allonger pour équilibrer l’espace entre deux obstacles de sa couche. Sur J4, une piste en F.Cu entre deux pastilles en F.Cu peut ainsi se recentrer. Sur J5, une piste en B.Cu vue entre deux pastilles CMS en F.Cu n’est pas guidée par ces pastilles. Le centrage reste soumis aux ancrages.
+Avec **Center and spread tracks**, la piste peut s’allonger pour équilibrer l’espace entre deux obstacles de sa couche. Sur J4, une piste en F.Cu entre deux pastilles en F.Cu peut ainsi se recentrer. Sur J5, une piste en B.Cu vue entre deux pastilles CMS en F.Cu n’est pas guidée par ces pastilles. Le centrage reste soumis aux ancrages.
 
 Si KiCad refuse une modification, Gloss essaie de conserver les autres. Le journal distingue les nets modifiés, partiels et écartés. Un résultat inchangé signifie qu’aucune proposition admissible n’a été appliquée dans les conditions de cet essai.
 

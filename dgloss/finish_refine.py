@@ -77,13 +77,12 @@ def refine_spans(context, net, options, deadline, history):
         return
     after = board_views(trial).segments(net)
     pads = pcb.pads_by_net.get(net, ())
-    if (
-        calculate_route_length(before) - calculate_route_length(after)
-        < context.coord.grid_step
-    ):
-        return
     old_vias, new_vias = board_views(pcb).vias(net), board_views(trial).vias(net)
     old_turns, new_turns = turns(before, old_vias, pads), turns(after, new_vias, pads)
+    if (new_turns == old_turns and
+            calculate_route_length(before) - calculate_route_length(after)
+            < context.coord.grid_step):
+        return
     if any(b > a for a, b in zip(old_turns, new_turns)) or not entries_allow(
         pads, before, after
     ):

@@ -7,7 +7,7 @@ défini dans [`gloss_rules.md`](gloss_rules.md) et sa réalisation dans
 ## État du composant
 
 - Branche de développement : `codex/V3.4.4`
-- Version du plugin : `5.7.0`
+- Version du plugin : `5.8.0`
 - Étape intégrée : G5 + DRC KiCad 10
 - Portée plugin : branches élémentaires des pistes droites sélectionnées ; les
   autres objets sélectionnent des nets complets ; dialogue sans sélection :
@@ -47,9 +47,10 @@ suivants :
 | Option | Effet |
 |---|---|
 | `Use elementary branches` | Les segments sélectionnés désignent leurs BE ; décochée, ils désignent leurs nets complets |
-| `KRT grid step (mm)` | Définit la résolution KRT et le gain minimal utile |
+| `KRT grid step (mm)` | Définit la résolution KRT et le poids d’un coude dans le graphe |
 | `Time budget` | Budget d'optimisation de 10 à 240 secondes, par pas de 10 |
-| `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Sans allongement local. |
+| `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Un meilleur équilibre peut allonger les raccords. |
+| `Protect differential pairs` | Protège les paires détectées si cochée, activée par défaut |
 | `Movable vias` | Autorise le déplacement des vias mobiles éligibles |
 | `Stay in corridor` | Impose le corridor admissible au Gloss |
 | `G4 — Repeat Gloss until stable` | Active les passes supplémentaires G4 |
@@ -84,7 +85,7 @@ complets.
 Le budget commun (20 s par défaut) inclut la préparation, les cycles,
 les centrages intermédiaires, les finitions et le DRC. Seuls le centrage final
 et ses contrôles peuvent se poursuivre après l'échéance. Le seuil compare
-les économies de longueur de deux cycles consécutifs. Le dernier gain validé
+les économies de longueur de deux cycles consécutifs uniquement en l’absence de progrès géométrique. Le dernier gain validé
 est conservé même si le seuil arrête la boucle.
 
 ## Emploi comme bibliothèque Python

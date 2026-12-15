@@ -2,7 +2,9 @@
 
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
-Lire le [guide 5.8](V5.8.md) et le [bilan sur dix cartes](reports/V580_2026_12_15.md).
+Lire le [guide 5.8](V5.8.md) et le [bilan qualité sur dix cartes](reports/V580_QUALITE_2026_12_15.md).
+Ne pas reprendre l’interdiction d’allongement du premier essai 9cfc4c1.
+Comparer aussi les coudes, les décrochements, les sorties et les marges libres.
 La 5.7.1 reste installée. Vérifier les deux modes de géométrie, les nets avec
 zones et les deux seuils 0 et 10 %. Distinguer une nouvelle connexion manquante
 d'un changement de témoin et garder les refus DRC inexpliqués.

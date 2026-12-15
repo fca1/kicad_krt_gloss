@@ -109,3 +109,19 @@ def test_rejected_center_leaves_validated_checkpoint(run, monkeypatch):
     stats = solve(trial(89.), center=True)
     assert stats["after_mm"] == 89.
     assert stats["final_center_error"] == "rejected"
+
+
+@pytest.mark.parametrize("values,expected,reason", [
+    ([(4,.4), (2,.3), (2,0.)], 90.5, "stable"),
+    ([(4,.4), (2,.3), (3,.3)], 90., "no_gain"),
+    ([(4,.4), (2,.3), (2,.3)], 90., "no_gain")])
+def test_geometry_after_drc_drives_acceptance(run, monkeypatch, values, expected, reason):
+    solve, _, adapter = run
+    states = [loop.Quality(bends=n, gaps={"a": g}) for n, g in values]
+    monkeypatch.setattr(loop, "_quality", Mock(side_effect=states))
+    # Better spacing can cost length. An extra bend cannot buy a shorter cycle.
+    length = 85. if values[-1][0] == 3 else 90.5
+    stats = solve(trial(length), trial(length))
+    assert adapter.check_board.call_count == 2
+    assert stats["global_stop"] == reason
+    assert stats["after_mm"] == expected

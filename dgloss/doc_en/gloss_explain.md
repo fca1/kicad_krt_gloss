@@ -1,13 +1,13 @@
 # Gloss
 
-## Shorten and simplify
+## Improve routing geometry
 
 A routed track joins fixed points such as pads, vias, and junctions. It must
 remain connected and respect required clearance from nearby copper.
 
 | Action | Goal | Possible effect on length |
 |---|---|---|
-| Gloss | Shorten and simplify existing routing | Reduces it, or keeps it while removing an unnecessary detour |
+| Gloss | Improve routing geometry existing routing | Can reduce detours or extend a lead for better placement |
 
 Gloss does not freely redraw a connection. It works on existing routed copper
 and only in an allowed scope. Fixed items and protected areas are anchors or
@@ -25,11 +25,9 @@ jump to the other side of an obstacle.
 
 ## Gloss
 
-Gloss searches for portions that can be shortened, then for equal-length shapes
-using fewer segments. It reasons about relationships between neighbouring
-segments, never about their on-screen orientation. Rotating or mirroring the
-same shape must not change its treatment. Among valid candidates it prefers
-useful length reduction, then fewer segments, then the simplest geometry.
+Gloss evaluates bends, jogs, pad entries and spacing. It treats rotated and
+mirrored routes alike. A shorter route alone cannot justify a worse geometric
+assessment. See the [decision rules](gloss_rules.md).
 
 ![A detour is replaced by a direct connection.](../../docs/assets/gloss-before-after.png)
 
@@ -39,7 +37,7 @@ gain too small to distinguish from the grid is rejected.
 
 ## Result
 
-**Center and spread tracks** can slide a track without increasing its length to balance space on its own layer. A front track between front pads can be centered. Front SMD pads cannot guide a back track that appears between them. Anchors still apply.
+**Center and spread tracks** may lengthen a track to balance space on its own layer. A front track between front pads can be centered. Front SMD pads cannot guide a back track that appears between them. Anchors still apply.
 
 Gloss tries to retain independent edits if KiCad rejects part of the proposal. The log distinguishes modified, partial and excluded nets. Unchanged copper does not imply a globally optimal route.
 

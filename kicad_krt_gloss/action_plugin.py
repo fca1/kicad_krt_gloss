@@ -41,7 +41,7 @@ def _summary(nets, scope, stats, changed, rejected):
         lines = [f"Gloss · {label} · Cuivre inchangé"]
     if "global_stop" in stats:
         reason = {"budget": "temps écoulé", "stable": "stable", "cycle": "oscillation",
-                  "no_gain": "sans gain", "marginal_gain": "seuil atteint",
+                  "no_gain": "qualité non améliorée", "marginal_gain": "seuil atteint",
                   "disabled": "passe unique", "validation": "contrôle interrompu"}
         lines.append((f"Cycles validés {stats['global_cycles']} · {reason[stats['global_stop']]} "
                       f"· {stats['global_seconds']:.2f} s "

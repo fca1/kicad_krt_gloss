@@ -256,7 +256,7 @@ def _insert_label(front, cost, parent, step):
     front.append((cost, parent, step))
 
 
-def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0.):
+def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0., bend_cost=0.):
     """Keep the length/bend Pareto front at each incoming direction."""
     if prepared is None:
         prepared = {}
@@ -295,9 +295,16 @@ def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0.):
     if tradeoff:
         original = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
         allowance = tradeoff * max(0., original - shortest)
-    chosen = min((label for label in choices
-                  if label[0][0] <= shortest + allowance + 1e-12),
-                 key=lambda label: (label[0][1], round(label[0][0], 12), label[0][2]))
+    if bend_cost:
+        # Use the same grid-based exchange as joint packing. Original
+        # edges participate, so a tiny shortcut need not add a zigzag.
+        chosen = min(choices, key=lambda label: (
+            round(label[0][0] + bend_cost * label[0][1], 12),
+            label[0][1], label[0][2]))
+    else:
+        chosen = min((label for label in choices
+                      if label[0][0] <= shortest + allowance + 1e-12),
+                     key=lambda label: (label[0][1], round(label[0][0], 12), label[0][2]))
     selected = []
     while chosen[2] is not None:
         selected.append(chosen[2])
@@ -500,7 +507,8 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
             for family in family_edges.values():
                 if all(key in blocked for key in family):
                     excluded.update(family)
-        selected = _shortest_path(edges, chain.points, excluded, prepared_paths)
+        selected = _shortest_path(edges, chain.points, excluded, prepared_paths,
+                                  bend_cost=min_gain if objective == "shorter" else 0.)
         if not selected:
             return None
         changed_selection = False

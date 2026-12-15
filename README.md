@@ -1,6 +1,6 @@
 # KiCad KRGloss
 
-KiCad KRGloss reduces and simplifies one or more already routed tracks, most
+KiCad KRGloss improves the geometry of one or more already routed tracks, most
 often after autorouting or manual routing. It is built on KiCad Routing Tools
 by DrAndyHaas, which provides obstacle, clearance and connectivity checks.
 
@@ -29,7 +29,7 @@ Cancel are available in the multi-net search window. After it closes, wait
 for DRC, optional finishing and application to complete.
 
 **Center and spread tracks** optionally balances clearance on the same copper
-layer. Each slide must preserve or reduce local route length. Recovery rechecks independent changes after local
+layer. Balancing the gaps may require longer leads. Recovery rechecks independent changes after local
 rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
@@ -54,8 +54,10 @@ off, this test version can also remove a simple via feeding a plated
 through-hole pad on the same net. The pad must be the actual endpoint.
 Via pairs are preserved.
 **Stay in corridor** requires a continuous-motion certificate.
-**Repeat Gloss until stable** repeats validated cycles until the latest gain
-falls to the selected fraction of the previous gain (1–40%, default 10%).
+**Repeat Gloss until stable** compares certified layouts. It checks sharp turns,
+then changes in bends, jogs, short segments, vias and pad entries, then spacing
+in comparable channels. Only when geometry ties does a small length saving
+trigger the relative stopping threshold (1–40%, default 10%).
 At 0%, small gains alone do not stop the search. The time limit still applies.
 Grid step still bounds the shortest new segment. Intermediate centering, finishing
 and KiCad DRC share one deadline. DRC uses temporary copies, project settings,

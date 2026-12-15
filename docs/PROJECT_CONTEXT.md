@@ -2,6 +2,11 @@
 
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
+La qualité visible prime sur l'économie de cuivre. Le [module de comparaison](../dgloss/route_quality.py)
+sert aux passes internes et aux cycles validés. Les marges libres sont
+comparées lors des cycles avec centrage actif. Le dernier centrage
+conserve sa propre validation géométrique et électrique.
+
 La 5.7.1 (`13c51d5`) compare les composantes connectées pour les témoins
 de connexion manquante. La [candidate 5.8](V5.8.md) étend le contrôle aux
 zones avec empreinte du remplissage. Le pont KiCad partage les identifiants

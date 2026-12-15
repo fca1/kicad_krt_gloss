@@ -15,8 +15,8 @@ be corrected here rather than by weakening the specification.
   obstacle checks.
 - Work at the actual KRT grid resolution, with no arbitrary micron search or
   independent resolution.
-- For length-reduction phases, accept only a gain strictly greater than the
-  useful grid step.
+- Use the grid step for shortcut selection and bend scoring. Simplification,
+  entry finishing and centering have their own acceptance rules.
 
 ## Entry points and recovery in 5.3.0
 
@@ -104,8 +104,7 @@ copper.
 
 A common final certification checks connectivity of all nets, octilinear
 geometry, and that no segment created by a geometric transformation is shorter
-than the real grid step. Length-reduction phases enforce a gain strictly
-greater than the useful grid step.
+than the real grid step. A visible improvement can justify a sub-grid saving.
 A geometry-preserving KRT re-emission is not treated as new copper. On failure,
 restore the exact KRT result.
 
@@ -114,7 +113,7 @@ dgloss gain, and produces one cumulative debug view without duplicated copper.
 
 ### G4 — additional passes
 
-`passes.run_multinet_passes` alternates net order within the selected scope. Stop on the shared deadline, pass limit, no transformation or marginal gain. By default a gain at most 10% of the preceding positive gain stops repetition. This is a stopping criterion, not a physical distance.
+`passes.run_multinet_passes` alternates net order within the selected scope. Stop on the shared deadline, pass limit, no transformation or marginal gain. Without geometric improvement, by default a gain at most 10% of the preceding positive gain stops repetition. This is a stopping criterion, not a physical distance.
 
 ### G5 and native checks
 

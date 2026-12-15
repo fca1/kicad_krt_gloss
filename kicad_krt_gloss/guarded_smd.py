@@ -134,7 +134,8 @@ def _finish_smd(
         before, after = measure(v1), measure(candidate)
         metrics = compare(before, after)
         if (
-            after[0]["mm"] > before[0]["mm"] + 1e-9
+            after[0]["mm"] > before[0]["mm"] + extra.stats.get("permitted_extension_mm", 0.) + 1e-9
+            or metrics["sharp_removed"] < 0
             or metrics["bends_removed"] < 0
             or metrics["lost"]
             or metrics["degraded"]
@@ -181,6 +182,6 @@ def _finish_smd(
     print(
         f"SMD finish: {metrics['improved']} improved pad entries, "
         f"{metrics['axial_gained']} newly axial, "
-        f"{abs(metrics['saved_mm']):.4f} additional mm and {metrics['bends_removed']} bends removed."
+        f"{-metrics['saved_mm']:+.4f} mm and {metrics['bends_removed']} bends removed."
     )
     return stages, combined

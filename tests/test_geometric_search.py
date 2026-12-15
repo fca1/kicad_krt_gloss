@@ -20,6 +20,21 @@ def tracks(points, width):
             for a, b in zip(points, points[1:])]
 
 
+def test_graph_prefers_two_fewer_bends_to_a_subgrid_shortcut():
+    from dgloss.algorithm import _shortest_path
+    from dgloss.krt_api import calculate_route_length
+    def edge(points, label):
+        path = tracks(points, .2)
+        return (1, path, True, calculate_route_length(path), label)
+    simple = edge([0j, .3+.3j, 3.7+.3j, 4+0j], "simple")
+    short = edge([0j, .1+.1j, 1+.1j, 1.1+.2j, 3.8+.2j, 4+0j], "short")
+    assert 0 < simple[3] - short[3] < .1
+    edges = {0: [short, simple]}
+    points = [(0., 0.), (4., 0.)]
+    assert _shortest_path(edges, points, set(), bend_cost=.1)[0][1] == simple
+    assert _shortest_path(edges, points, {"simple"}, bend_cost=.1)[0][1] == short
+
+
 @pytest.mark.parametrize("scale", [.1, 1, 10, 100])
 @pytest.mark.parametrize("rotation", [1, 1j, -1, -1j])
 def test_arc_error_scales_with_the_source_copper(scale, rotation):

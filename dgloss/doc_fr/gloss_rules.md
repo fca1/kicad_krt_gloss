@@ -10,7 +10,7 @@ Track Gloss est un traitement final d'un routage existant. Il améliore sa
 géométrie sans effectuer d'autoroutage et sans modifier le dessin autrement
 que par ce traitement final.
 
-La qualité visible du routage est un objectif à part entière. Une piste
+La finalité est la qualité géométrique du routage. La réduction de longueur est un bénéfice possible. Une piste
 redevenue droite, un décrochement supprimé ou une meilleure arrivée sur
 un pad justifient un calcul même si la longueur économisée est faible.
 Les contraintes de connectivité, de largeur, d’édition, d’obstacles,
@@ -29,6 +29,22 @@ impossible. Les raccordements entre segments doivent être examinés en plus de
 leurs directions individuelles. Les transformations de vias, pads ou jonctions
 peuvent rendre une nouvelle réduction locale possible ; les nets concernés sont
 réexaminés avant la certification finale, indépendamment de l'activation de G4.
+
+## Choix des cycles en 5.8.0
+
+Comparer le cuivre retenu après les reprises DRC au dernier état accepté.
+Préférer moins de virages à 90° ou plus, puis le bilan des coudes,
+décrochements, segments sous le pas, vias et entrées CMS. Chaque amélioration
+compte pour une unité, chaque dégradation en retire une. En cas d'égalité,
+comparer le nombre de passages mieux et moins bien équilibrés à ancrages
+identiques. La longueur départage les bilans égaux. Le seuil relatif ne doit
+pas arrêter une passe qui améliore la géométrie. Pour les passes internes
+avant centrage, les espacements ne sont pas encore évalués.
+
+Une correction d'entrée CMS peut utiliser au maximum la moitié du petit côté
+de la pastille améliorée pour le raccord traité, sans coude supplémentaire.
+Le centrage utilise la place libre du canal. Ces marges sont comptabilisées
+dans la validation. Le contrôle des largeurs et des distances reste obligatoire.
 
 ## Définition
 
@@ -68,7 +84,7 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
-## Version de test 5.7.0
+## Version de test 5.8.0
 
 Avec les vias mobiles activés et le corridor désactivé, un seul via peut
 disparaître si le changement de couche est assuré par le pad traversant
@@ -84,7 +100,7 @@ résultat est déjà certifié. Aucun contrôle obligatoire ne peut être omis.
 ## Règles générales de validation — V5.3.0
 
 - L’optimisation porte sur le routage existant. Les positions candidates dérivent des formes de cuivre, des ancrages, des distances applicables et de la résolution native. Ne pas introduire de distance arbitraire propre à un connecteur ou à une direction.
-- Le pas utile guide les réductions. Une simplification à longueur égale, une entrée de pastille autorisée et le centrage facultatif ont leurs propres critères. Chaque déplacement de centrage doit conserver ou réduire la longueur locale. Il intervient après la réduction, ne modifie ni les largeurs ni les points fixes et ne doit pas annuler un contact de via.
+- Le pas utile guide les réductions. Une simplification à longueur égale, une entrée de pastille autorisée et le centrage facultatif ont leurs propres critères. Le centrage peut allonger les raccords pour équilibrer les marges libres. Il intervient après la réduction, ne modifie ni les largeurs ni les points fixes et ne doit pas annuler un contact de via.
 - **Center and spread tracks** recherche deux limites en regard sur un intervalle commun de la couche de la piste. La marge libre est calculée après déduction des largeurs et de l’isolement requis. À règles identiques, une piste isolée vise des espaces égaux. Un faisceau doit rester admissible dans son ensemble. Les pads CMS de la face opposée ne sont pas projetés. Le centrage actuel déplace la partie centrale de trois segments raccordés. Cette option ne déplace pas elle-même une terminaison sur via.
 - Vérifier le balayage des vias, y compris les croisements en milieu de trajet et les perçages oblongs. L’absence de conflit aux deux extrémités ne suffit pas.
 - Préserver les connexions existantes entre pastilles, vias et zones, y compris hors de la portée modifiable. Aucun nouveau défaut DRC ni aggravation d’un défaut existant n’est admis. Comparer les constats physiques avec le cuivre d’entrée. Un simple décompte ne permet pas de conclure.
@@ -97,7 +113,7 @@ Avant toute transformation, les nets suivants sont exclus intégralement de la
 portée modifiable :
 
 1. groupes à longueur ou temps imposé ;
-2. paires différentielles couplées ;
+2. paires différentielles détectées si **Protect differential pairs** est activé ;
 3. nets avec contrainte d'impédance ;
 4. nets contenant du cuivre verrouillé, piste ou via ;
 5. nets dont les arcs ne peuvent pas être représentés en sécurité. Les arcs pris en charge restent des ancrages pour la recherche sur segments.

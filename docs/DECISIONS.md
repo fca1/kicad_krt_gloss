@@ -3,10 +3,15 @@
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
 Conserver 10 % par défaut. Autoriser 0 % pour rechercher de petits gains.
-Interdire à chaque glissement de centrage de rallonger les trois segments
-concernés. Exiger une preuve de connectivité et de remplissage pour les zones.
+La priorité est la qualité du routage. La règle du premier essai 9cfc4c1
+interdisant tout allongement au centrage est annulée. Le centrage facultatif
+peut utiliser des raccords plus longs pour équilibrer les espaces. La finition
+CMS vérifie l'angle et limite le supplément à la demi-largeur de la pastille
+améliorée. Conserver la pondération d'un pas par coude dans le graphe.
+Pour le choix des cycles, comparer la géométrie après les reprises DRC
+selon les [règles 5.8](../dgloss/doc_fr/gloss_rules.md). Exiger une preuve de connectivité et de remplissage pour les zones.
 Conserver les contrôles de masque malgré les variations observées sur un
-fichier identique. Voir le [rapport](reports/V580_2026_12_15.md).
+fichier identique. Voir le [bilan qualité](reports/V580_QUALITE_2026_12_15.md).
 
 ## 15 décembre 2026 — historique du développement 5.7.0
 

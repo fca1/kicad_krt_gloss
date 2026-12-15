@@ -16,8 +16,8 @@ techniques. `gloss_rules.md` reste l'autorité : en cas d'écart, ce document do
   règles et les contrôles d'obstacles déjà validés par KRT.
 - Travailler à la résolution réelle de la grille KRT. Aucune recherche
   arbitraire au micron et aucune résolution indépendante ne sont introduites.
-- Pour les phases de réduction, accepter uniquement un gain strictement
-  supérieur au pas de grille utile.
+- Le pas guide les raccourcis et pondère les coudes dans le graphe. Les
+  simplifications, entrées CMS et centrages ont leurs propres critères.
 
 ## Entrées et reprise en V5.3.0
 
@@ -111,8 +111,7 @@ déplacer le cuivre.
 
 Une certification finale commune vérifie la connectivité de tous les nets, la
 géométrie octolinéaire et l'absence de segment créé par une transformation
-géométrique plus court que le pas réel de la grille. Les phases de réduction
-respectent le gain strictement supérieur au pas utile de la grille. Une
+géométrique plus court que le pas réel de la grille. Une amélioration géométrique peut être utile même sous le pas. Une
 réémission géométriquement conservatrice de KRT n'est pas assimilée à une
 création de cuivre. À l'échec, restaurer exactement le résultat KRT.
 
@@ -121,7 +120,7 @@ gain dgloss et produit une vue cumulée de debug sans dupliquer le cuivre.
 
 ### G4 — passes supplémentaires
 
-`passes.run_multinet_passes` alterne l’ordre des nets sur la portée autorisée. Arrêt au premier critère atteint parmi le budget partagé, la limite de passes, l’absence de transformation et le gain marginal. Par défaut, un gain au plus égal à 10 % du gain positif précédent arrête la répétition. Cette règle d’arrêt ne règle aucune distance physique.
+`passes.run_multinet_passes` alterne l’ordre des nets sur la portée autorisée. Arrêt au premier critère atteint parmi le budget partagé, la limite de passes, l’absence de transformation et le gain marginal. Sans progrès géométrique, un gain au plus égal à 10 % du gain positif précédent arrête par défaut la répétition. Cette règle d’arrêt ne règle aucune distance physique.
 
 ### G5 et validation native
 

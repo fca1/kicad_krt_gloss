@@ -122,7 +122,7 @@ class NativeTrials:
             pads = self.pcb.pads_by_net.get(net, ())
             gain = calculate_route_length(old) - calculate_route_length(new)
             bends = turns(old, vias, pads)[1] - turns(new, vias, pads)[1]
-            if gain >= -1e-9 and bends > 0:
+            if bends > 0:
                 ranked.append((-bends, -gain, net))
         keep = [n for _, _, n in sorted(ranked)]
         while keep:

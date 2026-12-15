@@ -600,7 +600,10 @@ def test_dialog_exposes_the_integrated_gloss_options_by_public_name():
     assert 'label="Calculation Settings / Execution Limit"' in source
     assert '_DIALOG_IMAGES, "selection_scope_illustration.png"' in source
     assert "wx.ToolTip.SetDelay(250)" in source
-    assert "must save strictly more than this value" in source
+    assert "shortcut selection and bend scoring" in source
+    assert "Better spacing can require longer tracks" in source
+    assert "only when routing quality no longer improves" in source
+    assert "must save strictly more than this value" not in source
     assert "KRT defaults to 0.1 mm" not in source
     assert "For a direct KRT API call" not in source
     assert '"budget_seconds": 20.0' in source

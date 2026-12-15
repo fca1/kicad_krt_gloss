@@ -166,7 +166,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             continue
         _, reverse, sharp, bends, distance = quality(route, (None, None))
         _, old_reverse, old_sharp, old_bends, old_distance = original_quality
-        if polish and (bends > old_bends or path_grows(path, route)):
+        if polish and bends > old_bends:
             continue
         if reverse > old_reverse or sharp > old_sharp:
             continue
@@ -180,13 +180,15 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             for a, b in zip(original_errors, candidate_errors)
             if a is not None and b is not None
         )
-        if smd_only and (angle_gain <= 1e-9 or path_grows(path, route)):
+        if smd_only and angle_gain <= 1e-9:
             continue
         # A visible improvement may spend at most half the pad's short side.
-        allowance = (
-            max((t[2] for t in terminals if t), default=0) if angle_gain > 1e-9 else 0
-        )
-        if distance > old_distance + allowance or (
+        allowance = max((t[2] for t, a, b in zip(terminals, original_errors, candidate_errors)
+                         if t and a is not None and b is not None and a > b + 1e-9), default=0)
+        if path_grows(path, route) and (
+                not allowance or length(route) - original_length > allowance):
+            continue
+        if (
             bends > old_bends
             and (sharp >= old_sharp and (angle_gain <= 1e-9 or sharp > 0))
         ):
@@ -198,7 +200,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             old_sharp - sharp,
         ) <= (0, 0, 0, 0):
             continue
-        ranked.append((-round(angle_gain, 9), distance, bends, sharp, route))
+        ranked.append((-round(angle_gain, 9), sharp, bends, distance, route))
     if not ranked:
         return
     views = board_views(pcb)
