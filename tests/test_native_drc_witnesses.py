@@ -46,12 +46,67 @@ def test_airwire_requires_same_two_verified_islands(tmp_path, monkeypatch):
         return report([{"description": "Missing connection between items", "type": "unconnected_items",
                         "severity": "error", "items": [{"uuid": uid, "description": uid}
                                                        for uid in (a, b)]}], "unconnected_items")
-    groups = {"aaa": ["N", ["aaa", "bbb"]], "bbb": ["N", ["aaa", "bbb"]], "ccc": ["N", ["ccc"]]}
+    groups = {"aaa": ["N", 0, "abc"], "bbb": ["N", 0, "abc"], "ccc": ["N", 1, "abc"]}
     monkeypatch.setattr(witness, "native_islands", lambda *args: (groups, groups))
     assert compare(boards, gap("aaa", "ccc"), gap("ccc", "bbb")) == 0
-    changed = dict(groups, bbb=["N", ["bbb"]])
+    changed = dict(groups, bbb=["N", 2, "def"])
     monkeypatch.setattr(witness, "native_islands", lambda *args: (groups, changed))
     assert compare(boards, gap("aaa", "ccc"), gap("ccc", "bbb")) == 1
+
+
+def test_native_partition_includes_components_absent_from_report(monkeypatch):
+    import sys
+    from types import SimpleNamespace as NS
+    from kicad_krt_gloss.kicad_bridge import islands
+
+    def item(uid):
+        return NS(m_Uuid=NS(AsString=lambda: uid), GetNetCode=lambda: 1, GetNetname=lambda: "N")
+
+    a, b, c, d, e = tracks = list(map(item, "abcde"))
+    groups = [[a], [b], [c, d], [e]]
+    graph = NS(GetConnectedItems=lambda t: next(g for g in groups if t in g))
+    zones = []
+    pcb = NS(GetTracks=lambda: tracks, GetPads=lambda: [], Zones=lambda: zones,
+             GetConnectivity=lambda: graph, BuildConnectivity=lambda: None)
+    monkeypatch.setitem(sys.modules, "pcbnew", NS(GetBuildVersion=lambda: "10.0.8",
+                                                  LoadBoard=lambda path: pcb))
+    before = islands("board", {"a", "b"})
+    assert set(before) == {"a", "b"}
+    tracks.reverse()
+    assert islands("board", {"a", "b"}) == before
+    # Break C-D while joining D-E: the count and both reported ends stay fixed.
+    groups[2:] = [[c], [d, e]]
+    assert islands("board", {"a", "b"})["a"][2] != before["a"][2]
+    zones.append(a)
+    assert islands("board", {"a", "b"}) == {}
+
+
+def test_airwire_can_change_islands_only_with_proven_full_partition(tmp_path, monkeypatch):
+    boards = fixed_boards(tmp_path)
+    for path in boards:
+        path.write_text('(kicad_pcb (via (uuid "aaa")) (segment (uuid "bbb")) (via (uuid "ccc")))')
+
+    def gap(a, b, severity="error"):
+        return {"description": "Missing connection between items", "type": "unconnected_items",
+                "severity": severity, "items": [{"uuid": u, "description": u} for u in (a, b)]}
+
+    def check(*rows):
+        return compare(boards, report([gap("aaa", "bbb")], "unconnected_items"),
+                       report(rows, "unconnected_items"))
+
+    left = {u: ["N", i, "partition1"] for i, u in enumerate(("aaa", "bbb", "ccc"))}
+    right = deepcopy(left)
+    monkeypatch.setattr(witness, "native_islands", lambda *args: (left, right))
+    changed = gap("aaa", "ccc")
+    assert check(changed) == 0
+    assert check(changed, changed) == 1
+    assert check(gap("aaa", "ccc", "warning")) == 1
+    for group in right.values():
+        group[2] = "partition2"
+    assert check(changed) == 1
+    right.clear()
+    assert check(changed) == 1
+
 
 def test_native_trials_find_foreign_copper_and_check_retained_set(tmp_path, monkeypatch):
     from types import SimpleNamespace

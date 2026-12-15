@@ -214,6 +214,8 @@ def width_edges(board_path, rows):
 
 
 def islands(board, ids):
+    """Identify each witness and the full partition of its zone-free net."""
+    import hashlib
     import pcbnew
 
     if not pcbnew.GetBuildVersion().startswith("10.0."):
@@ -222,19 +224,38 @@ def islands(board, ids):
     pcb.BuildConnectivity()
     zones = {z.GetNetCode() for z in pcb.Zones()}
     connectivity = pcb.GetConnectivity()
+    items = [(item.m_Uuid.AsString(), item) for item in [*pcb.GetTracks(), *pcb.GetPads()]]
+    wanted = {item.GetNetCode() for uid, item in items if uid in ids} - zones - {0}
+    nets = {code: {} for code in wanted}
+    for uid, item in items:
+        code = item.GetNetCode()
+        if code in nets:
+            if uid in nets[code]:
+                return {}
+            nets[code][uid] = item
+
     result = {}
-    for item in [*pcb.GetTracks(), *pcb.GetPads()]:
-        uid = item.m_Uuid.AsString()
-        if uid not in ids or item.GetNetCode() in zones:
+    for net in nets.values():
+        # KiCad may choose different edges of the ratsnest. Visit each
+        # connected component once, including those absent from both reports.
+        remaining = set(net)
+        components = []
+        while remaining:
+            uid = next(iter(remaining))
+            group = {uid} | {m.m_Uuid.AsString()
+                             for m in connectivity.GetConnectedItems(net[uid])}
+            if not group <= remaining:
+                # Unsupported copper or ambiguous connectivity: keep the DRC finding.
+                break
+            components.append(sorted(group))
+            remaining.difference_update(group)
+        if remaining:
             continue
-        members = list(connectivity.GetConnectedItems(item))
-        # Include every pad, via and alternative witness. Segment subdivision
-        # elsewhere in the island may change between the two native boards.
-        witnesses = sorted({uid} | {
-            m.m_Uuid.AsString() for m in members
-            if m.GetClass() in ("PAD", "PCB_VIA") or m.m_Uuid.AsString() in ids
-        })
-        result[uid] = [item.GetNetname(), witnesses]
+        components.sort()
+        signature = hashlib.sha256(json.dumps(components).encode()).hexdigest()
+        for index, group in enumerate(components):
+            for uid in ids.intersection(group):
+                result[uid] = [net[uid].GetNetname(), index, signature]
     return result
 
 

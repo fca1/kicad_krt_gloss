@@ -13,7 +13,7 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.7.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+**KiCad KRT Gloss 5.7.1** targets PCB Editor 10.0.x with KRT 0.24.18.
 Windows and Linux x86-64 packages include the optional Rust geometry
 accelerator. It loads automatically and falls back to Python if unavailable.
 KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.

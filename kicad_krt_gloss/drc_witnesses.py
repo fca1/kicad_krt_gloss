@@ -204,6 +204,12 @@ def residual(cli, boards, reports, strict):
             ends = [stable[u] for u in uids]
             if ends[0] == ends[1]:
                 return None
+            # Compare the complete electrical partition, not the particular
+            # pair of islands chosen for this airwire. Keep rule and count.
+            net, _, partition = ends[0]
+            if not net or not partition or (net, partition) != (ends[1][0], ends[1][2]):
+                return None
+            return json.dumps([meta, net, partition], sort_keys=True)
         elif row["type"] == "silk_overlap" and all(
             fixed[u] in ("footprint", "gr_text", "gr_line", "gr_rect", "gr_arc",
                          "gr_circle", "gr_poly") for u in uids
