@@ -134,13 +134,14 @@ def step_replacement(context, chain, net, current, vias, deadline, corridor):
         full = _slide(points, i, j, shift, end_shift, limit)
         for t in _probes(limit, shift, minimum, original - length(full)):
             if deadline is not None and perf_counter() >= deadline:
-                return None
+                return best[1:] if best else None
             route = full if t == limit else _slide(points, i, j, shift, end_shift, t)
             gain = original - length(route)
             if gain <= minimum and not (len(route) < len(points)
-                    and not path_grows(points, route) and not path_grows(route, points)):
+                    and not path_grows(points, route)):
                 break
-            rank = (-gain, len(route))
+            # Une ligne redevenue droite reste prioritaire sous le pas.
+            rank = (-(gain + (len(points)-len(route))*minimum), len(route))
             if best and rank >= best[0]:
                 break
             lo, end, window = _window(points, route)

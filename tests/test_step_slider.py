@@ -117,9 +117,12 @@ def test_same_net_branch_and_lock():
     assert propose(data, cfg) is None
 
 
-def test_small_saving_does_not_override_grid():
+def test_small_saving_allows_straight_line_without_short_new_member():
     data, cfg = board(((2, 4), (5, 4), (5.1, 4.1), (10, 4.1), (10.1, 4), (14, 4)))
-    assert propose(data, cfg) is None
+    old, new = propose(data, cfg)
+    assert len(old) == 5 and len(new) == 1
+    assert (new[0].start_y, new[0].end_y) == (4, 4)
+    assert abs(new[0].end_x-new[0].start_x) == 12
 
 
 def test_unchanged_tails_preserved():

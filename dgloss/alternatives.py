@@ -8,7 +8,7 @@ from .rules import via_below_board_minimum
 from .board_views import board_views
 from .execution import perf_counter
 from .finish_paste import PasteDomain
-from .finish_terminals import entries_allow, visible_entries
+from .finish_terminals import preserves_exit, visible_entries
 from .krt_api import calculate_route_length as length, point_to_segment_distance
 from .physical import contacts, ends, key, preserves_contact
 from .profiles import bends, connectors, octile, paths, profiles, smooth, width_budget
@@ -24,6 +24,7 @@ class Edit:
     anchors: tuple
     via: object = None
     moved: object = None
+    improved_entries: int = 0
 
     @property
     def net(self):
@@ -186,6 +187,7 @@ def candidates(context, nets, move_vias, deadline, stats):
                     yield from slides(context, via, *sides, deadline)
                     yield from slides(context, via, *sides[::-1], deadline)
 
+        seen = set()
         via_checks = {}
         for edit in proposals():
             if perf_counter() >= deadline:
@@ -193,6 +195,15 @@ def candidates(context, nets, move_vias, deadline, stats):
             stats["layouts"] += 1
             if edit.gain < -1e-9 or (edit.via and not width_budget(edit.old, edit.new)):
                 continue
+            # Une même fenêtre peut être générée par les deux orientations
+            # des supports. Ne fusionner que des objets physiquement identiques.
+            signature = (tuple(id(s) for s in edit.old), edit.anchors, edit.turns,
+                         id(edit.via), (edit.moved.x, edit.moved.y) if edit.moved else None,
+                         tuple((s.layer, s.width, ends(s)) for s in edit.new))
+            if signature in seen:
+                stats["duplicates"] += 1
+                continue
+            seen.add(signature)
             if not context.clearance_adapter.connector_clears(edit.new):
                 continue
             if edit.via:
@@ -235,6 +246,11 @@ def candidates(context, nets, move_vias, deadline, stats):
                 for s in outside
             ):
                 continue
-            if not entries_allow(pads, tracks, outside + list(edit.new), before=prior):
-                continue
+            if prior:
+                final = visible_entries(outside + list(edit.new), pads)
+                if not all(preserves_exit(v, final.get(k)) for k, v in prior.items()):
+                    continue
+                count = sum(final[k] < v - 1e-9 for k, v in prior.items())
+                if count:
+                    edit = replace(edit, improved_entries=count)
             yield edit

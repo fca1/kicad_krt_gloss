@@ -1,0 +1,1565 @@
+{
+  "totals": {
+    "paired": 2092,
+    "unpaired_before": 291,
+    "unpaired_after": 282,
+    "comparable": 811,
+    "improved": 2,
+    "degraded": 1,
+    "axial_gained": 2,
+    "lost": 0,
+    "added": 0,
+    "jogs_removed": 9,
+    "bends_removed": 18,
+    "bends_added": 2,
+    "micro_removed": 1
+  },
+  "boards": {
+    "set1/megadesk": {
+      "pads": {
+        "source": {
+          "sha256": "8bb7d36c7e201e3e27ca80645a375f2c73e98822328716626859d0809003f741",
+          "mm": 505.03758251163043,
+          "segments": 158,
+          "bends": 86,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "f9834f750d0db29e7ab0cd67c710f211749c769809f1c9be65ba96fb272331df",
+          "mm": 502.71150346278336,
+          "segments": 159,
+          "bends": 87,
+          "sharp": 0
+        },
+        "saved_mm": 2.326079,
+        "bends_removed": -1,
+        "sharp_removed": 0,
+        "comparable": 39,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 14,
+          "micro": 5,
+          "jogs": 6,
+          "via_arms": 72,
+          "short_via_arms": 3,
+          "direct_via_arms": 17,
+          "branches": 72,
+          "runs": 158,
+          "longest_run_mm": 25.401589,
+          "median_run_mm": 1.86
+        },
+        "after": {
+          "straight": 12,
+          "micro": 5,
+          "jogs": 6,
+          "via_arms": 72,
+          "short_via_arms": 3,
+          "direct_via_arms": 14,
+          "branches": 72,
+          "runs": 159,
+          "longest_run_mm": 25.401589,
+          "median_run_mm": 1.818242
+        },
+        "changes": {
+          "paired": 59,
+          "unpaired_before": 13,
+          "unpaired_after": 13
+        },
+        "details": []
+      }
+    },
+    "set10/cgmatt__nano_eeprom_programmer": {
+      "pads": {
+        "source": {
+          "sha256": "316bbb208f7d26a6aece0a16fbf2b2980752b50bc534ca034b05f91361262071",
+          "mm": 2563.1995620448592,
+          "segments": 268,
+          "bends": 188,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "3d50c73d4991cddb79f5fa5ed398a26cee8eeae472ecc96686d1c49bc3fb900f",
+          "mm": 2540.043694897883,
+          "segments": 262,
+          "bends": 182,
+          "sharp": 0
+        },
+        "saved_mm": 23.155867,
+        "bends_removed": 6,
+        "sharp_removed": 0,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 18,
+          "micro": 5,
+          "jogs": 24,
+          "via_arms": 34,
+          "short_via_arms": 2,
+          "direct_via_arms": 18,
+          "branches": 80,
+          "runs": 268,
+          "longest_run_mm": 75.580156,
+          "median_run_mm": 5.137961
+        },
+        "after": {
+          "straight": 18,
+          "micro": 5,
+          "jogs": 22,
+          "via_arms": 34,
+          "short_via_arms": 2,
+          "direct_via_arms": 18,
+          "branches": 80,
+          "runs": 262,
+          "longest_run_mm": 75.580156,
+          "median_run_mm": 5.381083
+        },
+        "changes": {
+          "paired": 78,
+          "jogs_removed": 2,
+          "bends_removed": 6,
+          "unpaired_before": 2,
+          "unpaired_after": 2
+        },
+        "details": [
+          {
+            "net": "GND",
+            "layer": "B.Cu",
+            "before_nm": [
+              [
+                160030000,
+                85080000
+              ],
+              [
+                161200000,
+                85080000
+              ],
+              [
+                163155000,
+                87035000
+              ],
+              [
+                175345000,
+                87035000
+              ],
+              [
+                177360000,
+                85020000
+              ]
+            ],
+            "after_nm": [
+              [
+                160030000,
+                85080000
+              ],
+              [
+                161514910,
+                86564910
+              ],
+              [
+                175815090,
+                86564910
+              ],
+              [
+                177360000,
+                85020000
+              ]
+            ],
+            "delta": {
+              "jogs": -1,
+              "bends": -1
+            }
+          },
+          {
+            "net": "Net-(A1-Pad10)",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                132090000,
+                97790000
+              ],
+              [
+                134620000,
+                100320000
+              ],
+              [
+                134620000,
+                110504105
+              ],
+              [
+                136783896,
+                112668000
+              ],
+              [
+                193416105,
+                112668000
+              ],
+              [
+                195580000,
+                110504104
+              ],
+              [
+                195580000,
+                109220000
+              ],
+              [
+                198120000,
+                106680000
+              ]
+            ],
+            "after_nm": [
+              [
+                132090000,
+                97790000
+              ],
+              [
+                132090000,
+                98190000
+              ],
+              [
+                146568000,
+                112668000
+              ],
+              [
+                192132000,
+                112668000
+              ],
+              [
+                198120000,
+                106680000
+              ]
+            ],
+            "delta": {
+              "bends": -3
+            }
+          },
+          {
+            "net": "Net-(A1-Pad9)",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                132090000,
+                95250000
+              ],
+              [
+                135074000,
+                98234000
+              ],
+              [
+                135074000,
+                110316052
+              ],
+              [
+                136971948,
+                112214000
+              ],
+              [
+                193228052,
+                112214000
+              ],
+              [
+                195126000,
+                110316052
+              ],
+              [
+                195126000,
+                107134000
+              ],
+              [
+                198120000,
+                104140000
+              ]
+            ],
+            "after_nm": [
+              [
+                132090000,
+                95250000
+              ],
+              [
+                135074000,
+                98234000
+              ],
+              [
+                135074000,
+                100469873
+              ],
+              [
+                146768126,
+                112163999
+              ],
+              [
+                190096001,
+                112163999
+              ],
+              [
+                198120000,
+                104140000
+              ]
+            ],
+            "delta": {
+              "jogs": -1,
+              "bends": -2
+            }
+          }
+        ]
+      }
+    },
+    "set10/unsignedarduino__esp32_camera_pcb": {
+      "pads": {
+        "source": {
+          "sha256": "e0a48de12bbe5ba93253b992805ae7ee6042f62fc093b08c3fe39af77fb4271f",
+          "mm": 1984.5415520707995,
+          "segments": 233,
+          "bends": 140,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "f30f724b7c610091e4156f481a4bfa9ad8f46dab8bd837b609f666e899fc142b",
+          "mm": 1984.5415520707995,
+          "segments": 233,
+          "bends": 140,
+          "sharp": 0
+        },
+        "saved_mm": 0.0,
+        "bends_removed": 0,
+        "sharp_removed": 0,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 11,
+          "micro": 3,
+          "jogs": 19,
+          "via_arms": 48,
+          "short_via_arms": 2,
+          "direct_via_arms": 7,
+          "branches": 92,
+          "runs": 232,
+          "longest_run_mm": 57.653951,
+          "median_run_mm": 5.50228
+        },
+        "after": {
+          "straight": 11,
+          "micro": 3,
+          "jogs": 19,
+          "via_arms": 48,
+          "short_via_arms": 2,
+          "direct_via_arms": 7,
+          "branches": 92,
+          "runs": 232,
+          "longest_run_mm": 57.653951,
+          "median_run_mm": 5.50228
+        },
+        "changes": {
+          "paired": 92,
+          "unpaired_before": 0,
+          "unpaired_after": 0
+        },
+        "details": []
+      }
+    },
+    "set11/meshbot_v1": {
+      "pads": {
+        "source": {
+          "sha256": "f2321fe9aeef1223e74de1fefa0845a39cbf46a6f59676dc5073290dcdb24c54",
+          "mm": 2668.8266571095915,
+          "segments": 458,
+          "bends": 184,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "bc432f6454c2b83a3ace1db523d6bdaff5ad78eda91baf07a3ae8efa430a1a44",
+          "mm": 2615.6691252532337,
+          "segments": 473,
+          "bends": 204,
+          "sharp": 0
+        },
+        "saved_mm": 53.157532,
+        "bends_removed": -20,
+        "sharp_removed": 0,
+        "comparable": 10,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 118,
+          "micro": 22,
+          "jogs": 15,
+          "via_arms": 348,
+          "short_via_arms": 10,
+          "direct_via_arms": 160,
+          "branches": 274,
+          "runs": 458,
+          "longest_run_mm": 71.6,
+          "median_run_mm": 2.425
+        },
+        "after": {
+          "straight": 99,
+          "micro": 17,
+          "jogs": 19,
+          "via_arms": 340,
+          "short_via_arms": 9,
+          "direct_via_arms": 127,
+          "branches": 268,
+          "runs": 472,
+          "longest_run_mm": 70.528436,
+          "median_run_mm": 2.4
+        },
+        "changes": {
+          "paired": 150,
+          "unpaired_before": 124,
+          "unpaired_after": 118
+        },
+        "details": []
+      }
+    },
+    "set12/tensorrail_mini": {
+      "pads": {
+        "source": {
+          "sha256": "1d95227d47b5421a5b5c6eb81ced0114e4e8948ce46fc940ee5010baa404eedb",
+          "mm": 2426.731396277062,
+          "segments": 577,
+          "bends": 335,
+          "sharp": 15
+        },
+        "output": {
+          "sha256": "742bd5b08f84e94cdd9ed0c6ed00bd1f6c751edb16ed6c2022d9ba7befde5877",
+          "mm": 2411.3520340351565,
+          "segments": 578,
+          "bends": 337,
+          "sharp": 14
+        },
+        "saved_mm": 15.379362,
+        "bends_removed": -2,
+        "sharp_removed": 1,
+        "comparable": 88,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 80,
+          "micro": 9,
+          "jogs": 49,
+          "via_arms": 99,
+          "short_via_arms": 0,
+          "direct_via_arms": 37,
+          "branches": 241,
+          "runs": 577,
+          "longest_run_mm": 54.9981,
+          "median_run_mm": 1.7064
+        },
+        "after": {
+          "straight": 76,
+          "micro": 9,
+          "jogs": 48,
+          "via_arms": 99,
+          "short_via_arms": 0,
+          "direct_via_arms": 33,
+          "branches": 240,
+          "runs": 578,
+          "longest_run_mm": 54.9981,
+          "median_run_mm": 1.733433
+        },
+        "changes": {
+          "paired": 219,
+          "bends_added": 2,
+          "bends_removed": 2,
+          "unpaired_before": 22,
+          "unpaired_after": 21
+        },
+        "details": [
+          {
+            "net": "GND",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                22000000,
+                14142500
+              ],
+              [
+                22500000,
+                14142500
+              ],
+              [
+                22500000,
+                14550000
+              ]
+            ],
+            "after_nm": [
+              [
+                22000000,
+                14142500
+              ],
+              [
+                22244200,
+                13898300
+              ],
+              [
+                22344200,
+                13898300
+              ],
+              [
+                22500000,
+                14054100
+              ],
+              [
+                22500000,
+                14550000
+              ]
+            ],
+            "delta": {
+              "bends": 2
+            }
+          },
+          {
+            "net": "JTAG_TDI",
+            "layer": "B.Cu",
+            "before_nm": [
+              [
+                55000000,
+                48970000
+              ],
+              [
+                58000000,
+                48970000
+              ],
+              [
+                60454600,
+                46515400
+              ],
+              [
+                60454600,
+                10074600
+              ],
+              [
+                59270000,
+                8890000
+              ]
+            ],
+            "after_nm": [
+              [
+                55000000,
+                48970000
+              ],
+              [
+                60454600,
+                43515400
+              ],
+              [
+                60454600,
+                10074600
+              ],
+              [
+                59270000,
+                8890000
+              ]
+            ],
+            "delta": {
+              "bends": -1
+            }
+          },
+          {
+            "net": "JTAG_TDO",
+            "layer": "B.Cu",
+            "before_nm": [
+              [
+                55000000,
+                51510000
+              ],
+              [
+                56070900,
+                51510000
+              ],
+              [
+                60856300,
+                46724600
+              ],
+              [
+                60856300,
+                7936300
+              ],
+              [
+                59270000,
+                6350000
+              ]
+            ],
+            "after_nm": [
+              [
+                55000000,
+                51510000
+              ],
+              [
+                60856300,
+                45653700
+              ],
+              [
+                60856300,
+                7936300
+              ],
+              [
+                59270000,
+                6350000
+              ]
+            ],
+            "delta": {
+              "bends": -1
+            }
+          }
+        ]
+      }
+    },
+    "set15/bm_svf": {
+      "pads": {
+        "source": {
+          "sha256": "43204cca50f17bfd602ebf464677af95f649416299f639bdfa005ebb3b575b2c",
+          "mm": 1095.1291608537742,
+          "segments": 354,
+          "bends": 229,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "a853d6bb904ec2a2f3a99f818f83ac49b67cdfb23b019c9dc538df76d1de7903",
+          "mm": 1092.1031696104055,
+          "segments": 352,
+          "bends": 227,
+          "sharp": 2
+        },
+        "saved_mm": 3.025991,
+        "bends_removed": 2,
+        "sharp_removed": 0,
+        "comparable": 54,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 29,
+          "micro": 9,
+          "jogs": 39,
+          "via_arms": 119,
+          "short_via_arms": 4,
+          "direct_via_arms": 27,
+          "branches": 124,
+          "runs": 353,
+          "longest_run_mm": 40.894,
+          "median_run_mm": 1.616446
+        },
+        "after": {
+          "straight": 29,
+          "micro": 8,
+          "jogs": 39,
+          "via_arms": 119,
+          "short_via_arms": 3,
+          "direct_via_arms": 27,
+          "branches": 124,
+          "runs": 351,
+          "longest_run_mm": 40.894,
+          "median_run_mm": 1.616446
+        },
+        "changes": {
+          "paired": 109,
+          "unpaired_before": 15,
+          "unpaired_after": 15
+        },
+        "details": []
+      }
+    },
+    "set15/gb_cart256k": {
+      "pads": {
+        "source": {
+          "sha256": "41629d5f6ddd09a681ece8b8e9a60e1ce7b848fc18627750ccd3a8503ded65f0",
+          "mm": 1909.6564543038357,
+          "segments": 516,
+          "bends": 288,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "cbb62adcd6a5148b8a41afcc83647a9d83faa875f303d85dc527d92932074988",
+          "mm": 1855.9337933949294,
+          "segments": 470,
+          "bends": 257,
+          "sharp": 0
+        },
+        "saved_mm": 53.722661,
+        "bends_removed": 31,
+        "sharp_removed": 1,
+        "comparable": 115,
+        "improved": 1,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {
+          "R1.2 F.Cu /TDI": [
+            90.0,
+            0.0
+          ]
+        }
+      },
+      "routes": {
+        "before": {
+          "straight": 38,
+          "micro": 35,
+          "jogs": 56,
+          "via_arms": 246,
+          "short_via_arms": 27,
+          "direct_via_arms": 40,
+          "branches": 212,
+          "runs": 500,
+          "longest_run_mm": 35.9,
+          "median_run_mm": 2.487437
+        },
+        "after": {
+          "straight": 47,
+          "micro": 33,
+          "jogs": 51,
+          "via_arms": 246,
+          "short_via_arms": 25,
+          "direct_via_arms": 54,
+          "branches": 212,
+          "runs": 469,
+          "longest_run_mm": 35.9,
+          "median_run_mm": 2.340982
+        },
+        "changes": {
+          "paired": 144,
+          "bends_removed": 4,
+          "jogs_removed": 1,
+          "unpaired_before": 68,
+          "unpaired_after": 68
+        },
+        "details": [
+          {
+            "net": "/A13",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                103750000,
+                95750000
+              ],
+              [
+                103750000,
+                92680000
+              ],
+              [
+                105799999,
+                90630001
+              ],
+              [
+                105799999,
+                81899999
+              ],
+              [
+                105500000,
+                81600000
+              ]
+            ],
+            "after_nm": [
+              [
+                103750000,
+                95750000
+              ],
+              [
+                103750000,
+                92680000
+              ],
+              [
+                105500000,
+                90930000
+              ],
+              [
+                105500000,
+                81600000
+              ]
+            ],
+            "delta": {
+              "bends": -1
+            }
+          },
+          {
+            "net": "/TDI",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                113000000,
+                46500000
+              ],
+              [
+                113424264,
+                46500000
+              ],
+              [
+                113724264,
+                46200000
+              ],
+              [
+                115693750,
+                46200000
+              ],
+              [
+                116100000,
+                45793750
+              ],
+              [
+                116100000,
+                45287500
+              ]
+            ],
+            "after_nm": [
+              [
+                113000000,
+                46500000
+              ],
+              [
+                114312500,
+                46500000
+              ],
+              [
+                115525000,
+                45287500
+              ],
+              [
+                116100000,
+                45287500
+              ]
+            ],
+            "delta": {
+              "jogs": -1,
+              "bends": -2
+            }
+          },
+          {
+            "net": "/~{RWR}",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                95200000,
+                59800000
+              ],
+              [
+                95200000,
+                59000000
+              ],
+              [
+                98300000,
+                55900000
+              ],
+              [
+                106896140,
+                55900000
+              ],
+              [
+                107446140,
+                55350000
+              ],
+              [
+                108450000,
+                55350000
+              ]
+            ],
+            "after_nm": [
+              [
+                95200000,
+                59800000
+              ],
+              [
+                99100000,
+                55900000
+              ],
+              [
+                106896140,
+                55900000
+              ],
+              [
+                107446140,
+                55350000
+              ],
+              [
+                108450000,
+                55350000
+              ]
+            ],
+            "delta": {
+              "bends": -1
+            }
+          }
+        ]
+      }
+    },
+    "set17/rfswitch01": {
+      "pads": {
+        "source": {
+          "sha256": "d189d0458d7aa1a85fbec6de2ea4465f3b1597f0739def8e7b370e700a42dd97",
+          "mm": 281.9671391010459,
+          "segments": 134,
+          "bends": 41,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "e4bf71019ca1f18aeb79ce5eb73f3c99ca3e4cebd653695f5371768a21ab9c8c",
+          "mm": 281.0623312882913,
+          "segments": 135,
+          "bends": 42,
+          "sharp": 0
+        },
+        "saved_mm": 0.904808,
+        "bends_removed": -1,
+        "sharp_removed": 0,
+        "comparable": 41,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 48,
+          "micro": 12,
+          "jogs": 4,
+          "via_arms": 19,
+          "short_via_arms": 2,
+          "direct_via_arms": 6,
+          "branches": 77,
+          "runs": 118,
+          "longest_run_mm": 19.439998,
+          "median_run_mm": 1.562501
+        },
+        "after": {
+          "straight": 47,
+          "micro": 12,
+          "jogs": 4,
+          "via_arms": 19,
+          "short_via_arms": 2,
+          "direct_via_arms": 4,
+          "branches": 77,
+          "runs": 119,
+          "longest_run_mm": 19.439998,
+          "median_run_mm": 1.520281
+        },
+        "changes": {
+          "paired": 75,
+          "unpaired_before": 2,
+          "unpaired_after": 2
+        },
+        "details": []
+      }
+    },
+    "set19/spwm_sine_inverter": {
+      "pads": {
+        "source": {
+          "sha256": "e2073631abc32b56184500793f16e55cd9d8d5ee716045f81fbb5dda111bbb03",
+          "mm": 1397.2471099584725,
+          "segments": 205,
+          "bends": 127,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "9e6224723d0d3d5dac09c2587c0e062deea5a0d3dca0a7bb668428af3bd5038f",
+          "mm": 1397.2471099584725,
+          "segments": 205,
+          "bends": 127,
+          "sharp": 0
+        },
+        "saved_mm": 0.0,
+        "bends_removed": 0,
+        "sharp_removed": 0,
+        "comparable": 2,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 12,
+          "micro": 1,
+          "jogs": 13,
+          "via_arms": 36,
+          "short_via_arms": 1,
+          "direct_via_arms": 9,
+          "branches": 77,
+          "runs": 204,
+          "longest_run_mm": 46.85,
+          "median_run_mm": 4.018352
+        },
+        "after": {
+          "straight": 12,
+          "micro": 1,
+          "jogs": 13,
+          "via_arms": 36,
+          "short_via_arms": 1,
+          "direct_via_arms": 9,
+          "branches": 77,
+          "runs": 204,
+          "longest_run_mm": 46.85,
+          "median_run_mm": 4.018352
+        },
+        "changes": {
+          "paired": 77,
+          "unpaired_before": 0,
+          "unpaired_after": 0
+        },
+        "details": []
+      }
+    },
+    "set21/picofx_pump": {
+      "pads": {
+        "source": {
+          "sha256": "ea643ff1641f886221e672c5f1238d32db6da6f33fcf32612abca6edda0f2f93",
+          "mm": 2189.7544182175316,
+          "segments": 302,
+          "bends": 210,
+          "sharp": 0
+        },
+        "output": {
+          "sha256": "aa2af316a547b71e9a691f6e1f2bdd7f90ab2d16e1f92b77b563195744bd1b87",
+          "mm": 2183.957694568903,
+          "segments": 299,
+          "bends": 207,
+          "sharp": 0
+        },
+        "saved_mm": 5.796724,
+        "bends_removed": 3,
+        "sharp_removed": 0,
+        "comparable": 46,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 20,
+          "micro": 2,
+          "jogs": 71,
+          "via_arms": 62,
+          "short_via_arms": 1,
+          "direct_via_arms": 21,
+          "branches": 91,
+          "runs": 301,
+          "longest_run_mm": 59.436,
+          "median_run_mm": 3.493461
+        },
+        "after": {
+          "straight": 19,
+          "micro": 2,
+          "jogs": 67,
+          "via_arms": 62,
+          "short_via_arms": 1,
+          "direct_via_arms": 19,
+          "branches": 91,
+          "runs": 298,
+          "longest_run_mm": 59.436,
+          "median_run_mm": 3.344936
+        },
+        "changes": {
+          "paired": 87,
+          "jogs_removed": 4,
+          "bends_removed": 4,
+          "unpaired_before": 4,
+          "unpaired_after": 4
+        },
+        "details": [
+          {
+            "net": "P1 UL",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                88195250,
+                73660000
+              ],
+              [
+                98266250,
+                73660000
+              ],
+              [
+                111125000,
+                86518750
+              ],
+              [
+                115190606,
+                86518750
+              ],
+              [
+                120396000,
+                91724144
+              ],
+              [
+                120396000,
+                93100130
+              ],
+              [
+                126514620,
+                99218750
+              ],
+              [
+                142494000,
+                99218750
+              ]
+            ],
+            "after_nm": [
+              [
+                88195250,
+                73660000
+              ],
+              [
+                102331856,
+                73660000
+              ],
+              [
+                120396000,
+                91724144
+              ],
+              [
+                120396000,
+                93100130
+              ],
+              [
+                126514620,
+                99218750
+              ],
+              [
+                142494000,
+                99218750
+              ]
+            ],
+            "delta": {
+              "jogs": -2,
+              "bends": -2
+            }
+          },
+          {
+            "net": "P1 UL LED",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                94742000,
+                85090000
+              ],
+              [
+                107950000,
+                85090000
+              ],
+              [
+                110490000,
+                87630000
+              ],
+              [
+                115570000,
+                87630000
+              ],
+              [
+                119380000,
+                91440000
+              ],
+              [
+                119380000,
+                92815986
+              ],
+              [
+                127370264,
+                100806250
+              ],
+              [
+                142494000,
+                100806250
+              ]
+            ],
+            "after_nm": [
+              [
+                94742000,
+                85090000
+              ],
+              [
+                113030000,
+                85090000
+              ],
+              [
+                119380000,
+                91440000
+              ],
+              [
+                119380000,
+                92815986
+              ],
+              [
+                127370264,
+                100806250
+              ],
+              [
+                142494000,
+                100806250
+              ]
+            ],
+            "delta": {
+              "jogs": -2,
+              "bends": -2
+            }
+          }
+        ]
+      }
+    },
+    "set22/crazyflie_fpga_deck": {
+      "pads": {
+        "source": {
+          "sha256": "85a9832701402008b843aa99d769fe70cc69010f5124a9dd810c9b19f81aae83",
+          "mm": 1308.0351514445026,
+          "segments": 1014,
+          "bends": 408,
+          "sharp": 6
+        },
+        "output": {
+          "sha256": "94bc891148c65ffd7ae20263b7561672e41299e6b40d12991680010ce23c5819",
+          "mm": 1304.08873703151,
+          "segments": 1008,
+          "bends": 404,
+          "sharp": 6
+        },
+        "saved_mm": 3.946414,
+        "bends_removed": 4,
+        "sharp_removed": 0,
+        "comparable": 146,
+        "improved": 1,
+        "axial_gained": 1,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {
+          "R7.1 F.Cu +3V3": [
+            90.0,
+            0.0
+          ]
+        }
+      },
+      "routes": {
+        "before": {
+          "straight": 400,
+          "micro": 55,
+          "jogs": 103,
+          "via_arms": 406,
+          "short_via_arms": 24,
+          "direct_via_arms": 250,
+          "branches": 599,
+          "runs": 1007,
+          "longest_run_mm": 14.05,
+          "median_run_mm": 0.65
+        },
+        "after": {
+          "straight": 399,
+          "micro": 54,
+          "jogs": 100,
+          "via_arms": 406,
+          "short_via_arms": 24,
+          "direct_via_arms": 249,
+          "branches": 598,
+          "runs": 1002,
+          "longest_run_mm": 14.061397,
+          "median_run_mm": 0.66234
+        },
+        "changes": {
+          "paired": 580,
+          "micro_removed": 1,
+          "jogs_removed": 2,
+          "bends_removed": 2,
+          "unpaired_before": 19,
+          "unpaired_after": 18
+        },
+        "details": [
+          {
+            "net": "/CLK100MHZ",
+            "layer": "F.Cu",
+            "before_nm": [
+              [
+                88125000,
+                102550000
+              ],
+              [
+                88275000,
+                102700000
+              ],
+              [
+                102325000,
+                102700000
+              ],
+              [
+                102975000,
+                103350000
+              ],
+              [
+                102986397,
+                103350000
+              ],
+              [
+                103600000,
+                103963603
+              ],
+              [
+                103600000,
+                104600000
+              ],
+              [
+                104000000,
+                105000000
+              ]
+            ],
+            "after_nm": [
+              [
+                88125000,
+                102550000
+              ],
+              [
+                88275000,
+                102700000
+              ],
+              [
+                102336397,
+                102700000
+              ],
+              [
+                103600000,
+                103963603
+              ],
+              [
+                103600000,
+                104600000
+              ],
+              [
+                104000000,
+                105000000
+              ]
+            ],
+            "delta": {
+              "micro": -1,
+              "jogs": -2,
+              "bends": -2
+            }
+          }
+        ]
+      }
+    },
+    "set22/esp32s3_m2_som": {
+      "pads": {
+        "source": {
+          "sha256": "65e0986c618407c24a5b03295b066fb74196f4790f4f7add0f467481d50b6bc6",
+          "mm": 1427.6614514700566,
+          "segments": 720,
+          "bends": 458,
+          "sharp": 2
+        },
+        "output": {
+          "sha256": "11a4c5139f6da8a37ce9dc369ee53ae67170f824d2caa74060a240f304110add",
+          "mm": 1419.9767751903582,
+          "segments": 715,
+          "bends": 453,
+          "sharp": 1
+        },
+        "saved_mm": 7.684676,
+        "bends_removed": 5,
+        "sharp_removed": 1,
+        "comparable": 217,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 1,
+        "lost": [],
+        "added": [],
+        "angles": {
+          "RST1.1 F.Cu Earth (232.625000, 96.675000)": [
+            45.0,
+            90.0
+          ]
+        }
+      },
+      "routes": {
+        "before": {
+          "straight": 51,
+          "micro": 60,
+          "jogs": 124,
+          "via_arms": 167,
+          "short_via_arms": 19,
+          "direct_via_arms": 28,
+          "branches": 252,
+          "runs": 711,
+          "longest_run_mm": 16.45,
+          "median_run_mm": 1.15
+        },
+        "after": {
+          "straight": 51,
+          "micro": 56,
+          "jogs": 122,
+          "via_arms": 167,
+          "short_via_arms": 16,
+          "direct_via_arms": 29,
+          "branches": 252,
+          "runs": 706,
+          "longest_run_mm": 16.45,
+          "median_run_mm": 1.138135
+        },
+        "changes": {
+          "paired": 234,
+          "unpaired_before": 18,
+          "unpaired_after": 18
+        },
+        "details": []
+      }
+    },
+    "set23/a7s_backplane": {
+      "pads": {
+        "source": {
+          "sha256": "f421874ecd6140ff97237f944f30d099510d1958c166593c314bda7db44a0ae1",
+          "mm": 3169.1132936691647,
+          "segments": 413,
+          "bends": 296,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "76347e216b18cd4a2bb0a9aa3d964e944a51999db234ecff180b1c78d79daf70",
+          "mm": 3160.951637601162,
+          "segments": 414,
+          "bends": 297,
+          "sharp": 1
+        },
+        "saved_mm": 8.161656,
+        "bends_removed": -1,
+        "sharp_removed": 0,
+        "comparable": 0,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 14,
+          "micro": 5,
+          "jogs": 94,
+          "via_arms": 43,
+          "short_via_arms": 2,
+          "direct_via_arms": 6,
+          "branches": 117,
+          "runs": 413,
+          "longest_run_mm": 65.8984,
+          "median_run_mm": 3.233316
+        },
+        "after": {
+          "straight": 13,
+          "micro": 5,
+          "jogs": 94,
+          "via_arms": 43,
+          "short_via_arms": 2,
+          "direct_via_arms": 5,
+          "branches": 117,
+          "runs": 414,
+          "longest_run_mm": 65.8984,
+          "median_run_mm": 3.262409
+        },
+        "changes": {
+          "paired": 115,
+          "unpaired_before": 2,
+          "unpaired_after": 2
+        },
+        "details": []
+      }
+    },
+    "set23/micro_dmm": {
+      "pads": {
+        "source": {
+          "sha256": "d8c507c42ca9bd5db701b799a9b82ddd829629d516fb612d92731f363ccd69a5",
+          "mm": 407.50257974010265,
+          "segments": 147,
+          "bends": 72,
+          "sharp": 1
+        },
+        "output": {
+          "sha256": "aaa82ec81e23b4e3f4b5466ce9061a73f2251a1ba0db0362b6922e81d202bc3c",
+          "mm": 407.50257974010265,
+          "segments": 146,
+          "bends": 72,
+          "sharp": 1
+        },
+        "saved_mm": 0.0,
+        "bends_removed": 0,
+        "sharp_removed": 0,
+        "comparable": 53,
+        "improved": 0,
+        "axial_gained": 0,
+        "degraded": 0,
+        "lost": [],
+        "added": [],
+        "angles": {}
+      },
+      "routes": {
+        "before": {
+          "straight": 29,
+          "micro": 11,
+          "jogs": 11,
+          "via_arms": 31,
+          "short_via_arms": 0,
+          "direct_via_arms": 13,
+          "branches": 75,
+          "runs": 147,
+          "longest_run_mm": 14.760854,
+          "median_run_mm": 1.985
+        },
+        "after": {
+          "straight": 28,
+          "micro": 11,
+          "jogs": 11,
+          "via_arms": 29,
+          "short_via_arms": 0,
+          "direct_via_arms": 11,
+          "branches": 74,
+          "runs": 146,
+          "longest_run_mm": 14.760854,
+          "median_run_mm": 2.032
+        },
+        "changes": {
+          "paired": 73,
+          "unpaired_before": 2,
+          "unpaired_after": 1
+        },
+        "details": []
+      }
+    }
+  }
+}

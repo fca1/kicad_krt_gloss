@@ -160,6 +160,10 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         original = copy(pcb_data)
         original._plane_fill_models = {}
         original._foreign_seg_arr_cache = None
+        # Le certificat négatif n'est valable que pour les répétitions de
+        # cette action, avec les mêmes prédicats et la même portée.
+        context.cache_via_failures = (selected.repeat_until_stable and
+                                      context.certify_whole_board)
         initial = _run_optimization_pass(
             results, context, selected, scope_net_ids, deadline,
             emit_log=_emit_log,
@@ -276,7 +280,9 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         # apply_replacement replaces lists, so this shallow snapshot keeps
         # the optimized pre-transfer copper without copying the whole board.
         prior = copy(pcb_data)
+        transfer_start = perf_counter()
         reductions = reduce_vias(context, results, selected, scope_net_ids, deadline)
+        transfer_ms = (perf_counter() - transfer_start) * 1000
         prior_delta = None
         if reductions.vias and not baseline_count and not krt_strips:
             prior_delta = _final_visual_changes(
@@ -374,6 +380,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             "krt_baseline_saved_mm": round(krt_saved, 4),
             "post_krt_saved_mm": round(post_krt_saved, 4),
             "vias_moved": via["vias_moved"],
+            "via_reduction_ms": round(transfer_ms, 3),
             "via_algorithm_ms": via["algorithm_ms"],
             "pads_changed": pad["pads_changed"],
             "pad_algorithm_ms": pad["algorithm_ms"],

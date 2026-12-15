@@ -1,5 +1,18 @@
 # Journal des décisions
 
+## 15 décembre 2026 — optimisation et esthétique, lots 5A à 5H
+
+L’utilité d’une modification comprend la rectitude, les décrochements,
+les angles et le raccord visible au pad. Ne pas couper ces recherches sur
+la seule borne de longueur. La suppression d’un coude et l’amélioration
+d’une entrée valent chacune un pas dans le classement conjoint. Le pas est
+un choix de pondération à réévaluer sur d’autres cartes. Une nouvelle
+jonction dans le graphe ne peut pas faire un retour de 135°.
+
+Maintenir les retraits 3B avec les vias mobiles. Chronométrer cette passe
+séparément. Pas de nouvelle option tant que son coût reste faible. Maintenir
+l’abandon de 3A. KRT et les certificats obligatoires restent inchangés.
+
 ## 15 décembre 2026 — version de test 5.4.0
 
 À gain peu manifeste, conserver le cuivre certifié et limiter le temps

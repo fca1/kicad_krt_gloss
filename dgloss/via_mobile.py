@@ -204,6 +204,23 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             other_vias = [via for via in context.pcb_data.vias
                           if via.net_id == net_id and via is not old_via]
             old_length = calculate_route_length(removed_segments)
+            # Cette passe ne peut retenir qu'un raccourcissement > pas.
+            # Garder la tolérance des deux appuis et des absorptions. Les
+            # simplifications à longueur égale ont leurs propres passes.
+            from .profiles import octile
+            if old_length - octile(*anchors) + 8 * FP_EPS_MM <= context.coord.grid_step:
+                continue
+            cache = getattr(context, "search_cache", None)
+            if (not getattr(context, "cache_via_failures", False) or
+                    getattr(context, "zone_guard", None) or
+                    getattr(context, "_reduction_motion", None) is not None or
+                    any(z.net_id == net_id for z in context.pcb_data.zones)):
+                cache = None
+            if cache is not None:
+                token, known = cache.token(stage, net_id, [old_via, *removed_segments],
+                                           (full_chains, tuple(anchors), context.coord.grid_step))
+                if known:
+                    continue
             best = None
             before_grade = None
             blocked_positions = set()
@@ -292,6 +309,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                         continue
                     best = score, moved_via, candidate, nudge
             if best is None:
+                if cache is not None and (deadline is None or perf_counter() < deadline):
+                    cache.remember_failure(token, [old_via, *removed_segments])
                 continue
 
             _score, moved_via, candidate, nudging = best

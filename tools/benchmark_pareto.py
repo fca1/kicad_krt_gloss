@@ -59,10 +59,10 @@ def trace_validation(drc, dest, result):
             scans.append(dict(stage=result["stage"], path=folder.name, seconds=elapsed,
                               copper=copper_signature(board)))
 
-    def trial(self, excluded):
+    def trial(self, excluded, **options):
         started = perf_counter()
         try:
-            return reject(self, excluded)
+            return reject(self, excluded, **options)
         finally:
             retries.append(dict(request=sorted(excluded), seconds=perf_counter() - started,
                                 actual=self.outcome.stats.get("native_drc_rejected_nets")))
@@ -153,6 +153,7 @@ def run(source, dest, result, root=None):
     result["stats"] = {k: v for k, v in outcome.stats.items()
                        if k.endswith("_ms") or k in ("via_nudges_proposed", "vias_removed")}
     result["joint"] = outcome.stats.get("joint", {})
+    result["caches"] = {k: outcome.stats.get(k, {}) for k in ("search_cache", "copper_data_cache")}
     if not outcome.stats.get("g5_valid"):
         raise ValueError(outcome.stats.get("error", "G5 failed"))
     result["stage"] = "native"
@@ -176,7 +177,7 @@ def run(source, dest, result, root=None):
     # Retained copper may differ from the engine proposal after native retries.
     result["via_out"] = sum(t.GetClass() == "PCB_VIA" for t in board.GetTracks())
     result["post"] = {k: v for k, v in outcome.stats.items()
-                      if k in ("recovery_marginal_skipped", "restored_before_transfers")}
+                      if k in ("recovery_marginal_skipped", "recovery_drill_skipped", "restored_before_transfers")}
     result["native_objects"] = len(tracks)
     result["native_arc_count"] = sum(t.GetClass() == "PCB_ARC" for t in tracks)
     result["native_length_mm"] = sum(t.GetLength() for t in tracks) / 1e6
@@ -195,7 +196,8 @@ def run(source, dest, result, root=None):
     result["external"] = perf_counter() - t
     result["stage"] = "quality"
     result["geometry"] = compare(measure(before), measure(after))
-    result["geometry"].pop("angles", None)
+    from gloss_quality import features, compare_routes
+    result["routes"] = compare_routes(features(before), features(after))
     result["stage"] = "complete"
     result["accepted"] = True
 

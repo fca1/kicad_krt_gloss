@@ -18,8 +18,8 @@ from .topology import _connectivity_worse, check_local_connectivity
 from .route_geometry import _touches_other_same_net
 
 
-def select(edits, cuts, deadline, stats, solver=None):
-    """Solve set packing at nanometre resolution, then minimize bend count."""
+def select(edits, cuts, deadline, stats, solver=None, step=.1):
+    """Prefer visible simplifications over sub-grid length differences."""
     if not edits:
         return []
     if len(edits) == 1:
@@ -31,9 +31,11 @@ def select(edits, cuts, deadline, stats, solver=None):
     groups = sorted({tuple(sorted(v)) for v in resources.values() if len(v) > 1})
     limits = [1] * len(groups) + [len(c) - 1 for c in cuts]
     groups.extend(sorted(cuts))
-    # A single nanometre must outrank every possible bend improvement.
-    scale = 1 + sum(e.turns for e in edits)
-    costs = [-(round(e.gain * 1e6) * scale + e.turns) for e in edits]
+    # Même unité que ViaNudger. Un coude supprimé vaut un pas, sans
+    # assouplir les conditions d'admissibilité de la proposition conjointe.
+    scale = max(1, round(step * 1e6))
+    costs = [-(round(e.gain * 1e6) + scale * (
+        e.turns + getattr(e, "improved_entries", 0))) for e in edits]
     if not groups:
         return [i for i, c in enumerate(costs) if c < 0]
     if solver is None:
@@ -168,7 +170,7 @@ def _refine_batches(context, options, history, deadline, nets, solver):
         cuts = set()
         while True:
             try:
-                chosen = select(edits, cuts, deadline, stats, solver)
+                chosen = select(edits, cuts, deadline, stats, solver, context.coord.grid_step)
             except SolverUnavailable:
                 # The child explicitly reported the optional dependency missing.
                 # A crash or malformed response instead aborts the transaction.

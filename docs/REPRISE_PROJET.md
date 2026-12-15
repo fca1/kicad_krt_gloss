@@ -1,5 +1,14 @@
 # Reprise du projet — KiCad KRT Gloss 5.4.0 de test
 
+## 15 décembre 2026 — suite expérimentale de la 5.4.0
+
+Sur `codex/gloss-optimisations-5`, lire [le rapport des lots 5](reports/LOTS5_2026_12_15.md),
+[l’architecture](ARCHITECTURE.md) et les [règles](../dgloss/doc_fr/gloss_rules.md).
+Le comparateur `tools/compare_gloss.py` relit les sorties du banc. Le module
+`dgloss/via_holes.py` utilise KRT sans le modifier. Les tests de non-régression
+supplémentaires sont dans `tests/test_gloss_optimisations.py`. Pas de changement
+de version, de paquet, d’installation ou de publication.
+
 ## 15 décembre 2026 — intégration sélective
 
 Branche `codex/V5.4.0-test`, issue de `70ff4ec` et de la branche vias

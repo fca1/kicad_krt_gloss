@@ -16,7 +16,7 @@ from .board_views import board_views
 from .topology import (_connectivity_worse)
 from .route_geometry import (_pad_holds_point, _candidate_segments, _segments_for_points,
     _connector_families, _chamfer_candidate_families, _chamfer_candidate_at,
-    _touches_other_same_net, _edge_directions, _right_angle)
+    _touches_other_same_net, _edge_directions)
 from .route_geometry import _octolinear_points
 from .chain_topology import (_Chain, _simple_chains)
 
@@ -274,8 +274,10 @@ def _shortest_path(edges, points, excluded, prepared=None, *, tradeoff=0.):
                 j, candidate, changed, length, edge_id = edge
                 if edge_id in excluded:
                     continue
-                if (prior is not None and _right_angle(prior, first)
-                        and (modified or changed)):
+                # Vérifier la jonction elle-même. La disparition d'un angle
+                # droit ailleurs ne finance pas un retour à 135° sur ce sommet.
+                if (prior is not None and (modified or changed)
+                        and prior[0]*first[0] + prior[1]*first[1] <= 0):
                     continue
                 turns = len(candidate) - 1 + int(prior is not None and prior != first)
                 front = best[j].setdefault((last, changed), [])
@@ -395,11 +397,16 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
     edge_spans = {}
     edge_source_points = {}
 
+    # Réserver au choix du chemin et à ses contrôles exacts une petite
+    # partie du temps restant. Aucune arête seulement préfiltrée ne sort.
+    search_end = deadline
+    if deadline is not None:
+        search_end -= min(.005, max(0., deadline - perf_counter()) / 10)
     for i in range(n - 1):
-        if deadline is not None and perf_counter() >= deadline:
+        if search_end is not None and perf_counter() >= search_end:
             break
         for j in range(i + 2, n + 1):
-            if deadline is not None and perf_counter() >= deadline:
+            if search_end is not None and perf_counter() >= search_end:
                 break
             if objective == "fewer_segments" and j == i + 2:
                 continue
@@ -426,19 +433,19 @@ def _best_chain_replacement(context, chain, net_id, foreign_obstacles,
                     old_length > lower_bound(chain.points[i], chain.points[j]) + slack):
                 families.append(("chamfer_exact", _adaptive_chamfer_candidates(
                     context, foreign_obstacles, chain.points[i], chain.points[j],
-                    chain.layer, chain.width, net_id, old_length, deadline)))
+                    chain.layer, chain.width, net_id, old_length, search_end)))
                 if j == i + 3:
                     slides = _reachable_segment_slides(
                         context, tuple(chain.segments[i:j]), outside, net_vias,
-                        (chain.points[i], chain.points[j]), deadline=deadline)
+                        (chain.points[i], chain.points[j]), deadline=search_end)
                     for candidate in slides:
                         families.append(("segment_slide_exact", iter((candidate,))))
             for _source, family in families:
-                if deadline is not None and perf_counter() >= deadline:
+                if search_end is not None and perf_counter() >= search_end:
                     break
                 family_id = None
                 for candidate in family:
-                    if deadline is not None and perf_counter() >= deadline:
+                    if search_end is not None and perf_counter() >= search_end:
                         break
                     new_length = calculate_route_length(candidate)
                     gain = old_length - new_length
@@ -662,7 +669,9 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
                 replacement = step_replacement(
                     context, chain, net_id, current, net_vias, deadline, stay_in_corridor)
             if replacement is None:
-                if cache is not None and (deadline is None or perf_counter() < deadline):
+                # La réserve de validation peut avoir interrompu le graphe
+                # avant la fin du budget. Un essai partiel ne vaut pas échec.
+                if cache is not None and (deadline is None or perf_counter() < deadline - .005):
                     cache.remember_failure(cache_key, chain.segments)
                 continue
             removed, added = replacement
@@ -682,9 +691,9 @@ def shorten_routes(context, results, deadline=None, *, net_ids,
             elif gain <= (1e-7 if use_local else context.coord.grid_step):
                 # The grid step limits new segment lengths. A smaller saving
                 # is still useful if it also simplifies the copper.
-                if (use_local or not include_canonical or gain <= 0 or
-                        not getattr(context, "certify_whole_board", False) or
-                        len(added) >= len(removed)):
+                if (gain <= 0 or len(added) >= len(removed) or
+                        (not slide and (use_local or not include_canonical or
+                         not getattr(context, "certify_whole_board", False)))):
                     continue
             context.apply_replacement(removed, added)
             if slide:

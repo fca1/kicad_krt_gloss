@@ -1,5 +1,34 @@
 # Architecture du moteur Gloss
 
+## 15 décembre 2026 — recherche sur la branche des lots 5
+
+- 5A. Le préfiltre de proximité délimite les paires piste-via à examiner.
+  KRT résout leurs règles de cuivre et mesure les distances. Pour le
+  minimum cuivre-perçage, KRT évalue les candidats proches. En reprise
+  après un constat natif de perçage, comparer les témoins KRT avec le
+  cuivre initial, position et multiplicité comprises. Les cas non lus et
+  les règles nommées de perçage restent soumis à KiCad.
+- 5B et 5C. Dans un lot de cuivre stable, mutualiser seulement le corps du
+  via et son balayage, avec origine, type, destination et dimensions.
+  Les bras gardent leurs propres contrôles. Les tableaux de présélection
+  conservent les enveloppes des perçages oblongs et décalés, les règles
+  des pads et toutes les formes personnalisées. Les tableaux des vias
+  sont reconstruits au remplacement de la liste.
+- 5D et 5F. La borne octilinéaire concerne le déplacement qui exige déjà
+  un gain supérieur au pas. La répétition G4 réutilise les échecs des
+  recherches de vias sur carte entière hors corridor et hors nets de
+  zones. Les retraits et ajouts de cuivre invalident les dépendances
+  géométriques voisines et toutes les recherches du net touché.
+- 5E. Réutiliser le dernier assemblage G5 pour la même combinaison.
+  Évaluer le gain de pad sur le sous-ensemble réellement proposé.
+  Limiter les lancements anticipés de CLI après refus et ne transférer
+  aucun certificat DRC vers un autre ensemble.
+- 5G et 5H. Dédupliquer les configurations conjointes, intégrer les
+  coudes et entrées CMS au coût, préserver la meilleure proposition
+  StepSlider déjà contrôlée au délai. Réserver au choix et à la validation
+  du chemin au plus 5 ms et 10 % du temps restant. Le budget partagé et
+  la certification native finale sont inchangés.
+
 ## Version de test 5.4.0
 
 La recherche autour de chaque via utilise un contexte KRT `stable_copper`

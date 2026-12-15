@@ -102,7 +102,12 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
                     blocks[net] = keep
         return excluded, layers, blocks
 
+    prepared = {}
+
     def geometry(ids):
+        if ids in prepared:
+            prepared.pop(ids).restore(trials)
+            return True
         if ids in attempted or ids == accepted:
             return None
         excluded, layers, blocks = plan(ids)
@@ -163,6 +168,10 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
             return seed
         ids = seed.union(*(piece for _, piece in batch))
         if geometry(ids):
+            # Le dernier assemblage G5 validé est précisément celui que
+            # grow va tenter. Son DRC natif reste intégralement à faire.
+            prepared.clear()
+            prepared[ids] = TrialState.capture(trials)
             return ids
         if len(batch) == 1:
             return seed
@@ -222,7 +231,10 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
                 if marginal and failures >= MARGINAL_FAILURE_LIMIT:
                     skipped = len(ranked) - i
                     break
-                width = min(workers, MARGINAL_FAILURE_LIMIT - failures) if marginal else workers
+                # Deux premiers essais indépendants restent parallèles. Après
+                # un refus marginal, ne plus lancer un second CLI à l'avance.
+                width = (min(1 if failures else workers, MARGINAL_FAILURE_LIMIT - failures)
+                         if marginal else workers)
                 batch = [b for score, b in ranked[i:i+width] if score[0] == marginal]
                 if check(batch):
                     break

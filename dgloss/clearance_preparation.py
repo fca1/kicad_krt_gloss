@@ -79,6 +79,11 @@ def early_segment(self, seg):
             prepared_holes=self._prepared_holes(), half_width=seg.width/2
             ) >= self.npth_clearance + seg.width / 2 - clearance.FP_EPS_MM:
         return False
+    if (getattr(self, "via_hole_floor", 0.) > effective or
+            getattr(self, "track_via_limit", 0.) > effective):
+        from .via_holes import segment_clear
+        if not segment_clear(self, seg, effective):
+            return False
     return self._edge_clears(seg) and self._keepouts_clear(seg)
 
 
@@ -142,7 +147,7 @@ class BoardSubset:
 
 
 def via_subset(adapter, old, new):
-    """Keep all pads; only cull distant track/via copper and drill obstacles."""
+    """Bound the complete swept copper and drill. Keep every uncertain obstacle."""
     pcb = adapter.pcb
     cache = adapter.__dict__.setdefault('_perf_via_arrays', {})
     if cache.get('segments') is not pcb.segments:
@@ -160,7 +165,9 @@ def via_subset(adapter, old, new):
     x0, x1 = sorted((old.x, new.x))
     y0, y1 = sorted((old.y, new.y))
     bounds = cache['bounds']
-    radius = cache['segment_rules'][own] + max(old.size, new.size)/2
+    radius = np.maximum(np.maximum(cache['segment_rules'][own], adapter.track_via_limit)
+                        + max(old.size, new.size)/2,
+                        adapter.via_hole_floor + max(old.drill, new.drill)/2)
     near = ((bounds[:, 2] >= np.nextafter(x0-radius, -np.inf)) &
             (bounds[:, 0] <= np.nextafter(x1+radius, np.inf)) &
             (bounds[:, 3] >= np.nextafter(y0-radius, -np.inf)) &
@@ -168,12 +175,62 @@ def via_subset(adapter, old, new):
     segments = [pcb.segments[i] for i in np.flatnonzero(near)]
     # Drill spacing applies even to same-net vias. Keep both physical envelopes.
     hole = getattr(adapter.config, 'hole_to_hole_clearance', None) or clearance.HOLE_TO_HOLE_CLEARANCE
-    vias = []
-    for via in pcb.vias:
-        pair = adapter.config.stack_clearance(max(own, (adapter.net_clearances or {}).get(via.net_id, adapter.clearance)))
-        reach = max(pair+(max(old.size, new.size)+via.size)/2,
-                    hole+(max(old.drill, new.drill)+via.drill)/2)
-        if (np.nextafter(x0-reach, -np.inf) <= via.x <= np.nextafter(x1+reach, np.inf) and
-                np.nextafter(y0-reach, -np.inf) <= via.y <= np.nextafter(y1+reach, np.inf)):
-            vias.append(via)
-    return BoardSubset(pcb, segments=segments, vias=vias)
+    if cache.get("vias") is not pcb.vias:
+        cache["vias"], cache["via_rules"] = pcb.vias, {}
+    if own not in cache["via_rules"]:
+        cache["via_rules"][own] = _bounds_table([
+            candidate_bounds(v.x, v.y, v.x, v.y, max(
+                adapter.config.stack_clearance(max(own, (adapter.net_clearances or {}).get(
+                    v.net_id, adapter.clearance))) + v.size/2, hole + v.drill/2,
+                adapter.via_hole_floor + max(v.size, v.drill)/2))
+            for v in pcb.vias])
+    query = candidate_bounds(old.x, old.y, new.x, new.y,
+                             max(old.size, new.size, old.drill, new.drill)/2)
+    vias = [pcb.vias[i] for i in _near_indices(cache["via_rules"][own], query)]
+    fixed = cache.setdefault("pad_rules", {})
+    if own not in fixed:
+        items = [(n, pad) for n, pads in pcb.pads_by_net.items() for pad in pads]
+        fixed[own] = items, _bounds_table([
+            _pad_envelope(adapter, n, pad, own, hole) for n, pad in items])
+    items, table = fixed[own]
+    pads = {}
+    for i in _near_indices(table, query):
+        net, pad = items[i]
+        pads.setdefault(net, []).append(pad)
+    return BoardSubset(pcb, segments=segments, vias=vias, pads_by_net=pads)
+
+
+def _bounds_table(rows):
+    return np.asarray([row or (-np.inf, -np.inf, np.inf, np.inf)
+                       for row in rows], dtype=float).reshape((-1, 4))
+
+
+def _near_indices(table, query):
+    if query is None:
+        return range(len(table))
+    x0, y0, x1, y1 = query
+    return np.flatnonzero((table[:, 2] >= x0) & (table[:, 0] <= x1) &
+                          (table[:, 3] >= y0) & (table[:, 1] <= y1))
+
+
+def _pad_envelope(adapter, net, pad, own, hole):
+    # Le cercle circonscrit couvre toutes les rotations. Un perçage oblong
+    # décalé peut dépasser ce cercle. Conserver alors les deux enveloppes.
+    if getattr(pad, "polygons", None):
+        return None
+    layers = clearance.pad_copper_layers(pad, adapter.pcb.board_info.copper_layers)
+    pair = clearance.pads_shared_layer_clearance(
+        max(own, (adapter.net_clearances or {}).get(net, adapter.clearance)),
+        getattr(adapter.config, "layer_clearances", None), layers)
+    pair = max(adapter.via_hole_floor, adapter.config.pad_override_clearance(pair, pad))
+    radius = math.hypot(pad.size_x, pad.size_y)/2
+    copper = candidate_bounds(pad.global_x, pad.global_y, pad.global_x, pad.global_y,
+                              radius + pair)
+    if not copper or not getattr(pad, "drill", 0.):
+        return copper
+    a, b, r = clearance.pad_drill_capsule(pad)
+    drill = candidate_bounds(*a, *b, r + max(hole, pair))
+    if not drill:
+        return None
+    return (min(copper[0], drill[0]), min(copper[1], drill[1]),
+            max(copper[2], drill[2]), max(copper[3], drill[3]))

@@ -375,6 +375,8 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             failed = set()
             witnesses = {}
             original_findings = added.copy()
+            if "hole_clearance" in counts(added) and hasattr(trials, "check_drills"):
+                trials.check_drills = True
             accepted = pending = None
 
             def recall(keys):
@@ -566,6 +568,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     _readmit(trials, verify)
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
+            trials.outcome.stats["recovery_drill_skipped"] = getattr(trials, "drill_skips", 0)
             report = boards[0].with_suffix(".json")
             if not added and report.exists():
                 trials.outcome._drc_reference = (_reference_key(cli, boards[0]), report.read_bytes())

@@ -140,6 +140,9 @@ class KrtClearanceAdapter:
         # KRT's exposed-hole capsules have their own floor. This is not
         # the hole-to-hole rule and does not change ordinary plated pads.
         minimums = getattr(getattr(config, "rules", None), "board_min", None) or {}
+        from .via_holes import track_rule_limit
+        self.track_via_limit = track_rule_limit(config)
+        self.via_hole_floor = minimums.get("min_hole_clearance") or 0.
         self.npth_clearance = max(self.clearance, NPTH_TO_TRACK_CLEARANCE,
                                   minimums.get("min_hole_clearance") or 0.)
         self.edge_clearance = max(
@@ -371,7 +374,27 @@ class KrtClearanceAdapter:
     def connector_clears(self, segments):
         return bool(segments) and all(self.segment_clears(seg) for seg in segments)
 
+    def _via_check(self, via, old, sweep):
+        # Les seuls certificats partagés portent sur le cylindre. Les deux
+        # bras, le corridor et les contacts sont propres à chaque tracé.
+        batch = self._copper_batch
+        if batch is not None:
+            cache = batch.setdefault("via_checks", {})
+            key = (sweep, id(old), via.net_id, via.x, via.y, via.size, via.drill,
+                   tuple(via.layers or ()), getattr(via, "via_type", None))
+            if key in cache:
+                self.copper_data_stats["certificate_hits"] += 1
+                return cache[key][1]
+        answer = (self._sweep_subset(old, via) if sweep else
+                  self._position_subset(via, old))
+        if batch is not None:
+            cache[key] = (old, answer)  # éviter la réutilisation d'un id
+        return answer
+
     def via_sweep_clears(self, old, new):
+        return self._via_check(new, old, True)
+
+    def _sweep_subset(self, old, new):
         from copy import copy
         from .clearance_preparation import via_subset
         view = copy(self)
@@ -440,11 +463,16 @@ class KrtClearanceAdapter:
                 self._regions_clear(copper, self.via_keepouts, own, all_layers=True))
 
     def via_clears(self, via, ignored_via=None):
+        return self._via_check(via, ignored_via, False)
+
+    def _position_subset(self, via, ignored_via):
         from copy import copy
         from .clearance_preparation import via_subset
         view = copy(self)
         view.pcb = via_subset(self, via, via)
-        return view._via_clears_exact(via, ignored_via)
+        from .via_holes import moved_clear
+        return (view._via_clears_exact(via, ignored_via) and
+                moved_clear(view, via, ignored_via))
 
     def _via_clears_exact(self, via, ignored_via=None):
         """Validate a moved via by composing KRT's exact DRC primitives."""

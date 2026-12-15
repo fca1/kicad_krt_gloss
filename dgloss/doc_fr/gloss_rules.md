@@ -10,17 +10,20 @@ Track Gloss est un traitement final d'un routage existant. Il améliore sa
 géométrie sans effectuer d'autoroutage et sans modifier le dessin autrement
 que par ce traitement final.
 
-L'ordre impératif des objectifs est :
+La qualité visible du routage est un objectif à part entière. Une piste
+redevenue droite, un décrochement supprimé ou une meilleure arrivée sur
+un pad justifient un calcul même si la longueur économisée est faible.
+Les contraintes de connectivité, de largeur, d’édition, d’obstacles,
+d’orientation et de corridor restent impératives.
 
-1. respecter les données d'entrée et toutes les règles applicables ;
-2. pendant les phases de réduction, réduire la longueur avec un gain
-   strictement supérieur au pas utile de la grille ;
-3. à longueur équivalente, réduire le nombre de segments ;
-4. conserver une sortie exclusivement octolinéaire : 0°, 45° ou 90° ;
-5. ne produire ni micro-segment, ni décrochement, ni détour inutile.
+Pour StepSlider, accepter aussi un raccourcissement inférieur au pas si
+le nombre de tronçons diminue. La longueur minimale des nouveaux tronçons
+reste contrôlée. Dans le choix conjoint entre transformations admissibles,
+un coude supprimé ou une entrée CMS améliorée pèse un pas de grille.
+Cette pondération ne crée aucune autorisation d’allongement. Les règles
+propres aux mouvements de vias et à la finition continuent de s’appliquer.
 
-La réduction de longueur peut augmenter le nombre de segments : le second
-objectif ne doit pas bloquer le premier. Une destination plus courte mais
+Une destination plus courte mais
 inaccessible dans le corridor ne prouve pas qu'une réduction intermédiaire est
 impossible. Les raccordements entre segments doivent être examinés en plus de
 leurs directions individuelles. Les transformations de vias, pads ou jonctions

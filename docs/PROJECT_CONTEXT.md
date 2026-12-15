@@ -1,5 +1,12 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — lots 5A à 5H
+
+Le Gloss doit aussi soigner la rectitude et les entrées sur les pads lorsque
+le gain de longueur est faible. Comparer les résultats au cuivre d’entrée
+et aux deux versions précédentes. Les témoins géométriques sont mesurés
+après sauvegarde. Voir [le rapport](reports/LOTS5_2026_12_15.md).
+
 ## 15 décembre 2026 — V5.4.0 de test
 
 Fusion de StepSlider, ViaNudger et 2B avec les seuls retraits vers

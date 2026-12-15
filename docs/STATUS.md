@@ -1,5 +1,15 @@
 # État au 15 décembre 2026
 
+## Lots 5A à 5H sur codex/gloss-optimisations-5
+
+1 124 tests réussis, dont les 18 tests de sélection rejoués séparément.
+14 cartes sur copies, 124,62 s cumulées dont 74,27 s pour le moteur
+avec G5. 24 comparaisons DRC internes. Rejeu avec les mêmes empreintes
+sur 14 cartes après une relance externe de meshbot_v1. Comparaison des
+811 entrées CMS physiques sur les trois versions. Aucune perte face à
+la 5.4.0, une arrivée à 90° au lieu de 45° sur RST1.1 face à la 5.3.0.
+[Mesures et limites](reports/LOTS5_2026_12_15.md). KRT et installation inchangés.
+
 ## V5.4.0 de test
 
 Les lots 1, 2, 2B, 3B et 4A à 4C sont intégrés. Le témoin mixte

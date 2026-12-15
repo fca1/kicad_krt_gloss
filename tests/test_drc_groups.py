@@ -170,7 +170,11 @@ def test_multilayer_branch_recovery_keeps_trying_after_one_gain(tmp_path):
     assert out._drc_board == [2, 4]
 
 
-def test_marginal_readmissions_stop_only_after_certified_winner(tmp_path):
+@pytest.mark.parametrize("limit", [2, 4, 8])
+def test_marginal_readmissions_stop_only_after_certified_winner(tmp_path, monkeypatch, limit):
+    from kicad_krt_gloss import drc_groups
+    assert drc_groups.MARGINAL_FAILURE_LIMIT == 4
+    monkeypatch.setattr(drc_groups, "MARGINAL_FAILURE_LIMIT", limit)
     pcb, config, delta = example((1, 2, 3, 4, 5, 6))
     out = GlossOutcome(visual_changes=delta.as_dict(), stats={"before_mm": 36})
     trials = NativeTrials(pcb, config, [], out)
@@ -184,8 +188,8 @@ def test_marginal_readmissions_stop_only_after_certified_winner(tmp_path):
     grouped(trials, {n: str(n) for n in pcb.nets}, reports, set(), [f, f],
             lambda src, path: path.write_text("test"), lambda p: True,
             lambda report, path: checks.append(report) or True)
-    assert len(checks) == 4
-    assert out.stats["recovery_marginal_skipped"] == 2
+    assert len(checks) == min(limit, 6)
+    assert out.stats["recovery_marginal_skipped"] == max(0, 6 - limit)
     assert out._drc_board == "certified"
 
 

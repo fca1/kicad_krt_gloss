@@ -28,6 +28,9 @@ class NativeTrials:
         # A proposed subset always gets a new graph and a new native check.
         self._reference_grades = {}
         self._previous_trial = []
+        self.check_drills = False
+        self.drill_reference = None
+        self.drill_skips = 0
         self.withdrawal_path = []
         if reference is not None:
             segments, vias, zones, rules, grades = reference
@@ -158,11 +161,22 @@ class NativeTrials:
             setattr(outcome, field, getattr(self.proposal, field))
         outcome.stats = dict(self.initial_stats)
         self.results[:] = self.initial_results
-        return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
+        valid = retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial,
                                      withdrawal_path=self.withdrawal_path, layers=layers, blocks=blocks,
                                      exact=exact)
+        if valid and self.check_drills and self._previous_trial:
+            from .via_holes import grade, differences
+            if self.drill_reference is None:
+                self.drill_reference = grade(self.pcb, self.config)
+            before, unknown = self.drill_reference
+            rows, unread = grade(self._previous_trial[0], self.config)
+            if not unknown and not unread and any(
+                    'rule' not in row for row in differences(before, rows)):
+                self.drill_skips += 1
+                return False
+        return valid
 
 
 def _same_items(left, right):
