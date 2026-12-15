@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Le module facultatif gloss_core accélère quatre contrôles géométriques. La campagne 6B sur une carte donne une médiane moteur de 7,89 s contre 14,48 s. Voir [le guide](V5.6.md).
+
 ## 15 décembre 2026 — KRGloss 5.5.0
 
 La version de test locale est la 5.5.0, issue de `760fe0a` et des lots 5A à 5H.

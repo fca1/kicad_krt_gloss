@@ -74,6 +74,11 @@ def early_segment(self, seg):
             track_clearances=self.track_clearances,
             prepared_copper=self._prepared_copper(seg.layer), half_width=seg.width/2) >= required:
         return False
+    return finish_segment(self, seg, effective)
+
+
+def finish_segment(self, seg, effective):
+    """KRT remains responsible for holes, board edges and keepouts."""
     if not clearance._exact_foreign_hole_distance(self.pcb, seg.net_id,
             seg.start_x, seg.start_y, seg.end_x, seg.end_y, self.npth_clearance,
             prepared_holes=self._prepared_holes(), half_width=seg.width/2

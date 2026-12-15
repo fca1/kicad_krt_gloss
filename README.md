@@ -13,8 +13,10 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.5.0** targets PCB Editor 10.0.x with KRT 0.24.18.
-Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
+**KiCad KRT Gloss 5.6.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+Windows and Linux x86-64 packages include the optional Rust geometry
+accelerator. It loads automatically and falls back to Python if unavailable.
+KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
 The local installation uses the historical `kicad_krt_gloss_v33` directory
 and matching private import names. Keep the staged package and its imports
 together. Avoid duplicate installations. Save open work and restart PCB
@@ -32,7 +34,7 @@ rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.5.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[Guide français](docs/V5.6.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
 [5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties

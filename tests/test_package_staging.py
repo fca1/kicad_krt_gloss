@@ -20,13 +20,16 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "KRT/VERSION").read_text().strip() == package_pcm.KRT_VERSION
     assert (plugin / "KRT/rust_router/Cargo.toml").read_bytes() == (
         package_pcm.KRT / "rust_router/Cargo.toml").read_bytes()
+    for name in ("gloss_core-windows-x86_64.pyd", "gloss_core-linux-x86_64.so"):
+        assert (plugin / "gloss_core/bin" / name).read_bytes() == (
+            package_pcm.ROOT / "gloss_core/bin" / name).read_bytes()
     assert (plugin / "isolated_krt.py").is_file()
     assert (plugin / "guarded_arcs.py").is_file()
     assert (plugin / "pad_trials.py").is_file()
     assert (plugin / "drc_groups.py").is_file()
     assert (plugin / "retry_gain.py").is_file()
     import re
-    for name in ("README.md", "docs/V5.5.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
+    for name in ("README.md", "docs/V5.6.md", "docs/V5.5.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
         guide = plugin / name
         for link in re.findall(r"\]\(([^ )]+)", guide.read_text(encoding="utf-8")):
             if ":" not in link:

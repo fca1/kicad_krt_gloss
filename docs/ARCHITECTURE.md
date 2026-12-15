@@ -1,5 +1,9 @@
 # Architecture du moteur Gloss
 
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Le chargeur privé dans `dgloss/native_geometry.py` sélectionne la bibliothèque PyO3 livrée dans `gloss_core/bin`. Les index de pads vivent par adaptateur et par couche. Les index des pistes expirent avec `stable_copper()`. Les décisions groupées réutilisent les certificats de la révision. Les contrôles de perçage, de contour et de zones interdites restent exécutés après acceptation géométrique.
+
 ## 15 décembre 2026 — recherche sur la branche des lots 5
 
 - 5A. Le préfiltre de proximité délimite les paires piste-via à examiner.

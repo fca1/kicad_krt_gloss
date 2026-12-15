@@ -68,7 +68,7 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
-## Version de test 5.5.0
+## Version de test 5.6.0
 
 Avec les vias mobiles activés et le corridor désactivé, un seul via peut
 disparaître si le changement de couche est assuré par le pad traversant

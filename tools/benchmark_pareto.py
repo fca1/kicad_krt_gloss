@@ -72,7 +72,7 @@ def trace_validation(drc, dest, result):
     NativeTrials.reject = trial
 
 
-def run(source, dest, result, root=None):
+def run(source, dest, result, root=None, *, budget=20, profiler=None):
     root = root or Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     # Avoid the ActionPlugin registration in the package initializer.
@@ -109,7 +109,7 @@ def run(source, dest, result, root=None):
     start = perf_counter()
     data = adapter.build_pcb_data(board)
     config = adapter.build_krt_config(board, data, .1, net_ids=None)
-    options = dgloss.GlossConfig(budget_seconds=20, move_vias=True,
+    options = dgloss.GlossConfig(budget_seconds=budget, move_vias=True,
                                  repeat_until_stable=True, g4_max_passes=1,
                                  stay_in_corridor=False)
     scope = dict(net_ids=None, excluded_net_ids=getattr(data, "gloss_unsafe_arc_nets",
@@ -147,7 +147,10 @@ def run(source, dest, result, root=None):
                 if "old" in row):
             raise ValueError("Reference window exceeded")
     else:
-        outcome = dgloss.run_final_gloss(changes, data, config, options, **scope)
+        engine = dgloss.run_final_gloss
+        if profiler is not None:
+            engine = lambda *a, **kw: profiler.runcall(dgloss.run_final_gloss, *a, **kw)
+        outcome = engine(changes, data, config, options, **scope)
     result["engine"] = perf_counter() - t
     result["via_in"] = len(original.vias)
     result["stats"] = {k: v for k, v in outcome.stats.items()

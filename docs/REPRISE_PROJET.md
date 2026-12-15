@@ -1,4 +1,8 @@
-# Reprise du projet — KiCad KRT Gloss 5.5.0 de test
+# Reprise du projet — KiCad KRT Gloss 5.6.0 de test
+
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Voir le [guide 5.6](V5.6.md), les [mesures 6A](reports/LOT6A_2026_12_15.md) et le [portage 6B](reports/LOT6B_2026_12_15.md). Tester le chargement effectif des binaires avec GLOSS_CORE_6B=1 et le repli avec 0. Les réglages du dialogue restent inchangés.
 
 ## 15 décembre 2026 — lots 5A à 5H retenus pour la V5.5.0
 

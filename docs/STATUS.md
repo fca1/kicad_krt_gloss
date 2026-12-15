@@ -1,5 +1,9 @@
 # État au 15 décembre 2026
 
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Version de test 5.6.0, module Rust livré pour Windows et Linux x86-64. [Guide](V5.6.md) et [mesures de développement](reports/LOT6B_2026_12_15.md).
+
 ## 15 décembre 2026 — KRGloss 5.5.0
 
 Version de test `760fe0a` installée sur disque dans le profil privé de KiCad 10.

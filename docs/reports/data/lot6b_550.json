@@ -1,0 +1,488 @@
+{
+  "board": "cgmatt__nano_eeprom_programmer.kicad_pcb",
+  "base": "34f1cb1",
+  "runs": [
+    {
+      "engine": 14.35273519999464,
+      "total": 16.052784900006372,
+      "external": 1.5495815000031143,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 3971.3959999999997,
+        "search_ms": 14272.301699995296,
+        "final_validation_ms": 78.23610000195913,
+        "total_ms": 14350.564,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 2.84,
+        "via_algorithm_ms": 8.403,
+        "pad_algorithm_ms": 4484.291,
+        "node_algorithm_ms": 4850.128,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 38.103,
+        "equal_length_algorithm_ms": 33.065,
+        "merge_algorithm_ms": 10.788,
+        "g4_algorithm_ms": 6876.314,
+        "g5_algorithm_ms": 78.236,
+        "vias_removed": 0
+      },
+      "native_ms": 1546.2,
+      "run": "python1",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 7.863175500009675,
+      "total": 9.540881599998102,
+      "external": 1.5542533000116237,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 1802.6009999999999,
+        "search_ms": 7810.504500026582,
+        "final_validation_ms": 50.67399999825284,
+        "total_ms": 7861.203,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.211,
+        "via_algorithm_ms": 8.149,
+        "pad_algorithm_ms": 2180.5119999999997,
+        "node_algorithm_ms": 2950.177,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 35.458,
+        "equal_length_algorithm_ms": 29.573999999999998,
+        "merge_algorithm_ms": 11.313,
+        "g4_algorithm_ms": 4210.128,
+        "g5_algorithm_ms": 50.674,
+        "vias_removed": 0
+      },
+      "native_ms": 1525.9,
+      "run": "rust1",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 7.8890286999812815,
+      "total": 9.54383529999177,
+      "external": 1.4870900000096299,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 1817.726,
+        "search_ms": 7845.704100007424,
+        "final_validation_ms": 41.616000002250075,
+        "total_ms": 7887.355,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.048,
+        "via_algorithm_ms": 8.228,
+        "pad_algorithm_ms": 2240.395,
+        "node_algorithm_ms": 2933.3050000000003,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 35.248,
+        "equal_length_algorithm_ms": 29.554000000000002,
+        "merge_algorithm_ms": 11.237,
+        "g4_algorithm_ms": 4257.828,
+        "g5_algorithm_ms": 41.616,
+        "vias_removed": 0
+      },
+      "native_ms": 1499.3,
+      "run": "rust2",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 14.483940100006294,
+      "total": 16.149297099997057,
+      "external": 1.4695769000099972,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 3987.75,
+        "search_ms": 14403.68329998455,
+        "final_validation_ms": 78.05070001631975,
+        "total_ms": 14481.759,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.236,
+        "via_algorithm_ms": 8.429,
+        "pad_algorithm_ms": 4559.488,
+        "node_algorithm_ms": 4843.994000000001,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 49.315,
+        "equal_length_algorithm_ms": 33.278000000000006,
+        "merge_algorithm_ms": 11.299,
+        "g4_algorithm_ms": 6892.447,
+        "g5_algorithm_ms": 78.051,
+        "vias_removed": 0
+      },
+      "native_ms": 1507.4,
+      "run": "python2",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 14.412204699998256,
+      "total": 16.14903790000244,
+      "external": 1.5172549999842886,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 3925.302,
+        "search_ms": 14329.685100005008,
+        "final_validation_ms": 80.30840000719763,
+        "total_ms": 14410.022,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.265,
+        "via_algorithm_ms": 8.491999999999999,
+        "pad_algorithm_ms": 4552.719,
+        "node_algorithm_ms": 4841.729,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 49.623000000000005,
+        "equal_length_algorithm_ms": 34.19,
+        "merge_algorithm_ms": 11.277,
+        "g4_algorithm_ms": 6844.474,
+        "g5_algorithm_ms": 80.308,
+        "vias_removed": 0
+      },
+      "native_ms": 1580.9,
+      "run": "python3",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 7.591884400026174,
+      "total": 9.217791200004285,
+      "external": 1.5100486000010278,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 1779.875,
+        "search_ms": 7536.428499995964,
+        "final_validation_ms": 53.771100006997585,
+        "total_ms": 7590.218,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.479,
+        "via_algorithm_ms": 8.185,
+        "pad_algorithm_ms": 2072.804,
+        "node_algorithm_ms": 2827.3469999999998,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 31.201,
+        "equal_length_algorithm_ms": 42.207,
+        "merge_algorithm_ms": 10.039,
+        "g4_algorithm_ms": 4138.958,
+        "g5_algorithm_ms": 53.771,
+        "vias_removed": 0
+      },
+      "native_ms": 1488.3,
+      "run": "rust3",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 7.9820171000028495,
+      "total": 9.665796899993438,
+      "external": 1.5414564000093378,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 1824.603,
+        "search_ms": 7930.13050002628,
+        "final_validation_ms": 49.8158999835141,
+        "total_ms": 7979.97,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.289,
+        "via_algorithm_ms": 8.347,
+        "pad_algorithm_ms": 2236.924,
+        "node_algorithm_ms": 2977.42,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 35.441,
+        "equal_length_algorithm_ms": 29.576,
+        "merge_algorithm_ms": 11.041,
+        "g4_algorithm_ms": 4287.974,
+        "g5_algorithm_ms": 49.816,
+        "vias_removed": 0
+      },
+      "native_ms": 1526.5,
+      "run": "rust4",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 14.48484560000361,
+      "total": 16.14572080000653,
+      "external": 1.5228340000030585,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 3994.638,
+        "search_ms": 14404.426100023557,
+        "final_validation_ms": 78.22239998495206,
+        "total_ms": 14482.676,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.248,
+        "via_algorithm_ms": 8.533,
+        "pad_algorithm_ms": 4579.798,
+        "node_algorithm_ms": 4813.606,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 50.007999999999996,
+        "equal_length_algorithm_ms": 33.392,
+        "merge_algorithm_ms": 11.597,
+        "g4_algorithm_ms": 6868.899,
+        "g5_algorithm_ms": 78.222,
+        "vias_removed": 0
+      },
+      "native_ms": 1502.0,
+      "run": "python4",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 14.512379799998598,
+      "total": 16.1721344999969,
+      "external": 1.5061151000263635,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 4002.366,
+        "search_ms": 14430.123600002844,
+        "final_validation_ms": 80.0269000174012,
+        "total_ms": 14510.18,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.262,
+        "via_algorithm_ms": 7.131,
+        "pad_algorithm_ms": 4582.657999999999,
+        "node_algorithm_ms": 4830.075000000001,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 49.457,
+        "equal_length_algorithm_ms": 33.574,
+        "merge_algorithm_ms": 11.323,
+        "g4_algorithm_ms": 6880.728,
+        "g5_algorithm_ms": 80.027,
+        "vias_removed": 0
+      },
+      "native_ms": 1506.2,
+      "run": "python5",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    },
+    {
+      "engine": 7.893218399985926,
+      "total": 9.544603599992115,
+      "external": 1.4955585999996401,
+      "sha256": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "native_length_mm": 2540.0436948978827,
+      "via_out": 16,
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      },
+      "stats": {
+        "algorithm_ms": 1820.455,
+        "search_ms": 7826.91820000764,
+        "final_validation_ms": 64.23509999876842,
+        "total_ms": 7891.179,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.317,
+        "via_algorithm_ms": 8.22,
+        "pad_algorithm_ms": 2227.84,
+        "node_algorithm_ms": 2971.3940000000002,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 34.823,
+        "equal_length_algorithm_ms": 44.224999999999994,
+        "merge_algorithm_ms": 11.162,
+        "g4_algorithm_ms": 4272.441,
+        "g5_algorithm_ms": 64.235,
+        "vias_removed": 0
+      },
+      "native_ms": 1497.6,
+      "run": "rust5",
+      "bends": 182,
+      "sharp": 0,
+      "degraded": 0,
+      "lost": []
+    }
+  ],
+  "groups": {
+    "source": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "python1": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "rust1": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "rust2": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "python2": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "python3": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "rust3": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "rust4": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "python4": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "python5": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    },
+    "rust5": {
+      "pads": 105,
+      "groups": 47,
+      "missing": 0,
+      "fingerprint": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166"
+    }
+  },
+  "verification": {
+    "contacts": 300699,
+    "batches": 74107,
+    "segments": 254443,
+    "fallback": 195,
+    "signature": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+    "accepted": true
+  },
+  "rebuild": {
+    "engine": 7.904157499986468,
+    "total": 9.546058500010986,
+    "accepted": true,
+    "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9"
+  }
+}

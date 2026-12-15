@@ -17,6 +17,7 @@ from dgloss.krt_api import (board_edge_geometry, check_pad_drill_via_overlap,
 from dgloss.krt_api import point_in_polygon, point_to_polygon_edge_distance
 from dgloss.krt_api import (Segment, FP_EPS_MM, check_segment_overlap, segments_intersect,
                            pad_drill_capsule)
+from . import native_geometry
 from .krt_sweep import pad_axis_distance
 from dgloss.krt_api import HOLE_TO_HOLE_CLEARANCE, NPTH_TO_TRACK_CLEARANCE
 from dgloss.krt_api import (_foreign_seg_arrays, _foreign_hole_capsules,
@@ -368,10 +369,19 @@ class KrtClearanceAdapter:
         return clear
 
     def _segment_clears(self, seg):
+        if native_geometry.core is not None and self._copper_batch is not None:
+            result = native_geometry.check(self, [seg])
+            if result is not None:
+                return result
         from .clearance_preparation import early_segment
         return early_segment(self, seg)
 
     def connector_clears(self, segments):
+        if (native_geometry.core is not None and self._copper_batch is not None
+                and isinstance(segments, (list, tuple)) and len(segments) > 1):
+            result = native_geometry.check(self, segments)
+            if result is not None:
+                return result
         return bool(segments) and all(self.segment_clears(seg) for seg in segments)
 
     def _via_check(self, via, old, sweep):

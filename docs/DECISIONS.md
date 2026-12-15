@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Charger automatiquement le module géométrique du paquet sur Windows et Linux x86-64. Conserver Python comme référence, KRT comme autorité et les contrôles KiCad. Limiter le cache du cuivre à une révision stable.
+
 ## 15 décembre 2026 — KRGloss 5.5.0
 
 Retenir les lots 5 et la suppression 3B automatique avec les protections

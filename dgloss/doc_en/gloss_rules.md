@@ -62,7 +62,7 @@ deformation exists.
 
 ![A continuous admissible movement goes around obstacles; a direct route through them is rejected.](../../docs/assets/admissible-corridor.png)
 
-## Test release 5.5.0
+## Test release 5.6.0
 
 With movable vias enabled and corridor mode off, a single simple via may
 be removed if a plated through pad on the same net terminates the chain
