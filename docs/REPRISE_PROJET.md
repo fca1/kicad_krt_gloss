@@ -1,5 +1,10 @@
 # Reprise du projet — KiCad KRT Gloss 5.4.0 de test
 
+## 15 décembre 2026 — comparaison de 100 cartes
+
+La campagne sur copies est figée avant la fin des trois contrôles de tildagon_top. Les mesures locales sont dans `.build/c100`. Le mode `--snapshot` du rapport distingue les résultats absents. Aucune modification du moteur.
+[Rapport et données](reports/CORPUS100_2026_12_15.md).
+
 ## 15 décembre 2026 — suite expérimentale de la 5.4.0
 
 Sur `codex/gloss-optimisations-5`, lire [le rapport des lots 5](reports/LOTS5_2026_12_15.md),

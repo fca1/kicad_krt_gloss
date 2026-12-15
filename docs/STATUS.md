@@ -1,5 +1,10 @@
 # État au 15 décembre 2026
 
+## 15 décembre 2026 — comparaison de 100 cartes
+
+À 14 h 02, 297 essais terminés sur 300. Les trois contrôles de tildagon_top restent en cours. Les lots 5 passent sur 91 des 99 cartes terminées. Sur les 88 validations communes, le total baisse de 24,6 % face à la 5.4.0 et de 28,2 % face à la 5.3.0.
+[Rapport et données](reports/CORPUS100_2026_12_15.md).
+
 ## Lots 5A à 5H sur codex/gloss-optimisations-5
 
 1 124 tests réussis, dont les 18 tests de sélection rejoués séparément.

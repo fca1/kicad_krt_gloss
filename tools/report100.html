@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRGloss · Comparaison de 100 cartes</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.5rem 4%;max-width:1550px;color:#102f40;background:#f4f6f7;font:15px/1.48 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em}h2{font-size:23px}
+header small{font-weight:bold;letter-spacing:.13em;color:#00705b}header{margin-bottom:1.6rem}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}select,input,button{font:inherit;color:inherit;padding:9px 13px;border:1px solid #bbcbd0;background:white;border-radius:6px;max-width:100%}button,select{cursor:pointer}
+nav,.flex{display:flex;flex-wrap:wrap;gap:12px}nav{align-items:flex-end;margin-bottom:20px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+article,section,.scroll{background:white;border:1px solid #d5e0e5;border-radius:10px;padding:18px}
+article b{display:block;font-size:24px;letter-spacing:-.02em}article span,small,.muted{color:#516974}
+.scroll{overflow:auto;padding:0;max-height:54vh}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{white-space:nowrap;text-align:right;padding:8px 11px;border-bottom:1px solid #e1eaec}
+th{background:#e8eff2;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}
+#list tr{cursor:pointer}#list tr:hover,#list tr.active{background:#e2f5ee}
+.good{color:#00765c}.bad{color:#ae3f15}.em{font-weight:650}section{margin:1rem 0;overflow-wrap:anywhere}
+section .flex>div{flex:1;min-width:min(100%,360px)}.fig{padding:1rem 0;border-top:1px solid #e1eaec}
+svg{width:49%;max-height:230px;background:#f5f8fa;margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}code{color:#085353}
+@media(max-width:600px){body{padding:18px 10px}section{padding:12px}nav label{width:100%}}
+</style>
+<header><small>KRGloss &nbsp; / &nbsp; 15 DÉCEMBRE 2026</small>
+<h1>Le routage sur 100 cartes</h1>
+__STATUS__<p>Cuivre sauvegardé après contrôle KiCad. Choisissez une comparaison, puis une carte pour examiner ses branches et ses entrées CMS.</p></header>
+<nav>
+<label>Comparaison<select id="pair"></select></label>
+<label>Échantillon<select id="group">
+<option value="all">Toutes les cartes</option><option value="common">Validées sur les trois versions</option><option value="regular">Validées hors tildagon_top</option><option value="new">86 autres cartes</option>
+<option value="control">14 témoins</option><option value="limit">Recherche ≥ 19,9 s</option>
+<option value="fast">Recherche &lt; 19,9 s</option><option value="same">Même cuivre</option>
+<option value="change">Cuivre différent</option><option value="equal">Évolution à longueur égale</option><option value="alert">Entrée dégradée ou perdue</option>
+<option value="sharp">Plus d’angles vifs</option><option value="failed">Contrôle incomplet ou refus</option></select></label>
+<label>Carte<input id="search" type="search" placeholder="Nom ou série"></label>
+<button id="reset">Réinitialiser</button></nav>
+<div id="stats"></div><p id="caption" class="muted"></p>
+<div class="scroll"><table id="list"></table></div>
+<p class="muted">Les écarts donnent la deuxième version moins la première. Cliquez sur un titre pour trier. Les compteurs de branches de ce tableau portent sur le cuivre entier.</p>
+<section id="focus"></section>
+<section><h2>Comment lire les chiffres</h2>
+<p>Chaque couple utilise les cartes validées des deux côtés, après DRC différentiel avec remplissage et contrôle indépendant des groupes de pads et des connexions manquantes. La liste garde les essais non retenus. Les défauts préexistants peuvent subsister.</p>
+<p>Les temps incluent l’import, le calcul avec G5, la validation native, la finition et la sauvegarde. La relecture et le DRC externe sont mesurés séparément. Une exécution par version et par carte, jusqu’à sept cartes en parallèle. Les trois essais de tildagon_top ont tourné simultanément. Après interruption du poste, neuf essais incomplets ont repris sur des copies neuves. Le seuil de 19,9 s indique la proximité du budget de recherche de 20 s.</p>
+<p>Une branche appariée conserve son net, sa couche et ses deux extrémités, sans ambiguïté. Un déplacement de via peut changer les extrémités. Les branches non appariées contribuent aux décomptes globaux. Les schémas ne montrent que les changements de critères sur les branches appariées. Ils omettent les objets voisins, les largeurs et les contraintes de fabrication.</p>
+<p>À longueur égale au nanomètre, une branche est classée en progrès si au moins un critère s’améliore sans recul des autres parmi la rectitude, les alignements, les décrochements, les coudes et les microsegments. La règle inverse identifie les reculs. Les compromis restent séparés.</p><p>Un décrochement relie deux tronçons parallèles de même sens par une traverse. Un microsegment mesure moins de 0,1 mm après fusion colinéaire. Un angle vif correspond à un changement de direction d’au moins 90°. Une entrée CMS axiale a un écart de 0°. Une entrée perdue signifie que la mesure ne retrouve plus une sortie unique comparable.</p></section>
+<script>
+const data=__BOARDS__;
+const $=id=>document.getElementById(id), names={source:'Source',v530:'5.3.0',v540:'5.4.0',lots5:'Lots 5'};
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const fmt=(x,n=0)=>x==null?'—':x.toLocaleString('fr-FR',{maximumFractionDigits:n});
+const sum=(arr,fn)=>arr.reduce((s,x)=>s+fn(x),0);
+const valid=(r,k)=>k==='source'?!!r.metrics.source:r.trials[k]?.accepted&&r.trials[k].pads_ok;
+const near=(r,k)=>(r.trials[k]?.stats?.search_ms||0)>=19900;
+const ok=r=>valid(r,a)&&valid(r,b);
+let a,b,selected,sort=0,sign=1,tableRows=[];
+for(const k of ['v540_lots5','v530_lots5','v530_v540','source_lots5','source_v540','source_v530']){
+ $('pair').add(new Option(k.split('_').map(x=>names[x]).join(' → '),k))
+}
+const metric=(r,k,i)=>r.metrics[k]?.[i]??0, diff=(r,k)=>metric(r,b,k)-metric(r,a,k);
+const change=r=>r.pairs[$('pair').value]||{};
+const same=r=>r.metrics[a].copper===r.metrics[b].copper;
+function filter(r){
+ if(!r.name.toLowerCase().includes($('search').value.toLowerCase()))return false;
+ const g=$('group').value;
+ if(g==='common'||g==='regular')return (g==='common'||r.id!=='042')&&Object.keys(names).every(k=>valid(r,k));
+ if(g==='control')return r.control;
+ if(g==='new')return !r.control;
+ if(g==='failed')return !ok(r);
+ if(g==='all')return true;
+ if(!ok(r))return false;
+ return {limit:near(r,a)||near(r,b),fast:!near(r,a)&&!near(r,b),same:same(r),change:!same(r),
+ equal:change(r).equal_better+change(r).equal_worse+change(r).equal_mixed>0,alert:change(r).degraded+change(r).lost.length>0,sharp:diff(r,'sharp')>0}[g]
+}
+const columns=['Carte','Cuivre','Total A · s','Total B · s','Δ s','Δ mm','Δ vias','Δ coudes','Δ vifs','Δ droits','Δ décrochements','Δ micro','CMS mieux','CMS moins bien','CMS perdues'];
+const grade=[0,0,0,0,-1,0,-1,-1,-1,1,-1,-1,1,-1,-1];
+function values(r){
+ const x=r.trials[a]?.total,y=r.trials[b]?.total;
+ return [r.name,ok(r)?(same(r)?'Identique':'Différent'):'À vérifier',x,y,...(ok(r)?[
+ x==null?null:y-x,...['mm','vias','bends','sharp','straight','jogs','micro'].map(k=>diff(r,k)),
+ change(r).improved,change(r).degraded,change(r).lost.length]:Array(11).fill(null))]
+}
+function update(){
+ [a,b]=$('pair').value.split('_');
+ const rows=data.filter(filter), good=rows.filter(ok), total=k=>sum(good,r=>r.trials[k]?.total||0);
+ const box=(label,x,small)=>'<article><span>'+label+'</span><b>'+x+'</b><small>'+small+'</small></article>';
+ const both=total(a)>0;
+ $('stats').innerHTML=box('Cartes comparables',good.length+' / '+rows.length,good.filter(same).length+' cuivres identiques')+
+ box('Temps cumulé',fmt(total(b),1)+' s',both?fmt(100*(total(b)/total(a)-1),1)+' % face à '+names[a]:names[b])+
+ box('Branches redressées',fmt(sum(good,r=>change(r).straight_added||0)),fmt(sum(good,r=>change(r).straight_removed||0))+' rectitudes perdues')+
+ box('Décrochements retirés',fmt(sum(good,r=>change(r).jogs_removed||0)),fmt(sum(good,r=>change(r).jogs_added||0))+' ajoutés sur branches appariées')+
+ box('Entrées améliorées',fmt(sum(good,r=>change(r).improved)),fmt(sum(good,r=>change(r).degraded))+' dégradées · '+fmt(sum(good,r=>change(r).lost.length))+' perdues');
+ $('caption').textContent='A = '+names[a]+'   ·   B = '+names[b]+'   ·   Les totaux suivent les filtres et excluent les paires non validées.';
+ tableRows=rows.map(r=>[r,values(r)]).sort((x,y)=>{
+ const u=x[1][sort],v=y[1][sort];
+ return u==null?(v==null?0:1):v==null?-1:sign*(typeof u==='string'?u.localeCompare(v):u-v)
+ });
+ if(!rows.some(r=>r.id===selected))selected=tableRows[0]?.[0].id;
+ $('list').innerHTML='<thead><tr>'+columns.map((x,i)=>'<th tabindex="0" data-i="'+i+'">'+x+(i===sort?(sign>0?' ↑':' ↓'):'')+'</th>').join('')+'</tr></thead><tbody>'+
+ tableRows.map(([r,vs])=>'<tr tabindex="0" data-n="'+r.id+'">'+vs.map((v,i)=>'<td class="'+(v*grade[i]>0?'good':v*grade[i]<0?'bad':'')+'">'+(i<2?esc(v):fmt(v,i===5?3:2))+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ show()
+}
+function drawing(d){
+ const old=d.before_nm,cur=d.after_nm,all=old.concat(cur);
+ let lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+ for(const p of all)for(let i=0;i<2;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}
+ const w=hi[0]-lo[0],h=hi[1]-lo[1],scale=Math.max(w/480,h/180,1);
+ function svg(points,color){
+ const xy=points.map(p=>[250+(p[0]-lo[0]-w/2)/scale,100+(p[1]-lo[1]-h/2)/scale]);
+ return '<svg viewBox="0 0 500 200"><polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+
+ [xy[0],xy.at(-1)].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+color+'"/>').join('')+'</svg>'
+ }
+ const labels={jogs:'décrochements',straight:'rectitudes',bends:'coudes',alignment:'alignements',micro:'microsegments'};
+ const delta=Object.entries(d.delta).map(([k,v])=>labels[k]+' '+(v>0?'+':'')+v).join(' · ');
+ return '<div class="fig"><b>'+esc(d.net)+' · '+esc(d.layer)+'</b> &nbsp; '+delta+' · '+(d.delta_nm?'Δ '+fmt(d.delta_nm/1e6,6)+' mm':'longueur égale')+'<br>'+svg(old,'#9b521e')+' '+svg(cur,'#007760')+'</div>'
+}
+function show(){
+ document.querySelectorAll('tr[data-n]').forEach(t=>t.classList.toggle('active',t.dataset.n===selected));
+ const r=data.find(r=>r.id===selected),el=$('focus');
+ if(!r){el.textContent='Aucune carte dans cette sélection.';return}
+ const versions=Object.keys(names);
+ function matrix(title,defs,get){
+ return '<div><h3>'+title+'</h3><div class="scroll"><table><thead><tr><th>Mesure</th>'+versions.map(k=>'<th>'+names[k]+'</th>').join('')+'</tr></thead><tbody>'+
+ defs.map(([key,label,n])=>'<tr><td>'+label+'</td>'+versions.map(k=>'<td>'+fmt(get(k,key),n||0)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
+ }
+ const global=matrix('Cuivre relu',[
+ ['mm','Longueur (mm)',3],['objects','Pistes et arcs'],['arcs','Arcs'],['vias','Vias'],['bends','Coudes'],['sharp','Angles vifs'],
+ ['branches','Branches'],['straight','Droites'],['jogs','Décrochements'],['micro','Microsegments'],['runs','Tronçons'],
+ ['median_run_mm','Médiane (mm)',3],['longest_run_mm','Maximum (mm)',3],
+ ['entries','Entrées CMS'],['axial','Axiales'],['via_arms','Bras de via'],['direct_via_arms','Directs'],['short_via_arms','Courts'],
+ ['pads','Pads avec net'],['groups','Groupes de pads'],['missing','Connexions manquantes']],
+ (k,x)=>r.metrics[k]?(r.metrics[k][x]??0):null);
+ const times=matrix('Traitement en secondes',[
+ ['total','Total',3],['engine','Moteur avec G5',3],['search_ms','Recherche',3],['refine_via_algorithm_ms','Raffinement vias',3],
+ ['via_reduction_ms','Retrait 3B',4],['g5_algorithm_ms','G5',3],['native_ms','Validation native',3],
+ ['comparisons','Comparaisons DRC'],['reimport','Relecture',3],['external','DRC externe',3]],
+ (k,x)=>{const t=r.trials[k],v=t?.[x]??t?.stats?.[x];return v==null?null:x.endsWith('_ms')?v/1000:v});
+ const p=change(r);
+ const paired=ok(r)?matrix('Branches appariées et entrées face à '+names[a],[
+ ['paired','Appariées'],['unpaired_before','Non appariées avant'],['unpaired_after','Non appariées après'],
+ ['straight_added','Redressées'],['straight_removed','Rectitudes perdues'],['alignments_restored','Alignements rétablis'],
+ ['alignments_lost','Alignements perdus'],['jogs_removed','Décrochements retirés'],['jogs_added','Décrochements créés'],
+ ['bends_removed','Coudes retirés'],['bends_added','Coudes créés'],['micro_removed','Microsegments retirés'],['micro_added','Microsegments créés'],
+ ['equal_better','À longueur égale · mieux'],['equal_worse','À longueur égale · moins bien'],['equal_mixed','À longueur égale · mixte'],
+ ['comparable','CMS comparables'],['improved','Améliorées'],['axial_gained','Devenues axiales'],['degraded','Dégradées'],['lost','Perdues'],['added','Nouvelles']],
+ (k,x)=>{let q=r.pairs[a+'_'+k];if(!q||!valid(r,k))return null;return Array.isArray(q[x])?q[x].length:q[x]||0}):'';
+ el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+r.cu+' couches · '+r.seg+' segments · '+r.via+' vias · '+(r.control?'Témoin':'Hors témoins')+' · Ordre '+(r.id==='042'?'simultané':r.order.map(k=>names[k]).join(' → '))+'</p>'+
+ versions.slice(1).map(k=>valid(r,k)?'':'<p class="bad">'+names[k]+' · '+esc(r.trials[k]?.error||'Contrôle de connectivité non validé')+'</p>').join('')+
+ '<div class="flex">'+global+'<div>'+times+'<br>'+paired+'</div></div>';
+ if(!ok(r))return;
+ el.insertAdjacentHTML('beforeend','<h3 style="margin-top:20px">'+names[a]+' → '+names[b]+'</h3><details '+(p.degraded||p.lost.length?'open':'')+'><summary>Entrées CMS modifiées ('+(p.improved+p.degraded+p.lost.length+p.added.length)+')</summary>'+
+ Object.entries(p.angles).map(([title,[x,y]])=>'<div class="'+(x<y?'bad':'good')+'">'+esc(title)+' · '+fmt(x,2)+'° → '+fmt(y,2)+'°</div>').join('')+
+ p.lost.map(t=>'<div class="bad">Perdue · '+esc(t)+'</div>').join('')+
+ p.added.map(t=>'<div>Nouvelle · '+esc(t)+'</div>').join('')+'</details>'+
+ '<details open><summary>Branches avec variation de critère ('+p.details.filter(d=>$('group').value!=='equal'||d.delta_nm===0).length+')</summary><p>À gauche '+names[a]+' · À droite '+names[b]+' · Même échelle par paire</p>'+p.details.filter(d=>$('group').value!=='equal'||d.delta_nm===0).map(drawing).join('')+'</details>')
+}
+$('list').onclick=e=>{
+ const h=e.target.closest('th'),r=e.target.closest('tr[data-n]');
+ if(h){let i=+h.dataset.i;sign=sort===i?-sign:1;sort=i;update()}
+ if(r){selected=r.dataset.n;show();$('focus').scrollIntoView({block:'start'})}
+};
+$('list').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+$('pair').onchange=$('group').onchange=$('search').oninput=update;
+$('reset').onclick=()=>{$('search').value='';$('pair').selectedIndex=$('group').selectedIndex=0;selected=null;sort=0;sign=1;update()};
+update()
+</script></html>

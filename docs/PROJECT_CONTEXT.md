@@ -1,5 +1,10 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — comparaison de 100 cartes
+
+Comparer sur les validations communes. Le gain cumulé des lots 5 provient principalement des reprises DRC. L’analyse par branche à longueur égale fait apparaître des différences invisibles dans la longueur totale.
+[Rapport et données](reports/CORPUS100_2026_12_15.md).
+
 ## 15 décembre 2026 — lots 5A à 5H
 
 Le Gloss doit aussi soigner la rectitude et les entrées sur les pads lorsque

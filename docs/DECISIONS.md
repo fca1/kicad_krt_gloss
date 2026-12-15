@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 15 décembre 2026 — comparaison de 100 cartes
+
+Conserver les refus et les essais en cours sans imputation. Séparer les comparaisons par paire du socle commun et les gains de temps du moteur de ceux de la validation. Aucun changement de règle produit.
+[Rapport et données](reports/CORPUS100_2026_12_15.md).
+
 ## 15 décembre 2026 — optimisation et esthétique, lots 5A à 5H
 
 L’utilité d’une modification comprend la rectitude, les décrochements,
