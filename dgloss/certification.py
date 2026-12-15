@@ -99,6 +99,10 @@ def _validate_final(context, before_grades, before_length, changes, *, grade):
 
 def _certify_g5_copper(context, before_grades, changes, *, grade):
     """Recheck final changed copper with KRT; no geometry is generated here."""
+    from .tip_support import lost_support
+    lost = lost_support(context.pcb_data, changes)
+    if lost is not None:
+        raise TopologyChange(lost)
     for net_id, before in before_grades.items():
         after = grade(context.pcb_data, net_id)
         if _terminal_partition(before) != _terminal_partition(after):

@@ -137,7 +137,11 @@ class KrtClearanceAdapter:
         self.clearance = max(config.clearance, self.board_minimum)
         self.net_clearances = getattr(config, "net_clearances", None) or None
         self.track_clearances = getattr(config, "track_clearances", None) or None
-        self.npth_clearance = max(self.clearance, NPTH_TO_TRACK_CLEARANCE)
+        # KRT's exposed-hole capsules have their own floor. This is not
+        # the hole-to-hole rule and does not change ordinary plated pads.
+        minimums = getattr(getattr(config, "rules", None), "board_min", None) or {}
+        self.npth_clearance = max(self.clearance, NPTH_TO_TRACK_CLEARANCE,
+                                  minimums.get("min_hole_clearance") or 0.)
         self.edge_clearance = max(
             self.clearance, getattr(config, "board_edge_clearance", 0.0))
         self.edge_rings, self.edge_outer, self.edge_cutouts = \
