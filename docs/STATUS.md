@@ -1,5 +1,15 @@
 # État au 15 décembre 2026
 
+## 15 décembre 2026 — KRGloss 5.5.0
+
+Version de test `760fe0a` installée sur disque dans le profil privé de KiCad 10.
+138 tests ciblés réussis. Les trois cartes sur copies conservent les empreintes
+du lot 5 et passent G5 et le DRC externe. Deux contrôles du dialogue installé
+ont réussi sur meshbot_v1 après un blocage intermédiaire du banc masqué.
+L’éditeur ouvert n’a pas été redémarré. Les trois essais tildagon_top
+restants de la grande campagne ont été arrêtés sans résultat.
+Voir [la recette et ses limites](HISTORY/2026-12-15-gloss.md).
+
 ## 15 décembre 2026 — comparaison de 100 cartes
 
 À 14 h 02, 297 essais terminés sur 300. Les trois contrôles de tildagon_top restent en cours. Les lots 5 passent sur 91 des 99 cartes terminées. Sur les 88 validations communes, le total baisse de 24,6 % face à la 5.4.0 et de 28,2 % face à la 5.3.0.

@@ -1,5 +1,13 @@
 # Journal des décisions
 
+## 15 décembre 2026 — KRGloss 5.5.0
+
+Retenir les lots 5 et la suppression 3B automatique avec les protections
+existantes. Après la comparaison de 100 cartes, privilégier des contrôles
+courts sur quelques cartes représentatives. Les témoins habituels sont
+meshbot_v1, crazyflie_fpga_deck et rfswitch01. Adapter les cas au changement
+et réserver une campagne étendue à une demande explicite.
+
 ## 15 décembre 2026 — comparaison de 100 cartes
 
 Conserver les refus et les essais en cours sans imputation. Séparer les comparaisons par paire du socle commun et les gains de temps du moteur de ceux de la validation. Aucun changement de règle produit.

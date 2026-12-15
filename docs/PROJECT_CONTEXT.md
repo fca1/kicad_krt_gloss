@@ -1,5 +1,11 @@
 # Smooth Gloss KRT
 
+## 15 décembre 2026 — KRGloss 5.5.0
+
+La version de test locale est la 5.5.0, issue de `760fe0a` et des lots 5A à 5H.
+La qualification courante porte sur trois témoins choisis selon le risque.
+Voir [la procédure de reprise](REPRISE_PROJET.md) et [le guide](V5.5.md).
+
 ## 15 décembre 2026 — comparaison de 100 cartes
 
 Comparer sur les validations communes. Le gain cumulé des lots 5 provient principalement des reprises DRC. L’analyse par branche à longueur égale fait apparaître des différences invisibles dans la longueur totale.
