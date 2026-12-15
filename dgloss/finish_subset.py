@@ -28,6 +28,9 @@ class NativeTrials:
         # A proposed subset always gets a new graph and a new native check.
         self._reference_grades = {}
         self._previous_trial = []
+        self.check_drills = False
+        self.drill_reference = None
+        self.drill_skips = 0
         self.withdrawal_path = []
         if reference is not None:
             segments, vias, zones, rules, grades = reference
@@ -158,11 +161,22 @@ class NativeTrials:
             setattr(outcome, field, getattr(self.proposal, field))
         outcome.stats = dict(self.initial_stats)
         self.results[:] = self.initial_results
-        return retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
+        valid = retain_certified_nets(self.pcb, self.config, self.results, outcome, nets,
                                      reference_grades=self._reference_grades,
                                      previous_trial=self._previous_trial,
                                      withdrawal_path=self.withdrawal_path, layers=layers, blocks=blocks,
                                      exact=exact)
+        if valid and self.check_drills and self._previous_trial:
+            from .via_holes import grade, differences
+            if self.drill_reference is None:
+                self.drill_reference = grade(self.pcb, self.config)
+            before, unknown = self.drill_reference
+            rows, unread = grade(self._previous_trial[0], self.config)
+            if not unknown and not unread and any(
+                    'rule' not in row for row in differences(before, rows)):
+                self.drill_skips += 1
+                return False
+        return valid
 
 
 def _same_items(left, right):
@@ -172,11 +186,14 @@ def _same_items(left, right):
 
 def retain_certified_nets(original, config, results, outcome, rejected, *,
                           reference_grades=None, previous_trial=None, withdrawal_path=None,
-                          layers=None, blocks=None, exact=False):
+                          layers=None, blocks=None, exact=False, recheck=False):
     delta = outcome.visual_changes
 
     layers = layers or {}
     blocks = blocks or {}
+    if any("new" not in r and r["old"].net_id in (layers.keys() | blocks.keys())
+           for r in delta["vias"]):
+        return False
 
     def keep(row):
         item = row.get("new", row.get("old"))
@@ -200,14 +217,14 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
             [r for r in delta["segments"] if keep(r)],
             [r for r in delta["vias"] if keep(r)],
         )
-        if len(changes.segments) == len(delta["segments"]) and len(changes.vias) == len(
+        if not recheck and len(changes.segments) == len(delta["segments"]) and len(changes.vias) == len(
             delta["vias"]
         ):
             return False
         removed = [r["old"] for r in changes.segments if "old" in r]
         added = [r["new"] for r in changes.segments if "new" in r]
         old_vias = [r["old"] for r in changes.vias]
-        new_vias = [r["new"] for r in changes.vias]
+        new_vias = [r["new"] for r in changes.vias if "new" in r]
         pcb = copy(original)
         pcb._plane_fill_models = {}
         pcb._foreign_seg_arr_cache = None
@@ -243,7 +260,7 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
                         return False
                     rejected.update(invalid)
                     continue
-                if blocks:
+                if blocks or recheck:
                     # A split can invalidate a previously certified movement.
                     # Only complete nets keep their original length allowance.
                     from .certification import _validate_final, CandidateRejected
@@ -309,7 +326,8 @@ def retain_certified_nets(original, config, results, outcome, rejected, *,
         post_krt_saved_mm=saved,
         after_mm=outcome.stats["before_mm"] - saved,
         segment_changes=len(changes.segments),
-        via_changes=len(new_vias),
+        via_changes=len(old_vias),
+        vias_removed=len(old_vias) - len(new_vias),
         vias_moved=len(new_vias),
         g5_segments_certified=len(added),
         g5_vias_certified=len(new_vias),

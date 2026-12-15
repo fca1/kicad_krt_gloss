@@ -9,6 +9,7 @@ from dgloss.certification import CandidateRejected
 from dgloss.finish_geometry import native, NM
 from dgloss.krt_api import point_to_segment_distance
 from .pad_trials import TrialState
+from .retry_gain import MARGINAL_FAILURE_LIMIT, RetryGain
 
 
 def implicated_rows(rows, reports, names):
@@ -84,6 +85,8 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
     accepted = frozenset()
     attempted = set()
     winner = TrialState.capture(trials)
+    gain = RetryGain(trials, priority)
+    failures = skipped = 0
 
     def plan(ids):
         excluded, layers, blocks = set(), {}, {}
@@ -99,7 +102,12 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
                     blocks[net] = keep
         return excluded, layers, blocks
 
+    prepared = {}
+
     def geometry(ids):
+        if ids in prepared:
+            prepared.pop(ids).restore(trials)
+            return True
         if ids in attempted or ids == accepted:
             return None
         excluded, layers, blocks = plan(ids)
@@ -130,7 +138,7 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
     def check(batches):
         # KRT and pcbnew stay on the calling thread. Only detached CLI files
         # run concurrently, in distinct folders with the original project.
-        nonlocal winner, accepted
+        nonlocal winner, accepted, failures
         pending = []
         try:
             for slot, batch in enumerate(batches):
@@ -144,7 +152,9 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
                 if not differences(future.result(), path):
                     accepted = ids
                     winner = TrialState.capture(trials)
+                    failures = 0
                     return True
+                failures += 1
             return False
         finally:
             winner.restore(trials)
@@ -158,6 +168,10 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
             return seed
         ids = seed.union(*(piece for _, piece in batch))
         if geometry(ids):
+            # Le dernier assemblage G5 validé est précisément celui que
+            # grow va tenter. Son DRC natif reste intégralement à faire.
+            prepared.clear()
+            prepared[ids] = TrialState.capture(trials)
             return ids
         if len(batch) == 1:
             return seed
@@ -182,6 +196,9 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
             winner.restore(trials)
         if combined:
             grow([p for p in safe if p[1] <= combined])
+        # A failed batch does not test its individual branches. Give the
+        # first sweep its own budget even if the group search failed.
+        failures = 0
         # Revisit whole nets and individual parts after each gain. A sibling
         # success is only valid on its own base, never on a changed winner.
         while True:
@@ -200,11 +217,32 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences):
                 ids = accepted.union(batch[0][1])
                 if ids not in attempted:
                     unique.setdefault(ids, batch)
-            candidates = sorted(unique.values(), key=lambda b: bool((b[0][1] - accepted) & risk))
-            if not any(check(candidates[i:i+workers])
-                       for i in range(0, len(candidates), workers)):
+            def rank(batch):
+                net, piece = batch[0]
+                score = gain.rank(net, accepted, piece)
+                return score[0], bool((piece - accepted) & risk), *score[1:]
+
+            ranked = sorted(((rank(b), b) for b in unique.values()), key=lambda pair: pair[0])
+            # Do not speculate on a marginal sibling beyond the limit. A
+            # successful extension resets the streak and changes all gains.
+            i = 0
+            while i < len(ranked):
+                marginal = ranked[i][0][0]
+                if marginal and failures >= MARGINAL_FAILURE_LIMIT:
+                    skipped = len(ranked) - i
+                    break
+                # Deux premiers essais indépendants restent parallèles. Après
+                # un refus marginal, ne plus lancer un second CLI à l'avance.
+                width = (min(1 if failures else workers, MARGINAL_FAILURE_LIMIT - failures)
+                         if marginal else workers)
+                batch = [b for score, b in ranked[i:i+width] if score[0] == marginal]
+                if check(batch):
+                    break
+                i += len(batch)
+            if skipped or i >= len(ranked):
                 break
     excluded, layers, blocks = plan(accepted)
     trials.outcome.stats.update(
+        recovery_marginal_skipped=skipped,
         native_drc_readmitted_nets=sorted(initial - excluded - layers.keys() - blocks.keys()),
         native_drc_partial_layers={n: sorted(v) for n, v in layers.items()})

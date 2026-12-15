@@ -59,10 +59,10 @@ def trace_validation(drc, dest, result):
             scans.append(dict(stage=result["stage"], path=folder.name, seconds=elapsed,
                               copper=copper_signature(board)))
 
-    def trial(self, excluded):
+    def trial(self, excluded, **options):
         started = perf_counter()
         try:
-            return reject(self, excluded)
+            return reject(self, excluded, **options)
         finally:
             retries.append(dict(request=sorted(excluded), seconds=perf_counter() - started,
                                 actual=self.outcome.stats.get("native_drc_rejected_nets")))
@@ -72,7 +72,7 @@ def trace_validation(drc, dest, result):
     NativeTrials.reject = trial
 
 
-def run(source, dest, result, root=None):
+def run(source, dest, result, root=None, *, budget=20, profiler=None):
     root = root or Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     # Avoid the ActionPlugin registration in the package initializer.
@@ -109,7 +109,7 @@ def run(source, dest, result, root=None):
     start = perf_counter()
     data = adapter.build_pcb_data(board)
     config = adapter.build_krt_config(board, data, .1, net_ids=None)
-    options = dgloss.GlossConfig(budget_seconds=20, move_vias=True,
+    options = dgloss.GlossConfig(budget_seconds=budget, move_vias=True,
                                  repeat_until_stable=True, g4_max_passes=1,
                                  stay_in_corridor=False)
     scope = dict(net_ids=None, excluded_net_ids=getattr(data, "gloss_unsafe_arc_nets",
@@ -147,9 +147,16 @@ def run(source, dest, result, root=None):
                 if "old" in row):
             raise ValueError("Reference window exceeded")
     else:
-        outcome = dgloss.run_final_gloss(changes, data, config, options, **scope)
+        engine = dgloss.run_final_gloss
+        if profiler is not None:
+            engine = lambda *a, **kw: profiler.runcall(dgloss.run_final_gloss, *a, **kw)
+        outcome = engine(changes, data, config, options, **scope)
     result["engine"] = perf_counter() - t
+    result["via_in"] = len(original.vias)
+    result["stats"] = {k: v for k, v in outcome.stats.items()
+                       if k.endswith("_ms") or k in ("via_nudges_proposed", "vias_removed")}
     result["joint"] = outcome.stats.get("joint", {})
+    result["caches"] = {k: outcome.stats.get(k, {}) for k in ("search_cache", "copper_data_cache")}
     if not outcome.stats.get("g5_valid"):
         raise ValueError(outcome.stats.get("error", "G5 failed"))
     result["stage"] = "native"
@@ -170,6 +177,10 @@ def run(source, dest, result, root=None):
     # KRT measures an arc as a series of chords. Keep native object counts
     # and true track lengths alongside the historical chord-based metrics.
     tracks = [t for t in board.GetTracks() if t.GetClass() in ("PCB_TRACK", "PCB_ARC")]
+    # Retained copper may differ from the engine proposal after native retries.
+    result["via_out"] = sum(t.GetClass() == "PCB_VIA" for t in board.GetTracks())
+    result["post"] = {k: v for k, v in outcome.stats.items()
+                      if k in ("recovery_marginal_skipped", "recovery_drill_skipped", "restored_before_transfers")}
     result["native_objects"] = len(tracks)
     result["native_arc_count"] = sum(t.GetClass() == "PCB_ARC" for t in tracks)
     result["native_length_mm"] = sum(t.GetLength() for t in tracks) / 1e6
@@ -188,7 +199,8 @@ def run(source, dest, result, root=None):
     result["external"] = perf_counter() - t
     result["stage"] = "quality"
     result["geometry"] = compare(measure(before), measure(after))
-    result["geometry"].pop("angles", None)
+    from gloss_quality import features, compare_routes
+    result["routes"] = compare_routes(features(before), features(after))
     result["stage"] = "complete"
     result["accepted"] = True
 

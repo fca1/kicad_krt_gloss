@@ -99,6 +99,10 @@ def _validate_final(context, before_grades, before_length, changes, *, grade):
 
 def _certify_g5_copper(context, before_grades, changes, *, grade):
     """Recheck final changed copper with KRT; no geometry is generated here."""
+    from .tip_support import lost_support
+    lost = lost_support(context.pcb_data, changes)
+    if lost is not None:
+        raise TopologyChange(lost)
     for net_id, before in before_grades.items():
         after = grade(context.pcb_data, net_id)
         if _terminal_partition(before) != _terminal_partition(after):
@@ -126,7 +130,15 @@ def _certify_g5_copper(context, before_grades, changes, *, grade):
                       "tenting_attrs")
     for entry in changes.vias:
         old, via = entry.get("old"), entry.get("new")
-        if (old is None or via is None or id(via) not in final_via_ids or
+        if via is None:
+            # Missing destinations are allowed only for explicit atomic reductions.
+            from .via_reduction import _protected
+            if (entry.get("stage") != "3B" or old is None
+                    or "new" in entry or id(old) in final_via_ids or _protected(old)
+                    or old.via_type != "through" or old.net_id not in before_grades):
+                raise CandidateRejected("G5 unverified via removal")
+            continue
+        if (old is None or id(via) not in final_via_ids or
                 id(via) in via_ids):
             continue
         via_ids.add(id(via))

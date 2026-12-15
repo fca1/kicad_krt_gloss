@@ -30,6 +30,9 @@ def independent_edits(delta):
     binds the edits conservatively even at a junction. Never split a pure
     removal from a replacement with no common endpoint.
     """
+    # Layer transfers stay atomic even when a later merge hides a boundary.
+    if any("new" not in row for row in delta.vias):
+        return [delta]
     rows = delta.segments + delta.vias
     owners = defaultdict(list)
     points = []
@@ -79,7 +82,7 @@ def combined(parts):
 def objects(delta):
     return ([r["old"] for r in delta.segments if "old" in r],
             [r["new"] for r in delta.segments if "new" in r],
-            [r["old"] for r in delta.vias], [r["new"] for r in delta.vias])
+            [r["old"] for r in delta.vias], [r["new"] for r in delta.vias if "new" in r])
 
 
 def recover(initial, config, proposal, metrics, certify, *, suspect=None):
@@ -215,7 +218,7 @@ def recover_pass(pcb, config, proposal, delta, results, metrics, scope, suspect)
                  g5_segments_certified=certificate["segments_certified"],
                  g5_vias_certified=certificate["vias_certified"],
                  segments_removed=len(removed), segments_added=len(added),
-                 segment_changes=len(retained.segments), via_changes=len(new),
+                 segment_changes=len(retained.segments), via_changes=len(old), vias_removed=len(old)-len(new),
                  vias_moved=len(new), finish_by_net=kept,
                  pad_entries_aligned=sum(v[0] for v in kept.values()),
                  permitted_extension_mm=sum(v[1] for v in kept.values()))

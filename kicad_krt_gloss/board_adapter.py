@@ -156,10 +156,11 @@ def _copper_delta(results, outcome):
             ends = frozenset(((mm(s.start_x), mm(s.start_y)), (mm(s.end_x), mm(s.end_y))))
             delta[ends, s.layer, int(s.net_id), mm(s.width)] += 1
     for move in outcome.changes.get("vias", ()):
-        old, new = move["old"], move["new"]
+        old, new = move["old"], move.get("new")
         key = _krt_via_key(old)
         delta[(mm(old.x), mm(old.y)) + key[2:]] -= 1
-        delta[(mm(new.x), mm(new.y)) + key[2:]] += 1
+        if new is not None:
+            delta[(mm(new.x), mm(new.y)) + key[2:]] += 1
     return {key: count for key, count in delta.items() if count}
 
 
@@ -218,12 +219,18 @@ def apply_gloss(board, results, outcome, *, preview=False):
     via_state = dict(vias)
     for change in outcome.changes.get("vias", []):
         old, new = change.get("old"), change.get("new")
-        if old is None or new is None:
+        if old is None:
             continue
         key = _krt_via_key(old)
         native = via_state.get(key)
         if native is None:
             raise RuntimeError("Via changed before Track Gloss apply")
+        if new is None:
+            if (change.get("stage") != "3B" or expected[key] != 0
+                    or native.IsLocked() or id(native) in resolved_moves):
+                raise RuntimeError("Ambiguous or protected via removal")
+            remove.append(via_state.pop(key))
+            continue
         identity = id(native)
         if identity not in resolved_moves:
             resolved_moves[identity] = [native, native.GetPosition(), new]
@@ -329,7 +336,8 @@ def render_native_outcome(source, target, names, results, outcome):
     staged.changes = {
         "segments": [],
         "vias": [
-            {"old": translate(r["old"]), "new": translate(r["new"])}
+            dict(r, old=translate(r["old"]), new=translate(r["new"]))
+            if "new" in r else dict(r, old=translate(r["old"]))
             for r in outcome.changes["vias"]
         ],
     }
@@ -359,6 +367,8 @@ def check_board(board, pcb_data, config, results, outcome):
         render_native_outcome(source, target, names, results, outcome)
 
     names = {net: obj.name for net, obj in pcb_data.nets.items()}
+    prior = vars(outcome).pop("_before_transfers", None)
+    stats = dict(outcome.stats) if prior else None
     outcome.stats["native_drc_ms"] = certify(
         path,
         before,
@@ -368,3 +378,32 @@ def check_board(board, pcb_data, config, results, outcome):
     )
     if getattr(outcome, "_drc_board", None):
         outcome._drc_delta = _copper_delta(results, outcome)
+    if prior and not outcome.stats.get("vias_removed") and outcome.stats.get("native_drc_rejected_nets"):
+        _retry_before_transfers(board, pcb_data, config, results, outcome, prior, stats)
+
+
+def _retry_before_transfers(board, pcb, config, results, outcome, prior, stats):
+    """If every deletion was withdrawn, regrade the independent original route."""
+    from dgloss.finish_subset import retain_certified_nets
+    from dgloss.transaction import GlossOutcome
+
+    alt = GlossOutcome(changes=prior, visual_changes=prior, stats=stats)
+    stages = []
+    if not retain_certified_nets(pcb, config, stages, alt, set(), exact=True, recheck=True):
+        return
+    # Fresh outcome carries neither a previous certificate nor another retry.
+    try:
+        check_board(board, pcb, config, stages, alt)
+    except ValueError:
+        # Keep the already certified result on a rejected alternative.
+        return
+    total = outcome.stats["native_drc_ms"] + alt.stats["native_drc_ms"]
+    def score(row):
+        return (round(row.stats["saved_mm"], 6),
+                row.stats["segments_removed"] - row.stats["segments_added"])
+    if score(alt) > score(outcome):
+        results[:] = stages
+        vars(outcome).clear()
+        vars(outcome).update(vars(alt))
+        outcome.stats["restored_before_transfers"] = True
+    outcome.stats["native_drc_ms"] = total

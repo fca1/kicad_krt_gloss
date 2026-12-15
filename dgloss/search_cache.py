@@ -11,7 +11,7 @@ def copper_box(item):
                 min(item.start_y, item.end_y) - radius,
                 max(item.start_x, item.end_x) + radius,
                 max(item.start_y, item.end_y) + radius)
-    radius = item.size / 2
+    radius = max(item.size, item.drill) / 2
     return item.x - radius, item.y - radius, item.x + radius, item.y + radius
 
 
@@ -56,11 +56,17 @@ class SearchCache:
         boxes = [copper_box(s) for s in source]
         # Slides can leave the original bounding box, but their displacement
         # is bounded by source length. Include KRT's broad-phase distance window.
-        reach = sum(hypot(s.end_x - s.start_x, s.end_y - s.start_y) for s in source)
-        rules = [5.0, self.config.clearance]
+        reach = sum(hypot(s.end_x - s.start_x, s.end_y - s.start_y) for s in source
+                    if hasattr(s, "start_x"))
+        minimums = getattr(getattr(self.config, "rules", None), "board_min", {}) or {}
+        rules = [5.0, self.config.clearance,
+                 getattr(self.config, "hole_to_hole_clearance", None) or 0.,
+                 minimums.get("min_hole_clearance") or 0.,
+                 minimums.get("min_clearance") or 0.]
         for field in ("net_clearances", "track_clearances", "layer_clearances"):
             rules.extend((getattr(self.config, field, None) or {}).values())
-        margin = reach + max(rules)
+        from .via_holes import track_rule_limit
+        margin = reach + max(max(rules), track_rule_limit(self.config))
         area = (min(b[0] for b in boxes) - margin, min(b[1] for b in boxes) - margin,
                 max(b[2] for b in boxes) + margin, max(b[3] for b in boxes) + margin)
         dependencies = [area]

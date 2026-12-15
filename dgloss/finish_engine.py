@@ -297,7 +297,7 @@ def run_post_smooth_gloss(
             results.append(
                 dict(
                     new_segments=added,
-                    new_vias=[r["new"] for r in delta.vias],
+                    new_vias=[r["new"] for r in delta.vias if "new" in r],
                     cleanup="track_gloss_v2",
                     track_gloss_changes=delta.as_dict(),
                 )

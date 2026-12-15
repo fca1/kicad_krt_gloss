@@ -1,0 +1,1714 @@
+{
+  "version_reference": "0ce1431",
+  "version_test": "fdefd74",
+  "krt": "626719338",
+  "kicad": "10.0.8",
+  "cartes": [
+    {
+      "carte": "set15/gb_cart256k",
+      "entree": {
+        ".kicad_pcb": "861d5055200a0aac423c472c6738c9400520e8d62404cb1ded3653e8b202be14",
+        ".kicad_pro": "4ef60c658ead2a151fd641e3bbf738cb9b5d5367d4226728f72304669d6939f6"
+      },
+      "reference": {
+        "cuivre": "606ca8221b2c0dd874b9be7933b178fc0bcf1db8b4cf6367d3afd4a0dfbbddd9",
+        "recherche_ms": 5055.468299979111,
+        "vias": [
+          122,
+          122
+        ],
+        "longueur_mm": 1909.6564543038364,
+        "segments": 516,
+        "coudes": 288,
+        "angles_vifs": 1,
+        "cms": {
+          "comparable": 115,
+          "improved": 1,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            11,
+            13,
+            25,
+            27,
+            28,
+            39,
+            41
+          ]
+        },
+        "comparaisons": 11,
+        "constats": [
+          {
+            "hole_clearance": 3,
+            "track_dangling": 1
+          },
+          {},
+          {
+            "track_dangling": 1
+          },
+          {},
+          {
+            "track_dangling": 1
+          },
+          {
+            "track_dangling": 1
+          },
+          {},
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 25.067494000017177,
+          "engine": 5.341804499999853,
+          "native_ms": 19390.4,
+          "external": 1.692816299997503,
+          "reimport": 0.11895050000748597
+        }
+      },
+      "test": {
+        "cuivre": "c58d680ebd46e5a515225468abe94082ae7f45f411f66489707a0a950a955553",
+        "recherche_ms": 8764.725499990163,
+        "vias": [
+          122,
+          122
+        ],
+        "longueur_mm": 1855.9337933949316,
+        "segments": 470,
+        "coudes": 257,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 115,
+          "improved": 2,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 11.900414100004127,
+          "engine": 9.848149999976158,
+          "native_ms": 1717.6,
+          "external": 1.6597558000066783,
+          "reimport": 0.19673670001793653
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 145,
+        "groupes": 43,
+        "empreinte": "e8fed9ed78b1fa2337fb1993a086970c189445935608246fff407ff77d5c194d",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set11/meshbot_v1",
+      "entree": {
+        ".kicad_pcb": "d64c5af47863da7a027836d59d3ddbc89b69e7edf5e1c415a341773604814bae",
+        ".kicad_pro": "1606ffe624ff9d618d1d65bd22768fe38633a1d044c031e6424adc7a5947a1bb"
+      },
+      "reference": {
+        "cuivre": "ebbb9ec802451a21042dc815db6e28447fe252b924eb79ad06c29c6a459442ac",
+        "recherche_ms": 5813.434999989113,
+        "vias": [
+          164,
+          164
+        ],
+        "longueur_mm": 2668.8266571095946,
+        "segments": 458,
+        "coudes": 184,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 10,
+          "improved": 2,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 7.885121200000867,
+          "engine": 6.0681492000003345,
+          "native_ms": 1581.1,
+          "external": 1.5613558999903034,
+          "reimport": 0.20097700000042096
+        }
+      },
+      "test": {
+        "cuivre": "93418178a2c68026c89daec7bd71aa7c33618a1b22f95adc0f511517a3235a2a",
+        "recherche_ms": 9410.59069999028,
+        "vias": [
+          164,
+          160
+        ],
+        "longueur_mm": 2615.669125253236,
+        "segments": 473,
+        "coudes": 204,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 10,
+          "improved": 2,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 11.549437100009527,
+          "engine": 9.677590100007365,
+          "native_ms": 1610.9,
+          "external": 1.613945400022203,
+          "reimport": 0.22324580000713468
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 145,
+        "groupes": 44,
+        "empreinte": "e86679ebf3654147b060ac644377f92c22acb7219ae3306a9bdffc185fb31611",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set23/micro_dmm",
+      "entree": {
+        ".kicad_pcb": "e4c246f797d22445c3821edc722a0a02b92039e07b9f2257c3b2b4c8b34e05a9",
+        ".kicad_pro": "cb63de7119e92da1d8d28c725650b4acb16b7f168e799d630bae901fd75db35c"
+      },
+      "reference": {
+        "cuivre": "022a186e64edf2e82c183ea8b049911c9724cf504a8d21cfb211f812fbb9f5d2",
+        "recherche_ms": 856.3616999890655,
+        "vias": [
+          19,
+          19
+        ],
+        "longueur_mm": 407.5025797401031,
+        "segments": 147,
+        "coudes": 72,
+        "angles_vifs": 1,
+        "cms": {
+          "comparable": 53,
+          "improved": 2,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            10,
+            15
+          ]
+        },
+        "comparaisons": 4,
+        "constats": [
+          {
+            "copper_edge_clearance": 2
+          },
+          {},
+          {
+            "copper_edge_clearance": 1
+          },
+          {
+            "copper_edge_clearance": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 5.830412399984198,
+          "engine": 0.9258562000177335,
+          "native_ms": 4657.7,
+          "external": 1.6301079000113532,
+          "reimport": 0.05290209999657236
+        }
+      },
+      "test": {
+        "cuivre": "188561999e5a30f60ba0826d48e9b14c002841432c01c0294efd37188edc36d4",
+        "recherche_ms": 914.1637000138871,
+        "vias": [
+          19,
+          18
+        ],
+        "longueur_mm": 407.50257974010304,
+        "segments": 146,
+        "coudes": 72,
+        "angles_vifs": 1,
+        "cms": {
+          "comparable": 53,
+          "improved": 2,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            10,
+            15
+          ]
+        },
+        "comparaisons": 4,
+        "constats": [
+          {
+            "copper_edge_clearance": 2
+          },
+          {},
+          {
+            "copper_edge_clearance": 1
+          },
+          {
+            "copper_edge_clearance": 1
+          }
+        ],
+        "reprise": {
+          "recovery_marginal_skipped": 0
+        },
+        "validé": true,
+        "temps": {
+          "total": 5.9586249999993015,
+          "engine": 1.0174062000005506,
+          "native_ms": 4669.5,
+          "external": 1.617629600019427,
+          "reimport": 0.05219439999200404
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 97,
+        "groupes": 32,
+        "empreinte": "f89ac6b7a215671227cfa6a713f70d4a89c9f7b221241c513ca22a83b933cd5c",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set12/tensorrail_mini",
+      "entree": {
+        ".kicad_pcb": "c767906ecd54c0097234b28142d6f5c346fc5a8f7e37622d937085ec04f28ad3",
+        ".kicad_pro": "55a5489aaccc2ce697b91009af55df1529759b1bb49f05bdf77ad97aaff023dd"
+      },
+      "reference": {
+        "cuivre": "75bb131ddc81759b4234154a6dde3df8368832c956b69e1ec6b807c34ec077f3",
+        "recherche_ms": 6962.202800001251,
+        "vias": [
+          43,
+          43
+        ],
+        "longueur_mm": 2426.731396277059,
+        "segments": 577,
+        "coudes": 335,
+        "angles_vifs": 15,
+        "cms": {
+          "comparable": 88,
+          "improved": 15,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 8.86679390000063,
+          "engine": 7.0747493999951985,
+          "native_ms": 1547.9,
+          "external": 1.590031400002772,
+          "reimport": 0.09799300000304356
+        }
+      },
+      "test": {
+        "cuivre": "7ee0ed0ff635632ac73c3080a38ca3928eef777f6615985aad116d12073488bb",
+        "recherche_ms": 9085.644900012994,
+        "vias": [
+          43,
+          43
+        ],
+        "longueur_mm": 2411.0979486102065,
+        "segments": 576,
+        "coudes": 335,
+        "angles_vifs": 15,
+        "cms": {
+          "comparable": 88,
+          "improved": 15,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 11.02429940001457,
+          "engine": 9.218184900004417,
+          "native_ms": 1555.5,
+          "external": 1.630608100007521,
+          "reimport": 0.1103092999837827
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 202,
+        "groupes": 33,
+        "empreinte": "87e9ec146d741c0ea7eecfc5dc4f04735ab681edc515b0a291f9773f3fcf8d7b",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set17/rfswitch01",
+      "entree": {
+        ".kicad_pcb": "e206ee93214503482470c0f354031cb5432c28d2cc939ce3f1ce8d02da2a2a22",
+        ".kicad_pro": "f3fde419245972ebf0a83a870835077425db802c348af1377794150a421f09a1"
+      },
+      "reference": {
+        "cuivre": "27b5419bd61eda6038c7f63ac250d347ad7eca61e8a125e7ed5ae843333bef29",
+        "recherche_ms": 932.8099999984261,
+        "vias": [
+          290,
+          290
+        ],
+        "longueur_mm": 281.96708854646107,
+        "segments": 134,
+        "coudes": 41,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 41,
+          "improved": 2,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 3.194054999999935,
+          "engine": 1.1043424000090454,
+          "native_ms": 1758.5,
+          "external": 1.7224841999995988,
+          "reimport": 0.06634669998311438
+        }
+      },
+      "test": {
+        "cuivre": "bfe9e75b3e97bacc7db8c6ec089878b91413da1190fe9e8226cc9552870a3104",
+        "recherche_ms": 958.8656999985687,
+        "vias": [
+          290,
+          290
+        ],
+        "longueur_mm": 281.0622807337064,
+        "segments": 135,
+        "coudes": 42,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 41,
+          "improved": 2,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 3.2065088000090327,
+          "engine": 1.1360022999870125,
+          "native_ms": 1749.1,
+          "external": 1.715106999996351,
+          "reimport": 0.06166329997358844
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 118,
+        "groupes": 23,
+        "empreinte": "139d4342e2e06b15bad53f274e876216a5f987b0abf687b4cdb8c8fd90f59474",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set1/megadesk",
+      "entree": {
+        ".kicad_pcb": "9e7b153c4fcc5415073092c73a66d13319664cfda86c0d12d3e82205ece7cae2",
+        ".kicad_pro": "884d23ffbaefb14ba8ecd821bc13d4789d54410813881060509ecfbfd215e0b7"
+      },
+      "reference": {
+        "cuivre": "95bf8a93102dc10615b09cf9120af813e81b1c55a191dd6ac6e2866ef997abb4",
+        "recherche_ms": 3449.0368999831844,
+        "vias": [
+          63,
+          63
+        ],
+        "longueur_mm": 505.03758251163066,
+        "segments": 158,
+        "coudes": 86,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 39,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [
+            7
+          ],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 6.520432000019355,
+          "engine": 4.391409900010331,
+          "native_ms": 1773.7,
+          "external": 1.7260652999975719,
+          "reimport": 0.057119700009934604
+        }
+      },
+      "test": {
+        "cuivre": "8aae2a527a268f99859c94eab1ab2038e857dad6543b6728dd0913807e8f6e9a",
+        "recherche_ms": 3170.4601000237744,
+        "vias": [
+          63,
+          63
+        ],
+        "longueur_mm": 502.7115034627837,
+        "segments": 159,
+        "coudes": 87,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 39,
+          "improved": 4,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [
+            7
+          ],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 6.154079300002195,
+          "engine": 4.08747680002125,
+          "native_ms": 1714.7,
+          "external": 1.6753818999859504,
+          "reimport": 0.06250609998824075
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 91,
+        "groupes": 31,
+        "empreinte": "bb6f1ff4e5f6af36d75cfd5cc734396ea474ab92f9ea707b5e33f61df1304861",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set10/cgmatt__nano_eeprom_programmer",
+      "entree": {
+        ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+        ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+      },
+      "reference": {
+        "cuivre": "9bdfcf66b5a31c45940d82b1eb34152a75d924590b04847a62e3bbbd42e46b67",
+        "recherche_ms": 13608.994499983964,
+        "vias": [
+          16,
+          16
+        ],
+        "longueur_mm": 2563.1995620448583,
+        "segments": 268,
+        "coudes": 188,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 15.310306100000162,
+          "engine": 13.665396300028078,
+          "native_ms": 1505.7,
+          "external": 1.5796634000143968,
+          "reimport": 0.09179499998572282
+        }
+      },
+      "test": {
+        "cuivre": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+        "recherche_ms": 13554.892499989364,
+        "vias": [
+          16,
+          16
+        ],
+        "longueur_mm": 2540.0436948978827,
+        "segments": 262,
+        "coudes": 182,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 15.277226400008658,
+          "engine": 13.622071099991444,
+          "native_ms": 1505.4,
+          "external": 1.4855607000063173,
+          "reimport": 0.11961799999698997
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 105,
+        "groupes": 47,
+        "empreinte": "ce3ad0ec2b110ca47301c3a2749be517dafbb1bfd5afde3362818a0eb712f166",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set10/unsignedarduino__esp32_camera_pcb",
+      "entree": {
+        ".kicad_pcb": "30171e8f73d0977363b4c5253c27f1b25c464dff09bacbb134fab00448594e2c",
+        ".kicad_pro": "f1ef62619a26a1e0fdae9c82a055c153172bbf54a4b6f75426f82c769c962112"
+      },
+      "reference": {
+        "cuivre": "3ee575fc773e5a9801ec0b583692d19c3f74fbe64c3bdb5e0549569727f5bc50",
+        "recherche_ms": 1526.6811000183225,
+        "vias": [
+          24,
+          24
+        ],
+        "longueur_mm": 1984.5415520707998,
+        "segments": 233,
+        "coudes": 140,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 3.7274822000181302,
+          "engine": 1.6875787999888416,
+          "native_ms": 1764.6,
+          "external": 1.6583190999808721,
+          "reimport": 0.047846299974480644
+        }
+      },
+      "test": {
+        "cuivre": "3ee575fc773e5a9801ec0b583692d19c3f74fbe64c3bdb5e0549569727f5bc50",
+        "recherche_ms": 2172.255400015274,
+        "vias": [
+          24,
+          24
+        ],
+        "longueur_mm": 1984.5415520707998,
+        "segments": 233,
+        "coudes": 140,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 4.366290499980096,
+          "engine": 2.3406937000108883,
+          "native_ms": 1765.4,
+          "external": 1.6521021999942604,
+          "reimport": 0.04689850000431761
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 135,
+        "groupes": 67,
+        "empreinte": "988a429ff79031d36b2436c3fd2813bb2695533c3a84afac85dc994f82140cef",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set15/bm_svf",
+      "entree": {
+        ".kicad_pcb": "50724997f09cbbe331081bb51a9959a37158eeec1ca8e4c7977834e5d5f1c835",
+        ".kicad_pro": "e840b6d9740657a430a85a6d7bd715e17fa729f6c5f5d71f59e4050c66f55967"
+      },
+      "reference": {
+        "cuivre": "d29d387765be76461ad850064f2cf688892f3d2abc44fa4b965be50eec385eef",
+        "recherche_ms": 5265.381699980935,
+        "vias": [
+          55,
+          55
+        ],
+        "longueur_mm": 1095.129160853775,
+        "segments": 354,
+        "coudes": 229,
+        "angles_vifs": 2,
+        "cms": {
+          "comparable": 54,
+          "improved": 7,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 8.511249599978328,
+          "engine": 5.323427199997241,
+          "native_ms": 2757.9,
+          "external": 1.465573299996322,
+          "reimport": 0.07097909998265095
+        }
+      },
+      "test": {
+        "cuivre": "e5854b1420a3397ab1fccd815275fcf52ab58ce271657e13265c2fecd04a7b64",
+        "recherche_ms": 7080.326499999501,
+        "vias": [
+          55,
+          55
+        ],
+        "longueur_mm": 1092.103169610406,
+        "segments": 352,
+        "coudes": 227,
+        "angles_vifs": 2,
+        "cms": {
+          "comparable": 54,
+          "improved": 7,
+          "axial_gained": 3,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 10.307796000008238,
+          "engine": 7.146293900004821,
+          "native_ms": 2774.7,
+          "external": 1.5077026000071783,
+          "reimport": 0.07675949999247678
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 105,
+        "groupes": 27,
+        "empreinte": "881060b13c9d29c1763c6a82b06271e29a8f27f76573024ce0b6f3080a84e5ce",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set19/spwm_sine_inverter",
+      "entree": {
+        ".kicad_pcb": "681977d34aa1d0dd5b62880ad9ea65a0cab255254ded32f1207bcc78f3a21baf",
+        ".kicad_pro": "88637c86ea52b8261d464869ad9f3d8ff50fe97c874658aebea7f20982f4948a"
+      },
+      "reference": {
+        "cuivre": "8292f00b965bd407c6cb5cac72dea05e2bc719aa94a1c4b30a5e428263ce2f0e",
+        "recherche_ms": 2914.1152999945916,
+        "vias": [
+          29,
+          29
+        ],
+        "longueur_mm": 1397.2471099584736,
+        "segments": 205,
+        "coudes": 127,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 2,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 6.192971000011312,
+          "engine": 3.625146299978951,
+          "native_ms": 2088.0,
+          "external": 2.068502600013744,
+          "reimport": 0.22023880001506768
+        }
+      },
+      "test": {
+        "cuivre": "8292f00b965bd407c6cb5cac72dea05e2bc719aa94a1c4b30a5e428263ce2f0e",
+        "recherche_ms": 3286.176699999487,
+        "vias": [
+          29,
+          29
+        ],
+        "longueur_mm": 1397.2471099584736,
+        "segments": 205,
+        "coudes": 127,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 2,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 6.635574599989923,
+          "engine": 3.9914388000033796,
+          "native_ms": 2179.7,
+          "external": 2.0403834999888204,
+          "reimport": 0.2225687000027392
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 101,
+        "groupes": 28,
+        "empreinte": "e33d930da9439b08cdad5de1cdc396e419c33098baf2b6139941d1316c08a17f",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set21/picofx_pump",
+      "entree": {
+        ".kicad_pcb": "d4859e08476fe28504782f41ace60e3e16802430394b8e1dceb76de55e538328",
+        ".kicad_pro": "e0966aa1dfdca70a755cec8b0d4c5c925af5097e136179130b1f2308b3bc1a50"
+      },
+      "reference": {
+        "cuivre": "68b237adfeeede379f46e17e58a36abbb6063e8eb505848525b9f8459bfeb006",
+        "recherche_ms": 5792.911500000628,
+        "vias": [
+          30,
+          30
+        ],
+        "longueur_mm": 2189.7544182175325,
+        "segments": 302,
+        "coudes": 210,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 46,
+          "improved": 3,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            7,
+            10,
+            11,
+            29
+          ]
+        },
+        "comparaisons": 9,
+        "constats": [
+          {
+            "starved_thermal": 1,
+            "unconnected_items": 1
+          },
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {},
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {
+            "unconnected_items": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 32.245054399973014,
+          "engine": 6.663696200004779,
+          "native_ms": 23833.8,
+          "external": 2.183656399982283,
+          "reimport": 0.1516587000223808
+        }
+      },
+      "test": {
+        "cuivre": "ac1f20f583e960bcb8afa810e29aaaef536f7549e1673aab35b6fd2e525f4b8d",
+        "recherche_ms": 9585.173600004055,
+        "vias": [
+          30,
+          30
+        ],
+        "longueur_mm": 2183.957694568905,
+        "segments": 299,
+        "coudes": 207,
+        "angles_vifs": 0,
+        "cms": {
+          "comparable": 46,
+          "improved": 3,
+          "axial_gained": 1,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            7,
+            10,
+            11,
+            29
+          ]
+        },
+        "comparaisons": 8,
+        "constats": [
+          {
+            "starved_thermal": 1,
+            "solder_mask_bridge": 2,
+            "unconnected_items": 1
+          },
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {
+            "starved_thermal": 1
+          },
+          {},
+          {
+            "unconnected_items": 1
+          }
+        ],
+        "reprise": {
+          "recovery_marginal_skipped": 0
+        },
+        "validé": true,
+        "temps": {
+          "total": 33.30375689998618,
+          "engine": 10.443460900016362,
+          "native_ms": 21226.6,
+          "external": 2.318352700007381,
+          "reimport": 0.13230270001804456
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 188,
+        "groupes": 51,
+        "empreinte": "6b874e86c72315f1b7fd45fde752d79428ffd1e2ab2d50b8d8ad48ce40476a35",
+        "non_connectes": 1
+      }
+    },
+    {
+      "carte": "set23/a7s_backplane",
+      "entree": {
+        ".kicad_pcb": "dc2e98e4619c40f159a5fa346a9eefd5d288f11a3e89ce29d75a8401bd81aa01",
+        ".kicad_pro": "be33d1cd6978349be09ebe12a5e851f14133ea76c755147ae372394f8f3fbb28"
+      },
+      "reference": {
+        "cuivre": "e123398613e68dd83dbd545f8d301b506a57fcba79acaf17a1c8357929f38d87",
+        "recherche_ms": 4767.39940000698,
+        "vias": [
+          21,
+          21
+        ],
+        "longueur_mm": 3169.1132936691642,
+        "segments": 413,
+        "coudes": 296,
+        "angles_vifs": 1,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 7,
+        "constats": [
+          {
+            "hole_clearance": 2
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {},
+          {
+            "hole_clearance": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 14.5623176000081,
+          "engine": 4.843925099994522,
+          "native_ms": 9573.2,
+          "external": 1.554256000003079,
+          "reimport": 0.08078289998229593
+        }
+      },
+      "test": {
+        "cuivre": "7ad7233e61f0684ef4c9d6d86f608319771df1d38a72fc1b08326f2d5b75065f",
+        "recherche_ms": 4721.420600020792,
+        "vias": [
+          21,
+          21
+        ],
+        "longueur_mm": 3160.9516376011616,
+        "segments": 414,
+        "coudes": 297,
+        "angles_vifs": 1,
+        "cms": {
+          "comparable": 0,
+          "improved": 0,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": []
+        },
+        "comparaisons": 1,
+        "constats": [
+          {}
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 6.554596700007096,
+          "engine": 4.778808899980504,
+          "native_ms": 1655.2,
+          "external": 1.601056299987249,
+          "reimport": 0.05998150000232272
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 135,
+        "groupes": 47,
+        "empreinte": "b1c4e9aee3af7b44c7d1a282e56661147b899ff7c1f3317cdce1195f4ac96583",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set22/esp32s3_m2_som",
+      "entree": {
+        ".kicad_pcb": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+        ".kicad_pro": "ecead2b1dbdbd36899fa0d231e027d9282454fe8d644221e4244fd3294758218",
+        ".kicad_dru": "f7d67a8c4a85972676ef086a2df884ce8d1e92fed50be599e098d705ebbc6927"
+      },
+      "reference": {
+        "cuivre": "29a8e041def74ac0e1eb7fa8c9263e052a7aeb6b26caba2691d2adbd77552525",
+        "recherche_ms": 7808.9495000022,
+        "vias": [
+          119,
+          119
+        ],
+        "longueur_mm": 1427.661434762355,
+        "segments": 720,
+        "coudes": 458,
+        "angles_vifs": 2,
+        "cms": {
+          "comparable": 216,
+          "improved": 6,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            20,
+            57
+          ]
+        },
+        "comparaisons": 17,
+        "constats": [
+          {
+            "clearance": 3
+          },
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 3
+          },
+          {
+            "clearance": 2
+          },
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 59.117182099987986,
+          "engine": 8.199335500015877,
+          "native_ms": 49749.399999999994,
+          "external": 2.6547536000143737,
+          "reimport": 0.12079879999510013
+        }
+      },
+      "test": {
+        "cuivre": "3828edf4a0a9df6d343cfbe8f56255a3c53b46619ebaf91b3a248c66bc724873",
+        "recherche_ms": 9836.404899979243,
+        "vias": [
+          119,
+          119
+        ],
+        "longueur_mm": 1424.2652630084067,
+        "segments": 722,
+        "coudes": 460,
+        "angles_vifs": 2,
+        "cms": {
+          "comparable": 216,
+          "improved": 5,
+          "axial_gained": 0,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            20,
+            41,
+            57
+          ]
+        },
+        "comparaisons": 19,
+        "constats": [
+          {
+            "clearance": 4
+          },
+          {},
+          {
+            "clearance": 4
+          },
+          {
+            "clearance": 2
+          },
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 2
+          },
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          },
+          {},
+          {
+            "clearance": 1
+          },
+          {},
+          {},
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          },
+          {
+            "clearance": 1
+          }
+        ],
+        "reprise": {
+          "recovery_marginal_skipped": 0
+        },
+        "validé": true,
+        "temps": {
+          "total": 62.53206030000001,
+          "engine": 10.15997239999706,
+          "native_ms": 51194.8,
+          "external": 2.806222799990792,
+          "reimport": 0.12303489999612793
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 284,
+        "groupes": 72,
+        "empreinte": "d86cc07b59f5bed8a0d9709e773f09e8f2a1bb0032bf4a44c48078a69b6f454a",
+        "non_connectes": 0
+      }
+    },
+    {
+      "carte": "set22/crazyflie_fpga_deck",
+      "entree": {
+        ".kicad_pcb": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+        ".kicad_pro": "6d34575d0be8328e372eaca921e2c61abc840cf42c5136f06000cf76c9926ec9"
+      },
+      "reference": {
+        "cuivre": "be61e24eda1d17a7c9d30b9d5dd717d566231c1f224d007ec0fb7321dc382e57",
+        "recherche_ms": 7688.105900015216,
+        "vias": [
+          216,
+          216
+        ],
+        "longueur_mm": 1308.0351514445053,
+        "segments": 1014,
+        "coudes": 408,
+        "angles_vifs": 6,
+        "cms": {
+          "comparable": 146,
+          "improved": 4,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            11,
+            14,
+            22,
+            25,
+            35,
+            36,
+            80,
+            81
+          ]
+        },
+        "comparaisons": 49,
+        "constats": [
+          {
+            "hole_clearance": 29
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 2
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 4
+          },
+          {
+            "hole_clearance": 1
+          }
+        ],
+        "reprise": {},
+        "validé": true,
+        "temps": {
+          "total": 88.74055859999498,
+          "engine": 8.17787319998024,
+          "native_ms": 79869.6,
+          "external": 2.202755700011039,
+          "reimport": 0.18395889998646453
+        }
+      },
+      "test": {
+        "cuivre": "b89c5e85c48c8f4b1d19474e6c1da0c323fb2d43724a8430910ae4ba6ca3d964",
+        "recherche_ms": 9569.632200000342,
+        "vias": [
+          216,
+          216
+        ],
+        "longueur_mm": 1309.3611666576833,
+        "segments": 1018,
+        "coudes": 412,
+        "angles_vifs": 6,
+        "cms": {
+          "comparable": 146,
+          "improved": 3,
+          "axial_gained": 2,
+          "degraded": 0,
+          "lost": []
+        },
+        "exclusions": {
+          "g5_rejected_nets": [],
+          "native_drc_rejected_nets": [
+            11,
+            14,
+            22,
+            25,
+            35,
+            36,
+            80,
+            81,
+            86
+          ]
+        },
+        "comparaisons": 50,
+        "constats": [
+          {
+            "hole_clearance": 29
+          },
+          {
+            "hole_clearance": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 4
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 4
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 2
+          },
+          {
+            "hole_clearance": 5
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 4
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 2
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 3
+          },
+          {},
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 4
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 2
+          },
+          {
+            "hole_clearance": 5
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 3
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          },
+          {
+            "hole_clearance": 1
+          }
+        ],
+        "reprise": {
+          "recovery_marginal_skipped": 3
+        },
+        "validé": true,
+        "temps": {
+          "total": 93.91784890001873,
+          "engine": 10.05362160000368,
+          "native_ms": 83163.2,
+          "external": 2.212836199993035,
+          "reimport": 0.1794283000053838
+        }
+      },
+      "groupes_identiques_apres_remplissage": {
+        "pads": 592,
+        "groupes": 93,
+        "empreinte": "6f0c3cd7f2f5fb60e46b0f22a0103720364cda8c73d274613152f761e8cb08e1",
+        "non_connectes": 0
+      }
+    }
+  ],
+  "controle_sans_4c": {
+    "carte": "set22/crazyflie_fpga_deck",
+    "modules_reprise": "9b0885e",
+    "signature": "b89c5e85c48c8f4b1d19474e6c1da0c323fb2d43724a8430910ae4ba6ca3d964",
+    "comparaisons": 54,
+    "temps_s": 109.26245670000208,
+    "validation_ms": 98391.1,
+    "validé": true
+  }
+}

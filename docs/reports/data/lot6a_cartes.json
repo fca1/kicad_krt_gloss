@@ -1,0 +1,2883 @@
+[
+  {
+    "board": "set17/rfswitch01",
+    "inputs": {
+      ".kicad_pcb": "e206ee93214503482470c0f354031cb5432c28d2cc939ce3f1ce8d02da2a2a22",
+      ".kicad_pro": "f3fde419245972ebf0a83a870835077425db802c348af1377794150a421f09a1"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 1.067941699991934,
+      "total": 3.015252799988957,
+      "external": 1.6012768000073265,
+      "copper_sha256": "bfe9e75b3e97bacc7db8c6ec089878b91413da1190fe9e8226cc9552870a3104",
+      "via_out": 290,
+      "native_length_mm": 281.0622807337064,
+      "native_ms": 1669.3,
+      "stats": {
+        "algorithm_ms": 300.347,
+        "search_ms": 898.5262000060175,
+        "final_validation_ms": 168.57619999791496,
+        "total_ms": 1067.123,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.212,
+        "via_algorithm_ms": 11.879,
+        "pad_algorithm_ms": 23.637,
+        "node_algorithm_ms": 4.715,
+        "via_nudges_proposed": 1,
+        "refine_via_algorithm_ms": 31.43,
+        "equal_length_algorithm_ms": 4.99,
+        "merge_algorithm_ms": 10.765,
+        "g4_algorithm_ms": 104.228,
+        "g5_algorithm_ms": 168.576,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 204,
+        "duplicates": 4,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 962375,
+        "edits": 2,
+        "ms": 372.17,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 1.643253599992022,
+      "total": 3.616667599999346,
+      "external": 1.6677133000048343,
+      "copper_sha256": "bfe9e75b3e97bacc7db8c6ec089878b91413da1190fe9e8226cc9552870a3104",
+      "via_out": 290,
+      "native_length_mm": 281.0622807337064,
+      "native_ms": 1669.9,
+      "stats": {
+        "algorithm_ms": 526.308,
+        "search_ms": 1372.7365000231657,
+        "final_validation_ms": 269.3015999975614,
+        "total_ms": 1642.068,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.443,
+        "via_algorithm_ms": 25.742,
+        "pad_algorithm_ms": 54.423,
+        "node_algorithm_ms": 10.559,
+        "via_nudges_proposed": 1,
+        "refine_via_algorithm_ms": 58.995000000000005,
+        "equal_length_algorithm_ms": 10.035,
+        "merge_algorithm_ms": 26.844,
+        "g4_algorithm_ms": 215.133,
+        "g5_algorithm_ms": 269.302,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 204,
+        "duplicates": 4,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 962375,
+        "edits": 2,
+        "ms": 432.38,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 0.20884060000000007,
+      "Autre Python": 0.06057869999999999,
+      "KRT": 0.4679493999999997,
+      "Plugin": 0.0059156,
+      "Gloss": 0.4385798000000005,
+      "NumPy": 0.10367149999999996,
+      "Attentes": 0.34623270000000006
+    },
+    "own_by_lot": {
+      "-": 1.2768000000000002,
+      "6C": 0.11437700000000002,
+      "6E pads": 0.025824899999999994,
+      "6B": 0.1834927000000002,
+      "6D": 0.013698199999999999,
+      "6E conjoint": 0.0175755
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 2
+    },
+    "output": {
+      "sha256": "b58763d4a33f4c32742a8ac23573d3d209212e4d9d6d68c04c4100a0eae21378",
+      "mm": 281.0623312882913,
+      "segments": 135,
+      "bends": 42,
+      "sharp": 0
+    },
+    "calls": 2514703,
+    "top_gloss": [
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 2598,
+        "own_s": 0.0321135,
+        "cumulative_s": 0.059744900000000004
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 2598,
+        "own_s": 0.025643500000000003,
+        "cumulative_s": 0.0313442
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 1528,
+        "own_s": 0.0248384,
+        "cumulative_s": 0.0615097
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 2746,
+        "own_s": 0.017999900000000003,
+        "cumulative_s": 0.0498573
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 1006,
+        "own_s": 0.0172199,
+        "cumulative_s": 0.0770893
+      },
+      {
+        "file": "dgloss/same_net_index.py",
+        "line": 70,
+        "function": "near",
+        "calls": 2732,
+        "own_s": 0.0170195,
+        "cumulative_s": 0.03145
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 3383,
+        "own_s": 0.0168628,
+        "cumulative_s": 0.2472272
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 54,
+        "function": "simplify",
+        "calls": 2306,
+        "own_s": 0.0098591,
+        "cumulative_s": 0.0108164
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 16,
+        "function": "candidate_bounds",
+        "calls": 4927,
+        "own_s": 0.0094785,
+        "cumulative_s": 0.026352700000000003
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 18,
+        "function": "<genexpr>",
+        "calls": 29562,
+        "own_s": 0.008897200000000001,
+        "cumulative_s": 0.0111001
+      }
+    ]
+  },
+  {
+    "board": "set23/micro_dmm",
+    "inputs": {
+      ".kicad_pcb": "e4c246f797d22445c3821edc722a0a02b92039e07b9f2257c3b2b4c8b34e05a9",
+      ".kicad_pro": "cb63de7119e92da1d8d28c725650b4acb16b7f168e799d630bae901fd75db35c"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 0.8823617000016384,
+      "total": 5.86031190000358,
+      "external": 2.229590900009498,
+      "copper_sha256": "188561999e5a30f60ba0826d48e9b14c002841432c01c0294efd37188edc36d4",
+      "via_out": 18,
+      "native_length_mm": 407.50257974010304,
+      "native_ms": 4718.7,
+      "stats": {
+        "algorithm_ms": 456.4,
+        "search_ms": 795.9358000080101,
+        "final_validation_ms": 85.00849999836646,
+        "total_ms": 880.978,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 5.722,
+        "via_algorithm_ms": 10.475,
+        "pad_algorithm_ms": 118.364,
+        "node_algorithm_ms": 0.993,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 36.071,
+        "equal_length_algorithm_ms": 7.199,
+        "merge_algorithm_ms": 15.627,
+        "g4_algorithm_ms": 76.963,
+        "g5_algorithm_ms": 85.008,
+        "vias_removed": 1
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 35,
+        "columns": 0,
+        "ms": 8.25
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          10,
+          15
+        ]
+      }
+    },
+    "profile": {
+      "engine": 1.5463327000034042,
+      "total": 6.261429200007115,
+      "external": 1.6835128999955487,
+      "copper_sha256": "188561999e5a30f60ba0826d48e9b14c002841432c01c0294efd37188edc36d4",
+      "via_out": 18,
+      "native_length_mm": 407.50257974010304,
+      "native_ms": 4488.7,
+      "stats": {
+        "algorithm_ms": 765.345,
+        "search_ms": 1410.6061999918893,
+        "final_validation_ms": 134.5976000011433,
+        "total_ms": 1545.23,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 11.149,
+        "via_algorithm_ms": 19.404,
+        "pad_algorithm_ms": 214.628,
+        "node_algorithm_ms": 2.289,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 72.049,
+        "equal_length_algorithm_ms": 17.113,
+        "merge_algorithm_ms": 34.7,
+        "g4_algorithm_ms": 165.887,
+        "g5_algorithm_ms": 134.598,
+        "vias_removed": 1
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 35,
+        "columns": 0,
+        "ms": 17.96
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          10,
+          15
+        ]
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.039870400000000014,
+      "NumPy": 0.1369659,
+      "Gloss": 0.4354898999999999,
+      "Plugin": 0.007150900000000001,
+      "KRT": 0.7009931999999996,
+      "Natif divers": 0.21081690000000017,
+      "Attentes": 7.8e-06
+    },
+    "own_by_lot": {
+      "-": 1.1882268999999999,
+      "6E pads": 0.029718299999999996,
+      "6C": 0.13407600000000003,
+      "6D": 0.014938500000000002,
+      "6E conjoint": 0.0115122,
+      "6B": 0.15282310000000005
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 2
+    },
+    "output": {
+      "sha256": "c695d9000506b70dae02126634fc3555457043b55116890aa1069060425f8bc1",
+      "mm": 407.50257974010265,
+      "segments": 146,
+      "bends": 72,
+      "sharp": 1
+    },
+    "calls": 2675554,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 2178,
+        "own_s": 0.0433882,
+        "cumulative_s": 0.12004440000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 1853,
+        "own_s": 0.029883700000000003,
+        "cumulative_s": 0.07404000000000001
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 2073,
+        "own_s": 0.0196073,
+        "cumulative_s": 0.023781200000000002
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 2154,
+        "own_s": 0.0158766,
+        "cumulative_s": 0.06369670000000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 3314,
+        "own_s": 0.015235,
+        "cumulative_s": 0.4529267
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 54,
+        "function": "simplify",
+        "calls": 4325,
+        "own_s": 0.0137362,
+        "cumulative_s": 0.0151465
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 5037,
+        "own_s": 0.012731800000000001,
+        "cumulative_s": 0.0248932
+      },
+      {
+        "file": "dgloss/algorithm.py",
+        "line": 259,
+        "function": "_shortest_path",
+        "calls": 316,
+        "own_s": 0.0115753,
+        "cumulative_s": 0.023045200000000002
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 16,
+        "function": "candidate_bounds",
+        "calls": 3346,
+        "own_s": 0.0066985000000000005,
+        "cumulative_s": 0.018514700000000002
+      },
+      {
+        "file": "dgloss/algorithm.py",
+        "line": 334,
+        "function": "_best_chain_replacement",
+        "calls": 128,
+        "own_s": 0.006342700000000001,
+        "cumulative_s": 0.7499785
+      }
+    ]
+  },
+  {
+    "board": "set1/megadesk",
+    "inputs": {
+      ".kicad_pcb": "9e7b153c4fcc5415073092c73a66d13319664cfda86c0d12d3e82205ece7cae2",
+      ".kicad_pro": "884d23ffbaefb14ba8ecd821bc13d4789d54410813881060509ecfbfd215e0b7"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 2.3463562999968417,
+      "total": 4.286876300000586,
+      "external": 1.7539808000146877,
+      "copper_sha256": "8aae2a527a268f99859c94eab1ab2038e857dad6543b6728dd0913807e8f6e9a",
+      "via_out": 63,
+      "native_length_mm": 502.7115034627837,
+      "native_ms": 1628.1,
+      "stats": {
+        "algorithm_ms": 416.973,
+        "search_ms": 1604.4018999964464,
+        "final_validation_ms": 740.6736999982968,
+        "total_ms": 2345.095,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.385,
+        "via_algorithm_ms": 2.609,
+        "pad_algorithm_ms": 154.077,
+        "node_algorithm_ms": 3.8169999999999997,
+        "via_nudges_proposed": 8,
+        "refine_via_algorithm_ms": 330.25199999999995,
+        "equal_length_algorithm_ms": 13.396,
+        "merge_algorithm_ms": 5.756,
+        "g4_algorithm_ms": 311.518,
+        "g5_algorithm_ms": 740.674,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 1358,
+        "duplicates": 12,
+        "columns": 51,
+        "solves": 1,
+        "rounds": 2,
+        "proposed_nm": 3065535,
+        "edits": 6,
+        "ms": 509.4,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [
+          7
+        ],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 4.0005917999951635,
+      "total": 6.077273400005652,
+      "external": 1.7053267000010237,
+      "copper_sha256": "8aae2a527a268f99859c94eab1ab2038e857dad6543b6728dd0913807e8f6e9a",
+      "via_out": 63,
+      "native_length_mm": 502.7115034627837,
+      "native_ms": 1750.0,
+      "stats": {
+        "algorithm_ms": 760.129,
+        "search_ms": 2830.53390000714,
+        "final_validation_ms": 1168.5401999857277,
+        "total_ms": 3999.103,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.144,
+        "via_algorithm_ms": 5.964,
+        "pad_algorithm_ms": 299.776,
+        "node_algorithm_ms": 7.57,
+        "via_nudges_proposed": 8,
+        "refine_via_algorithm_ms": 696.264,
+        "equal_length_algorithm_ms": 30.923000000000002,
+        "merge_algorithm_ms": 10.68,
+        "g4_algorithm_ms": 661.813,
+        "g5_algorithm_ms": 1168.54,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 1358,
+        "duplicates": 12,
+        "columns": 51,
+        "solves": 1,
+        "rounds": 2,
+        "proposed_nm": 3065535,
+        "edits": 6,
+        "ms": 725.6,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [
+          7
+        ],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.0966022999999999,
+      "KRT": 1.6608981999999992,
+      "Gloss": 1.0942769999999997,
+      "Plugin": 0.011672400000000001,
+      "NumPy": 0.24699269999999998,
+      "Natif divers": 0.45563600000000004,
+      "Attentes": 0.38659230000000006
+    },
+    "own_by_lot": {
+      "-": 3.043320299999996,
+      "6E pads": 0.029199000000000003,
+      "6C": 0.26286819999999994,
+      "6D": 0.110633,
+      "6B": 0.38569260000000005,
+      "6E conjoint": 0.12095780000000002
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 4
+    },
+    "output": {
+      "sha256": "134038ef53ac39674eed5c78a42cc438fb81fe96f7457e7fcd050c3ccd87dd72",
+      "mm": 502.71150346278336,
+      "segments": 159,
+      "bends": 87,
+      "sharp": 0
+    },
+    "calls": 6703347,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 6454,
+        "own_s": 0.1138657,
+        "cumulative_s": 0.2912806
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 3508,
+        "own_s": 0.0591158,
+        "cumulative_s": 0.13538360000000002
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 7757,
+        "own_s": 0.058382800000000006,
+        "cumulative_s": 0.2650709
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 16934,
+        "own_s": 0.0392326,
+        "cumulative_s": 0.07454140000000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 10188,
+        "own_s": 0.037525300000000004,
+        "cumulative_s": 0.6819463
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 39,
+        "function": "_octolinear_points",
+        "calls": 27246,
+        "own_s": 0.0184678,
+        "cumulative_s": 0.025247000000000002
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 356,
+        "function": "segment_clears",
+        "calls": 14196,
+        "own_s": 0.0168057,
+        "cumulative_s": 0.7198418000000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 16,
+        "function": "candidate_bounds",
+        "calls": 6548,
+        "own_s": 0.0134339,
+        "cumulative_s": 0.037577200000000005
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 227,
+        "function": "_effective_clearance",
+        "calls": 12186,
+        "own_s": 0.013247700000000001,
+        "cumulative_s": 0.022338900000000002
+      },
+      {
+        "file": "dgloss/via_mobile.py",
+        "line": 147,
+        "function": "move_mobile_vias",
+        "calls": 4,
+        "own_s": 0.0131613,
+        "cumulative_s": 0.7022399
+      }
+    ]
+  },
+  {
+    "board": "set10/cgmatt__nano_eeprom_programmer",
+    "inputs": {
+      ".kicad_pcb": "b7d2a7c3d7ea193bb394bcb3987cfb141230d3db0e294744a8a0b263f9b93673",
+      ".kicad_pro": "f3ec376432a5bae8b7787b8318069800509ed3ce060c5b3d635186c7759314e8"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 11.979587200010428,
+      "total": 13.581139699992491,
+      "external": 1.4744644000020344,
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "via_out": 16,
+      "native_length_mm": 2540.0436948978827,
+      "native_ms": 1476.8,
+      "stats": {
+        "algorithm_ms": 3069.318,
+        "search_ms": 11927.492800023174,
+        "final_validation_ms": 50.16529999556951,
+        "total_ms": 11977.68,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.123,
+        "via_algorithm_ms": 7.0329999999999995,
+        "pad_algorithm_ms": 3488.469,
+        "node_algorithm_ms": 4550.044,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 40.273,
+        "equal_length_algorithm_ms": 28.151000000000003,
+        "merge_algorithm_ms": 10.002,
+        "g4_algorithm_ms": 6085.351,
+        "g5_algorithm_ms": 50.165,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 160,
+        "columns": 3,
+        "solves": 4,
+        "cuts": 3,
+        "ms": 367.65
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 23.88923309999518,
+      "total": 25.553066199994646,
+      "external": 1.4251439000072423,
+      "copper_sha256": "5cce383657f47539bb5bcadb70dde62b14c6a53b0713735b6e9e98265f5cfcd9",
+      "via_out": 16,
+      "native_length_mm": 2540.0436948978827,
+      "native_ms": 1533.5,
+      "stats": {
+        "algorithm_ms": 5505.089,
+        "search_ms": 23759.610999986762,
+        "final_validation_ms": 127.07820002106018,
+        "total_ms": 23886.718,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 2.71,
+        "via_algorithm_ms": 14.304,
+        "pad_algorithm_ms": 6518.605,
+        "node_algorithm_ms": 10488.041,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 72.13300000000001,
+        "equal_length_algorithm_ms": 78.131,
+        "merge_algorithm_ms": 23.401,
+        "g4_algorithm_ms": 13495.87,
+        "g5_algorithm_ms": 127.078,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 160,
+        "columns": 3,
+        "solves": 4,
+        "cuts": 3,
+        "ms": 416.32
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 3.2099042000000004,
+      "NumPy": 1.1600887,
+      "Autre Python": 0.1605064,
+      "Gloss": 11.4837585,
+      "Plugin": 0.0156926,
+      "KRT": 7.041251,
+      "Attentes": 0.3558708000000001
+    },
+    "own_by_lot": {
+      "-": 12.279025499999975,
+      "6E pads": 1.7979383999999992,
+      "6C": 6.590774800000002,
+      "6B": 2.7288064000000003,
+      "6E conjoint": 0.02027980000000001,
+      "6D": 0.010247299999999997
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 0
+    },
+    "output": {
+      "sha256": "5a2cac70c04bc177cbd5b7183ea57c873dadfa68f88ad29ca2cb716355ad0e35",
+      "mm": 2540.0436948978827,
+      "segments": 262,
+      "bends": 182,
+      "sharp": 0
+    },
+    "calls": 57378687,
+    "top_gloss": [
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 93159,
+        "own_s": 2.9926409,
+        "cumulative_s": 6.953874300000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 49668,
+        "own_s": 0.9859472,
+        "cumulative_s": 2.5233362
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 131,
+        "function": "<genexpr>",
+        "calls": 4300344,
+        "own_s": 0.7088468,
+        "cumulative_s": 0.784602
+      },
+      {
+        "file": "dgloss/pad_terminals.py",
+        "line": 127,
+        "function": "_new_boundary_right_angle",
+        "calls": 95178,
+        "own_s": 0.5287149,
+        "cumulative_s": 2.1521066
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 151872,
+        "own_s": 0.47110660000000004,
+        "cumulative_s": 0.8918915000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 128386,
+        "own_s": 0.4156965,
+        "cumulative_s": 1.3417970000000001
+      },
+      {
+        "file": "dgloss/sliding_nodes.py",
+        "line": 196,
+        "function": "<listcomp>",
+        "calls": 46204,
+        "own_s": 0.40247520000000003,
+        "cumulative_s": 0.5011112
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 39763,
+        "own_s": 0.33777820000000003,
+        "cumulative_s": 1.9920816000000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 88434,
+        "own_s": 0.2816253,
+        "cumulative_s": 5.636053400000001
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 30385,
+        "own_s": 0.26590790000000003,
+        "cumulative_s": 0.32260700000000003
+      }
+    ]
+  },
+  {
+    "board": "set10/unsignedarduino__esp32_camera_pcb",
+    "inputs": {
+      ".kicad_pcb": "30171e8f73d0977363b4c5253c27f1b25c464dff09bacbb134fab00448594e2c",
+      ".kicad_pro": "f1ef62619a26a1e0fdae9c82a055c153172bbf54a4b6f75426f82c769c962112"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 1.6818610000191256,
+      "total": 3.612845199997537,
+      "external": 1.5923744999745395,
+      "copper_sha256": "3ee575fc773e5a9801ec0b583692d19c3f74fbe64c3bdb5e0549569727f5bc50",
+      "via_out": 24,
+      "native_length_mm": 1984.5415520707998,
+      "native_ms": 1666.7,
+      "stats": {
+        "algorithm_ms": 479.769,
+        "search_ms": 1539.0966999984812,
+        "final_validation_ms": 140.7478000037372,
+        "total_ms": 1679.865,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 11.042,
+        "via_algorithm_ms": 1.482,
+        "pad_algorithm_ms": 588.694,
+        "node_algorithm_ms": 2.65,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 274.27099999999996,
+        "equal_length_algorithm_ms": 8.504999999999999,
+        "merge_algorithm_ms": 5.266,
+        "g4_algorithm_ms": 245.602,
+        "g5_algorithm_ms": 140.748,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 408,
+        "duplicates": 9,
+        "columns": 0,
+        "ms": 62.39
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 2.7832325999916065,
+      "total": 4.785167900001397,
+      "external": 1.6027682999847457,
+      "copper_sha256": "3ee575fc773e5a9801ec0b583692d19c3f74fbe64c3bdb5e0549569727f5bc50",
+      "via_out": 24,
+      "native_length_mm": 1984.5415520707998,
+      "native_ms": 1733.7,
+      "stats": {
+        "algorithm_ms": 728.097,
+        "search_ms": 2583.25659998809,
+        "final_validation_ms": 197.66669999808073,
+        "total_ms": 2780.969,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 25.018,
+        "via_algorithm_ms": 3.6,
+        "pad_algorithm_ms": 1018.819,
+        "node_algorithm_ms": 5.359999999999999,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 482.887,
+        "equal_length_algorithm_ms": 19.618,
+        "merge_algorithm_ms": 10.129,
+        "g4_algorithm_ms": 487.749,
+        "g5_algorithm_ms": 197.667,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 408,
+        "duplicates": 9,
+        "columns": 0,
+        "ms": 114.53
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 0.3450259,
+      "Autre Python": 0.07612529999999999,
+      "KRT": 0.9160722000000004,
+      "Gloss": 1.1215745999999984,
+      "NumPy": 0.2684787,
+      "Plugin": 0.0045524,
+      "Attentes": 7.100000000000001e-06
+    },
+    "own_by_lot": {
+      "-": 1.7140741999999978,
+      "6B": 0.4556520000000002,
+      "6E pads": 0.05864240000000001,
+      "6D": 0.07350980000000006,
+      "6C": 0.3652816000000001,
+      "6E conjoint": 0.06467619999999999
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 0
+    },
+    "output": {
+      "sha256": "2dd59dabb6bded2ea34899dc58e8a3cdfead8e004efb61d434185597fd3c7c5b",
+      "mm": 1984.5415520707995,
+      "segments": 233,
+      "bends": 140,
+      "sharp": 0
+    },
+    "calls": 4788815,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 8213,
+        "own_s": 0.16941900000000001,
+        "cumulative_s": 0.43266590000000005
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 8187,
+        "own_s": 0.07928310000000001,
+        "cumulative_s": 0.18274210000000002
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 7250,
+        "own_s": 0.060011300000000004,
+        "cumulative_s": 0.35307170000000004
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 22101,
+        "own_s": 0.055924400000000006,
+        "cumulative_s": 0.10697240000000001
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 14030,
+        "own_s": 0.0433766,
+        "cumulative_s": 1.0310575
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 4947,
+        "own_s": 0.0428441,
+        "cumulative_s": 0.0518068
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 8220,
+        "own_s": 0.027858200000000003,
+        "cumulative_s": 0.08692290000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 39,
+        "function": "_octolinear_points",
+        "calls": 36297,
+        "own_s": 0.0241833,
+        "cumulative_s": 0.033185900000000004
+      },
+      {
+        "file": "dgloss/pad_terminals.py",
+        "line": 154,
+        "function": "_best_pad_connector",
+        "calls": 217,
+        "own_s": 0.0200373,
+        "cumulative_s": 0.9838421
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 356,
+        "function": "segment_clears",
+        "calls": 17643,
+        "own_s": 0.019677,
+        "cumulative_s": 1.0777021
+      }
+    ]
+  },
+  {
+    "board": "set11/meshbot_v1",
+    "inputs": {
+      ".kicad_pcb": "d64c5af47863da7a027836d59d3ddbc89b69e7edf5e1c415a341773604814bae",
+      ".kicad_pro": "1606ffe624ff9d618d1d65bd22768fe38633a1d044c031e6424adc7a5947a1bb"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 5.820627500012051,
+      "total": 7.559375199984061,
+      "external": 1.5433214000076987,
+      "copper_sha256": "93418178a2c68026c89daec7bd71aa7c33618a1b22f95adc0f511517a3235a2a",
+      "via_out": 160,
+      "native_length_mm": 2615.669125253236,
+      "native_ms": 1530.3,
+      "stats": {
+        "algorithm_ms": 364.883,
+        "search_ms": 5740.090599982068,
+        "final_validation_ms": 77.20130000961944,
+        "total_ms": 5817.315,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 114.813,
+        "via_algorithm_ms": 178.818,
+        "pad_algorithm_ms": 168.422,
+        "node_algorithm_ms": 84.432,
+        "via_nudges_proposed": 97,
+        "refine_via_algorithm_ms": 2649.593,
+        "equal_length_algorithm_ms": 45.492999999999995,
+        "merge_algorithm_ms": 61.328,
+        "g4_algorithm_ms": 1422.504,
+        "g5_algorithm_ms": 77.201,
+        "vias_removed": 4
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 9681,
+        "duplicates": 150,
+        "columns": 160,
+        "solves": 3,
+        "rounds": 3,
+        "proposed_nm": 37526348,
+        "edits": 47,
+        "ms": 1812.67,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 11.259400300012203,
+      "total": 13.001536900002975,
+      "external": 1.689734400017187,
+      "copper_sha256": "93418178a2c68026c89daec7bd71aa7c33618a1b22f95adc0f511517a3235a2a",
+      "via_out": 160,
+      "native_length_mm": 2615.669125253236,
+      "native_ms": 1532.1,
+      "stats": {
+        "algorithm_ms": 651.6560000000001,
+        "search_ms": 11058.92959999619,
+        "final_validation_ms": 196.61069998983294,
+        "total_ms": 11255.576,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 254.999,
+        "via_algorithm_ms": 370.933,
+        "pad_algorithm_ms": 359.02,
+        "node_algorithm_ms": 173.981,
+        "via_nudges_proposed": 97,
+        "refine_via_algorithm_ms": 5442.23,
+        "equal_length_algorithm_ms": 115.133,
+        "merge_algorithm_ms": 160.776,
+        "g4_algorithm_ms": 2892.783,
+        "g5_algorithm_ms": 196.611,
+        "vias_removed": 4
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 9681,
+        "duplicates": 150,
+        "columns": 160,
+        "solves": 3,
+        "rounds": 3,
+        "proposed_nm": 37526348,
+        "edits": 47,
+        "ms": 3096.73,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 1.6763615000000005,
+      "Autre Python": 0.13109069999999995,
+      "KRT": 3.8155319999999984,
+      "NumPy": 0.6872917999999999,
+      "Plugin": 0.0536588,
+      "Gloss": 4.359643799999997,
+      "Attentes": 0.34514620000000007
+    },
+    "own_by_lot": {
+      "-": 7.32468049999999,
+      "6E pads": 0.0647488,
+      "6C": 0.5903349999999998,
+      "6B": 1.4953819000000002,
+      "6D": 0.8632435000000003,
+      "6E conjoint": 0.7303350999999999
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 2
+    },
+    "output": {
+      "sha256": "1fae3ddbaf67d5c6a5b5277a924f720ce0e2f51cd26a50c59dfe00d9a122ffe3",
+      "mm": 2615.6691252532337,
+      "segments": 473,
+      "bends": 204,
+      "sharp": 0
+    },
+    "calls": 24808232,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 17064,
+        "own_s": 0.2843351,
+        "cumulative_s": 0.6505062
+      },
+      {
+        "file": "dgloss/via_mobile.py",
+        "line": 131,
+        "function": "_creates_boundary_right_angle",
+        "calls": 34200,
+        "own_s": 0.2119665,
+        "cumulative_s": 0.8336139
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 21266,
+        "own_s": 0.1767841,
+        "cumulative_s": 0.867388
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 12363,
+        "own_s": 0.1562966,
+        "cumulative_s": 0.2943912
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 73482,
+        "own_s": 0.15212330000000002,
+        "cumulative_s": 0.2965938
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 12359,
+        "own_s": 0.122411,
+        "cumulative_s": 0.15911270000000002
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 28591,
+        "own_s": 0.1205813,
+        "cumulative_s": 2.3226753
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 2155,
+        "own_s": 0.10291510000000001,
+        "cumulative_s": 0.2747221
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 39,
+        "function": "_octolinear_points",
+        "calls": 113077,
+        "own_s": 0.0758376,
+        "cumulative_s": 0.1039259
+      },
+      {
+        "file": "dgloss/profiles.py",
+        "line": 25,
+        "function": "direction",
+        "calls": 126429,
+        "own_s": 0.073703,
+        "cumulative_s": 0.1364998
+      }
+    ]
+  },
+  {
+    "board": "set12/tensorrail_mini",
+    "inputs": {
+      ".kicad_pcb": "c767906ecd54c0097234b28142d6f5c346fc5a8f7e37622d937085ec04f28ad3",
+      ".kicad_pro": "55a5489aaccc2ce697b91009af55df1529759b1bb49f05bdf77ad97aaff023dd"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 7.346496199985268,
+      "total": 9.10522779999883,
+      "external": 1.5029005999967922,
+      "copper_sha256": "0eb5e9a36595483255a0dd23b2a9f85dd227d56c5e911b4b8f888aaca89c1711",
+      "via_out": 43,
+      "native_length_mm": 2411.439520701587,
+      "native_ms": 1548.2,
+      "stats": {
+        "algorithm_ms": 2788.391,
+        "search_ms": 7198.936000000685,
+        "final_validation_ms": 144.60040000267327,
+        "total_ms": 7343.568,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 15.366,
+        "via_algorithm_ms": 156.301,
+        "pad_algorithm_ms": 821.475,
+        "node_algorithm_ms": 160.257,
+        "via_nudges_proposed": 11,
+        "refine_via_algorithm_ms": 895.493,
+        "equal_length_algorithm_ms": 85.452,
+        "merge_algorithm_ms": 87.434,
+        "g4_algorithm_ms": 1395.28,
+        "g5_algorithm_ms": 144.6,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 5173,
+        "duplicates": 8,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 3,
+        "proposed_nm": 7124964,
+        "edits": 9,
+        "ms": 983.73,
+        "merged": 1
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 18.53288220000104,
+      "total": 20.33425110002281,
+      "external": 1.519401099998504,
+      "copper_sha256": "0eb5e9a36595483255a0dd23b2a9f85dd227d56c5e911b4b8f888aaca89c1711",
+      "via_out": 43,
+      "native_length_mm": 2411.439520701587,
+      "native_ms": 1563.3,
+      "stats": {
+        "algorithm_ms": 7988.88,
+        "search_ms": 18263.615200005006,
+        "final_validation_ms": 265.8512000052724,
+        "total_ms": 18529.504,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 37.614,
+        "via_algorithm_ms": 334.96500000000003,
+        "pad_algorithm_ms": 1887.8939999999998,
+        "node_algorithm_ms": 398.031,
+        "via_nudges_proposed": 11,
+        "refine_via_algorithm_ms": 2005.94,
+        "equal_length_algorithm_ms": 265.557,
+        "merge_algorithm_ms": 265.081,
+        "g4_algorithm_ms": 3704.094,
+        "g5_algorithm_ms": 265.851,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 5173,
+        "duplicates": 8,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 3,
+        "proposed_nm": 7124964,
+        "edits": 9,
+        "ms": 2094.48,
+        "merged": 1
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 2.635977699999999,
+      "Autre Python": 0.10365360000000005,
+      "KRT": 7.357073399999992,
+      "Gloss": 6.950507199999992,
+      "Plugin": 0.1485001,
+      "NumPy": 0.7087451,
+      "Attentes": 0.44860920000000004
+    },
+    "own_by_lot": {
+      "-": 13.33883860000001,
+      "6E pads": 0.29993909999999974,
+      "6B": 1.6185002000000004,
+      "6C": 2.2524832999999997,
+      "6E conjoint": 0.4991298000000002,
+      "6D": 0.3441753000000001
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 15
+    },
+    "output": {
+      "sha256": "103319064faf828afb2e88729c03262dc4da18c1b8675ae8bfad2a1b5f97d812",
+      "mm": 2411.439520701588,
+      "segments": 581,
+      "bends": 338,
+      "sharp": 14
+    },
+    "calls": 39640941,
+    "top_gloss": [
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 16142,
+        "own_s": 0.8552206000000001,
+        "cumulative_s": 1.7875749
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 14677,
+        "own_s": 0.5959745000000001,
+        "cumulative_s": 1.0204749
+      },
+      {
+        "file": "dgloss/finish_refine.py",
+        "line": 19,
+        "function": "turns",
+        "calls": 1848,
+        "own_s": 0.25442210000000004,
+        "cumulative_s": 0.6384269
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 16,
+        "function": "native",
+        "calls": 496070,
+        "own_s": 0.24475970000000002,
+        "cumulative_s": 0.5608857
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 17,
+        "function": "<genexpr>",
+        "calls": 1488210,
+        "own_s": 0.2411646,
+        "cumulative_s": 0.316126
+      },
+      {
+        "file": "dgloss/finish_terminals.py",
+        "line": 58,
+        "function": "visible_entries",
+        "calls": 1007,
+        "own_s": 0.21672940000000002,
+        "cumulative_s": 0.8741666
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 13192,
+        "own_s": 0.2032326,
+        "cumulative_s": 0.40788290000000005
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 18798,
+        "own_s": 0.1980452,
+        "cumulative_s": 0.9776572000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 60316,
+        "own_s": 0.16821940000000002,
+        "cumulative_s": 0.31264640000000005
+      },
+      {
+        "file": "dgloss/same_net_index.py",
+        "line": 70,
+        "function": "near",
+        "calls": 43486,
+        "own_s": 0.1542799,
+        "cumulative_s": 0.46177660000000004
+      }
+    ]
+  },
+  {
+    "board": "set15/bm_svf",
+    "inputs": {
+      ".kicad_pcb": "50724997f09cbbe331081bb51a9959a37158eeec1ca8e4c7977834e5d5f1c835",
+      ".kicad_pro": "e840b6d9740657a430a85a6d7bd715e17fa729f6c5f5d71f59e4050c66f55967"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 7.225005300017074,
+      "total": 10.448714800004382,
+      "external": 1.4987762000237126,
+      "copper_sha256": "e5854b1420a3397ab1fccd815275fcf52ab58ce271657e13265c2fecd04a7b64",
+      "via_out": 55,
+      "native_length_mm": 1092.103169610406,
+      "native_ms": 2837.1000000000004,
+      "stats": {
+        "algorithm_ms": 2434.266,
+        "search_ms": 7172.717700013891,
+        "final_validation_ms": 50.484699982916936,
+        "total_ms": 7223.227,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 4.33,
+        "via_algorithm_ms": 88.417,
+        "pad_algorithm_ms": 1326.172,
+        "node_algorithm_ms": 146.72899999999998,
+        "via_nudges_proposed": 6,
+        "refine_via_algorithm_ms": 1029.075,
+        "equal_length_algorithm_ms": 40.785,
+        "merge_algorithm_ms": 13.026,
+        "g4_algorithm_ms": 1686.802,
+        "g5_algorithm_ms": 50.485,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 4297,
+        "duplicates": 57,
+        "columns": 27,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 912561,
+        "edits": 6,
+        "ms": 1078.33,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 13.323308999999426,
+      "total": 16.543797899998026,
+      "external": 1.4975195000006352,
+      "copper_sha256": "e5854b1420a3397ab1fccd815275fcf52ab58ce271657e13265c2fecd04a7b64",
+      "via_out": 55,
+      "native_length_mm": 1092.103169610406,
+      "native_ms": 2818.3,
+      "stats": {
+        "algorithm_ms": 4523.524,
+        "search_ms": 13198.375799984206,
+        "final_validation_ms": 122.56980000529438,
+        "total_ms": 13320.983,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 11.64,
+        "via_algorithm_ms": 198.546,
+        "pad_algorithm_ms": 2474.9449999999997,
+        "node_algorithm_ms": 372.06100000000004,
+        "via_nudges_proposed": 6,
+        "refine_via_algorithm_ms": 1975.9850000000001,
+        "equal_length_algorithm_ms": 93.05199999999999,
+        "merge_algorithm_ms": 30.63,
+        "g4_algorithm_ms": 3399.664,
+        "g5_algorithm_ms": 122.57,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 4297,
+        "duplicates": 57,
+        "columns": 27,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 912561,
+        "edits": 6,
+        "ms": 1661.77,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.13397850000000006,
+      "KRT": 3.5814622999999988,
+      "Gloss": 6.27235370000001,
+      "NumPy": 0.9276982999999996,
+      "Plugin": 0.021567100000000002,
+      "Natif divers": 1.6867025000000004,
+      "Attentes": 0.4418706000000001
+    },
+    "own_by_lot": {
+      "-": 7.4214038,
+      "6E pads": 0.27294770000000007,
+      "6C": 2.4001300999999993,
+      "6B": 2.1283075000000014,
+      "6D": 0.3986265000000001,
+      "6E conjoint": 0.4442174000000001
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 7
+    },
+    "output": {
+      "sha256": "1b28b9f8f77480a787f8604db1fb4f5a6db071d2f69cdd2d4da92823a898d128",
+      "mm": 1092.1031696104053,
+      "segments": 352,
+      "bends": 227,
+      "sharp": 2
+    },
+    "calls": 22173347,
+    "top_gloss": [
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 27100,
+        "own_s": 0.6344406,
+        "cumulative_s": 1.6368797000000002
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 22860,
+        "own_s": 0.503911,
+        "cumulative_s": 1.2038172
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 33064,
+        "own_s": 0.37684310000000004,
+        "cumulative_s": 2.0700616000000003
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 91080,
+        "own_s": 0.2842246,
+        "cumulative_s": 0.5188802
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 22975,
+        "own_s": 0.26836360000000004,
+        "cumulative_s": 0.3333434
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 46384,
+        "own_s": 0.23489300000000002,
+        "cumulative_s": 4.3085548000000005
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 39643,
+        "own_s": 0.1486464,
+        "cumulative_s": 0.4645844
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 131,
+        "function": "<genexpr>",
+        "calls": 598534,
+        "own_s": 0.12419060000000001,
+        "cumulative_s": 0.13890570000000002
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 39,
+        "function": "_octolinear_points",
+        "calls": 139666,
+        "own_s": 0.11371410000000001,
+        "cumulative_s": 0.1595017
+      },
+      {
+        "file": "dgloss/same_net_index.py",
+        "line": 70,
+        "function": "near",
+        "calls": 75300,
+        "own_s": 0.1123654,
+        "cumulative_s": 0.2113622
+      }
+    ]
+  },
+  {
+    "board": "set15/gb_cart256k",
+    "inputs": {
+      ".kicad_pcb": "861d5055200a0aac423c472c6738c9400520e8d62404cb1ded3653e8b202be14",
+      ".kicad_pro": "4ef60c658ead2a151fd641e3bbf738cb9b5d5367d4226728f72304669d6939f6"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 8.280815599980997,
+      "total": 10.409678099997109,
+      "external": 1.74127870000666,
+      "copper_sha256": "c58d680ebd46e5a515225468abe94082ae7f45f411f66489707a0a950a955553",
+      "via_out": 122,
+      "native_length_mm": 1855.9337933949316,
+      "native_ms": 1801.2,
+      "stats": {
+        "algorithm_ms": 1981.9360000000001,
+        "search_ms": 7387.543899996672,
+        "final_validation_ms": 889.9404999974649,
+        "total_ms": 8277.506,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.41,
+        "via_algorithm_ms": 77.57700000000001,
+        "pad_algorithm_ms": 728.523,
+        "node_algorithm_ms": 176.219,
+        "via_nudges_proposed": 38,
+        "refine_via_algorithm_ms": 2388.84,
+        "equal_length_algorithm_ms": 65.51599999999999,
+        "merge_algorithm_ms": 20.188,
+        "g4_algorithm_ms": 1915.473,
+        "g5_algorithm_ms": 889.94,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 6691,
+        "duplicates": 68,
+        "columns": 46,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 13282314,
+        "edits": 14,
+        "ms": 1412.51,
+        "merged": 2
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 12.931249299988849,
+      "total": 14.87293289997615,
+      "external": 1.593016799975885,
+      "copper_sha256": "c58d680ebd46e5a515225468abe94082ae7f45f411f66489707a0a950a955553",
+      "via_out": 122,
+      "native_length_mm": 1855.9337933949316,
+      "native_ms": 1634.6,
+      "stats": {
+        "algorithm_ms": 3193.9649999999997,
+        "search_ms": 11508.60069997725,
+        "final_validation_ms": 1418.894200003706,
+        "total_ms": 12927.526,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 2.957,
+        "via_algorithm_ms": 134.437,
+        "pad_algorithm_ms": 1147.874,
+        "node_algorithm_ms": 376.321,
+        "via_nudges_proposed": 38,
+        "refine_via_algorithm_ms": 3670.1800000000003,
+        "equal_length_algorithm_ms": 117.343,
+        "merge_algorithm_ms": 43.012,
+        "g4_algorithm_ms": 3116.239,
+        "g5_algorithm_ms": 1418.894,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 6691,
+        "duplicates": 68,
+        "columns": 46,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 13282314,
+        "edits": 14,
+        "ms": 1999.23,
+        "merged": 2
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.16477809999999998,
+      "NumPy": 0.8593156000000002,
+      "Gloss": 5.447020500000002,
+      "KRT": 4.125061700000001,
+      "Plugin": 0.032202800000000004,
+      "Natif divers": 1.7034530000000006,
+      "Attentes": 0.3556716000000001
+    },
+    "own_by_lot": {
+      "-": 7.8938851999999935,
+      "6C": 1.2265713,
+      "6E pads": 0.20938790000000004,
+      "6B": 2.069582999999999,
+      "6D": 0.6643021999999997,
+      "6E conjoint": 0.6237737
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 2
+    },
+    "output": {
+      "sha256": "89c66422b1e5cc427103a094d5535256ec2249d5246a524d033e233d4b532157",
+      "mm": 1855.9337933949294,
+      "segments": 470,
+      "bends": 257,
+      "sharp": 0
+    },
+    "calls": 27350859,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 22102,
+        "own_s": 0.38610560000000005,
+        "cumulative_s": 1.1012447
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 13849,
+        "own_s": 0.27086730000000003,
+        "cumulative_s": 0.6756685
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 27587,
+        "own_s": 0.2678043,
+        "cumulative_s": 1.4698663
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 98878,
+        "own_s": 0.2247781,
+        "cumulative_s": 0.43546310000000005
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 16333,
+        "own_s": 0.208575,
+        "cumulative_s": 0.3972201
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 16,
+        "function": "candidate_bounds",
+        "calls": 85458,
+        "own_s": 0.1579549,
+        "cumulative_s": 0.4435601
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 16248,
+        "own_s": 0.1554965,
+        "cumulative_s": 0.19028360000000002
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 35793,
+        "own_s": 0.1552483,
+        "cumulative_s": 3.9806477000000005
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 18,
+        "function": "<genexpr>",
+        "calls": 512748,
+        "own_s": 0.1503375,
+        "cumulative_s": 0.1870475
+      },
+      {
+        "file": "dgloss/via_mobile.py",
+        "line": 131,
+        "function": "_creates_boundary_right_angle",
+        "calls": 37558,
+        "own_s": 0.10871800000000001,
+        "cumulative_s": 0.48339390000000004
+      }
+    ]
+  },
+  {
+    "board": "set19/spwm_sine_inverter",
+    "inputs": {
+      ".kicad_pcb": "681977d34aa1d0dd5b62880ad9ea65a0cab255254ded32f1207bcc78f3a21baf",
+      ".kicad_pro": "88637c86ea52b8261d464869ad9f3d8ff50fe97c874658aebea7f20982f4948a"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 3.4615503000095487,
+      "total": 5.956924199999776,
+      "external": 1.933405199990375,
+      "copper_sha256": "8292f00b965bd407c6cb5cac72dea05e2bc719aa94a1c4b30a5e428263ce2f0e",
+      "via_out": 29,
+      "native_length_mm": 1397.2471099584736,
+      "native_ms": 2030.1,
+      "stats": {
+        "algorithm_ms": 1840.75,
+        "search_ms": 2856.0174999875017,
+        "final_validation_ms": 603.8844000140671,
+        "total_ms": 3459.924,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 8.255,
+        "via_algorithm_ms": 8.282,
+        "pad_algorithm_ms": 389.91499999999996,
+        "node_algorithm_ms": 19.614,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 218.875,
+        "equal_length_algorithm_ms": 17.866,
+        "merge_algorithm_ms": 7.567,
+        "g4_algorithm_ms": 587.488,
+        "g5_algorithm_ms": 603.884,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 396,
+        "columns": 2,
+        "rounds": 1,
+        "proposed_nm": 41421,
+        "edits": 2,
+        "ms": 68.33,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 6.167244599986589,
+      "total": 8.641016799985664,
+      "external": 1.8228656999999657,
+      "copper_sha256": "8292f00b965bd407c6cb5cac72dea05e2bc719aa94a1c4b30a5e428263ce2f0e",
+      "via_out": 29,
+      "native_length_mm": 1397.2471099584736,
+      "native_ms": 1991.0,
+      "stats": {
+        "algorithm_ms": 3390.787,
+        "search_ms": 5337.465199991129,
+        "final_validation_ms": 827.7303999930155,
+        "total_ms": 6165.226,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 19.058,
+        "via_algorithm_ms": 15.895,
+        "pad_algorithm_ms": 766.448,
+        "node_algorithm_ms": 43.285,
+        "via_nudges_proposed": 0,
+        "refine_via_algorithm_ms": 409.366,
+        "equal_length_algorithm_ms": 39.045,
+        "merge_algorithm_ms": 17.53,
+        "g4_algorithm_ms": 1147.415,
+        "g5_algorithm_ms": 827.73,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 396,
+        "columns": 2,
+        "rounds": 1,
+        "proposed_nm": 41421,
+        "edits": 2,
+        "ms": 144.6,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "KRT": 3.0105526000000022,
+      "Autre Python": 0.13251120000000002,
+      "Plugin": 0.011810300000000001,
+      "NumPy": 0.48375840000000003,
+      "Gloss": 1.8664958999999999,
+      "Natif divers": 0.5842568,
+      "Attentes": 8.000000000000001e-06
+    },
+    "own_by_lot": {
+      "-": 4.388961600000003,
+      "6E pads": 0.05381679999999996,
+      "6D": 0.07811490000000001,
+      "6C": 0.742187,
+      "6B": 0.7548574999999998,
+      "6E conjoint": 0.07145540000000003
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 0
+    },
+    "output": {
+      "sha256": "ce91c3d067ef6b83088b52270ac38f4dbfc9859f6e615b732a814b8b855f109a",
+      "mm": 1397.2471099584725,
+      "segments": 205,
+      "bends": 127,
+      "sharp": 0
+    },
+    "calls": 8982910,
+    "top_gloss": [
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 10784,
+        "own_s": 0.22091880000000003,
+        "cumulative_s": 0.5458003
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 12211,
+        "own_s": 0.2099737,
+        "cumulative_s": 0.5106010000000001
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 12442,
+        "own_s": 0.10845350000000001,
+        "cumulative_s": 0.1310528
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 14306,
+        "own_s": 0.10466410000000001,
+        "cumulative_s": 0.48789600000000005
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 18870,
+        "own_s": 0.08722970000000001,
+        "cumulative_s": 2.7329959
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 26567,
+        "own_s": 0.0690222,
+        "cumulative_s": 0.1324573
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 131,
+        "function": "<genexpr>",
+        "calls": 269402,
+        "own_s": 0.0468953,
+        "cumulative_s": 0.052189000000000006
+      },
+      {
+        "file": "dgloss/same_net_index.py",
+        "line": 70,
+        "function": "near",
+        "calls": 29730,
+        "own_s": 0.0384065,
+        "cumulative_s": 0.060472200000000004
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 10443,
+        "own_s": 0.0353602,
+        "cumulative_s": 0.11064320000000001
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 242,
+        "function": "_edge_clears",
+        "calls": 12442,
+        "own_s": 0.0275,
+        "cumulative_s": 1.3662811000000001
+      }
+    ]
+  },
+  {
+    "board": "set21/picofx_pump",
+    "inputs": {
+      ".kicad_pcb": "d4859e08476fe28504782f41ace60e3e16802430394b8e1dceb76de55e538328",
+      ".kicad_pro": "e0966aa1dfdca70a755cec8b0d4c5c925af5097e136179130b1f2308b3bc1a50"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 7.180096099997172,
+      "total": 29.726492100016912,
+      "external": 2.144439199997578,
+      "copper_sha256": "ac1f20f583e960bcb8afa810e29aaaef536f7549e1673aab35b6fd2e525f4b8d",
+      "via_out": 30,
+      "native_length_mm": 2183.957694568905,
+      "native_ms": 20759.4,
+      "stats": {
+        "algorithm_ms": 3467.344,
+        "search_ms": 6396.4495999971405,
+        "final_validation_ms": 781.5225000085775,
+        "total_ms": 7177.994,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 3.526,
+        "via_algorithm_ms": 26.775,
+        "pad_algorithm_ms": 1122.857,
+        "node_algorithm_ms": 61.946,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 501.557,
+        "equal_length_algorithm_ms": 57.631,
+        "merge_algorithm_ms": 24.558,
+        "g4_algorithm_ms": 1394.932,
+        "g5_algorithm_ms": 781.523,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 2,
+        "layouts": 2015,
+        "columns": 6,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 12334502,
+        "edits": 3,
+        "ms": 577.99,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          7,
+          10,
+          11,
+          29
+        ]
+      }
+    },
+    "profile": {
+      "engine": 15.583181199996034,
+      "total": 38.26171859999886,
+      "external": 2.171811999985948,
+      "copper_sha256": "ac1f20f583e960bcb8afa810e29aaaef536f7549e1673aab35b6fd2e525f4b8d",
+      "via_out": 30,
+      "native_length_mm": 2183.957694568905,
+      "native_ms": 20807.3,
+      "stats": {
+        "algorithm_ms": 7752.946,
+        "search_ms": 14446.284600009676,
+        "final_validation_ms": 1134.0545999992173,
+        "total_ms": 15580.38,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 10.185,
+        "via_algorithm_ms": 72.207,
+        "pad_algorithm_ms": 2664.782,
+        "node_algorithm_ms": 161.82000000000002,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 1280.479,
+        "equal_length_algorithm_ms": 148.434,
+        "merge_algorithm_ms": 68.75,
+        "g4_algorithm_ms": 3456.598,
+        "g5_algorithm_ms": 1134.055,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 2,
+        "layouts": 2015,
+        "columns": 6,
+        "solves": 2,
+        "rounds": 2,
+        "proposed_nm": 12334502,
+        "edits": 3,
+        "ms": 1045.13,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": [
+          7,
+          10,
+          11,
+          29
+        ]
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 1.7683987,
+      "NumPy": 1.3781043000000002,
+      "KRT": 5.420647199999998,
+      "Autre Python": 0.3152997999999999,
+      "Gloss": 6.007139599999998,
+      "Plugin": 0.025428799999999998,
+      "Attentes": 0.44024620000000003
+    },
+    "own_by_lot": {
+      "-": 9.996622100000003,
+      "6E pads": 0.18085369999999992,
+      "6C": 1.8959285999999997,
+      "6B": 2.8317111,
+      "6D": 0.19564399999999998,
+      "6E conjoint": 0.25450509999999993
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 3
+    },
+    "output": {
+      "sha256": "3325ba7fb6e3e0e0e913e407d2500129eed86d36b76481310245a13c940daa9d",
+      "mm": 2183.957694568903,
+      "segments": 299,
+      "bends": 207,
+      "sharp": 0
+    },
+    "calls": 22613247,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 29978,
+        "own_s": 0.7720371,
+        "cumulative_s": 1.9586427000000002
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 27071,
+        "own_s": 0.474669,
+        "cumulative_s": 1.0225815
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 26752,
+        "own_s": 0.35329350000000004,
+        "cumulative_s": 0.8618931000000001
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 33361,
+        "own_s": 0.3513657,
+        "cumulative_s": 1.7797409000000002
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 76050,
+        "own_s": 0.24735610000000002,
+        "cumulative_s": 0.4556273
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 49691,
+        "own_s": 0.2235684,
+        "cumulative_s": 6.2501251
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 36494,
+        "own_s": 0.13771070000000002,
+        "cumulative_s": 0.43189550000000004
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 16,
+        "function": "candidate_bounds",
+        "calls": 44077,
+        "own_s": 0.11088940000000001,
+        "cumulative_s": 0.3085377
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 18,
+        "function": "<genexpr>",
+        "calls": 264462,
+        "own_s": 0.0970501,
+        "cumulative_s": 0.12468720000000001
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 356,
+        "function": "segment_clears",
+        "calls": 61882,
+        "own_s": 0.0956375,
+        "cumulative_s": 6.4793398
+      }
+    ]
+  },
+  {
+    "board": "set22/crazyflie_fpga_deck",
+    "inputs": {
+      ".kicad_pcb": "873934cb7779f4d24ebc6f79fb73d2b265a9c18e98d221245f10a0abbc388cd7",
+      ".kicad_pro": "6d34575d0be8328e372eaca921e2c61abc840cf42c5136f06000cf76c9926ec9"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 9.211637300002621,
+      "total": 12.275198899995303,
+      "external": 2.2420473000092898,
+      "copper_sha256": "0bd12dc91bc6e0957478de3b466a42823084dc2a0bdd8c0f0e3eff36f158ea00",
+      "via_out": 216,
+      "native_length_mm": 1304.0887370315147,
+      "native_ms": 2354.2,
+      "stats": {
+        "algorithm_ms": 2458.439,
+        "search_ms": 8754.102899983991,
+        "final_validation_ms": 455.76740000979044,
+        "total_ms": 9209.89,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.584,
+        "via_algorithm_ms": 772.158,
+        "pad_algorithm_ms": 1411.9279999999999,
+        "node_algorithm_ms": 295.989,
+        "via_nudges_proposed": 3,
+        "refine_via_algorithm_ms": 1715.7040000000002,
+        "equal_length_algorithm_ms": 171.661,
+        "merge_algorithm_ms": 184.169,
+        "g4_algorithm_ms": 2050.977,
+        "g5_algorithm_ms": 455.767,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 2817,
+        "duplicates": 103,
+        "columns": 17,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 140488,
+        "edits": 6,
+        "ms": 761.32,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 22.708843900007196,
+      "total": 25.97698490001494,
+      "external": 2.294207800005097,
+      "copper_sha256": "0bd12dc91bc6e0957478de3b466a42823084dc2a0bdd8c0f0e3eff36f158ea00",
+      "via_out": 216,
+      "native_length_mm": 1304.0887370315147,
+      "native_ms": 2476.4,
+      "stats": {
+        "algorithm_ms": 5972.657,
+        "search_ms": 21729.109000007156,
+        "final_validation_ms": 977.0193999866024,
+        "total_ms": 22706.167,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 1.422,
+        "via_algorithm_ms": 2044.3110000000001,
+        "pad_algorithm_ms": 3663.008,
+        "node_algorithm_ms": 728.492,
+        "via_nudges_proposed": 3,
+        "refine_via_algorithm_ms": 4619.98,
+        "equal_length_algorithm_ms": 356.106,
+        "merge_algorithm_ms": 554.121,
+        "g4_algorithm_ms": 5391.436,
+        "g5_algorithm_ms": 977.019,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 2817,
+        "duplicates": 103,
+        "columns": 17,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 140488,
+        "edits": 6,
+        "ms": 1417.88,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Natif divers": 3.4595831000000006,
+      "Autre Python": 0.14516749999999995,
+      "Plugin": 0.24332939999999997,
+      "KRT": 10.265729299999991,
+      "Gloss": 6.971895400000001,
+      "NumPy": 0.9923415000000004,
+      "Attentes": 0.40250220000000003
+    },
+    "own_by_lot": {
+      "-": 16.87502979999999,
+      "6E pads": 0.7682971999999998,
+      "6C": 1.9952743,
+      "6B": 1.9045533000000001,
+      "6E conjoint": 0.3866379000000002,
+      "6D": 0.5507558999999999
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 5
+    },
+    "output": {
+      "sha256": "4e7cf760eb55abfa547e4d683a5bd02b618645849e98d4b820961a5f2bf634a4",
+      "mm": 1304.0887370315104,
+      "segments": 1008,
+      "bends": 404,
+      "sharp": 6
+    },
+    "calls": 49458305,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 15085,
+        "own_s": 0.43458480000000005,
+        "cumulative_s": 1.0109984
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 20900,
+        "own_s": 0.4109818,
+        "cumulative_s": 1.0598965
+      },
+      {
+        "file": "dgloss/pad_terminals.py",
+        "line": 38,
+        "function": "_walk_terminal_chain",
+        "calls": 1122,
+        "own_s": 0.31091420000000003,
+        "cumulative_s": 0.8845106
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 19946,
+        "own_s": 0.2711636,
+        "cumulative_s": 1.3017779
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 90755,
+        "own_s": 0.267255,
+        "cumulative_s": 0.4819198
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 13756,
+        "own_s": 0.2071841,
+        "cumulative_s": 0.5722386
+      },
+      {
+        "file": "dgloss/batch_clearance.py",
+        "line": 44,
+        "function": "<listcomp>",
+        "calls": 219,
+        "own_s": 0.17218750000000002,
+        "cumulative_s": 0.2218263
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 16,
+        "function": "native",
+        "calls": 290223,
+        "own_s": 0.1614713,
+        "cumulative_s": 0.3444474
+      },
+      {
+        "file": "dgloss/finish_refine.py",
+        "line": 19,
+        "function": "turns",
+        "calls": 1187,
+        "own_s": 0.15885870000000002,
+        "cumulative_s": 0.49647500000000006
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 30448,
+        "own_s": 0.14786770000000002,
+        "cumulative_s": 3.8479265000000002
+      }
+    ]
+  },
+  {
+    "board": "set22/esp32s3_m2_som",
+    "inputs": {
+      ".kicad_pcb": "38be911cb279501d93f9aad0144fd0d307024e37aa296fc76a3876bb0a4f463c",
+      ".kicad_pro": "ecead2b1dbdbd36899fa0d231e027d9282454fe8d644221e4244fd3294758218",
+      ".kicad_dru": "f7d67a8c4a85972676ef086a2df884ce8d1e92fed50be599e098d705ebbc6927"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 8.221474000019953,
+      "total": 11.602463599992916,
+      "external": 2.728587999998126,
+      "copper_sha256": "a948ccc90817112d986eda03560ad5ef0833fbc04922c5f2802e83c6749d0771",
+      "via_out": 119,
+      "native_length_mm": 1419.976758482657,
+      "native_ms": 2866.1,
+      "stats": {
+        "algorithm_ms": 2597.744,
+        "search_ms": 7902.051399985794,
+        "final_validation_ms": 316.4913000073284,
+        "total_ms": 8218.572,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.129,
+        "via_algorithm_ms": 368.427,
+        "pad_algorithm_ms": 1464.063,
+        "node_algorithm_ms": 28.063,
+        "via_nudges_proposed": 6,
+        "refine_via_algorithm_ms": 1380.925,
+        "equal_length_algorithm_ms": 96.654,
+        "merge_algorithm_ms": 76.45,
+        "g4_algorithm_ms": 1969.318,
+        "g5_algorithm_ms": 316.491,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 3769,
+        "duplicates": 51,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 3583328,
+        "edits": 7,
+        "ms": 820.93,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 19.841313900018577,
+      "total": 23.35009289998561,
+      "external": 2.7156902000133414,
+      "copper_sha256": "a948ccc90817112d986eda03560ad5ef0833fbc04922c5f2802e83c6749d0771",
+      "via_out": 119,
+      "native_length_mm": 1419.976758482657,
+      "native_ms": 2985.3,
+      "stats": {
+        "algorithm_ms": 5599.736,
+        "search_ms": 19144.065900007263,
+        "final_validation_ms": 694.0963999950327,
+        "total_ms": 19838.201,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 0.348,
+        "via_algorithm_ms": 937.492,
+        "pad_algorithm_ms": 3981.82,
+        "node_algorithm_ms": 73.171,
+        "via_nudges_proposed": 6,
+        "refine_via_algorithm_ms": 3787.667,
+        "equal_length_algorithm_ms": 287.896,
+        "merge_algorithm_ms": 233.288,
+        "g4_algorithm_ms": 5149.928,
+        "g5_algorithm_ms": 694.096,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 3769,
+        "duplicates": 51,
+        "columns": 12,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 3583328,
+        "edits": 7,
+        "ms": 1603.54,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.18057839999999994,
+      "KRT": 8.690279900000002,
+      "Plugin": 0.1154207,
+      "NumPy": 1.0016514000000003,
+      "Gloss": 6.385888599999998,
+      "Natif divers": 2.8073421000000005,
+      "Attentes": 0.4474587000000001
+    },
+    "own_by_lot": {
+      "-": 14.770001600000013,
+      "6C": 1.7783451000000001,
+      "6E pads": 0.33933769999999996,
+      "6B": 1.9263476999999993,
+      "6D": 0.4176434,
+      "6E conjoint": 0.39694430000000014
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 5
+    },
+    "output": {
+      "sha256": "48683d6b665718a1f1ba924082fc549bd36f1a34461c086ba2dff313c08cd058",
+      "mm": 1419.976775190359,
+      "segments": 715,
+      "bends": 453,
+      "sharp": 1
+    },
+    "calls": 41678656,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 17633,
+        "own_s": 0.39021290000000003,
+        "cumulative_s": 0.9234121000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 24520,
+        "own_s": 0.3774808,
+        "cumulative_s": 1.1201477
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 20769,
+        "own_s": 0.26379420000000003,
+        "cumulative_s": 1.4961924000000002
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 71710,
+        "own_s": 0.2089011,
+        "cumulative_s": 0.3814579
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 12032,
+        "own_s": 0.1872531,
+        "cumulative_s": 0.3538756
+      },
+      {
+        "file": "dgloss/finish_refine.py",
+        "line": 19,
+        "function": "turns",
+        "calls": 2058,
+        "own_s": 0.1811199,
+        "cumulative_s": 0.47722760000000003
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 12012,
+        "own_s": 0.161826,
+        "cumulative_s": 0.26518230000000004
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 16,
+        "function": "native",
+        "calls": 310767,
+        "own_s": 0.15935660000000001,
+        "cumulative_s": 0.3590764
+      },
+      {
+        "file": "dgloss/finish_geometry.py",
+        "line": 17,
+        "function": "<genexpr>",
+        "calls": 932301,
+        "own_s": 0.1512717,
+        "cumulative_s": 0.1997198
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 33076,
+        "own_s": 0.1491561,
+        "cumulative_s": 5.5145342
+      }
+    ]
+  },
+  {
+    "board": "set23/a7s_backplane",
+    "inputs": {
+      ".kicad_pcb": "dc2e98e4619c40f159a5fa346a9eefd5d288f11a3e89ce29d75a8401bd81aa01",
+      ".kicad_pro": "be33d1cd6978349be09ebe12a5e851f14133ea76c755147ae372394f8f3fbb28"
+    },
+    "budget": 120,
+    "control": {
+      "engine": 6.108822100010002,
+      "total": 8.30172550000134,
+      "external": 1.6164168000104837,
+      "copper_sha256": "7ad7233e61f0684ef4c9d6d86f608319771df1d38a72fc1b08326f2d5b75065f",
+      "via_out": 21,
+      "native_length_mm": 3160.9516376011616,
+      "native_ms": 2026.8,
+      "stats": {
+        "algorithm_ms": 1654.3819999999998,
+        "search_ms": 6030.1500000059605,
+        "final_validation_ms": 76.74300001235679,
+        "total_ms": 6106.918,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 13.624,
+        "via_algorithm_ms": 23.213,
+        "pad_algorithm_ms": 1908.503,
+        "node_algorithm_ms": 20.415,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 726.434,
+        "equal_length_algorithm_ms": 63.521,
+        "merge_algorithm_ms": 9.294,
+        "g4_algorithm_ms": 1486.323,
+        "g5_algorithm_ms": 76.743,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 4652,
+        "columns": 5,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 5707813,
+        "edits": 3,
+        "ms": 987.28,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "profile": {
+      "engine": 8.414110300014727,
+      "total": 10.207470399996964,
+      "external": 1.6207670000148937,
+      "copper_sha256": "7ad7233e61f0684ef4c9d6d86f608319771df1d38a72fc1b08326f2d5b75065f",
+      "via_out": 21,
+      "native_length_mm": 3160.9516376011616,
+      "native_ms": 1663.9,
+      "stats": {
+        "algorithm_ms": 2498.899,
+        "search_ms": 8273.479600000428,
+        "final_validation_ms": 138.69019999401644,
+        "total_ms": 8412.197,
+        "krt_baseline_ms": 0.0,
+        "via_reduction_ms": 26.105,
+        "via_algorithm_ms": 35.112,
+        "pad_algorithm_ms": 2520.319,
+        "node_algorithm_ms": 43.332,
+        "via_nudges_proposed": 2,
+        "refine_via_algorithm_ms": 1006.403,
+        "equal_length_algorithm_ms": 106.63,
+        "merge_algorithm_ms": 16.677,
+        "g4_algorithm_ms": 2297.545,
+        "g5_algorithm_ms": 138.69,
+        "vias_removed": 0
+      },
+      "joint": {
+        "coincident_objects": 0,
+        "layouts": 4652,
+        "columns": 5,
+        "solves": 1,
+        "rounds": 1,
+        "proposed_nm": 5707813,
+        "edits": 3,
+        "ms": 1184.14,
+        "merged": 0
+      },
+      "excluded": {
+        "g5_rejected_nets": [],
+        "native_drc_rejected_nets": []
+      }
+    },
+    "same_copper": true,
+    "own_by_group": {
+      "Autre Python": 0.07947800000000001,
+      "NumPy": 0.5583302,
+      "KRT": 2.181817900000001,
+      "Gloss": 4.017124999999998,
+      "Plugin": 0.012209300000000003,
+      "Natif divers": 0.9938488000000002,
+      "Attentes": 0.34714020000000007
+    },
+    "own_by_lot": {
+      "-": 4.534058300000004,
+      "6E pads": 0.17380999999999994,
+      "6B": 1.3532877999999997,
+      "6C": 1.5645387999999996,
+      "6D": 0.21512319999999993,
+      "6E conjoint": 0.34913130000000003
+    },
+    "smd": {
+      "degraded": 0,
+      "lost": [],
+      "improved": 0
+    },
+    "output": {
+      "sha256": "f7a79e9952b1e6e22603cf456cc16cb679168a5e33242258469aabc6f0d818fb",
+      "mm": 3160.951637601162,
+      "segments": 414,
+      "bends": 297,
+      "sharp": 1
+    },
+    "calls": 17015090,
+    "top_gloss": [
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 90,
+        "function": "prepared_pad_distance",
+        "calls": 16383,
+        "own_s": 0.34599240000000003,
+        "cumulative_s": 0.8852524
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 114,
+        "function": "_touches_other_same_net",
+        "calls": 29598,
+        "own_s": 0.30215780000000003,
+        "cumulative_s": 0.7720085000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 45,
+        "function": "<listcomp>",
+        "calls": 82979,
+        "own_s": 0.2069996,
+        "cumulative_s": 0.41337650000000004
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 45,
+        "function": "_exact_foreign_segment_distance",
+        "calls": 20956,
+        "own_s": 0.1793129,
+        "cumulative_s": 1.0942054
+      },
+      {
+        "file": "dgloss/krt_clearance.py",
+        "line": 85,
+        "function": "_exact_foreign_hole_distance",
+        "calls": 11350,
+        "own_s": 0.1357343,
+        "cumulative_s": 0.25978270000000003
+      },
+      {
+        "file": "dgloss/clearance_preparation.py",
+        "line": 65,
+        "function": "early_segment",
+        "calls": 39189,
+        "own_s": 0.11824570000000001,
+        "cumulative_s": 2.6704858000000002
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 86,
+        "function": "_chamfer_candidate_at",
+        "calls": 35291,
+        "own_s": 0.11122050000000001,
+        "cumulative_s": 0.36003460000000004
+      },
+      {
+        "file": "dgloss/via_holes.py",
+        "line": 52,
+        "function": "segment_clear",
+        "calls": 11338,
+        "own_s": 0.0985448,
+        "cumulative_s": 0.11864430000000001
+      },
+      {
+        "file": "dgloss/route_geometry.py",
+        "line": 39,
+        "function": "_octolinear_points",
+        "calls": 144154,
+        "own_s": 0.09734680000000001,
+        "cumulative_s": 0.132357
+      },
+      {
+        "file": "dgloss/algorithm.py",
+        "line": 259,
+        "function": "_shortest_path",
+        "calls": 1486,
+        "own_s": 0.0934218,
+        "cumulative_s": 0.1988562
+      }
+    ]
+  }
+]

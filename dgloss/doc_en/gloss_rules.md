@@ -62,6 +62,15 @@ deformation exists.
 
 ![A continuous admissible movement goes around obstacles; a direct route through them is rejected.](../../docs/assets/admissible-corridor.png)
 
+## Test release 5.6.0
+
+With movable vias enabled and corridor mode off, a single simple via may
+be removed if a plated through pad on the same net terminates the chain
+and takes over the layer transition. Preserve via pairs, protected items,
+extra contacts and zone owners. Keep the replacement atomic. Require a
+gain above one grid step or fewer segments at equal length. Low-value
+retries may stop once a certified result exists. All checks still apply.
+
 ## General validation rules — 5.3.0
 
 - Derive candidates from copper geometry, anchors, applicable clearances and native precision. Avoid connector-specific distances and preferred directions.

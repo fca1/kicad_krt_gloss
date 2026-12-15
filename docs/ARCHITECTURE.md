@@ -1,5 +1,120 @@
 # Architecture du moteur Gloss
 
+## 15 décembre 2026 — KRGloss 5.6.0
+
+Le chargeur privé dans `dgloss/native_geometry.py` sélectionne la bibliothèque PyO3 livrée dans `gloss_core/bin`. Les index de pads vivent par adaptateur et par couche. Les index des pistes expirent avec `stable_copper()`. Les décisions groupées réutilisent les certificats de la révision. Les contrôles de perçage, de contour et de zones interdites restent exécutés après acceptation géométrique.
+
+## 15 décembre 2026 — recherche sur la branche des lots 5
+
+- 5A. Le préfiltre de proximité délimite les paires piste-via à examiner.
+  KRT résout leurs règles de cuivre et mesure les distances. Pour le
+  minimum cuivre-perçage, KRT évalue les candidats proches. En reprise
+  après un constat natif de perçage, comparer les témoins KRT avec le
+  cuivre initial, position et multiplicité comprises. Les cas non lus et
+  les règles nommées de perçage restent soumis à KiCad.
+- 5B et 5C. Dans un lot de cuivre stable, mutualiser seulement le corps du
+  via et son balayage, avec origine, type, destination et dimensions.
+  Les bras gardent leurs propres contrôles. Les tableaux de présélection
+  conservent les enveloppes des perçages oblongs et décalés, les règles
+  des pads et toutes les formes personnalisées. Les tableaux des vias
+  sont reconstruits au remplacement de la liste.
+- 5D et 5F. La borne octilinéaire concerne le déplacement qui exige déjà
+  un gain supérieur au pas. La répétition G4 réutilise les échecs des
+  recherches de vias sur carte entière hors corridor et hors nets de
+  zones. Les retraits et ajouts de cuivre invalident les dépendances
+  géométriques voisines et toutes les recherches du net touché.
+- 5E. Réutiliser le dernier assemblage G5 pour la même combinaison.
+  Évaluer le gain de pad sur le sous-ensemble réellement proposé.
+  Limiter les lancements anticipés de CLI après refus et ne transférer
+  aucun certificat DRC vers un autre ensemble.
+- 5G et 5H. Dédupliquer les configurations conjointes, intégrer les
+  coudes et entrées CMS au coût, préserver la meilleure proposition
+  StepSlider déjà contrôlée au délai. Réserver au choix et à la validation
+  du chemin au plus 5 ms et 10 % du temps restant. Le budget partagé et
+  la certification native finale sont inchangés.
+
+## Version de test 5.4.0
+
+La recherche autour de chaque via utilise un contexte KRT `stable_copper`
+limité aux candidats sur le même cuivre. Le contexte est fermé avant
+application. Les capsules de perçage exposé utilisent aussi le minimum du
+projet. G5 détecte une extrémité de piste conservée qui perd le contact
+avec un support retiré. Sur les nets propriétaires de zones, le DRC après
+remplissage reste nécessaire pour conclure.
+
+Après la recherche et avant G5, `via_reduction.py` peut reporter la
+transition d'un via simple sur une pastille traversante métallisée du
+même net. La chaîne sans branche garde sa largeur. Un second via arrête
+le parcours. Un retrait produit une ligne `old` sans `new`, marquée
+`3B`. Les couches du net restent solidaires en reprise. Si le contrôle
+natif écarte toutes les suppressions, un tracé antérieur disponible peut
+être revalidé une fois avec ses propres certificats.
+
+Après certification d'un premier sous-ensemble, les reprises groupées
+essaient les gains importants en priorité. Une amélioration d'entrée de
+pad sur le net, un angle vif, un coude ou un via supprimé, ou une économie
+supérieure au pas protègent une tentative. Quatre refus successifs bornent
+les essais individuels marginaux, avec remise à zéro après succès. La
+recherche groupée initiale a son propre périmètre. La reprise d'un seul
+net borne également les essais de branches indépendantes. Les compteurs
+de propositions peuvent différer du cuivre conservé.
+
+## 15 décembre 2026 — classement des déplacements de ViaNudger
+
+Dans `via_nudger.py`, chaque niveau de déplacement examine aussi les milieux
+des tronçons minimaux. Les chemins avec un seul coude peuvent ainsi remplacer
+deux raccords coudés. Le classement ajoute un pas de grille par coude net
+supplémentaire à la longueur. La direction du prolongement unique participe
+au calcul. À coût égal, minimiser les coudes puis les segments, puis le
+déplacement. Au premier succès validé, arrêter ce niveau et conserver ce
+candidat. Les autres passes gardent leurs propres critères. Le cache des
+positions refusées dans `via_mobile.py` est local au via, aux obstacles
+courants et au seul contrôle KRT du corps de via.
+
+## Déplacement partiel des vias après la 5.3.0
+
+Dans `via_mobile.py`, G3.4 conserve les intersections à deux bras droits.
+En cas d’échec, `via_nudger.py` prend les deux chaînes de largeur constante
+jusqu’aux ancres. Il examine le milieu des ancres, les coudes et les
+projections sur les deux chemins octilinéaires les plus courts. Les ancres
+servent aussi de directions pour les essais partiels. Après un niveau sans
+succès, il divise le déplacement par deux jusqu’au demi-pas ou à l’échéance.
+Il compare les solutions du premier niveau admissible, sans garantie d’optimalité.
+
+Chaque bras conserve sa couche et sa largeur et peut comporter un coude.
+Les deux bras et le via sont remplacés ensemble. Les nouveaux candidats
+exigent le balayage KRT du via. En mode corridor, le certificat commun
+emploie les polylignes réelles des bras. Les contrôles G3.4, G5 et natifs
+restent applicables. La finition qui rappelle G3.4 sur copie peut aussi
+essayer ce repli. Le compteur `via_nudges_proposed` mesure les propositions
+des passes principales G3.4 et G4 avant les retraits, hors essais de finition.
+
+## Glissement local des décrochements après la 5.3.0
+
+La passe G3 de `optimization.py`, y compris ses répétitions G4, demande à
+`algorithm.shorten_routes` de chercher une solution supplémentaire lorsque
+la recherche ordinaire ne remplace pas la chaîne. Le cache distingue cet
+appel des reprises locales et des finitions. La chaîne est construite sur
+le cuivre modifiable, à largeur et couche constantes, avec les arrêts
+habituels aux pads, vias et jonctions. La recherche suit le sens de parcours
+depuis le pad quand il n’y en a qu’un et garde l’ordre de la chaîne sinon.
+
+Dans `step_slider.py`, deux supports parallèles de même sens encadrent
+un segment de décalage. Le moteur translate une suite de sommets en sens
+opposé à ce décalage. Il résout l’intersection des deux derniers supports
+en nanomètres entiers. La disparition d’une arête borne le déplacement.
+Pour une réduction, la recherche essaie aussi des déplacements partiels
+échantillonnés selon le pas utile. Elle ne démontre pas l’optimalité.
+À longueur égale, seuls les chemins ayant moins de segments sont admissibles.
+Les tronçons communs aux deux extrémités gardent leurs objets d’origine.
+
+La proposition passe par les contrôles KRT, le certificat de corridor si
+demandé et `ReplacementGuard`. Le moteur reprend la chaîne affectée puis
+applique les contrôles G5 et natifs habituels. Le compteur interne
+`step_slides_proposed` inclut les propositions intermédiaires de G3 et G4
+avant les reprises et les rejets. Il ne mesure pas le nombre de modifications
+finalement conservées. Aucun glissement ne déplace de via ou de piste voisine.
+
 ## Chemin de production V5.3.0
 
 1. `settings_dialog.py` ouvre le sablier avant la préparation. `action_plugin.py` suspend son indication pendant `GlossProgressDialog.ShowModal()`, la réactive pour les phases synchrones et la libère dans `finally`. Seule la mise en peinture du bouton est forcée, sans boucle générale de traitement des événements. Le parcours direct sans dialogue garde son propre compteur de curseur.
@@ -10,7 +125,7 @@
 6. Seuls les processus CLI travaillent simultanément pour ces essais, au plus deux à la fois pour la reprise groupée, dans des dossiers distincts. KRT et pcbnew restent sur le fil appelant pour construire les variantes. Le cache des rapports est local à l’appel. Sa clé inclut le chemin et les métadonnées du CLI, le nom de carte et les empreintes de la carte, du projet et des règles. Un changement d’entrée pendant une analyse invalide l’essai. Les rapports de deux variantes ne se combinent jamais.
 7. Chaque succès conserve ensemble le cuivre, les résultats et le rapport correspondant. Une tentative refusée restaure le dernier état certifié. La finition facultative dispose de ses propres contrôles. Le pont applique uniquement le résultat retenu et vérifie le cuivre natif.
 
-Les sections datées décrivent l’évolution du moteur. Les [règles générales](../dgloss/doc_fr/gloss_rules.md) et la [recette V5.3](reports/V530_2026_12_14.md) fixent la référence actuelle.
+Les sections datées décrivent l’évolution du moteur. Les [règles générales](../dgloss/doc_fr/gloss_rules.md) et le [guide 5.6](V5.6.md) fixent la référence actuelle.
 
 Le plugin KiCad charge une carte détachée, configure le moteur et applique
 uniquement son résultat certifié. KRT conserve la responsabilité des distances,

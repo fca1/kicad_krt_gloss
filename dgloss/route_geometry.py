@@ -1,6 +1,7 @@
 """Shared route geometry, independent of optimization stages."""
 
 import math
+from . import native_geometry
 from .same_net_index import SameNetSegments
 
 from .krt_api import (Segment, FP_EPS_MM, pos_key, point_to_pad_distance,
@@ -114,6 +115,25 @@ def _chamfer_candidate_at(a, b, layer, width, net_id, grid_step, index,
 def _touches_other_same_net(candidate, outside, vias, allowed_ends):
     """Reject a new same-net junction: G3 changes length, never topology."""
     allowed = {pos_key(*point) for point in allowed_ends}
+    if (native_geometry.core is not None and isinstance(outside, (list, tuple))
+            and isinstance(vias, (list, tuple))):
+        holes = [(v.x, v.y, getattr(v, "size", 0.)) for v in vias]
+        for new in candidate:
+            nearby = outside.near(new) if isinstance(outside, SameNetSegments) else outside
+            old = [(s.start_x, s.start_y, s.end_x, s.end_y)
+                   for s in nearby if s.layer == new.layer]
+            verdict = native_geometry.core._touches_other_same_net(
+                (new.start_x, new.start_y, new.end_x, new.end_y),
+                new.width, old, holes, list(allowed), pos_key)
+            if verdict is None:
+                verdict = _python_contacts([new], outside, vias, allowed)
+            if verdict:
+                return True
+        return False
+    return _python_contacts(candidate, outside, vias, allowed)
+
+
+def _python_contacts(candidate, outside, vias, allowed):
     for new in candidate:
         dx, dy = new.end_x - new.start_x, new.end_y - new.start_y
         length = math.hypot(dx, dy)

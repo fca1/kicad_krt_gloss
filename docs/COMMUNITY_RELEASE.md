@@ -1,6 +1,6 @@
 # Community testing release — 0.1.4
 
-Historical release procedure for 0.1.4 only. For native KiCad 10 version 5.3.0 use the [current guide](V5.3.md) and [deployment checklist](REPRISE_PROJET.md). IPC is a separate integration. Commands run from a newer checkout use that checkout's version.
+Historical release procedure for 0.1.4 only. For native KiCad 10 version 5.6.0 use the [current guide](V5.6.md) and [deployment checklist](REPRISE_PROJET.md). IPC is a separate integration. Commands run from a newer checkout use that checkout's version.
 
 Updated 12 October 2026. This procedure describes the repository tools; it does
 not establish that a GitHub release or PCM catalogue entry has been published.

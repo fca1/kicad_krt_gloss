@@ -1,10 +1,10 @@
 # Documentation layout
 
-## KiCad 10 — version 5.3.0
+## KiCad 10 — version 5.6.0
 
-- [Mode d’emploi, réglages et messages](V5.3.md)
+- [Mode d’emploi, réglages et messages](V5.6.md)
 - [Règles générales](../dgloss/doc_fr/gloss_rules.md) et [fiche d’emploi](../dgloss/doc_fr/gloss_dsheet.md)
-- [Mesures comparées et recette](reports/V530_2026_12_14.md)
+- [Recette 5.6.0](reports/V560_2026_12_15.md) · [Profilage 6A](reports/LOT6A_2026_12_15.md) · [Portage 6B](reports/LOT6B_2026_12_15.md)
 
 Les documents datés et les procédures 0.1.x décrivent leurs versions respectives. Pour installer ou reprendre la version native actuelle, suivre le guide de reprise.
 

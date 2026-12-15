@@ -46,9 +46,11 @@ def overlay_lines(changes):
             yield start, end, max(0.03, min(old.width, 0.10))
 
     for change in changes.get("vias") or []:
-        old, new = change["old"], change["new"]
-        radius = max(getattr(new, "size", 0.3) / 2.0, 0.15)
+        old, new = change["old"], change.get("new")
+        radius = max(getattr(new or old, "size", 0.3) / 2.0, 0.15)
         for via, dashed in ((new, False), (old, True)):
+            if via is None:
+                continue
             points = [
                 (via.x + radius * math.cos(2 * math.pi * i / 20),
                  via.y + radius * math.sin(2 * math.pi * i / 20))
@@ -57,7 +59,8 @@ def overlay_lines(changes):
             for index in range(20):
                 if not dashed or index % 2 == 0:
                     yield points[index], points[index + 1], 0.05
-        yield (old.x, old.y), (new.x, new.y), 0.05
+        if new is not None:
+            yield (old.x, old.y), (new.x, new.y), 0.05
 
 
 def choose_user_layer(layer_names, occupied, requested="auto"):

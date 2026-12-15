@@ -1,6 +1,6 @@
 """Geometry and visible pad angles on serialized KiCad copper."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import math
 from dgloss.krt_api import parse_kicad_pcb
@@ -79,10 +79,17 @@ def measure(path):
         for pad in pads:
             center = round(pad.global_x, 6), round(pad.global_y, 6)
             stops.add((net, center))
+        # Une empreinte peut relier deux pastilles éloignées portant le
+        # même numéro. Identifier les deux même si une sortie disparaît.
+        labels = Counter((p.component_ref, p.pad_number) for p in pads)
         by_id = {id(pad): pad for pad in pads}
         for (identity, layer), sine in visible_entries(by_net[net], pads).items():
             pad = by_id[identity]
             key = f"{pad.component_ref}.{pad.pad_number} {layer} {pcb.nets[net].name}"
+            if labels[pad.component_ref, pad.pad_number] > 1:
+                key += f" ({pad.global_x:.6f}, {pad.global_y:.6f})"
+                if key in exits:
+                    key += f" #{getattr(pad, 'uuid', '') or list(by_id).index(identity)}"
             exits[key] = round(math.degrees(math.asin(min(1, sine))), 2)
     bends = sharp = 0
     for (net, _, point), ends in graph.items():

@@ -160,6 +160,10 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
         original = copy(pcb_data)
         original._plane_fill_models = {}
         original._foreign_seg_arr_cache = None
+        # Le certificat négatif n'est valable que pour les répétitions de
+        # cette action, avec les mêmes prédicats et la même portée.
+        context.cache_via_failures = (selected.repeat_until_stable and
+                                      context.certify_whole_board)
         initial = _run_optimization_pass(
             results, context, selected, scope_net_ids, deadline,
             emit_log=_emit_log,
@@ -270,6 +274,21 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             centered_layers = {}
             centered = finish_spacing(context, selected, deadline, finish_by_net,
                                       layers=centered_layers)
+        # Keep the optimized route as the baseline for layer transfers.
+        # No later reduction pass may spend the length saved on another net.
+        from .via_reduction import reduce_vias
+        # apply_replacement replaces lists, so this shallow snapshot keeps
+        # the optimized pre-transfer copper without copying the whole board.
+        prior = copy(pcb_data)
+        transfer_start = perf_counter()
+        reductions = reduce_vias(context, results, selected, scope_net_ids, deadline)
+        transfer_ms = (perf_counter() - transfer_start) * 1000
+        prior_delta = None
+        if reductions.vias and not baseline_count and not krt_strips:
+            prior_delta = _final_visual_changes(
+                visual_baseline_segments, visual_baseline_vias, prior, changes)
+        changes.vias.extend(reductions.vias)
+        changes.segments.extend(reductions.segments)
         final_visual = _final_visual_changes(
             visual_baseline_segments, visual_baseline_vias, pcb_data, changes)
         search_finished = perf_counter()
@@ -307,6 +326,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             saved_mm=0.0, elapsed_ms=g5_ms,
             label="final objects certified")
         changed_net_ids = set(initial["changed_net_ids"])
+        changed_net_ids.update(r["old"].net_id for r in reductions.vias)
         changed_net_ids.update(g4["net_ids_changed"])
         changed_net_ids.update(pad_nets)
         changed_net_ids.update(joint_nets)
@@ -360,6 +380,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             "krt_baseline_saved_mm": round(krt_saved, 4),
             "post_krt_saved_mm": round(post_krt_saved, 4),
             "vias_moved": via["vias_moved"],
+            "via_reduction_ms": round(transfer_ms, 3),
             "via_algorithm_ms": via["algorithm_ms"],
             "pads_changed": pad["pads_changed"],
             "pad_algorithm_ms": pad["algorithm_ms"],
@@ -370,6 +391,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             "node_algorithm_ms": node["algorithm_ms"],
             "node_saved_mm": node["saved_mm"],
             "vias_refined": refine["vias_moved"],
+            "via_nudges_proposed": refine.get("via_nudges_proposed", 0),
             "refine_via_algorithm_ms": refine["algorithm_ms"],
             "refine_via_saved_mm": refine["saved_mm"],
             "equal_length_nets_changed": equal["nets_changed"],
@@ -425,20 +447,25 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
             results, removed, [r["old"] for r in final_visual.vias])
         if final_visual:
             results.append(dict(new_segments=added,
-                                new_vias=[r["new"] for r in final_visual.vias],
+                                new_vias=[r["new"] for r in final_visual.vias if "new" in r],
                                 cleanup="track_gloss_final"))
             results.append(dict(new_segments=[], new_vias=[],
                                 cleanup="track_gloss_final_visualization",
                                 track_gloss_changes=final_visual.as_dict()))
         via_stages = {id(r["old"]): r.get("stage", "Final") for r in changes.vias}
         for row in final_visual.vias:
-            row["stage"] = via_stages.get(id(row["old"]), "Final")
+            if "new" in row:
+                row["stage"] = via_stages.get(id(row["old"]), "Final")
         stats.update(segments_removed=len(removed), segments_added=len(added),
-                     nets_in_scope=len(scope_net_ids), vias_moved=len(final_visual.vias),
+                     nets_in_scope=len(scope_net_ids),
+                     vias_removed=sum("new" not in r for r in final_visual.vias),
+                     vias_moved=sum("new" in r for r in final_visual.vias),
                      segment_changes=len(final_visual.segments),
                      via_changes=len(final_visual.vias))
         outcome = GlossOutcome(krt_strips + strips, via_strips, final_visual.as_dict(),
                                final_visual.as_dict(), stats)
+        if prior_delta and not rejected and not getattr(context, "partial_nets", None):
+            outcome._before_transfers = prior_delta.as_dict()
         # Native retries run immediately on a shallow copy of this exact
         # immutable input. Never serialize connectivity graphs into stats.
         if final_visual and len(scope_net_ids) > 1:

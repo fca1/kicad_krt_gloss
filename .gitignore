@@ -5,3 +5,5 @@ dist/
 .build/
 KRT/rust_router/grid_router.pyd
 KRT/rust_router/grid_router.so
+!gloss_core/bin/gloss_core-windows-x86_64.pyd
+/gloss_core/target/

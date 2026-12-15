@@ -25,6 +25,7 @@ _EXPORTS = {
     'parse_dru': ('design_rules', 'parse_dru'),
     'COINCIDENCE_TOL': ('connectivity', 'COINCIDENCE_TOL'),
     'DesignRules': ('design_rules', 'DesignRules'),
+    'hole_rule_grade': ('check_drc', 'hole_rule_grade'),
     'FP_EPS_MM': ('check_drc', 'FP_EPS_MM'),
     'GridCoord': ('routing_config', 'GridCoord'),
     'GridRouteConfig': ('routing_config', 'GridRouteConfig'),

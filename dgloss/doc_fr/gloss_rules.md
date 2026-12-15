@@ -10,17 +10,20 @@ Track Gloss est un traitement final d'un routage existant. Il améliore sa
 géométrie sans effectuer d'autoroutage et sans modifier le dessin autrement
 que par ce traitement final.
 
-L'ordre impératif des objectifs est :
+La qualité visible du routage est un objectif à part entière. Une piste
+redevenue droite, un décrochement supprimé ou une meilleure arrivée sur
+un pad justifient un calcul même si la longueur économisée est faible.
+Les contraintes de connectivité, de largeur, d’édition, d’obstacles,
+d’orientation et de corridor restent impératives.
 
-1. respecter les données d'entrée et toutes les règles applicables ;
-2. pendant les phases de réduction, réduire la longueur avec un gain
-   strictement supérieur au pas utile de la grille ;
-3. à longueur équivalente, réduire le nombre de segments ;
-4. conserver une sortie exclusivement octolinéaire : 0°, 45° ou 90° ;
-5. ne produire ni micro-segment, ni décrochement, ni détour inutile.
+Pour StepSlider, accepter aussi un raccourcissement inférieur au pas si
+le nombre de tronçons diminue. La longueur minimale des nouveaux tronçons
+reste contrôlée. Dans le choix conjoint entre transformations admissibles,
+un coude supprimé ou une entrée CMS améliorée pèse un pas de grille.
+Cette pondération ne crée aucune autorisation d’allongement. Les règles
+propres aux mouvements de vias et à la finition continuent de s’appliquer.
 
-La réduction de longueur peut augmenter le nombre de segments : le second
-objectif ne doit pas bloquer le premier. Une destination plus courte mais
+Une destination plus courte mais
 inaccessible dans le corridor ne prouve pas qu'une réduction intermédiaire est
 impossible. Les raccordements entre segments doivent être examinés en plus de
 leurs directions individuelles. Les transformations de vias, pads ou jonctions
@@ -64,6 +67,19 @@ signifie que cette déformation n'est pas certifiée ; il ne prouve pas qu'aucun
 autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
+
+## Version de test 5.6.0
+
+Avec les vias mobiles activés et le corridor désactivé, un seul via peut
+disparaître si le changement de couche est assuré par le pad traversant
+métallisé qui termine exactement la chaîne du même net. La proximité
+seule ne suffit pas. Préserver les paires de vias, les éléments protégés,
+les contacts supplémentaires et les nets propriétaires de zones.
+La suppression et le raccordement sont indivisibles. Exiger un gain
+supérieur au pas ou moins de segments à longueur égale.
+
+Une reprise facultative de faible intérêt peut être abandonnée quand un
+résultat est déjà certifié. Aucun contrôle obligatoire ne peut être omis.
 
 ## Règles générales de validation — V5.3.0
 
@@ -128,6 +144,11 @@ plage de couches restent inchangés. Sa position initiale demeure une solution
 de repli valide.
 
 ![Le déplacement d'un via n'est retenu que lorsqu'il raccourcit les deux portions de piste qui y aboutissent.](../../docs/assets/mobile-via-reduces-length.png)
+
+Pour le repli ViaNudger de G3.4, le gain de longueur doit dépasser le pas
+utile augmenté d’un pas par coude supplémentaire. Le calcul inclut le
+raccord à un prolongement unique. Ce seuil local ne garantit pas une
+diminution du nombre de coudes sur toute la carte.
 
 ### Transitions de largeur
 

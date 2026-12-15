@@ -13,13 +13,17 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.3.0** targets PCB Editor 10.0.x with KRT 0.24.18.
-Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
-Download [KiCadKrtGloss-5.3.0.zip](https://github.com/fca1/kicad_krt_gloss/releases/download/v5.3.0/KiCadKrtGloss-5.3.0.zip).
-In KiCad 10.0.x, choose Plugin and Content Manager → Install from File
-and select the ZIP. Save your work and restart PCB Editor. Check the version
-in the action title. Avoid duplicate manual installations. For the older
-KiCad 10.99 IPC build, see [v0.1.6](https://github.com/fca1/kicad_krt_gloss/releases/tag/v0.1.6).
+**KiCad KRT Gloss 5.6.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+Windows and Linux x86-64 packages include the optional Rust geometry
+accelerator. It loads automatically and falls back to Python if unavailable.
+KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
+For a source installation, initialize the pinned KRT submodule and run
+`python package_pcm.py --stage-only` to prepare an unpacked plugin. Keep the
+contents of `dist/unpacked/plugins` together in a single KiCad plugin directory.
+The [5.3.0 release](https://github.com/fca1/kicad_krt_gloss/releases/tag/v5.3.0)
+and the [older IPC build](https://github.com/fca1/kicad_krt_gloss/releases/tag/v0.1.6)
+remain available separately. Avoid duplicate installations. Save open work and restart PCB
+Editor after an update. Check the version in the action or dialog title.
 
 With a single net selected, the toolbar runs Gloss immediately using saved
 preferences. To edit settings first, open Gloss with no selection. During
@@ -33,8 +37,8 @@ rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.3.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
-[Validation and timings](docs/reports/V530_2026_12_14.md)
+[Guide français](docs/V5.6.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+[5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
 the list. With **Use elementary branches** enabled, the dialog remembers the
@@ -48,7 +52,10 @@ diagonal combinations derived from endpoints and pad dimensions. If a whole
 span is obstructed, it can examine subspans between existing bends. The search
 uses a bounded family and may miss legal improvements.
 
-**Movable vias** permits eligible two-layer joints to move.
+**Movable vias** permits eligible two-layer joints to move. With the corridor
+off, this test version can also remove a simple via feeding a plated
+through-hole pad on the same net. The pad must be the actual endpoint.
+Via pairs are preserved.
 **Stay in corridor** requires a continuous-motion certificate.
 **Repeat Gloss until stable** uses the configured pass count within the shared
 search budget. Grid step still bounds the shortest new segment. KiCad's final

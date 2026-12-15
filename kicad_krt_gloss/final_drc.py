@@ -256,18 +256,32 @@ def _readmit(trials, verify):
         # A foreign zone can reject one edit while an independent branch on
         # the same net is sound. Every accepted expansion owns a full DRC.
         groups = trials.independent_edits(missing)
+        from .retry_gain import MARGINAL_FAILURE_LIMIT, RetryGain
+        from dgloss.finish_subset import NativeTrials
+        gain = RetryGain(trials, priority) if groups and isinstance(trials, NativeTrials) else None
+        skipped = 0
         for net, parts in sorted(groups.items()):
+            failures = 0
+            if gain:
+                parts = sorted(parts, key=lambda p: gain.rank(net, frozenset(), p))
             for part in parts:
+                if (gain and failures >= MARGINAL_FAILURE_LIMIT and
+                        gain.rank(net, blocks.get(net, frozenset()), part)[0]):
+                    skipped += 1
+                    continue
                 candidate = {**blocks, net: blocks.get(net, frozenset()) | part}
                 saved = TrialState.capture(trials)
                 try:
                     if verify(missing - {net}, partial, candidate):
                         missing.discard(net)
                         blocks = candidate
+                        failures = 0
                         continue
                 except (CopperClearanceChange, TopologyChange):
                     pass
                 saved.restore(trials)
+                failures += 1
+        trials.outcome.stats["recovery_marginal_skipped"] = skipped
     trials.outcome.stats.update(
         native_drc_readmitted_nets=sorted(initial - missing - partial.keys() - blocks.keys()),
         native_drc_partial_layers={n: sorted(v) for n, v in partial.items()},
@@ -361,6 +375,8 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             failed = set()
             witnesses = {}
             original_findings = added.copy()
+            if "hole_clearance" in counts(added) and hasattr(trials, "check_drills"):
+                trials.check_drills = True
             accepted = pending = None
 
             def recall(keys):
@@ -552,6 +568,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                     _readmit(trials, verify)
         if trials is not None:
             trials.outcome.stats["native_drc_comparisons"] = audit
+            trials.outcome.stats["recovery_drill_skipped"] = getattr(trials, "drill_skips", 0)
             report = boards[0].with_suffix(".json")
             if not added and report.exists():
                 trials.outcome._drc_reference = (_reference_key(cli, boards[0]), report.read_bytes())

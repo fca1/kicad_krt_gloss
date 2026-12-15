@@ -168,3 +168,39 @@ def test_multilayer_branch_recovery_keeps_trying_after_one_gain(tmp_path):
     grouped(trials, {1: "1", 2: "2"}, [], {frozenset()}, [f, f], render,
             lambda p: json.loads(p.read_text()), check)
     assert out._drc_board == [2, 4]
+
+
+@pytest.mark.parametrize("limit", [2, 4, 8])
+def test_marginal_readmissions_stop_only_after_certified_winner(tmp_path, monkeypatch, limit):
+    from kicad_krt_gloss import drc_groups
+    assert drc_groups.MARGINAL_FAILURE_LIMIT == 4
+    monkeypatch.setattr(drc_groups, "MARGINAL_FAILURE_LIMIT", limit)
+    pcb, config, delta = example((1, 2, 3, 4, 5, 6))
+    out = GlossOutcome(visual_changes=delta.as_dict(), stats={"before_mm": 36})
+    trials = NativeTrials(pcb, config, [], out)
+    assert trials.reject(set(pcb.nets))
+    out._drc_board = "certified"
+    checks = []
+    items = [dict(description=f"Track [{n}] on F.Cu", pos=dict(x=2, y=n*2))
+             for n in pcb.nets]
+    reports = [[("violations", json.dumps(dict(items=items)))]]
+    f = tmp_path / "before" / "test.kicad_pcb"
+    grouped(trials, {n: str(n) for n in pcb.nets}, reports, set(), [f, f],
+            lambda src, path: path.write_text("test"), lambda p: True,
+            lambda report, path: checks.append(report) or True)
+    assert len(checks) == min(limit, 6)
+    assert out.stats["recovery_marginal_skipped"] == max(0, 6 - limit)
+    assert out._drc_board == "certified"
+
+
+def test_recovery_protects_large_gain_and_pad():
+    from kicad_krt_gloss.retry_gain import RetryGain
+    pcb, config, delta = example()
+    out = GlossOutcome(visual_changes=delta.as_dict(), stats={})
+    gain = RetryGain(NativeTrials(pcb, config, [], out), [2])
+    ids = frozenset(map(id, delta.segments))
+    assert gain.rank(1, set(), ids)[0]
+    assert not gain.rank(2, set(), ids)[0]
+    delta.segments[2]["new"].end_x -= .11
+    assert not gain.rank(1, set(), ids)[0]
+    assert gain.rank(1, ids, ids)[0]
