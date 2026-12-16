@@ -1,5 +1,13 @@
 # Journal des décisions
 
+## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
+
+Les pistes intermédiaires font partie du groupe. Seules deux pastilles
+d’une même empreinte peuvent borner ce groupe. Le contrôle KRT reste
+obligatoire. Le calcul du score et le déplacement utilisent les mêmes
+passages. Le bouton Gloss du dialogue passe par la commande native KiCad
+pour que les deux instantanés d’annulation encadrent la modification.
+
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
 Conserver 10 % par défaut. Autoriser 0 % pour rechercher de petits gains.

@@ -79,6 +79,7 @@ _EXPORTS = {
     'copy_board': ('copy_board', 'copy_board'),
     'derive_groups': ('placement.groups', 'derive_groups'),
     'describe_scope': ('group_routing', 'describe_scope'),
+    'expand_pad_layers': ('net_queries', 'expand_pad_layers'),
     'expand_net_patterns': ('net_queries', 'expand_net_patterns'),
     'iter_zone_blocks': ('kicad_parser', '_iter_zone_blocks'),
     'uuid_or_tstamp': ('kicad_parser', 'uuid_or_tstamp'),

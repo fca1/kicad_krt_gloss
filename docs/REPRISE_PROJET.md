@@ -1,5 +1,12 @@
 # Reprise du projet — KiCad KRT Gloss 5.8.0 candidate
 
+## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
+
+Sur `codex/gloss-optimisations-5`, suivre [la règle du 16 décembre](V5.8.md)
+et [les essais ciblés](HISTORY/2026-12-16-gloss.md). Les mesures du 15 décembre
+précèdent la restriction du centrage. Après redémarrage, vérifier Undo et Redo
+dans l’éditeur sur une copie de carte, depuis le dialogue et la barre d’outils.
+
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
 Lire le [guide 5.8](V5.8.md) et le [bilan qualité sur dix cartes](reports/V580_QUALITE_2026_12_15.md).
@@ -81,7 +88,7 @@ Branche `codex/V3.4.4`, nom historique. Partir de la révision Git réelle, du n
 
 1. Lire [AGENTS.md](../AGENTS.md), les [règles générales](../dgloss/doc_fr/gloss_rules.md), le [mode d’emploi](V5.3.md) et les [décisions](DECISIONS.md).
 2. Pour une régression, relever le projet, les règles, les options du profil, les branches réellement sélectionnées et la proposition G5. Isoler la recherche, la certification native et l’application. Reproduire sur copie. Le budget peut changer la géométrie proposée entre deux essais.
-3. Vérifier `dgloss/recovery.py`, `finish_subset.py`, `kicad_krt_gloss/final_drc.py` et `drc_groups.py` pour la reprise des refus. Pour le sablier, suivre `settings_dialog.py`, `action_plugin.py` puis `progress_dialog.py`. Le contrôle du curseur ne doit pas rester actif dans la boucle modale.
+3. Vérifier `dgloss/recovery.py`, `finish_subset.py`, `kicad_krt_gloss/final_drc.py` et `drc_groups.py` pour la reprise des refus. Pour le sablier, suivre `settings_dialog.py` et `action_plugin.py`. La fenêtre de progression n’est plus appelée.
 4. Exécuter `python -B -m pytest -p no:cacheprovider -q` avec le binaire Rust correspondant à KRT 0.24.18. Comparer les variantes sur un même cuivre de départ puis relire les sorties dans KiCad, remplir les zones et comparer les groupes de pads par UUID. Voir la [recette 5.3](reports/V530_2026_12_14.md).
 
 ## Livraison locale KiCad 10
@@ -89,7 +96,7 @@ Branche `codex/V3.4.4`, nom historique. Partir de la révision Git réelle, du n
 - Utiliser un commit ciblé et la révision KRT qu’il référence. Préparer avec `package_pcm.py` en mode `--stage-only` sans ZIP. Contrôler la présence de `drc_groups.py`, des ressources, du runtime privé et du binaire Windows compatible. La préparation locale peut réutiliser le binaire précédemment vérifié de la même révision.
 - Le profil Windows utilise `%APPDATA%/kicad/10.0/scripting/plugins/kicad_krt_gloss_v33`. Le paquet local qualifie les imports dgloss avec ce nom, isole le chargeur et le préfixe KRT, et enregistre `KiCadKrtGlossV33Plugin`. Un simple changement du nom du dossier ne réalise pas ces adaptations.
 - Sauvegarder la version remplacée hors des chemins de découverte. Comparer les empreintes des fichiers installés au paquet issu du commit, hors caches Python. Ne pas modifier le profil de préférences ni fermer un éditeur contenant des travaux non enregistrés.
-- Redémarrer l’éditeur après sauvegarde. Vérifier le titre, le lancement mononet, la progression multinet, l’annulation, le DRC et le retour du curseur. Pour revenir en arrière, fermer l’éditeur après sauvegarde, mettre le paquet courant de côté et rétablir la sauvegarde complète au même chemin. Redémarrer et vérifier la version.
+- Redémarrer l’éditeur après sauvegarde. Vérifier le titre, le lancement mononet, le sablier multinet, Undo et Redo, le DRC et le retour du curseur. Pour revenir en arrière, fermer l’éditeur après sauvegarde, mettre le paquet courant de côté et rétablir la sauvegarde complète au même chemin. Redémarrer et vérifier la version.
 
 ## Historique des reprises précédentes
 

@@ -1,7 +1,8 @@
-"""Balance spare clearance in bounded channels after geometry optimization."""
+"""Balance tracks passing between two pads of one footprint."""
 
 from collections import defaultdict
 from math import dist, sqrt
+from typing import NamedTuple
 
 import numpy as np
 
@@ -11,7 +12,8 @@ from .corridor import stays_in_corridor
 from .execution import perf_counter
 from .finish_geometry import NM, grows_octilinear, native
 from .krt_api import (FP_EPS_MM, _foreign_pad_arrays, _foreign_seg_arrays,
-                      calculate_route_length, point_to_segment_distance, via_copper_layers)
+                      calculate_route_length, expand_pad_layers,
+                      point_to_segment_distance, via_copper_layers)
 from .physical import ends
 from .route_geometry import _octolinear_points, _segments_for_points, _touches_other_same_net
 from .segment_sliding import slide_segment
@@ -20,6 +22,37 @@ from .topology import ReplacementGuard
 
 def _key(net, a, b):
     return int(net), min(a, b), max(a, b)
+
+
+class _Pad(NamedTuple):
+    owner: str
+    x: float
+    y: float
+
+
+def _pad_key(pad):
+    # KRT disambiguates footprint references on import. Two pads may have
+    # the same number, and one custom pad may supply several outline edges.
+    ref = getattr(pad, "component_ref", "")
+    if (not ref or ref == "?" or
+            getattr(pad, "pad_type", "") not in ("smd", "thru_hole")):
+        return None
+    return _Pad(ref, pad.global_x, pad.global_y)
+
+
+def _pad_keys(pcb, layer):
+    # KRT's vectorized arrays omit the owner. Match by actual layer, net
+    # and centre without assuming any particular ordering of the arrays.
+    keys = {}
+    for net, pads in pcb.pads_by_net.items():
+        for pad in pads:
+            if getattr(pad, "polygons", None) or layer not in expand_pad_layers(pad.layers, [layer]):
+                continue
+            position = net, pad.global_x, pad.global_y
+            key = _pad_key(pad)
+            if keys.setdefault(position, key) != key:
+                keys[position] = None  # ambiguous stacked footprints
+    return keys
 
 
 def _walls(context, layer, axis):
@@ -39,9 +72,10 @@ def _walls(context, layer, axis):
     ay = np.where(abs(a)*(hy-r) <= FP_EPS_MM, 0, np.sign(a))
     along = abs(a)*(hx-r)*(ax == 0) + abs(b)*(hy-r)*(ay == 0)
     offset = a*ax*(hx-r) + b*ay*(hy-r)
-    rows = [(int(n), lo, hi, mid, radius, rule, shift, None, 0)
-            for n, lo, hi, mid, radius, rule, shift in
-            zip(nets, t-along, t+along, h, across, local, offset)]
+    owners = _pad_keys(pcb, layer)
+    rows = [(int(n), lo, hi, mid, radius, rule, shift, owners.get((n, px, py)), 0)
+            for n, lo, hi, mid, radius, rule, shift, px, py in
+            zip(nets, t-along, t+along, h, across, local, offset, x, y)]
     for net, pad in custom:
         for ring in pad.polygons:
             if len(ring) < 3:
@@ -58,7 +92,7 @@ def _walls(context, layer, axis):
                     rows.append((net, min(t[i], end), max(t[i], end),
                                  (min(h)+max(h))/2, (max(h)-min(h))/2,
                                  getattr(pad, "local_clearance", 0.) or 0., 0.,
-                                 None, sign))
+                                 _pad_key(pad), sign))
     # KRT includes vias as zero-length capsules on each spanned layer.
     nets, x, y, xx, yy, radii = _foreign_seg_arrays(pcb, layer)
     # Compare supports on the KiCad lattice. The common diagonal divisor
@@ -83,6 +117,10 @@ def _neighbors(context, group, layer, axis, deadline):
     arrays, keys = _walls(context, layer, axis)
     nets, lower, upper, centers, radii, rules, shifts, faces = arrays
     u, v = axis
+    # Parallel runs of the same net still share the available width.
+    # Include fixed runs as blockers. A via has no projected length.
+    tracks = np.array([isinstance(k, tuple) and not isinstance(k, _Pad)
+                       and k[1] != k[2] for k in keys], dtype=bool)
     sides = {}
     for key, (source, _) in group.items():
         if perf_counter() >= deadline:
@@ -99,11 +137,11 @@ def _neighbors(context, group, layer, axis, deadline):
         sign_to_run = -np.sign(delta)
         start = lower + sign_to_run*shifts
         end = upper + sign_to_run*shifts
-        near = ((nets != net) & (start < hi) & (end > lo)
+        near = (((nets != net) | tracks) & (start < hi) & (end > lo)
                 & ((faces == 0) | (faces == sign_to_run)))
         pair = []
         for sign in (-1, 1):
-            ids = np.flatnonzero(near & (sign*delta > 0))
+            ids = np.flatnonzero(near & (sign*delta > FP_EPS_MM))
             if not len(ids):
                 break
             least = min(spare[ids])
@@ -114,11 +152,47 @@ def _neighbors(context, group, layer, axis, deadline):
             pair.append([(float(spare[i]), keys[i], max(lo, start[i]), min(hi, end[i]))
                          for i in ids[spare[ids] <= least + FP_EPS_MM]])
         if len(pair) == 2:
-            facing = [(l, r) for l in pair[0] for r in pair[1]
-                      if max(l[2], r[2]) <= min(l[3], r[3]) + FP_EPS_MM]
-            if facing:
-                sides[key] = min(facing, key=lambda walls: max(w[2] for w in walls))
-    return sides
+            sides[key] = pair
+    return _pad_channels(sides, deadline)
+
+
+def _pad_channels(sides, deadline):
+    """Keep only complete pad-to-pad groups for both motion and scoring."""
+    accepted = {}
+    for first, (lefts, _) in sides.items():
+        if first in accepted:
+            continue
+        for left in lefts:
+            origin = left[1]
+            if not isinstance(origin, _Pad):
+                continue
+            # A tied pad row may face a different component. Defer the
+            # choice until every member overlaps the same cross-section.
+            pending = [(first, left, left[2], left[3], {})]
+            while pending and first not in accepted:
+                if perf_counter() >= deadline:
+                    return accepted
+                key, inward, lo, hi, chain = pending.pop()
+                for right in sides[key][1]:
+                    other = right[1]
+                    start, end = max(lo, right[2]), min(hi, right[3])
+                    if start > end + FP_EPS_MM:
+                        continue
+                    if isinstance(other, _Pad):
+                        if other.owner == origin.owner and other != origin:
+                            accepted.update(chain)
+                            accepted[key] = inward, right
+                            break
+                    elif other in sides and other not in accepted and other not in chain:
+                        # A via, locked track or track outside the scope can
+                        # block a passage but can never terminate it.
+                        for back in sides[other][0]:
+                            if back[1] == key:
+                                pending.append((other, back, start, end,
+                                                {**chain, key: (inward, right)}))
+            if first in accepted:
+                break
+    return accepted
 
 
 def _bundles(sides):

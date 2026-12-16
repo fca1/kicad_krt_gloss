@@ -355,9 +355,9 @@ class GlossSettingsDialog(wx.Dialog):
         row = wx.BoxSizer(wx.HORIZONTAL)
         center = wx.CheckBox(post.GetStaticBox(), label="Center and spread tracks")
         center.SetValue(bool(values["center_tracks"]))
-        tip = ("During each cycle and once at the end, share spare clearance between parallel tracks and "
-               "nearby pads, vias or tracks. Keeps the same bends and fixed "
-               "endpoints. Better spacing can require longer tracks.")
+        tip = ("Center one or more tracks between two SMD or plated through-hole pads "
+               "of the same footprint. Share the space left after each required clearance. "
+               "Widths, order and endpoints stay fixed. Better spacing can require longer tracks.")
         center.SetToolTip(tip)
         self.controls["center_tracks"] = center
         row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)

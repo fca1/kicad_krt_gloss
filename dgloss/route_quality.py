@@ -19,7 +19,7 @@ class Quality:
 
 
 def spacing(data, config, nets):
-    """Residual imbalance between two facing walls, keyed by fixed anchors."""
+    """Compare only complete passages between pads of the same footprint."""
     from .centering import _groups, _neighbors
     from .context import build_gloss_context
     ctx = build_gloss_context(copy(data), config, nets)

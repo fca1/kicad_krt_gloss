@@ -24,12 +24,14 @@ Editor after an update. Check the version in the action or dialog title.
 
 With a single net selected, the toolbar runs Gloss immediately using saved
 preferences. To edit settings first, open Gloss with no selection. During
-synchronous work the cursor and button indicate the current phase. Pause and
-Cancel are available in the multi-net search window. After it closes, wait
-for DRC, optional finishing and application to complete.
+calculation the busy cursor and button indicate the current phase. The dialog
+runs edits through KiCad’s native action for Undo. An unchanged or rejected
+run keeps the last comparison on the User layer.
 
-**Center and spread tracks** optionally balances clearance on the same copper
-layer. Balancing the gaps may require longer leads. Recovery rechecks independent changes after local
+**Center and spread tracks** balances one or more tracks between two facing
+SMD or plated through-hole pads on the same footprint and copper layer.
+It shares the space remaining after widths and required clearances across
+all gaps. Balancing the gaps may require longer leads. Recovery rechecks independent changes after local
 rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.

@@ -1,5 +1,12 @@
 # Smooth Gloss KRT
 
+## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
+
+Le centrage ne concerne que les passages entre deux pastilles d’une même
+empreinte. Voir [le guide](V5.8.md). Le dialogue reste ouvert pendant les
+actions successives. Le dernier comparatif User correspond au dernier
+changement de cuivre appliqué.
+
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
 La qualité visible prime sur l'économie de cuivre. Le [module de comparaison](../dgloss/route_quality.py)

@@ -606,6 +606,7 @@ def test_dialog_exposes_the_integrated_gloss_options_by_public_name():
     assert "wx.ToolTip.SetDelay(250)" in source
     assert "shortcut selection and bend scoring" in source
     assert "Better spacing can require longer tracks" in source
+    assert "of the same footprint" in source
     assert "only when routing quality no longer improves" in source
     assert "must save strictly more than this value" not in source
     assert "KRT defaults to 0.1 mm" not in source

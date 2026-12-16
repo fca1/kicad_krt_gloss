@@ -1,4 +1,11 @@
-# État au 15 décembre 2026
+# État au 16 décembre 2026
+
+## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
+
+La [reproduction sur copie](HISTORY/2026-12-16-gloss.md) conserve le gain
+de 2,306 mm avec centrage actif. Le passage par la commande native est testé
+avec wx et en simulation. La validation interactive de l’annulation et du
+rétablissement dans KiCad reste à faire après rechargement du plugin.
 
 ## 15 décembre 2026 — KRGloss 5.8.0 candidate
 
