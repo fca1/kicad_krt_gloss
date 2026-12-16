@@ -90,11 +90,51 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
         if os.path.exists(dark):
             self.dark_icon_file_name = dark
 
+    def _dispatch_gloss(self, callback, append_log):
+        """Re-enter KiCad synchronously so its before/after snapshots bracket the edit."""
+        if pcbnew is None or getattr(self, "_inside_toolbar", False):
+            return callback(KICAD.active_board())
+
+        def commands(menu):
+            for item in menu.GetMenuItems():
+                child = item.GetSubMenu()
+                if child is not None:
+                    yield from commands(child)
+                elif item.GetItemLabelText() == self.name and item.IsEnabled():
+                    yield item.GetId()
+
+        # Use the registered command, never a hard-coded ID or a direct Run().
+        matches = []
+        for frame in wx.GetTopLevelWindows():
+            bar = getattr(frame, "GetMenuBar", lambda: None)()
+            if bar:
+                for index in range(bar.GetMenuCount()):
+                    matches.extend((frame, key) for key in commands(bar.GetMenu(index)))
+        if len(matches) != 1 or getattr(self, "_pending_gloss", None) is not None:
+            append_log("Commande KiCad Gloss introuvable ou ambiguë. Cuivre inchangé.\n")
+            return False
+        frame, key = matches[0]
+        result = []
+        self._pending_gloss = lambda active: result.append(callback(active))
+        try:
+            frame.ProcessCommand(key)
+        finally:
+            self._pending_gloss = None
+        if not result:
+            append_log("KiCad n’a pas exécuté la commande Gloss. Vérifier la carte.\n")
+            return False
+        return result[0]
+
     def Run(self):
         board = KICAD.active_board()
         if board is None:
             wx.MessageBox("No PCB board is open.", "KiCad KRT Gloss",
                           wx.OK | wx.ICON_WARNING)
+            return
+        pending = getattr(self, "_pending_gloss", None)
+        if pending is not None:
+            self._pending_gloss = None
+            pending(board)
             return
         net_ids = KICAD.selected_net_ids(board)
         active_dialog = getattr(self, "_settings_dialog", None)
@@ -106,7 +146,11 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
             if visible:
                 active_dialog.Raise()
                 if net_ids and not active_dialog.gloss_running:
-                    active_dialog.run_native_selection(board, net_ids)
+                    self._inside_toolbar = True
+                    try:
+                        active_dialog.run_native_selection(board, net_ids)
+                    finally:
+                        self._inside_toolbar = False
                 return
             self._settings_dialog = None
         parent = wx.GetTopLevelWindows()[0] if wx.GetTopLevelWindows() else None
@@ -121,6 +165,14 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 if net_id in prepared[0].nets}
 
             def run_from_dialog(new_values, selected_names, append_log):
+                return self._dispatch_gloss(
+                    lambda active: apply_checked(active, new_values, selected_names, append_log),
+                    append_log)
+
+            def apply_checked(active, new_values, selected_names, append_log):
+                if active is not board and getattr(active, "this", None) != getattr(board, "this", board):
+                    append_log("Carte modifiée. Rouvrir Gloss.\n")
+                    return False
                 started_at = perf_counter()
                 self._remember_settings(new_values)
                 ready, checked_ids = self._prepare_checked_nets(
@@ -129,7 +181,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     return False
                 return self._run_gloss(
                     board, dialog, new_values, checked_ids, append_log=append_log,
-                    prepared=ready, started_at=started_at, show_progress=len(checked_ids) > 1)
+                    prepared=ready, started_at=started_at, show_progress=False)
 
 
             def import_scope_selection():
@@ -227,7 +279,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
             wx.EndBusyCursor()
 
     def _run_gloss(self, board, parent, values, net_ids, *, append_log=None,
-                   prepared=None, started_at=None, show_progress=True):
+                   prepared=None, started_at=None, show_progress=False):
         """Run once and retain the same concise statistics shown by KRT."""
         if started_at is None:
             started_at = perf_counter()
@@ -250,10 +302,8 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
         summary = []
 
         try:
-            if not show_progress:
-                phase("Calcul en cours…")
-            else:
-                phase("Préparation…")
+            # Keep the legacy keyword for callers of the benchmarking tools.
+            phase("Calcul en cours…")
             from .kicad_bridge import copper_identities
             with redirect_stdout(captured), copper_identities():
                 print("\n=== Track Gloss run ===")
@@ -312,37 +362,14 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 gloss_config = replace(gloss_config, budget_seconds=max(
                     0., deadline - perf_counter()))
                 initial_data = copy(pcb_data)
-                if show_progress:
-                    from dgloss.execution import GlossSession
-                    from .progress_dialog import GlossProgressDialog
-
-                    session = GlossSession(
-                        pcb_data, config, gloss_config, wall_deadline=deadline, **run_kwargs)
-                    progress = GlossProgressDialog(parent, session)
-                    try:
-                        # Pause and Cancel must keep a normal pointer.
-                        phase(None)
-                        session.start()
-                        progress.ShowModal()
-                    finally:
-                        if not session.done.is_set():
-                            session.control.cancel()
-                        progress.Destroy()
-                        phase("Finalisation…")
-                    completed = session.result()
-                    if completed is None:
-                        summary.append("Gloss annulé. Cuivre inchangé.")
-                        return False
-                    results, outcome = completed
-                else:
-                    results = []
-                    outcome = run_final_gloss(
-                        results, pcb_data, config, gloss_config, wall_deadline=deadline, **run_kwargs)
+                results = []
+                outcome = run_final_gloss(
+                    results, pcb_data, config, gloss_config, wall_deadline=deadline, **run_kwargs)
                 if (not outcome.stats.get("g5_valid", False)
                         and not outcome.stats.get("native_timeout")):
                     reason = outcome.stats.get("error", "G5")
                     summary.append(f"Gloss refusé, cuivre inchangé. {reason}")
-                    self._unchanged(board, append_log, summary[-1], rejected=True)
+                    self._unchanged(append_log, summary[-1], rejected=True)
                     return False
                 from .convergence import complete
                 try:
@@ -351,7 +378,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                         results, outcome, run_kwargs, started_at, deadline, phase)
                 except ValueError as exc:
                     summary.append(f"Gloss refusé, cuivre inchangé. {exc}")
-                    self._unchanged(board, append_log, summary[-1], rejected=True)
+                    self._unchanged(append_log, summary[-1], rejected=True)
                     return False
                 print("Convergence", outcome.stats["global_history"], outcome.stats["global_stop"])
                 stats = outcome.stats
@@ -359,7 +386,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 rejected = set(stats.get("g5_rejected_nets", ()))
                 rejected.update(stats.get("native_drc_rejected_nets", ()))
                 if not changed:
-                    self._unchanged(board, append_log, "Cuivre inchangé.")
+                    self._unchanged(append_log, "Cuivre inchangé.")
                 else:
                     phase("Application du cuivre…")
                     KICAD.apply_outcome(board, results, outcome)
@@ -388,11 +415,9 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 append_log(text)
 
     @staticmethod
-    def _unchanged(board, append_log, message, *, rejected=False):
-        try:
-            KICAD.clear_overlay(board)
-        except Exception as exc:
-            print(f"Impossible d’effacer le dessin du dernier passage. {exc}")
+    def _unchanged(append_log, message, *, rejected=False):
+        # The comparison belongs to the last applied copper edit. A rejected
+        # or stable run must leave its drawing objects and UUIDs untouched.
         print(message)
         # A normal no-op on a single net must never require a click to continue.
         # Explicit electrical failures still need a warning outside the dialog.

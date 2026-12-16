@@ -99,6 +99,9 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             _settings = settings
             _last_log = ""
 
+            def _dispatch_gloss(self, callback, append_log):
+                return callback(board)
+
             def _remember_settings(self, values):
                 calls.append(("remember", values))
 
@@ -119,8 +122,9 @@ def test_plugin_run_accepts_two_item_preparation_for_multiple_selected_nets():
             def _run_gloss(self, board, parent, values, nets, **kwargs):
                 calls.append(("run", nets, kwargs))
 
+        board = object()
         kicad = types.SimpleNamespace(
-            active_board=lambda: object(),
+            active_board=lambda: board,
             net_highlighter=lambda board: lambda names: None,
             selected_net_ids=lambda board: net_ids,
             )
@@ -660,7 +664,7 @@ def test_gloss_results_return_to_the_log_without_a_success_modal():
     dialog = (ROOT / "kicad_krt_gloss" / "settings_dialog.py").read_text(
         encoding="utf-8")
     assert "The board was modified but not saved." not in source
-    assert "if not show_progress:" in source
+    assert 'phase("Calcul en cours…")' in source
     assert 'self._show_action_tab("Log")' in dialog
 
 
@@ -668,9 +672,8 @@ def test_single_selected_net_runs_without_the_progress_dialog():
     source = (ROOT / "kicad_krt_gloss" / "action_plugin.py").read_text(
         encoding="utf-8")
     assert "values, net_ids, show_progress=False" in source
-    assert "if show_progress:" in source
-    assert source.index("if show_progress:") < source.index(
-        "GlossProgressDialog(parent, session)")
+    assert "GlossProgressDialog" not in source
+    assert "GlossSession" not in source
     assert "outcome = run_final_gloss(" in source
 
 

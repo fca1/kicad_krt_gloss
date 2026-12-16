@@ -126,11 +126,62 @@ def test_readback_detects_one_missing_duplicate(monkeypatch):
 
 
 @pytest.mark.parametrize("rejected", [True, False])
-def test_direct_feedback_clears_previous_overlay(native, rejected):
+@pytest.mark.parametrize("from_dialog", [True, False])
+def test_unchanged_preserves_previous_overlay(native, rejected, from_dialog):
     module, action, dialog = native
-    action._unchanged(dialog._branch_board, None, "status", rejected=rejected)
-    module.KICAD.clear_overlay.assert_called_once_with(dialog._branch_board)
-    if rejected:
+    append_log = dialog.append_log if from_dialog else None
+    action._unchanged(append_log, "status", rejected=rejected)
+    module.KICAD.clear_overlay.assert_not_called()
+    module.KICAD.apply_outcome.assert_not_called()
+    if rejected and not from_dialog:
         assert module.wx.MessageBox.call_args.args[2] == 5
     else:
         module.wx.MessageBox.assert_not_called()
+
+
+def test_dialog_dispatch_brackets_one_change_in_native_action(native):
+    module, action, dialog = native
+    action.name = "Gloss"
+    item, frame = Mock(), Mock()
+    item.GetSubMenu.return_value = None
+    item.GetItemLabelText.return_value = action.name
+    item.GetId.return_value = 47
+    bar = frame.GetMenuBar.return_value
+    bar.GetMenuCount.return_value = 1
+    bar.GetMenu.return_value.GetMenuItems.return_value = [item]
+    module.wx.GetTopLevelWindows = lambda: [frame]
+    events = []
+
+    def command(key):
+        assert key == 47
+        events.append("before")
+        action.Run()
+        events.append("after")
+
+    def change(board):
+        assert board is module.KICAD.active_board.return_value
+        events.append("apply")
+        return True
+
+    frame.ProcessCommand.side_effect = command
+    assert action._dispatch_gloss(change, dialog.append_log)
+    assert events == ["before", "apply", "after"]
+    assert action._pending_gloss is None
+    dialog._capture_branches.assert_not_called()
+    # A missing menu or a command consumed by the editor must never fall
+    # back to changing the board outside KiCad's undo bookkeeping.
+    frame.ProcessCommand.side_effect = None
+    assert not action._dispatch_gloss(change, dialog.append_log)
+    assert action._pending_gloss is None
+    module.wx.GetTopLevelWindows = lambda: []
+    assert not action._dispatch_gloss(change, dialog.append_log)
+    assert events == ["before", "apply", "after"]
+
+
+def test_toolbar_with_dialog_does_not_dispatch_twice(native):
+    module, action, dialog = native
+    change = Mock(return_value=True)
+    dialog._on_gloss.side_effect = lambda _: action._dispatch_gloss(change, dialog.append_log)
+    action.Run()
+    change.assert_called_once_with(module.KICAD.active_board.return_value)
+    assert not action._inside_toolbar
