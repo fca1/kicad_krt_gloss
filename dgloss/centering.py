@@ -1,4 +1,4 @@
-"""Balance tracks passing between two pads of one footprint."""
+"""Balance tracks between pads of one footprint or across general copper gaps."""
 
 from collections import defaultdict
 from math import dist, sqrt
@@ -55,7 +55,7 @@ def _pad_keys(pcb, layer):
     return keys
 
 
-def _walls(context, layer, axis):
+def _walls(context, layer, axis, *, intra_component_only):
     """Project KRT copper onto the channel tangent and its left normal."""
     pcb = context.pcb_data
     u, v = axis
@@ -72,7 +72,7 @@ def _walls(context, layer, axis):
     ay = np.where(abs(a)*(hy-r) <= FP_EPS_MM, 0, np.sign(a))
     along = abs(a)*(hx-r)*(ax == 0) + abs(b)*(hy-r)*(ay == 0)
     offset = a*ax*(hx-r) + b*ay*(hy-r)
-    owners = _pad_keys(pcb, layer)
+    owners = _pad_keys(pcb, layer) if intra_component_only else {}
     rows = [(int(n), lo, hi, mid, radius, rule, shift, owners.get((n, px, py)), 0)
             for n, lo, hi, mid, radius, rule, shift, px, py in
             zip(nets, t-along, t+along, h, across, local, offset, x, y)]
@@ -92,7 +92,7 @@ def _walls(context, layer, axis):
                     rows.append((net, min(t[i], end), max(t[i], end),
                                  (min(h)+max(h))/2, (max(h)-min(h))/2,
                                  getattr(pad, "local_clearance", 0.) or 0., 0.,
-                                 _pad_key(pad), sign))
+                                 _pad_key(pad) if intra_component_only else None, sign))
     # KRT includes vias as zero-length capsules on each spanned layer.
     nets, x, y, xx, yy, radii = _foreign_seg_arrays(pcb, layer)
     # Compare supports on the KiCad lattice. The common diagonal divisor
@@ -113,14 +113,17 @@ def _walls(context, layer, axis):
             [row[7] for row in rows])
 
 
-def _neighbors(context, group, layer, axis, deadline):
-    arrays, keys = _walls(context, layer, axis)
+def _neighbors(context, group, layer, axis, deadline, *, intra_component_only=True):
+    arrays, keys = _walls(context, layer, axis, intra_component_only=intra_component_only)
     nets, lower, upper, centers, radii, rules, shifts, faces = arrays
     u, v = axis
     # Parallel runs of the same net still share the available width.
     # Include fixed runs as blockers. A via has no projected length.
-    tracks = np.array([isinstance(k, tuple) and not isinstance(k, _Pad)
-                       and k[1] != k[2] for k in keys], dtype=bool)
+    if intra_component_only:
+        tracks = np.array([isinstance(k, tuple) and not isinstance(k, _Pad)
+                           and k[1] != k[2] for k in keys], dtype=bool)
+    # General spacing retains the original foreign-net and sign tests.
+    epsilon = FP_EPS_MM if intra_component_only else 0.
     sides = {}
     for key, (source, _) in group.items():
         if perf_counter() >= deadline:
@@ -137,11 +140,14 @@ def _neighbors(context, group, layer, axis, deadline):
         sign_to_run = -np.sign(delta)
         start = lower + sign_to_run*shifts
         end = upper + sign_to_run*shifts
-        near = (((nets != net) | tracks) & (start < hi) & (end > lo)
+        eligible = nets != net
+        if intra_component_only:
+            eligible |= tracks
+        near = (eligible & (start < hi) & (end > lo)
                 & ((faces == 0) | (faces == sign_to_run)))
         pair = []
         for sign in (-1, 1):
-            ids = np.flatnonzero(near & (sign*delta > FP_EPS_MM))
+            ids = np.flatnonzero(near & (sign*delta > epsilon))
             if not len(ids):
                 break
             least = min(spare[ids])
@@ -151,9 +157,17 @@ def _neighbors(context, group, layer, axis, deadline):
             # Do not let file order select two unrelated, disjoint rows.
             pair.append([(float(spare[i]), keys[i], max(lo, start[i]), min(hi, end[i]))
                          for i in ids[spare[ids] <= least + FP_EPS_MM]])
-        if len(pair) == 2:
+        if len(pair) != 2:
+            continue
+        if intra_component_only:
             sides[key] = pair
-    return _pad_channels(sides, deadline)
+        else:
+            # General spacing accepts any opposing pair at a common station.
+            facing = [(l, r) for l in pair[0] for r in pair[1]
+                      if max(l[2], r[2]) <= min(l[3], r[3]) + FP_EPS_MM]
+            if facing:
+                sides[key] = min(facing, key=lambda walls: max(w[2] for w in walls))
+    return _pad_channels(sides, deadline) if intra_component_only else sides
 
 
 def _pad_channels(sides, deadline):
@@ -343,7 +357,8 @@ def center_tracks(context, options, deadline, *, layers=None):
                 continue
         if perf_counter() >= deadline:
             break
-        sides = _neighbors(context, group, layer, axis, deadline)
+        sides = _neighbors(context, group, layer, axis, deadline,
+                           intra_component_only=options.intra_component_only)
         for moves, lo, hi in _bundles(sides):
             if perf_counter() >= deadline:
                 return dict(extra)

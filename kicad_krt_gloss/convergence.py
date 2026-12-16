@@ -168,7 +168,8 @@ def _quality(initial, config, options, scope, outcome=None):
         return Quality()
     data = initial if outcome is None else _after_v1(initial, outcome)[0]
     return measure(data, config.grid_step, nets=scope.get("net_ids"),
-                   config=config if options.center_tracks else None)
+                   config=config if options.center_tracks else None,
+                   intra_component_only=options.intra_component_only)
 
 
 def complete(adapter, board, initial, config, options, results, outcome, scope,

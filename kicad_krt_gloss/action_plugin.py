@@ -339,6 +339,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                 gloss_config = GlossConfig(
                     protect_diff_pairs=values.get("protect_diff_pairs", True),
                     center_tracks=values.get("center_tracks", False),
+                    intra_component_only=values.get("intra_component_only", True),
                     repeat_until_stable=values.get("repeat_until_stable", True),
                     g4_min_gain_percent=int(values.get("g4_min_gain_percent", 10)),
                     stay_in_corridor=values.get("stay_in_corridor", False),

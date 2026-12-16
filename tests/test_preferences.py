@@ -5,7 +5,7 @@ import pytest
 from kicad_krt_gloss import preferences
 
 
-DEFAULTS = dict(center_tracks=False, move_vias=True, grid_step=0.1, protect_diff_pairs=True,
+DEFAULTS = dict(center_tracks=False, intra_component_only=True, move_vias=True, grid_step=0.1, protect_diff_pairs=True,
                 budget_seconds=20.0, g4_min_gain_percent=10, stay_in_corridor=False,
                 selection_uses_elementary_branches=True, repeat_until_stable=True)
 
@@ -49,3 +49,11 @@ def test_failed_replace_preserves_profile(tmp_path, monkeypatch):
         preferences.save(path, {"move_vias": False}, DEFAULTS)
     assert list(tmp_path.iterdir()) == [path]
     assert preferences.load(path, DEFAULTS) == DEFAULTS
+
+def test_old_profile_keeps_intra_component_mode_until_explicitly_changed(tmp_path):
+    path = tmp_path / "gloss.json"
+    path.write_text('{"center_tracks": true}')
+    values = preferences.load(path, DEFAULTS)
+    assert values["center_tracks"] and values["intra_component_only"]
+    preferences.save(path, dict(values, intra_component_only=False), DEFAULTS)
+    assert not preferences.load(path, DEFAULTS)["intra_component_only"]

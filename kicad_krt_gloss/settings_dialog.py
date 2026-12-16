@@ -21,6 +21,7 @@ GENERAL_DEFAULTS = {
 GLOSS_DEFAULTS = {
     "protect_diff_pairs": True,
     "center_tracks": False,
+    "intra_component_only": True,
     "move_vias": True,
     "stay_in_corridor": False,
     "repeat_until_stable": True,
@@ -355,12 +356,24 @@ class GlossSettingsDialog(wx.Dialog):
         row = wx.BoxSizer(wx.HORIZONTAL)
         center = wx.CheckBox(post.GetStaticBox(), label="Center and spread tracks")
         center.SetValue(bool(values["center_tracks"]))
-        tip = ("Center one or more tracks between two SMD or plated through-hole pads "
-               "of the same footprint. Share the space left after each required clearance. "
+        tip = ("Share the space left after each required clearance across one or more tracks. "
                "Widths, order and endpoints stay fixed. Better spacing can require longer tracks.")
         center.SetToolTip(tip)
         self.controls["center_tracks"] = center
-        row.Add(center, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
+        intra = wx.CheckBox(post.GetStaticBox(), label="Intra-component only")
+        intra.SetValue(bool(values["intra_component_only"]))
+        intra.SetToolTip(
+            "Checked: center only between two SMD or plated through-hole pads "
+            "of the same footprint. Unchecked: also use tracks, vias and pads "
+            "of different components as spacing boundaries.")
+        self.controls["intra_component_only"] = intra
+        # Keep the choice when temporarily switching off all centering.
+        intra.Enable(center.GetValue())
+        center.Bind(wx.EVT_CHECKBOX, lambda event: intra.Enable(center.GetValue()))
+        choices = wx.BoxSizer(wx.VERTICAL)
+        choices.Add(center, 0, wx.BOTTOM, self.FromDIP(6))
+        choices.Add(intra, 0, wx.LEFT, self.FromDIP(18))
+        row.Add(choices, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
         row.Add(self._spacing_preview(post.GetStaticBox(), tip), 0, wx.RIGHT, 8)
         post.Add(row, 0, wx.EXPAND | wx.BOTTOM, 6)
         content.Add(post, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)

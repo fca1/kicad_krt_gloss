@@ -18,14 +18,15 @@ class Quality:
     gaps: dict = field(default_factory=dict)
 
 
-def spacing(data, config, nets):
-    """Compare only complete passages between pads of the same footprint."""
+def spacing(data, config, nets, *, intra_component_only=True):
+    """Score only the passages eligible under the selected centering policy."""
     from .centering import _groups, _neighbors
     from .context import build_gloss_context
     ctx = build_gloss_context(copy(data), config, nets)
     result = {}
     for (layer, axis), group in _groups(ctx, float("inf")).items():
-        sides = _neighbors(ctx, group, layer, axis, float("inf"))
+        sides = _neighbors(ctx, group, layer, axis, float("inf"),
+                           intra_component_only=intra_component_only)
         for key, (left, right) in sides.items():
             _, points = group[key]
             anchors = tuple(sorted((points[0], points[-1])))
@@ -35,7 +36,7 @@ def spacing(data, config, nets):
     return {k: v for k, v in result.items() if v is not None}
 
 
-def measure(data, step, *, config=None, nets=None):
+def measure(data, step, *, config=None, nets=None, intra_component_only=True):
     """Count ordinary two-leg joints only. Pad and via centres end a run."""
     from .finish_terminals import visible_entries
     vias = getattr(data, "vias", ())
@@ -85,7 +86,7 @@ def measure(data, step, *, config=None, nets=None):
             dot = sum((x-y)*(z-w) for x, y, z, w in zip(p, a, b, q))
             result.jogs += dot > .999999 * dist(a, p) * dist(q, b)
     if config is not None:
-        result.gaps = spacing(data, config, nets)
+        result.gaps = spacing(data, config, nets, intra_component_only=intra_component_only)
     return result
 
 

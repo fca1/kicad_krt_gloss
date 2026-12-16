@@ -348,6 +348,12 @@ def test_charge_plus_track_opposite_a_test_point():
     assert not spacing(pcb, config, None)
     assert not apply(pcb, config)
     assert pcb.segments[1].start_y == 83.219601
+    general = GlossConfig(center_tracks=True, intra_component_only=False)
+    assert spacing(pcb, config, None, intra_component_only=False)
+    assert center_tracks(build_gloss_context(pcb, config), general, float("inf"))
+    mid = next(s for s in pcb.segments if s.net_id == 1 and s.start_y == s.end_y)
+    # The midpoint is 85.0816005 mm, exactly between two native units.
+    assert round(mid.start_y * 1_000_000) in (85081600, 85081601)
 
 
 def test_tied_rows_find_matching_pair_across_two_tracks():
@@ -388,3 +394,42 @@ def test_two_parallel_runs_of_one_net_share_the_channel():
     mids = sorted(s.start_x for s in pcb.segments if s.start_x == s.end_x)
     assert mids == pytest.approx([-.233333, .233333], abs=1e-6)
     assert not apply(pcb, config)
+
+@pytest.mark.parametrize("intra", [True, False])
+@pytest.mark.parametrize("same_owner", [True, False])
+def test_spacing_mode_controls_motion_and_cycle_scoring(intra, same_owner):
+    from kicad_krt_gloss.convergence import _quality
+    pcb, config = example((-.38, .22), radius=1.)
+    if not same_owner:
+        pcb.pads_by_net[9][0].component_ref = "U2"
+    options = GlossConfig(center_tracks=True, intra_component_only=intra)
+    allowed = same_owner or not intra
+    score = _quality(pcb, config, options, {"net_ids": [1, 2]})
+    assert bool(score.gaps) == allowed
+    outcome = run_final_gloss([], pcb, config, options, net_ids=[1, 2])
+    assert outcome.stats["g5_valid"]
+    assert outcome.stats["centered_nets"] == ([1, 2] if allowed else [])
+    mids = sorted(s.start_x for s in pcb.segments if s.start_x == s.end_x)
+    expected = [-.3, .3] if allowed else [-.38, .22]
+    assert mids == pytest.approx(expected, abs=1e-6)
+
+
+def test_general_mode_can_center_between_vias():
+    from dgloss.krt_api import Via
+    pcb, config = example()
+    pcb.pads_by_net = {1: pcb.pads_by_net[1]}
+    pcb.vias = [Via(x, 0., .4, .15, ['F.Cu'], n) for n, x in [(8, -.6), (9, .6)]]
+    assert not apply(pcb, config)
+    options = GlossConfig(center_tracks=True, intra_component_only=False)
+    assert center_tracks(build_gloss_context(pcb, config), options, float("inf"))
+    assert pcb.segments[1].start_x == pytest.approx(0.)
+
+
+def test_center_off_overrides_saved_general_mode():
+    pcb, config = example()
+    assert GlossConfig().intra_component_only
+    options = GlossConfig(center_tracks=False, intra_component_only=False)
+    outcome = run_final_gloss([], pcb, config, options, net_ids=[1])
+    assert outcome.stats["g5_valid"]
+    assert not outcome.stats.get("centered_nets")
+    assert pcb.segments[1].start_x == pytest.approx(.14)
