@@ -25,6 +25,7 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
             package_pcm.ROOT / "gloss_core/bin" / name).read_bytes()
     assert (plugin / "isolated_krt.py").is_file()
     assert (plugin / "guarded_arcs.py").is_file()
+    assert (plugin / "final_geometry.py").is_file()
     assert (plugin / "convergence.py").is_file()
     assert (plugin / "pad_trials.py").is_file()
     assert (plugin / "drc_groups.py").is_file()

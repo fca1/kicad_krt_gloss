@@ -1,5 +1,18 @@
 # Architecture du moteur Gloss
 
+## 17 décembre 2026 — Cuivre final sur test_rules2
+
+`convergence.complete` enchaîne la finition CMS, le centrage éventuel et
+`final_geometry.finish_geometry` avant l’unique écriture KiCad. La fusion
+colinéaire reprend la preuve de couverture réciproque de G3.5. La conversion
+en arc analyse ensuite le dernier cuivre certifié, arrondi au nanomètre.
+Le plan d’arcs ne peut donc plus être anticipé pendant le DRC des raccords CMS.
+
+`final_geometry.compose` distingue les pistes d’origine des ajouts provisoires.
+Remplacer un ajout annule son émission. Seules les pistes d’origine sont
+retirées de KiCad. Les cordes d’un nouvel arc servent à la visualisation et
+au calcul. KiCad reçoit un seul objet natif par arc créé.
+
 ## 15 décembre 2026 — KRGloss 5.6.0
 
 Le chargeur privé dans `dgloss/native_geometry.py` sélectionne la bibliothèque PyO3 livrée dans `gloss_core/bin`. Les index de pads vivent par adaptateur et par couche. Les index des pistes expirent avec `stable_copper()`. Les décisions groupées réutilisent les certificats de la révision. Les contrôles de perçage, de contour et de zones interdites restent exécutés après acceptation géométrique.

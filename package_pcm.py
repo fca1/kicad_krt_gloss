@@ -55,6 +55,7 @@ def build(output_dir, *, stage_only=False):
         plugins.mkdir()
         for name in ("__init__.py", "action_plugin.py", "board_adapter.py", "kicad_bridge.py",
                      "final_drc.py", "drc_groups.py", "retry_gain.py", "pad_trials.py", "convergence.py", "guarded_smd.py", "guarded_arcs.py",
+                     "final_geometry.py",
                      "drc_witnesses.py", "file_finish.py",
                      "debug_overlay.py", "gloss_visualization.py", "runtime.py", "selection.py",
                      "branch_selection_prototype.py", "branch_scope_list.py", "native_branch_selection.py",

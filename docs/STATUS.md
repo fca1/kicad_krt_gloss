@@ -2,6 +2,12 @@
 
 ## 17 décembre 2026 — test_rules2
 
+La [passe finale](reports/FUSIONS_TEST_RULES2_2026_12_17.md) supprime les 30
+coupures ciblées et 16 autres sur six sorties. Cuivre identique au nanomètre,
+1 012 arrivées CMS inchangées, mêmes constats DRC. Le témoin KiCad produit
+un arc tangent et conserve les deux arcs adjacents. 316 tests réussis.
+Le coût en temps réel reste à mesurer.
+
 Les 40 sorties du [banc CMS](reports/TEST_RULES2_2026_12_17.md) sont exploitables.
 Sur les deux modes cumulés, 260 arrivées mieux alignées que V5.8.0,
 aucune dégradée, 313 coudes de plus. Surcoût médian de 4,7 % sous charge,

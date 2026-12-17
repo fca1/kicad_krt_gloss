@@ -2,9 +2,11 @@
 
 ## 17 décembre 2026 — test_rules2
 
-La branche isole les arrivées CMS sur V5.8.0. Aucun changement de la
-convergence ou du centrage. Voir le [bilan sur les dix cartes moyennes](reports/TEST_RULES2_2026_12_17.md)
-et les [conditions de mesure](HISTORY/test_rules2.md).
+La branche reprend V5.8.0 et améliore les arrivées CMS. Le [premier bilan](reports/TEST_RULES2_2026_12_17.md)
+porte sur dix cartes. Une [seconde étape](reports/FUSIONS_TEST_RULES2_2026_12_17.md)
+simplifie le cuivre après les raccords et le centrage, y compris les segments
+créés pendant le clic. La longueur reste un critère objectif important.
+Une amélioration mesurable du raccord CMS peut justifier son allongement local.
 
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 

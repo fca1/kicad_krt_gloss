@@ -2,6 +2,11 @@
 
 ## 17 décembre 2026 — Branche test_rules2
 
+La [passe finale](reports/FUSIONS_TEST_RULES2_2026_12_17.md) travaille après
+les raccords CMS et le dernier centrage. Elle réunit les droites colinéaires,
+puis cherche les escaliers convertibles en arcs tangents. Les arcs existants
+restent distincts et fixes. Conserver cet ordre dans `convergence.complete`.
+
 Lire le [bilan CMS](reports/TEST_RULES2_2026_12_17.md). Le plafond de demi-largeur
 et le veto sur les coudes de la [V5.8.0](V5.8.md) ne s’appliquent plus à la
 finition CMS après convergence. La simplification initiale conserve ses critères.

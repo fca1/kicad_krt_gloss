@@ -55,16 +55,21 @@ def _chains(board, allowed):
 
 
 def candidates(board, initial, net_ids, excluded_net_ids, seeds, deadline,
-               protect_diff_pairs=True):
+               protect_diff_pairs=True, *, generated=(), layers=None):
     nets, _, _ = resolve_gloss_scope(initial, net_ids, excluded_net_ids, protect_diff_pairs)
     scope = set(nets)
-    # Operate only on untouched native straights. A prior SMD change or a
-    # replacement from this click must never be removed a second time.
-    allowed = {id(s) for s in initial.segments if s.net_id in scope
+    # Les remplacements héritent de la sélection, jamais les autres branches
+    # du même net. Les cordes d'un arc importé ne sont pas des pistes droites.
+    editable = (elementary_branch_segment_ids(initial, seeds)[0] if seeds
+                else set(map(id, initial.segments)))
+    if seeds and not editable:
+        return []
+    editable = editable.union(map(id, generated))
+    allowed = {id(s) for s in board.segments if id(s) in editable and s.net_id in scope
+               and (not layers or s.layer in layers)
                and not getattr(s, "graphic", False) and not getattr(s, "locked", False)
+               and not getattr(s, "held_by", "") and not getattr(s, "sense", "")
                and not getattr(s, "gloss_arc_fixed", False)}
-    if seeds:
-        allowed.intersection_update(elementary_branch_segment_ids(initial, seeds)[0])
     bends = []
     for points, edges in _chains(board, allowed):
         axes = list(directions(points))

@@ -1,5 +1,13 @@
 # Journal des décisions
 
+## 17 décembre 2026 — Simplification finale sur test_rules2
+
+Réunir les droites consécutives à cuivre identique, puis permettre la conversion
+d’un escalier admissible en un arc tangent. **Ne jamais fusionner deux arcs.**
+Les deux opérations s’appliquent après les raccords et le centrage, dans la
+sélection du clic. Chaque refus conserve le dernier cuivre certifié.
+[Justification et essais](reports/FUSIONS_TEST_RULES2_2026_12_17.md).
+
 ## 17 décembre 2026 — Finition CMS isolée
 
 Sur `test_rules2`, partir de `84c00a2` et modifier uniquement la finition CMS

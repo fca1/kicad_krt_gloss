@@ -44,7 +44,7 @@ def _after_v1(initial, baseline):
     return data, added, via_edits
 
 
-def finish(board, initial, config, options, results, baseline, *, deadline=None, **scope):
+def finish(board, initial, config, options, results, baseline, *, deadline=None, defer_geometry=False, **scope):
     """Keep the last certified proposal if optional arc fitting is unavailable."""
     # Native calls share the original deadline, including KiCad validation.
     def remaining():
@@ -58,21 +58,11 @@ def finish(board, initial, config, options, results, baseline, *, deadline=None,
     phase = options if available == options.budget_seconds else replace(
         options, budget_seconds=available)
     results, baseline = _finish_smd(board, initial, config, phase, results, baseline, **scope)
-    if options.stay_in_corridor or (deadline is not None and not remaining()):
+    if defer_geometry or not remaining():
         return results, baseline
-    try:
-        from .guarded_arcs import finish_arcs
-        prepared = vars(baseline).pop("_prepared_arcs", None)
-        if prepared is None and not remaining():
-            return results, baseline
-        data = _after_v1(initial, baseline)[0] if prepared is None else None
-        return finish_arcs(board, initial, data, config, results, baseline,
-                           protect_diff_pairs=getattr(options, "protect_diff_pairs", True),
-                           prepared=prepared, deadline=perf_counter() + remaining(),
-                           **scope)
-    except Exception as exc:
-        print(f"Arc finish skipped, retaining previous copper. {exc}")
-        return results, baseline
+    from .final_geometry import finish_geometry
+    return finish_geometry(board, initial, config, options, results, baseline,
+                           deadline=perf_counter() + remaining(), **scope)
 
 
 def _finish_smd(
@@ -109,7 +99,6 @@ def _finish_smd(
     )
     search_ms = extra.stats.get("search_ms", 0.)
     baseline.stats["search_ms"] = baseline.stats.get("search_ms", 0.) + search_ms
-    arc_budget = options.budget_seconds - search_ms / 1000
     if not extra.stats.get("g5_valid") or not extra.visual_changes["segments"]:
         print("SMD finish: retained V1 (no certified SMD change).")
         return results, baseline
@@ -145,30 +134,10 @@ def _finish_smd(
             print("SMD finish: serialized geometry guard retained V1.")
             return results, baseline
 
-        def prepare_arcs():
-            # Only the external DRC processes run in parallel. Keep KRT on
-            # this thread. Discard the plan with its SMD parent on refusal.
-            if options.stay_in_corridor or arc_budget <= 0:
-                return
-            try:
-                from .guarded_arcs import plan_arcs
-                view, _, _ = _after_v1(initial, combined)
-                combined._prepared_arcs = plan_arcs(
-                    view, initial, config, net_ids=net_ids,
-                    protect_diff_pairs=getattr(options, "protect_diff_pairs", True),
-                    deadline=perf_counter() + arc_budget, stats=baseline.stats,
-                    excluded_net_ids=excluded_net_ids, seed_segments=seed_segments)
-            except Exception as exc:
-                print(f"Arc planning unavailable ({exc}).")
-                combined._prepared_arcs = []
-            finally:
-                combined.stats["search_ms"] = baseline.stats["search_ms"]
-
         try:
             elapsed = certify_finish(
                 source, v1, candidate, reference=getattr(baseline, "_drc_reference", None),
-                previous=getattr(baseline, "_drc_board", None), retain=combined,
-                prepare=prepare_arcs)
+                previous=getattr(baseline, "_drc_board", None), retain=combined)
         except ValueError as exc:
             print(f"SMD finish: native DRC retained V1 ({exc}).")
             return results, baseline

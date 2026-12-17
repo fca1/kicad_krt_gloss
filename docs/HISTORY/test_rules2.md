@@ -1,5 +1,18 @@
 # test_rules2 — 17 décembre 2026
 
+## Deuxième étape — Simplification finale
+
+G3.5 précédait les derniers raccords CMS. La recherche d’arcs écartait les
+segments produits pendant le clic. Les deux opérations lisent désormais le
+cuivre après centrage. Les arcs importés et leurs raccords restent fixes.
+La [vérification sur six sorties et un témoin KiCad](../reports/FUSIONS_TEST_RULES2_2026_12_17.md)
+complète les tests de la première étape avec `test_final_geometry.py`,
+`test_geometric_search.py`, `test_gloss_v340.py`, `test_gloss_v341.py`,
+`test_gloss_v342.py` et `test_package_staging.py`. Les 316 tests passent
+avec le même moteur Python. Aucun changement de KRT ni déploiement.
+
+## Première étape — Arrivées CMS
+
 La demande porte sur les seules arrivées CMS, sur une branche neuve issue
 de V5.8.0. Aucun déploiement, aucune modification de KRT ou de test_rules.
 

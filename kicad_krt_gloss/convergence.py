@@ -16,6 +16,7 @@ from dgloss.route_quality import Quality, compare, measure, preference
 from dgloss.transaction import GlossOutcome
 from .final_drc import time_limit, certify_finish
 from .guarded_smd import _after_v1, finish
+from .final_geometry import compose, finish_geometry
 from .kicad_bridge import KiCadBoardBridge, detached_finish
 
 TIMEOUT = (TimeoutError, TimeoutExpired)
@@ -132,24 +133,10 @@ def _last_center(board, initial, config, options, results, baseline, scope):
                     delta, grade=_g5_grade)
     with ctx.clearance_adapter.stable_copper():
         _certify_g5_copper(ctx, grades, delta, grade=_g5_grade)
-    # Map the nanometre copies back to their owners. Preserve native arcs,
-    # vias and any previous input removals in the same detached transaction.
-    old_rows = baseline.visual_changes["segments"]
-    owners = {id(s): r["new"] for s, r in zip(added, (r for r in old_rows if "new" in r))}
     removed = [r["old"] for r in delta.segments if "old" in r]
-    discard = {id(owners[id(s)]) for s in removed if id(s) in owners}
-    strips = [s for s in removed if id(s) not in owners]
     new = [r["new"] for r in delta.segments if "new" in r]
-    rows = [r for r in old_rows if id(r.get("new")) not in discard]
-    rows.extend(dict(old=s, stage="Center") for s in strips)
-    rows.extend(dict(new=s, stage="Center") for s in new)
-    stages = [dict(r, new_segments=[s for s in r.get("new_segments", ()) if id(s) not in discard])
-              for r in results]
-    stages.append(dict(new_segments=new, new_vias=[]))
-    out = copy(baseline)
-    out.input_strip_segments = [*baseline.input_strip_segments, *strips]
-    out.changes = out.visual_changes = dict(segments=rows, vias=baseline.visual_changes["vias"])
-    out.stats = stats = dict(baseline.stats)
+    stages, out = compose(results, baseline, added, removed, new, "Center")
+    stats = out.stats
     if _signature(stages, out) == _signature(results, baseline):
         return results, baseline
     with detached_finish(board, initial, results, baseline, stages, out) as paths:
@@ -159,7 +146,7 @@ def _last_center(board, initial, config, options, results, baseline, scope):
     _merge_stats(stats, dict(centered_nets=centered, centered_layers=layers, finish_by_net=metrics))
     stats.update(native_drc_ms=stats.get("native_drc_ms", 0.) + elapsed,
                  saved_mm=stats.get("saved_mm", 0.) + gain, after_mm=stats["after_mm"] - gain,
-                 segment_changes=len(rows), final_centered=len(centered), center_delta_mm=-gain)
+                 final_centered=len(centered), center_delta_mm=-gain)
     return stages, out
 
 
@@ -253,7 +240,7 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
                 finish_scope = dict(scope, excluded_net_ids=set(
                     scope.get("excluded_net_ids") or ()).union(rejected))
                 refined = finish(board, initial, config, options, *best,
-                                 deadline=deadline, **finish_scope)
+                                 deadline=deadline, defer_geometry=True, **finish_scope)
                 _remaining(deadline)
                 best = refined
     except TIMEOUT:
@@ -276,8 +263,15 @@ def complete(adapter, board, initial, config, options, results, outcome, scope,
         except Exception as exc:
             best[1].stats["final_center_error"] = str(exc)
             print(traceback.format_exc())
+    center_seconds = perf_counter() - started - elapsed
+    # Le centrage final est hors budget. Les deux fusions partagent le solde
+    # du clic et interviennent après la dernière modification des raccords.
+    end = deadline + center_seconds
+    if board is not None and stop != "budget" and perf_counter() < end:
+        with time_limit(end), wall_limit(end):
+            best = finish_geometry(board, initial, config, options, *best, deadline=end, **scope)
     stats = best[1].stats
     stats.update(global_history=history, global_cycles=len(history), global_stop=stop,
-                 global_seconds=elapsed, center_seconds=perf_counter()-started-elapsed,
+                 global_seconds=perf_counter()-started-center_seconds, center_seconds=center_seconds,
                  native_drc_rejected_nets=sorted(rejected - adapter.changed_nets(*best)))
     return best
