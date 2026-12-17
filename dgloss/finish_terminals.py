@@ -55,7 +55,7 @@ def preserves_exit(before, after):
     return before is None or (after is not None and after <= before + 1e-9)
 
 
-def visible_entries(segments, pads):
+def visible_entries(segments, pads, *, owners=None):
     """Measure a unique inside-to-outside edge per pad and layer on one net."""
     graph = defaultdict(lambda: defaultdict(list))
     for seg in segments:
@@ -63,8 +63,8 @@ def visible_entries(segments, pads):
             continue
         a, b = native((seg.start_x, seg.start_y)), native((seg.end_x, seg.end_y))
         if a != b:
-            graph[seg.layer][a].append(b)
-            graph[seg.layer][b].append(a)
+            graph[seg.layer][a].append((b, seg))
+            graph[seg.layer][b].append((a, seg))
     points = {layer: sorted(nodes) for layer, nodes in graph.items()}
     result = {}
     for pad in pads:
@@ -85,23 +85,26 @@ def visible_entries(segments, pads):
             for a in ordered[lo:hi]:
                 if abs(a[1] - y) > ry or exposed((a[0] / NM, a[1] / NM), pad):
                     continue
-                for b in nodes[a]:
+                for b, segment in nodes[a]:
                     error = exit_error((a, b), terminal)
                     if error is not None:
-                        exits.append(error)
+                        exits.append((error, segment))
                 if len(exits) > 1:
                     break
             if len(exits) == 1:
-                result[id(pad), layer] = exits[0]
+                result[id(pad), layer] = exits[0][0]
+                if owners is not None:
+                    owners[id(pad), layer] = exits[0][1]
     return result
 
 
-def entries_allow(pads, current, proposed, *, before=None):
+def entries_allow(pads, current, proposed, *, before=None, after=None):
     if not pads:
         return True
     if before is None:
         before = visible_entries(current, pads)
     if not before:
         return True
-    after = visible_entries(proposed, pads)
+    if after is None:
+        after = visible_entries(proposed, pads)
     return all(preserves_exit(error, after.get(key)) for key, error in before.items())

@@ -1,5 +1,12 @@
 # test_rules2 — 17 décembre 2026
 
+## Optimisation 2 — Filtrage des raccords CMS
+
+Une sortie visible unique ne peut s'améliorer que si son segment est remplacé.
+La recherche CMS identifie ces segments à chaque changement du cuivre et
+écarte les autres chaînes avant génération. Elle vérifie le gain angulaire
+avant de noter le trajet et réutilise les mesures sur le même état du net.
+
 ## Optimisation 1 — Préparation des fusions pendant le DRC CMS
 
 Le calcul KRT anticipé appartient au seul résultat CMS qui l’a produit.

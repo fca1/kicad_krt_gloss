@@ -107,7 +107,7 @@ def splice_paths(path, terminals, margin, pitch, deadline):
 
 
 def improve_chain(context, net, chain, options, deadline, *, smd_only=False, polish=False,
-                  targets=None):
+                  targets=None, entries=None):
     pcb = context.pcb_data
     path = simplify(tuple(map(native, chain.points)))
     # La finition CMS peut reprendre une diagonale droite après convergence.
@@ -164,12 +164,6 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             continue
         if any(math.dist(a, b) < min_edge for a, b in zip(route, route[1:])):
             continue
-        _, reverse, sharp, bends, distance = quality(route, (None, None))
-        _, old_reverse, old_sharp, old_bends, old_distance = original_quality
-        if polish and bends > old_bends:
-            continue
-        if reverse > old_reverse or sharp > old_sharp:
-            continue
         candidate_errors = errors(route)
         if not all(
             preserves_exit(a, b) for a, b in zip(original_errors, candidate_errors)
@@ -181,6 +175,12 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             if a is not None and b is not None
         )
         if smd_only and angle_gain <= 1e-9:
+            continue
+        _, reverse, sharp, bends, distance = quality(route, (None, None))
+        _, old_reverse, old_sharp, old_bends, old_distance = original_quality
+        if polish and bends > old_bends:
+            continue
+        if reverse > old_reverse or sharp > old_sharp:
             continue
         if not smd_only:
             allowance = max((t[2] for t, a, b in zip(terminals, original_errors, candidate_errors)
@@ -238,6 +238,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
             new_sharp, new_bends = turns(outside + new, vias, pads)
             if new_sharp > old_sharp or (polish and new_bends > old_bends):
                 continue
+        after = None
         if targets is not None:
             # Seule une arrivée visible de cette chaîne justifie le raccord.
             # Une amélioration ailleurs sur le même net ne suffit pas.
@@ -247,7 +248,7 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
                        for key in ends):
                 continue
         if not guard(chain.segments, new) or not entries_allow(
-            pads, current, outside + new
+            pads, current, outside + new, before=entries, after=after
         ):
             continue
         context.apply_replacement(chain.segments, new)
@@ -269,16 +270,22 @@ def search_tracks(context, net, options, deadline, *, smd_only=False, polish=Fal
         context.editable_segment_ids,
         include_single=options.optimize_pad_approaches and not polish,
     )
-    revision = targets = None
+    revision = targets = entries = None
     for chain in chains:
         if perf_counter() >= deadline:
             return
         if smd_only and revision is not context.pcb_data.segments:
             revision = context.pcb_data.segments
+            owners = {}
             entries = visible_entries(board_views(context.pcb_data).segments(net),
-                                      context.pcb_data.pads_by_net[net])
+                                      context.pcb_data.pads_by_net[net], owners=owners)
             targets = {key: error for key, error in entries.items() if error > 1e-9}
             if not targets:
                 return
+            crossing_ids = {id(owners[key]) for key in targets}
+        # A retained crossing keeps its error or becomes ambiguous. Neither
+        # can improve a unique target. Rebuild on every copper replacement.
+        if smd_only and not any(id(s) in crossing_ids for s in chain.segments):
+            continue
         improve_chain(context, net, chain, options, deadline, smd_only=smd_only,
-                      polish=polish, targets=targets)
+                      polish=polish, targets=targets, entries=entries)

@@ -347,6 +347,22 @@ def test_off_center_exit_is_protected_but_two_exits_are_ambiguous():
     assert not entries_allow(pads, [axial], [axial, diagonal])
 
 
+def test_smd_search_visits_only_chains_owning_a_unique_improvable_exit(monkeypatch):
+    from types import SimpleNamespace
+    from dgloss import splice_search
+
+    pcb, _ = connector()
+    diagonal = Segment(8, 6.005, 10, 8.005, .2, "F.Cu", 1)
+    remote = Segment(20, 20, 22, 22, .2, "F.Cu", 1)
+    pcb.segments = [remote, diagonal]
+    context = SimpleNamespace(pcb_data=pcb, editable_segment_ids=set(map(id, pcb.segments)))
+    visited = []
+    monkeypatch.setattr(splice_search, "improve_chain",
+                        lambda ctx, net, chain, *a, **kw: visited.extend(chain.segments))
+    splice_search.search_tracks(context, 1, GlossConfig(), math.inf, smd_only=True)
+    assert visited == [diagonal]
+
+
 def test_smd_finish_aligns_diagonal_independently_of_segmentation():
     from dgloss.finish_refine import turns
     from dgloss.finish_terminals import visible_entries
