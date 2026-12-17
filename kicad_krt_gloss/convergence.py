@@ -141,7 +141,7 @@ def _last_center(board, initial, config, options, results, baseline, scope):
         return results, baseline
     with detached_finish(board, initial, results, baseline, stages, out) as paths:
         elapsed = certify_finish(*paths, reference=getattr(baseline, "_drc_reference", None),
-                                 previous=getattr(baseline, "_drc_board", None))
+                                 previous=getattr(baseline, "_drc_board", None), retain=out)
     gain = calculate_route_length(removed) - calculate_route_length(new)
     _merge_stats(stats, dict(centered_nets=centered, centered_layers=layers, finish_by_net=metrics))
     stats.update(native_drc_ms=stats.get("native_drc_ms", 0.) + elapsed,

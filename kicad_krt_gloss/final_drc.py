@@ -229,6 +229,7 @@ def certify_finish(source, baseline, candidate, *, reference=None, previous=None
             if added:
                 raise ValueError(rejection_message(added))
     if retain is not None:
+        retain._drc_reference = (_reference_key(cli, source), source.with_suffix(".json").read_bytes())
         retain._drc_board = CertifiedBoard.capture(cli, candidate)
     return round((perf_counter() - started) * 1000, 1)
 

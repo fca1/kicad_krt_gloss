@@ -1,5 +1,14 @@
 # test_rules2 — 17 décembre 2026
 
+## Optimisation 1 — Préparation des fusions pendant le DRC CMS
+
+Le calcul KRT anticipé appartient au seul résultat CMS qui l’a produit.
+Un refus ou un nouveau centrage l’invalide. La validation native de la fusion
+reste obligatoire. Le graphe KRT du cuivre fusionné est partagé entre les
+deux contrôles successifs et le résultat du centrage conserve son certificat.
+Sur Arctyx Nano en intra, premier essai isolé en 21,77 s avec la même
+empreinte des pistes et vias que `22fd09f`.
+
 ## Troisième étape — Chargement de l’accélérateur Windows
 
 Après le plantage signalé sur une sélection unitaire, le rapport de KiCad

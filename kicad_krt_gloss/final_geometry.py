@@ -31,24 +31,26 @@ def compose(results, baseline, generated, removed, new, stage, arcs=()):
               for r in results]
     stages.append(dict(new_segments=new, new_vias=[], new_arcs=list(arcs)))
     out = copy(baseline)
+    # Un centrage ou une autre édition crée une nouvelle révision du cuivre.
+    vars(out).pop("_prepared_merge", None)
     out.input_strip_segments = [*baseline.input_strip_segments, *strips]
     out.changes = out.visual_changes = dict(segments=rows, vias=baseline.visual_changes["vias"])
     out.stats = dict(baseline.stats, segment_changes=len(rows))
     return stages, out
 
 
-def _merge(board, initial, config, options, results, baseline, data, generated, scope):
+def _plan_merge(initial, config, options, data, generated, scope):
     ids, excluded, reasons = resolve_gloss_scope(
         initial, scope.get("net_ids"), scope.get("excluded_net_ids"),
         getattr(options, "protect_diff_pairs", True))
     if not ids:
-        return results, baseline
+        return None
     seeds = scope.get("seed_segments")
     editable = None
     if seeds:
         editable, _ = elementary_branch_segment_ids(initial, seeds)
         if not editable:
-            return results, baseline
+            return None
         editable.update(map(id, generated))
     before = copy(data)
     before.segments = list(data.segments)
@@ -57,7 +59,7 @@ def _merge(board, initial, config, options, results, baseline, data, generated, 
     # KRT réduit les chaînes entières en maintenant les contacts des pastilles.
     count, _, _, _, _ = merge_in_scope([], ctx, ids, merge_collinear_segments)
     if not count:
-        return results, baseline
+        return None
     delta = _final_visual_changes(before.segments, before.vias, data, GlossChanges())
     removed = [r["old"] for r in delta.segments if "old" in r]
     new = [r["new"] for r in delta.segments if "new" in r]
@@ -66,9 +68,36 @@ def _merge(board, initial, config, options, results, baseline, data, generated, 
         row["geometry_preserving"] = True
     affected = {s.net_id for s in removed} | {z.net_id for z in data.zones if z.net_id}
     grades = {n: _g5_grade(before, n) for n in affected}
-    _validate_final(ctx, grades, calculate_route_length(before.segments), delta, grade=_g5_grade)
+    # Les deux contrôles lisent le même graphe KRT sur un cuivre immuable.
+    # Ne partager ni le graphe initial ni ceux d'une autre proposition.
+    after = {}
+
+    def grade(pcb, net):
+        if net not in after:
+            after[net] = _g5_grade(pcb, net)
+        return after[net]
+
+    _validate_final(ctx, grades, calculate_route_length(before.segments), delta, grade=grade)
     with ctx.clearance_adapter.stable_copper():
-        _certify_g5_copper(ctx, grades, delta, grade=_g5_grade)
+        _certify_g5_copper(ctx, grades, delta, grade=grade)
+    return count, generated, removed, new
+
+
+def prepare_merge(initial, config, options, baseline, **scope):
+    """Pendant le DRC CMS, seul le fil appelant travaille sur la copie KRT."""
+    from .guarded_smd import _after_v1
+    try:
+        data, generated, _ = _after_v1(initial, baseline)
+        baseline._prepared_merge = _plan_merge(initial, config, options, data, generated, scope)
+    except GlossCancelled:
+        raise
+    except Exception as exc:
+        # L'anticipation est facultative. Le chemin normal reste disponible.
+        print(f"Merge preparation unavailable. {exc}")
+
+
+def _apply_merge(board, initial, results, baseline, plan):
+    count, generated, removed, new = plan
     stages, out = compose(results, baseline, generated, removed, new, "Merge")
     with detached_finish(board, initial, results, baseline, stages, out) as paths:
         elapsed = certify_finish(*paths, reference=getattr(baseline, "_drc_reference", None),
@@ -91,13 +120,17 @@ def finish_geometry(board, initial, config, options, results, baseline, *, deadl
         baseline.stats.get("native_drc_rejected_nets", ()), arc_nets)
     if perf_counter() >= deadline:
         return results, baseline
-    refresh = True
+    data = None
     try:
-        data, generated, _ = _after_v1(initial, baseline)
-        previous = baseline
-        results, baseline = _merge(board, initial, config, options, results, baseline,
-                                   data, generated, scope)
-        refresh = baseline is not previous
+        if hasattr(baseline, "_prepared_merge"):
+            plan = vars(baseline).pop("_prepared_merge")
+        else:
+            trial, generated, _ = _after_v1(initial, baseline)
+            plan = _plan_merge(initial, config, options, trial, generated, scope)
+            if plan is None:
+                data = trial
+        if plan is not None:
+            results, baseline = _apply_merge(board, initial, results, baseline, plan)
     except GlossCancelled:
         raise
     except Exception as exc:
@@ -106,7 +139,7 @@ def finish_geometry(board, initial, config, options, results, baseline, *, deadl
         return results, baseline
     try:
         # Relire aussi après refus : la proposition non certifiée est jetée.
-        if refresh:
+        if data is None:
             data, generated, _ = _after_v1(initial, baseline)
         return finish_arcs(board, initial, data, config, results, baseline,
                            generated=generated, deadline=deadline,

@@ -134,10 +134,18 @@ def _finish_smd(
             print("SMD finish: serialized geometry guard retained V1.")
             return results, baseline
 
+        def prepare():
+            from .final_geometry import prepare_merge
+            prepare_merge(initial, config, options, combined, net_ids=net_ids,
+                          excluded_net_ids=set(excluded_net_ids or ()).union(
+                              combined.stats.get("native_drc_rejected_nets", ())),
+                          seed_segments=seed_segments)
+
         try:
             elapsed = certify_finish(
                 source, v1, candidate, reference=getattr(baseline, "_drc_reference", None),
-                previous=getattr(baseline, "_drc_board", None), retain=combined)
+                previous=getattr(baseline, "_drc_board", None), retain=combined,
+                prepare=prepare)
         except ValueError as exc:
             print(f"SMD finish: native DRC retained V1 ({exc}).")
             return results, baseline

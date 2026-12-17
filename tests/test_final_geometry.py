@@ -131,3 +131,27 @@ def test_one_final_pass_after_last_track_change(monkeypatch, center):
     convergence.complete(adapter, object(), None, None, GlossConfig(center_tracks=center),
                          [], GlossOutcome(stats=dict(before_mm=1.)), {}, 0, inf)
     assert order == (["smd", "center", "final"] if center else ["smd", "final"])
+
+
+def test_prepared_merge_is_consumed_only_by_its_unchanged_parent(monkeypatch):
+    initial, config = connector(fragmented=True)
+    options = GlossConfig(stay_in_corridor=True)
+    base = GlossOutcome()
+    scope = dict(net_ids=[1], excluded_net_ids=set(), seed_segments=[])
+    plan = Mock(wraps=final_geometry._plan_merge)
+    monkeypatch.setattr(final_geometry, "_plan_merge", plan)
+    monkeypatch.setattr(final_geometry, "detached_finish", lambda *a: nullcontext((1, 2, 3)))
+    check = Mock(return_value=4.)
+    monkeypatch.setattr(final_geometry, "certify_finish", check)
+    final_geometry.prepare_merge(initial, config, options, base, **scope)
+    check.assert_not_called()
+    assert base._prepared_merge[0] == 1
+    _, centered = final_geometry.compose([], base, [], [initial.segments[0]], [], "Center")
+    assert not hasattr(centered, "_prepared_merge")
+    base.stats.update(native_drc_ms=3.)
+    _, out = final_geometry.finish_geometry(
+        object(), initial, config, options, [], base, deadline=inf, **scope)
+    assert out.stats["final_merged"] == 1 and out.stats["native_drc_ms"] == 7.
+    assert not hasattr(base, "_prepared_merge")
+    plan.assert_called_once()
+    check.assert_called_once()
