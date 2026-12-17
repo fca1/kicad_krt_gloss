@@ -155,3 +155,35 @@ def test_prepared_merge_is_consumed_only_by_its_unchanged_parent(monkeypatch):
     assert not hasattr(base, "_prepared_merge")
     plan.assert_called_once()
     check.assert_called_once()
+
+
+def test_final_merge_rechecks_via_dependencies_and_branch_scope():
+    from dgloss.krt_api import merge_collinear_segments
+    from dgloss.krt_merge import merge_in_scope, pending_merge_nets
+
+    pcb, _ = connector(fragmented=True)
+    pcb.vias = [SimpleNamespace(net_id=1, x=3, y=2)]
+    other = Segment(10, 8, 11, 8, .2, "F.Cu", 2)
+    pcb.segments.append(other)
+    ctx = SimpleNamespace(pcb_data=pcb, branch_scoped=True,
+                          editable_segment_ids=set(map(id, pcb.segments)))
+    assert not merge_in_scope([], ctx, [1, 2], merge_collinear_segments, remember=True)[0]
+    checked = ctx._merge_checked
+    assert pending_merge_nets(ctx, [1, 2, 3], checked) == [3]
+    pcb.vias[0].x += .1
+    assert pending_merge_nets(ctx, [1, 2], checked) == [1]
+    ctx.editable_segment_ids.remove(id(other))
+    assert pending_merge_nets(ctx, [1, 2], checked) == [1, 2]
+    ctx.editable_segment_ids.add(id(other))
+    other.start_x += .000001
+    assert pending_merge_nets(ctx, [1, 2], checked) == [1, 2]
+
+
+def test_final_merge_does_not_skip_net_after_merge():
+    from dgloss.krt_api import merge_collinear_segments
+    from dgloss.krt_merge import merge_in_scope, pending_merge_nets
+
+    pcb, _ = connector(fragmented=True)
+    ctx = SimpleNamespace(pcb_data=pcb, branch_scoped=False, apply_replacement=Mock())
+    assert merge_in_scope([], ctx, [1], merge_collinear_segments, remember=True)[0] == 1
+    assert pending_merge_nets(ctx, [1], ctx._merge_checked) == [1]

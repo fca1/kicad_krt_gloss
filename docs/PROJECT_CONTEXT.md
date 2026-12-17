@@ -2,6 +2,11 @@
 
 ## 17 décembre 2026 — test_rules2
 
+La finition CMS filtre les chaînes par leur sortie visible, prépare les
+fusions pendant le DRC et tient compte des vérifications de G3.5. Le
+[banc de temps](reports/TEMPS_TEST_RULES2_2026_12_17.md) compare ces trois
+changements à `22fd09f`, avec le même accélérateur natif.
+
 L’accélérateur Windows utilise désormais la cible MSVC et la bibliothèque
 d’importation de Python. La sélection sur une piste a donné le même cuivre
 sous Windows et Linux. [Vérifications](reports/NATIVE_WINDOWS_2026_12_17.md).

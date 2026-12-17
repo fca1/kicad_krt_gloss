@@ -1,5 +1,13 @@
 # test_rules2 — 17 décembre 2026
 
+## Optimisation 3 — Fusions après G3.5
+
+Le calcul final ignore les nets sans proposition à G3.5 dont les entrées KRT
+sont inchangées. Un déplacement de via, un changement de sélection ou de
+segment, même sur une autre couche, réactive le net entier. Les fusions
+proposées, acceptées ou refusées, restent à vérifier.
+[Mesures sur dix cartes](../reports/TEMPS_TEST_RULES2_2026_12_17.md).
+
 ## Optimisation 2 — Filtrage des raccords CMS
 
 Une sortie visible unique ne peut s'améliorer que si son segment est remplacé.

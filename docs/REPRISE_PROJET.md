@@ -2,6 +2,10 @@
 
 ## 17 décembre 2026 — Branche test_rules2
 
+Pour le [banc des trois optimisations](reports/TEMPS_TEST_RULES2_2026_12_17.md),
+la référence est `22fd09f`. Comparer les empreintes des cartes sauvegardées
+et distinguer les essais indépendants des comparaisons sur un état commun.
+
 Pour Windows, suivre la [compilation MSVC et le contrôle de liaison](reports/NATIVE_WINDOWS_2026_12_17.md).
 Le binaire GNU précédent pouvait arrêter KiCad dès la première sélection.
 Le numéro de version reste 5.8.0. Vérifier l’empreinte du binaire installé.

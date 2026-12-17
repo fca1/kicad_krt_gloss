@@ -57,7 +57,7 @@ def _zone_candidate(initial, proposal, failure, deadline):
 def _merge_collinear_in_scope(results, context, net_ids):
     """KRT proposes; exact support and electrical checks authorize publication."""
     from .krt_merge import merge_in_scope
-    return merge_in_scope(results, context, net_ids, merge_collinear_segments)
+    return merge_in_scope(results, context, net_ids, merge_collinear_segments, remember=True)
 
 
 def run_final_gloss(results, pcb_data, config, gloss_config=None, *,
@@ -479,6 +479,7 @@ def run_post_smooth_gloss(results, pcb_data, config, gloss_config=None, *,
                      via_changes=len(final_visual.vias))
         outcome = GlossOutcome(krt_strips + strips, via_strips, final_visual.as_dict(),
                                final_visual.as_dict(), stats)
+        outcome._merge_checked = getattr(context, "_merge_checked", {})
         if prior_delta and not rejected and not getattr(context, "partial_nets", None):
             outcome._before_transfers = prior_delta.as_dict()
         # Native retries run immediately on a shallow copy of this exact

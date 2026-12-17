@@ -9,7 +9,7 @@ from dgloss.changes import GlossChanges
 from dgloss.context import build_gloss_context, resolve_gloss_scope
 from dgloss.execution import GlossCancelled
 from dgloss.krt_api import calculate_route_length, merge_collinear_segments
-from dgloss.krt_merge import merge_in_scope
+from dgloss.krt_merge import merge_in_scope, pending_merge_nets
 from dgloss.outcome_geometry import _final_visual_changes
 from .final_drc import certify_finish
 from .kicad_bridge import detached_finish
@@ -39,7 +39,7 @@ def compose(results, baseline, generated, removed, new, stage, arcs=()):
     return stages, out
 
 
-def _plan_merge(initial, config, options, data, generated, scope):
+def _plan_merge(initial, config, options, data, generated, scope, checked=None):
     ids, excluded, reasons = resolve_gloss_scope(
         initial, scope.get("net_ids"), scope.get("excluded_net_ids"),
         getattr(options, "protect_diff_pairs", True))
@@ -57,6 +57,9 @@ def _plan_merge(initial, config, options, data, generated, scope):
     ctx = build_gloss_context(data, config, ids, excluded_net_ids=excluded,
                               exclusion_reasons=reasons, editable_segment_ids=editable)
     # KRT réduit les chaînes entières en maintenant les contacts des pastilles.
+    ids = pending_merge_nets(ctx, ids, checked)
+    if not ids:
+        return None
     count, _, _, _, _ = merge_in_scope([], ctx, ids, merge_collinear_segments)
     if not count:
         return None
@@ -88,7 +91,8 @@ def prepare_merge(initial, config, options, baseline, **scope):
     from .guarded_smd import _after_v1
     try:
         data, generated, _ = _after_v1(initial, baseline)
-        baseline._prepared_merge = _plan_merge(initial, config, options, data, generated, scope)
+        baseline._prepared_merge = _plan_merge(initial, config, options, data, generated, scope,
+                                               getattr(baseline, "_merge_checked", None))
     except GlossCancelled:
         raise
     except Exception as exc:
@@ -126,7 +130,8 @@ def finish_geometry(board, initial, config, options, results, baseline, *, deadl
             plan = vars(baseline).pop("_prepared_merge")
         else:
             trial, generated, _ = _after_v1(initial, baseline)
-            plan = _plan_merge(initial, config, options, trial, generated, scope)
+            plan = _plan_merge(initial, config, options, trial, generated, scope,
+                               getattr(baseline, "_merge_checked", None))
             if plan is None:
                 data = trial
         if plan is not None:

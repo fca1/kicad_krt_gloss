@@ -89,6 +89,7 @@ def _cycle(initial, config, options, previous, scope, deadline):
     # Every cumulative transaction must pass G5 against the actual input,
     # including via movements chained across several complete iterations.
     candidate = GlossOutcome(visual_changes=delta.as_dict(), stats=stats)
+    candidate._merge_checked = getattr(extra, "_merge_checked", {})
     if not delta.segments and not delta.vias:
         return [], candidate
     stages = []

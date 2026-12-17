@@ -2,6 +2,12 @@
 
 ## 17 décembre 2026 — test_rules2
 
+Les [trois optimisations de finition](reports/TEMPS_TEST_RULES2_2026_12_17.md)
+passent 378 tests. Sur Arctyx Nano isolée, le temps baisse de 6,3 %.
+Sur dix cartes, la variation médiane est de −0,1 %. L’identité stricte
+est vérifiée sur 18 sorties sur 20. Sur Pocat Comms, les propositions
+sont identiques à entrée commune mais les décisions DRC varient.
+
 Le [correctif Windows](reports/NATIVE_WINDOWS_2026_12_17.md) passe 374 tests,
 40 chargements Windows et trois sélections unitaires par système sur copies.
 Le contrôle de liaison détecte l’ancien binaire. Linux conserve son extension.

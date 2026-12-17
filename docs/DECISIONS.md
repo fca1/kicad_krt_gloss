@@ -1,5 +1,17 @@
 # Journal des décisions
 
+## 17 décembre 2026 — Temps de finition de test_rules2
+
+Les optimisations ne changent aucun critère de qualité. Une proposition
+anticipée est liée à son parent CMS. En cas de refus ou de modification
+du parent, elle est abandonnée. Seul le DRC de fichiers identiques avec
+les mêmes règles peut être réutilisé. Tout nouveau cuivre est contrôlé.
+
+La fusion se décide sur le net entier car une autre branche peut ancrer
+une jonction sur une autre couche. Une absence de proposition à G3.5 est
+réutilisable pendant le même clic si les données KRT du net restent identiques.
+Les pads sont fixes pendant ce clic. Voir le [banc de contrôle](reports/TEMPS_TEST_RULES2_2026_12_17.md).
+
 ## 17 décembre 2026 — Liaison Windows de gloss_core
 
 Construire l’extension Windows pour MSVC avec la bibliothèque d’importation

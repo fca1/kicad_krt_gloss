@@ -63,7 +63,32 @@ def changed_members(old, new):
     return [s for s in old if id(s) not in retained], added
 
 
-def merge_in_scope(results, context, net_ids, propose):
+def _merge_inputs(context, nets):
+    """Exact KRT inputs, local to one click. Pads are fixed during Gloss."""
+    pcb = context.pcb_data
+    inputs = {n: ([], [], tuple(map(id, pcb.pads_by_net.get(n, ())))) for n in nets}
+    for s in pcb.segments:
+        if s.net_id in inputs:
+            inputs[s.net_id][0].append((
+                s.start_x, s.start_y, s.end_x, s.end_y, s.layer, s.width,
+                bool(getattr(s, "graphic", False)), bool(getattr(s, "locked", False)),
+                bool(getattr(s, "held_by", "")),
+                not context.branch_scoped or id(s) in context.editable_segment_ids))
+    for v in pcb.vias:
+        if v.net_id in inputs:
+            inputs[v.net_id][1].append((v.x, v.y))
+    return inputs
+
+
+def pending_merge_nets(context, nets, checked):
+    """A changed endpoint or via can affect other chains on any layer of its net."""
+    if not checked:
+        return nets
+    current = _merge_inputs(context, set(nets).intersection(checked))
+    return [n for n in nets if n not in current or current[n] != checked[n]]
+
+
+def merge_in_scope(results, context, net_ids, propose, *, remember=False):
     pcb = context.pcb_data
     scope = set(net_ids)
     before = [s for s in pcb.segments if s.net_id in scope and
@@ -76,6 +101,14 @@ def merge_in_scope(results, context, net_ids, propose):
         max_net_segs=len(pcb.segments)+1, max_chain_segs=len(pcb.segments)+1)
     remaining = {id(s) for s in trial.segments}
     removed = [s for s in before if id(s) not in remaining]
+    if remember:
+        # Only a true no-op can be reused. A refused proposal might become
+        # valid after other edits, and a merge can expose further joints.
+        checked = getattr(context, "_merge_checked", {})
+        for n in {s.net_id for s in removed}:
+            checked.pop(n, None)
+        checked.update(_merge_inputs(context, scope - {s.net_id for s in removed}))
+        context._merge_checked = checked
     accepted_old, accepted_new, rejected = [], [], []
     changed_nets = 0
     for net_id in sorted({s.net_id for s in removed}):
