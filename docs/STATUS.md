@@ -1,5 +1,20 @@
 # État au 17 décembre 2026
 
+## V5.9.0 — publication de test_rules2
+
+Le [guide](V5.9.md), le module de version, les métadonnées et le préparateur
+du paquet portent le numéro 5.9.0. La version garde le statut de test.
+Le moteur correspond à `0537f91` et KRT à `6267193` (0.24.18).
+La [demande et sa correction](HISTORY/2026-12-17-v590.md) portent sur
+la version, la documentation, le push et le déploiement Windows.
+
+Vérifier la cible du tag et la branche distante avec `git ls-remote`.
+Pour le poste local, rapprocher le commit et les empreintes des fichiers
+du manifeste de déploiement conservé avec la sauvegarde. Dans l’éditeur,
+l’essai interactif d’Undo et Redo après redémarrage reste à confirmer.
+Le point technique ouvert est la variabilité des décisions de validation
+sur Pocat Comms. Relever les témoins DRC sur la même proposition sérialisée.
+
 ## 17 décembre 2026 — test_rules2
 
 Les [trois optimisations de finition](reports/TEMPS_TEST_RULES2_2026_12_17.md)

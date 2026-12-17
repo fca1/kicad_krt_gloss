@@ -7,7 +7,7 @@ This guide explains how to use and observe Track Gloss. Requirements are in
 ## Component status
 
 - Development branch: `codex/V3.4.4`
-- Plugin version: `5.8.0`
+- Plugin version `5.9.0`
 - Integrated stage: G5 + DRC KiCad 10
 - Plugin scope: elementary branches seeded by selected straight tracks; other
   selected objects choose complete nets; an empty dialog selection means no
@@ -49,6 +49,7 @@ options:
 | `KRT grid step (mm)` | Sets KRT resolution and the cost of a bend in path search |
 | `Time budget` | 10–240 second optimization budget, in 10-second increments |
 | `Center and spread tracks` | Center during each cycle and once at the end, off by default. Balanced gaps can require longer leads. |
+| `Intra-component only` | When centering, require two pads on the same footprint. Clear to allow other nearby copper boundaries. |
 | `Protect differential pairs` | Preserves detected pairs when checked, on by default |
 | `Movable vias` | Allows movement of eligible mobile vias |
 | `Stay in corridor` | Enforces the admissible corridor for Gloss |

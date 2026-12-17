@@ -13,8 +13,13 @@ Geometry is the objective. Shorter routing can result from removing detours.
 Keep mandatory electrical and geometric checks. Compare certified cycles by
 sharp turns, then net improvements in bends, jogs, sub-grid segments, vias
 and visible pad entries, then balance at comparable anchors. Use length to
-break ties. An improved SMD entry may use up to half the short pad dimension
+break ties. During initial simplification, an improved SMD entry may use up to half the short pad dimension
 per correction without adding bends. Centering may extend the leads.
+
+After the cycles, final SMD alignment may exceed that limit and add bends
+if it improves the visible entry on the affected chain and preserves all
+other measurable entries. After final centering, join compatible collinear
+tracks and check staircases for tangent arcs. Never merge arcs together.
 
 An unreachable shorter destination in the corridor
 does not prove that an intermediate reduction is impossible. Joints must be
@@ -59,7 +64,7 @@ deformation exists.
 
 ![A continuous admissible movement goes around obstacles; a direct route through them is rejected.](../../docs/assets/admissible-corridor.png)
 
-## Test release 5.8.0
+## Rules carried over from 5.8.0 to 5.9.0
 
 With movable vias enabled and corridor mode off, a single simple via may
 be removed if a plated through pad on the same net terminates the chain
@@ -72,7 +77,7 @@ retries may stop once a certified result exists. All checks still apply.
 
 - Derive candidates from copper geometry, anchors, applicable clearances and native precision. Avoid connector-specific distances and preferred directions.
 - Reduction, equal-length simplification, approved pad entry finishing and optional centering have separate goals. Improved spacing can justify extra length. Preserve widths, fixed anchors and via contacts.
-- **Center and spread tracks** requires two facing SMD or plated through-hole pads of the same footprint on the track layer. For N tracks crossing a common section, share spare clearance over N + 1 gaps. Tracks and vias cannot serve as outer boundaries. Apply the same rule when scoring results. Account for widths and required clearance. Equal rules give equal gaps for one track. Validate bundles together. Opposite-side SMD pads are not projected. The current algorithm shifts the middle of three connected segments and does not itself relocate an endpoint via.
+- **Center and spread tracks** with **Intra-component only** requires two facing SMD or plated through-hole pads of the same footprint on the track layer. For N tracks crossing a common section, share spare clearance over N + 1 gaps. Tracks and vias cannot serve as outer boundaries in this mode. General centering also considers nearby copper on other nets. Apply the same rule when scoring results. Account for widths and required clearance. Equal rules give equal gaps for one track. Validate bundles together. Opposite-side SMD pads are not projected. The current algorithm shifts the middle of three connected segments and does not itself relocate an endpoint via.
 - Check the entire via sweep, including intermediate crossings and slotted drills. Clear endpoints alone are insufficient.
 - Preserve pad, via and zone connectivity, including copper outside the editable scope. Never create a DRC defect or worsen an existing one. Compare physical findings against the input. Equal totals alone prove nothing.
 - Recover individual nets, layers or connected edits where possible. Keep moving vias with their incident tracks. Recheck the combined result with G5 and full KiCad DRC including zone refill. Separate certificates cannot authorize their union.

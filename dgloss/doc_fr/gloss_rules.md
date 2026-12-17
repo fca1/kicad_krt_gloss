@@ -30,7 +30,7 @@ leurs directions individuelles. Les transformations de vias, pads ou jonctions
 peuvent rendre une nouvelle réduction locale possible ; les nets concernés sont
 réexaminés avant la certification finale, indépendamment de l'activation de G4.
 
-## Choix des cycles en 5.8.0
+## Choix des cycles et finition en 5.9.0
 
 Comparer le cuivre retenu après les reprises DRC au dernier état accepté.
 Préférer moins de virages à 90° ou plus, puis le bilan des coudes,
@@ -41,10 +41,17 @@ identiques. La longueur départage les bilans égaux. Le seuil relatif ne doit
 pas arrêter une passe qui améliore la géométrie. Pour les passes internes
 avant centrage, les espacements ne sont pas encore évalués.
 
-Une correction d'entrée CMS peut utiliser au maximum la moitié du petit côté
+Pendant la simplification initiale, une correction CMS peut utiliser au maximum la moitié du petit côté
 de la pastille améliorée pour le raccord traité, sans coude supplémentaire.
 Le centrage utilise la place libre du canal. Ces marges sont comptabilisées
 dans la validation. Le contrôle des largeurs et des distances reste obligatoire.
+
+Après les cycles, la finition CMS peut ajouter des coudes et dépasser cette
+limite si elle améliore l’angle visible du raccord traité, sans perte ni
+dégradation des autres arrivées mesurables. La longueur reste un critère
+objectif pour départager et simplifier les solutions admissibles. Après
+le centrage final, réunir les droites colinéaires compatibles puis examiner
+les escaliers convertibles en arcs tangents. Ne jamais fusionner deux arcs.
 
 ## Définition
 
@@ -84,7 +91,7 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
-## Version de test 5.8.0
+## Règles de la 5.8.0 conservées en 5.9.0
 
 Avec les vias mobiles activés et le corridor désactivé, un seul via peut
 disparaître si le changement de couche est assuré par le pad traversant
@@ -101,7 +108,7 @@ résultat est déjà certifié. Aucun contrôle obligatoire ne peut être omis.
 
 - L’optimisation porte sur le routage existant. Les positions candidates dérivent des formes de cuivre, des ancrages, des distances applicables et de la résolution native. Ne pas introduire de distance arbitraire propre à un connecteur ou à une direction.
 - Le pas utile guide les réductions. Une simplification à longueur égale, une entrée de pastille autorisée et le centrage facultatif ont leurs propres critères. Le centrage peut allonger les raccords pour équilibrer les marges libres. Il intervient après la réduction, ne modifie ni les largeurs ni les points fixes et ne doit pas annuler un contact de via.
-- **Center and spread tracks** exige deux pastilles distinctes en regard sur une même empreinte, CMS ou traversantes métallisées, présentes sur la couche de la piste. Les N pistes du passage partagent N + 1 marges libres sur une section commune. Une piste ou un via ne peut pas servir de limite extérieure. La même règle vaut pour la notation des résultats. La marge libre est calculée après déduction des largeurs et de l’isolement requis. À règles identiques, une piste isolée vise des espaces égaux. Un faisceau doit rester admissible dans son ensemble. Les pads CMS de la face opposée ne sont pas projetés. Le centrage actuel déplace la partie centrale de trois segments raccordés. Cette option ne déplace pas elle-même une terminaison sur via.
+- **Center and spread tracks** avec **Intra-component only** exige deux pastilles distinctes en regard sur une même empreinte, CMS ou traversantes métallisées, présentes sur la couche de la piste. Les N pistes du passage partagent N + 1 marges libres sur une section commune. Dans ce mode, une piste ou un via ne peut pas servir de limite extérieure. En mode général, le cuivre voisin des autres nets peut délimiter le passage. La même règle vaut pour la notation des résultats. La marge libre est calculée après déduction des largeurs et de l’isolement requis. À règles identiques, une piste isolée vise des espaces égaux. Un faisceau doit rester admissible dans son ensemble. Les pads CMS de la face opposée ne sont pas projetés. Le centrage actuel déplace la partie centrale de trois segments raccordés. Cette option ne déplace pas elle-même une terminaison sur via.
 - Vérifier le balayage des vias, y compris les croisements en milieu de trajet et les perçages oblongs. L’absence de conflit aux deux extrémités ne suffit pas.
 - Préserver les connexions existantes entre pastilles, vias et zones, y compris hors de la portée modifiable. Aucun nouveau défaut DRC ni aggravation d’un défaut existant n’est admis. Comparer les constats physiques avec le cuivre d’entrée. Un simple décompte ne permet pas de conclure.
 - Un refus local peut déclencher une reprise par net, couche ou groupe de modifications solidaires. Ne jamais séparer un via déplacé de ses raccordements. Revalider le résultat combiné par G5 puis par le DRC KiCad complet, avec remplissage des zones. Les résultats d’essais indépendants ne sont pas cumulables sans nouvelle validation.

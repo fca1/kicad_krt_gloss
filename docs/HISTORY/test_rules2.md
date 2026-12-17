@@ -1,5 +1,9 @@
 # test_rules2 — 17 décembre 2026
 
+La [publication V5.9.0](2026-12-17-v590.md) reprend les trois étapes
+ci-dessous. Les mentions d’absence de déploiement décrivent les étapes
+expérimentales au moment où elles ont été réalisées.
+
 ## Optimisation 3 — Fusions après G3.5
 
 Le calcul final ignore les nets sans proposition à G3.5 dont les entrées KRT

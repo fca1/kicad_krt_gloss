@@ -7,7 +7,7 @@ défini dans [`gloss_rules.md`](gloss_rules.md) et sa réalisation dans
 ## État du composant
 
 - Branche de développement : `codex/V3.4.4`
-- Version du plugin : `5.8.0`
+- Version du plugin `5.9.0`
 - Étape intégrée : G5 + DRC KiCad 10
 - Portée plugin : branches élémentaires des pistes droites sélectionnées ; les
   autres objets sélectionnent des nets complets ; dialogue sans sélection :
@@ -50,6 +50,7 @@ suivants :
 | `KRT grid step (mm)` | Définit la résolution KRT et le poids d’un coude dans le graphe |
 | `Time budget` | Budget d'optimisation de 10 à 240 secondes, par pas de 10 |
 | `Center and spread tracks` | Centrage à chaque cycle et en fin de calcul, désactivé par défaut. Un meilleur équilibre peut allonger les raccords. |
+| `Intra-component only` | Avec le centrage, limite le passage à deux pads d’une même empreinte. Décocher pour répartir les pistes entre les obstacles voisins. |
 | `Protect differential pairs` | Protège les paires détectées si cochée, activée par défaut |
 | `Movable vias` | Autorise le déplacement des vias mobiles éligibles |
 | `Stay in corridor` | Impose le corridor admissible au Gloss |

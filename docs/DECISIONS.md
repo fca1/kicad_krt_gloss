@@ -1,5 +1,14 @@
 # Journal des décisions
 
+## 17 décembre 2026 — Version V5.9.0
+
+La [correction explicite de l’utilisateur](HISTORY/2026-12-17-v590.md)
+fixe V5.9.0. L’indication initiale V5.3.9 est annulée avant tout commit
+ou déploiement de cette version. Publier la branche `test_rules2` et
+repérer le commit livré par le tag `V5.9.0`. Conserver le nom du dossier
+privé KiCad, les préférences et la révision KRT. Le classement de test
+est maintenu en raison des limites du [banc](reports/TEMPS_TEST_RULES2_2026_12_17.md).
+
 ## 17 décembre 2026 — Temps de finition de test_rules2
 
 Les optimisations ne changent aucun critère de qualité. Une proposition

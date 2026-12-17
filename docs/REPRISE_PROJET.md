@@ -1,6 +1,13 @@
-# Reprise du projet — KiCad KRT Gloss 5.8.0 candidate
+# Reprise du projet — KiCad KRT Gloss V5.9.0
 
 ## 17 décembre 2026 — Branche test_rules2
+
+Lire le [guide V5.9.0](V5.9.md), l’[état](STATUS.md) et
+l’[historique de publication](HISTORY/2026-12-17-v590.md).
+La version reprend les calculs de `0537f91`. Le numéro de la base
+`84c00a2` est V5.8.0. Pour les contrôles de livraison, suivre la section
+« Livraison locale KiCad 10 » ci-dessous. Sur Pocat Comms, consigner les
+décisions DRC en plus des signatures des propositions.
 
 Pour le [banc des trois optimisations](reports/TEMPS_TEST_RULES2_2026_12_17.md),
 la référence est `22fd09f`. Comparer les empreintes des cartes sauvegardées
@@ -8,7 +15,7 @@ et distinguer les essais indépendants des comparaisons sur un état commun.
 
 Pour Windows, suivre la [compilation MSVC et le contrôle de liaison](reports/NATIVE_WINDOWS_2026_12_17.md).
 Le binaire GNU précédent pouvait arrêter KiCad dès la première sélection.
-Le numéro de version reste 5.8.0. Vérifier l’empreinte du binaire installé.
+Vérifier l’empreinte du binaire installé.
 
 La [passe finale](reports/FUSIONS_TEST_RULES2_2026_12_17.md) travaille après
 les raccords CMS et le dernier centrage. Elle réunit les droites colinéaires,

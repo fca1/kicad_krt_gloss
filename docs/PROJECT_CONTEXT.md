@@ -1,5 +1,16 @@
 # Smooth Gloss KRT
 
+## V5.9.0 — 17 décembre 2026
+
+La [V5.9.0](V5.9.md) est la version de `test_rules2` issue de V5.8.0.
+Elle réunit les arrivées CMS, les fusions après centrage, la liaison MSVC
+et les trois optimisations jusqu’à `0537f91`. Les critères de calcul
+ne changent pas avec la numérotation. La longueur reste une mesure
+objective importante pour simplifier le routage. Un raccord CMS plus
+long peut être justifié par une arrivée effectivement mieux orientée.
+Voir la [décision de version](DECISIONS.md) et les
+[sources disponibles](HISTORY/2026-12-17-v590.md).
+
 ## 17 décembre 2026 — test_rules2
 
 La finition CMS filtre les chaînes par leur sortie visible, prépare les

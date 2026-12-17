@@ -13,7 +13,8 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.8.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+**KiCad KRT Gloss 5.9.0** targets PCB Editor 10.0.x with KRT 0.24.18.
+This version follows the 5.8.0 baseline on `test_rules2`. Check the installed version in the action title.
 Windows and Linux x86-64 packages include the optional Rust geometry
 accelerator. It loads automatically and falls back to Python if unavailable.
 KRT and the final KiCad checks remain required. Windows tests use KiCad 10.0.8. This release uses the native ActionPlugin.
@@ -28,15 +29,21 @@ calculation the busy cursor and button indicate the current phase. The dialog
 runs edits through KiCad’s native action for Undo. An unchanged or rejected
 run keeps the last comparison on the User layer.
 
-**Center and spread tracks** balances one or more tracks between two facing
-SMD or plated through-hole pads on the same footprint and copper layer.
+**Center and spread tracks** balances one or more tracks. With **Intra-component only**
+checked, two facing SMD or plated through-hole pads on the same footprint
+and copper layer bound the channel. Uncheck it to allow nearby copper on
+other nets to define the boundaries.
 It shares the space remaining after widths and required clearances across
 all gaps. Balancing the gaps may require longer leads. Recovery rechecks independent changes after local
 rejections. All retained combinations must pass connectivity and full KiCad
 DRC against the original board, including zone refill. The plugin does not
 save the PCB automatically.
 
-[Guide français](docs/V5.8.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
+Final SMD alignment can add length and bends when it improves the visible
+entry without degrading other entries. Gloss then joins collinear segments
+and checks eligible staircases for tangent arcs. Existing arcs stay separate.
+
+[Guide français](docs/V5.9.md) · [General rules](dgloss/doc_en/gloss_rules.md) ·
 [5.3 validation and timings](docs/reports/V530_2026_12_14.md)
 
 **Add / Replace** imports the selected routing into the dialog. **Clear** empties
