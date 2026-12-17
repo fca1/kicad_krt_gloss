@@ -1,5 +1,13 @@
 # Reprise du projet — KiCad KRT Gloss 5.8.0 candidate
 
+## 17 décembre 2026 — Branche test_rules2
+
+Lire le [bilan CMS](reports/TEST_RULES2_2026_12_17.md). Le plafond de demi-largeur
+et le veto sur les coudes de la [V5.8.0](V5.8.md) ne s’appliquent plus à la
+finition CMS après convergence. La simplification initiale conserve ses critères.
+Les durées du banc sont mesurées en géométrie Python. La durée avec l’accélérateur
+Windows reste à établir.
+
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 
 Sur `codex/gloss-optimisations-5`, suivre [la règle du 16 décembre](V5.8.md)

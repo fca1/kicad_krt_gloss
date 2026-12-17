@@ -1,4 +1,11 @@
-# État au 16 décembre 2026
+# État au 17 décembre 2026
+
+## 17 décembre 2026 — test_rules2
+
+Les 40 sorties du [banc CMS](reports/TEST_RULES2_2026_12_17.md) sont exploitables.
+Sur les deux modes cumulés, 260 arrivées mieux alignées que V5.8.0,
+aucune dégradée, 313 coudes de plus. Surcoût médian de 4,7 % sous charge,
+avec le moteur Python. Aucun déploiement.
 
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 

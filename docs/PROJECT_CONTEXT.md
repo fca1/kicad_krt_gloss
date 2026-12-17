@@ -1,5 +1,11 @@
 # Smooth Gloss KRT
 
+## 17 décembre 2026 — test_rules2
+
+La branche isole les arrivées CMS sur V5.8.0. Aucun changement de la
+convergence ou du centrage. Voir le [bilan sur les dix cartes moyennes](reports/TEST_RULES2_2026_12_17.md)
+et les [conditions de mesure](HISTORY/test_rules2.md).
+
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 
 Le centrage ne concerne que les passages entre deux pastilles d’une même

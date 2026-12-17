@@ -110,9 +110,9 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
                   targets=None):
     pcb = context.pcb_data
     path = simplify(tuple(map(native, chain.points)))
-    # Fixed endpoints: any change of direction on a straight line costs
-    # length. Only the length-preserving finish can discard it outright.
-    if (smd_only or polish) and len(path) == 2:
+    # La finition CMS peut reprendre une diagonale droite après convergence.
+    # La passe de simplification conserve les critères de la V5.8.0.
+    if polish and len(path) == 2:
         return
     if (
         len(path) < 2
@@ -182,17 +182,14 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
         )
         if smd_only and angle_gain <= 1e-9:
             continue
-        # A visible improvement may spend at most half the pad's short side.
-        allowance = max((t[2] for t, a, b in zip(terminals, original_errors, candidate_errors)
-                         if t and a is not None and b is not None and a > b + 1e-9), default=0)
-        if path_grows(path, route) and (
-                not allowance or length(route) - original_length > allowance):
-            continue
-        if (
-            bends > old_bends
-            and (sharp >= old_sharp and (angle_gain <= 1e-9 or sharp > 0))
-        ):
-            continue
+        if not smd_only:
+            allowance = max((t[2] for t, a, b in zip(terminals, original_errors, candidate_errors)
+                             if t and a is not None and b is not None and a > b + 1e-9), default=0)
+            if path_grows(path, route) and (
+                    not allowance or length(route) - original_length > allowance):
+                continue
+            if bends > old_bends and sharp >= old_sharp and (angle_gain <= 1e-9 or sharp > 0):
+                continue
         if (
             round(angle_gain, 9),
             old_distance - distance,
@@ -236,12 +233,18 @@ def improve_chain(context, net, chain, options, deadline, *, smd_only=False, pol
                 context, chain.points, new, deadline
             ):
                 continue
-        if (smd_only or polish) and any(
-                b > a for a, b in zip(turns(current, vias, pads), turns(outside + new, vias, pads))):
-            continue
+        if smd_only or polish:
+            old_sharp, old_bends = turns(current, vias, pads)
+            new_sharp, new_bends = turns(outside + new, vias, pads)
+            if new_sharp > old_sharp or (polish and new_bends > old_bends):
+                continue
         if targets is not None:
+            # Seule une arrivée visible de cette chaîne justifie le raccord.
+            # Une amélioration ailleurs sur le même net ne suffit pas.
             after = visible_entries(outside + new, pads)
-            if not any(after.get(key, error) < error - 1e-9 for key, error in targets.items()):
+            ends = ((id(t[3]), chain.layer) for t in terminals if t)
+            if not any(key in targets and key in after and after[key] < targets[key] - 1e-9
+                       for key in ends):
                 continue
         if not guard(chain.segments, new) or not entries_allow(
             pads, current, outside + new
@@ -264,7 +267,7 @@ def search_tracks(context, net, options, deadline, *, smd_only=False, polish=Fal
         context.pcb_data,
         net,
         context.editable_segment_ids,
-        include_single=options.optimize_pad_approaches and not (smd_only or polish),
+        include_single=options.optimize_pad_approaches and not polish,
     )
     revision = targets = None
     for chain in chains:

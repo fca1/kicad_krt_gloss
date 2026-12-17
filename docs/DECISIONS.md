@@ -1,5 +1,12 @@
 # Journal des décisions
 
+## 17 décembre 2026 — Finition CMS isolée
+
+Sur `test_rules2`, partir de `84c00a2` et modifier uniquement la finition CMS
+après convergence. Une arrivée visible mieux alignée peut justifier les coudes
+et la longueur de son propre raccord. Conserver les protections des autres
+entrées et les contrôles KRT et KiCad. [Bilan](reports/TEST_RULES2_2026_12_17.md).
+
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 
 Les pistes intermédiaires font partie du groupe. Seules deux pastilles

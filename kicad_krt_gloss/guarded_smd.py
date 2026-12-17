@@ -133,10 +133,11 @@ def _finish_smd(
         source, v1, candidate = paths
         before, after = measure(v1), measure(candidate)
         metrics = compare(before, after)
+        # Le raccord a été jugé localement sur la chaîne du pad. Vérifier
+        # l'angle réellement sauvegardé sans opposer le total des coudes.
         if (
             after[0]["mm"] > before[0]["mm"] + extra.stats.get("permitted_extension_mm", 0.) + 1e-9
             or metrics["sharp_removed"] < 0
-            or metrics["bends_removed"] < 0
             or metrics["lost"]
             or metrics["degraded"]
             or not metrics["improved"]

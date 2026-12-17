@@ -259,11 +259,16 @@ def test_public_gloss_keeps_a_single_diagonal_when_an_axial_entry_needs_two_bend
 def test_smd_finish_honours_the_surviving_v1_branch_and_preserves_copper():
     pcb, config = connector()
     original = list(pcb.segments)
-    # Both segments are needed to realign the entry at equal length.
+    # La diagonale seule peut désormais s'aligner sans déplacer son ancre.
     selected = {id(original[1])}
     outcome = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2),
                               editable_ids=selected, smd_only=True)
-    assert outcome.stats["g5_valid"] and pcb.segments == original
+    assert outcome.stats["g5_valid"] and outcome.stats["pad_entries_aligned"] == 1
+    assert any(s is original[0] for s in pcb.segments)
+    assert all(row.get("old") is not original[0] for row in outcome.visual_changes["segments"])
+    assert outcome.stats["saved_mm"] < 0
+    pcb, config = connector()
+    original = list(pcb.segments)
     outcome = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2),
                               editable_ids={id(s) for s in original}, smd_only=True)
     assert outcome.stats["g5_valid"] and outcome.stats["pad_entries_aligned"] == 1
@@ -342,14 +347,35 @@ def test_off_center_exit_is_protected_but_two_exits_are_ambiguous():
     assert not entries_allow(pads, [axial], [axial, diagonal])
 
 
-def test_smd_only_skips_fragmented_straight_line(monkeypatch):
-    from dgloss import splice_search
+def test_smd_finish_aligns_diagonal_independently_of_segmentation():
+    from dgloss.finish_refine import turns
+    from dgloss.finish_terminals import visible_entries
 
-    pcb, config = connector()
-    pcb.segments = [Segment(i, i-2, i+2, i, .2, "F.Cu", 1) for i in (4, 6)]
-    original = geometry(pcb)
-    def unexpected(*args):
-        raise AssertionError("straight line has no shorter alternative")
-    monkeypatch.setattr(splice_search, "splice_paths", unexpected)
-    result = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2), smd_only=True)
-    assert result.stats["g5_valid"] and geometry(pcb) == original
+    outputs = []
+    for step in (4, 2):
+        pcb, config = connector()
+        pads = pcb.pads_by_net[1]
+        pcb.segments = [Segment(i, i-2, i+step, i+step-2, .2, "F.Cu", 1)
+                        for i in range(4, 8, step)]
+        result = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2), smd_only=True)
+        assert result.stats["g5_valid"] and result.stats["pad_entries_aligned"] == 1
+        assert visible_entries(pcb.segments, pads)[id(pads[0]), "F.Cu"] == 0
+        assert turns(pcb.segments, [], pads) == (0, 2)
+        assert result.stats["saved_mm"] < -pads[0].size_y / 2
+        outputs.append(geometry(pcb))
+        repeat = run_final_gloss([], pcb, config, GlossConfig(budget_seconds=2), smd_only=True)
+        assert repeat.stats["g5_valid"] and geometry(pcb) == outputs[-1]
+    assert outputs[0] == outputs[1]
+
+
+def test_smd_finish_preserves_blocked_or_ineligible_diagonals():
+    for blocked, square, enabled in ((True, False, True), (False, True, True),
+                                     (False, False, False)):
+        pcb, config = connector(blocked=blocked)
+        if square:
+            pcb.pads_by_net[1][0].size_x = .8
+        pcb.segments = [pcb.segments[-1]]
+        original = geometry(pcb)
+        options = GlossConfig(budget_seconds=2, optimize_pad_approaches=enabled)
+        result = run_final_gloss([], pcb, config, options, smd_only=True)
+        assert result.stats["g5_valid"] and geometry(pcb) == original
