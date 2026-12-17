@@ -2,6 +2,10 @@
 
 ## 17 décembre 2026 — test_rules2
 
+L’accélérateur Windows utilise désormais la cible MSVC et la bibliothèque
+d’importation de Python. La sélection sur une piste a donné le même cuivre
+sous Windows et Linux. [Vérifications](reports/NATIVE_WINDOWS_2026_12_17.md).
+
 La branche reprend V5.8.0 et améliore les arrivées CMS. Le [premier bilan](reports/TEST_RULES2_2026_12_17.md)
 porte sur dix cartes. Une [seconde étape](reports/FUSIONS_TEST_RULES2_2026_12_17.md)
 simplifie le cuivre après les raccords et le centrage, y compris les segments

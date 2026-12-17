@@ -1,5 +1,13 @@
 # Journal des décisions
 
+## 17 décembre 2026 — Liaison Windows de gloss_core
+
+Construire l’extension Windows pour MSVC avec la bibliothèque d’importation
+`python3.lib`. Le compilateur refuse les autres cibles Windows pour éviter
+la réintroduction des appels directs hors de portée. Vérifier la liaison
+et tester un appel sur piste dans des processus neufs avec accélération
+obligatoire. [Diagnostic](reports/NATIVE_WINDOWS_2026_12_17.md).
+
 ## 17 décembre 2026 — Simplification finale sur test_rules2
 
 Réunir les droites consécutives à cuivre identique, puis permettre la conversion

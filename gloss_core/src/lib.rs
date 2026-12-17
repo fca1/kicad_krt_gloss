@@ -1,4 +1,11 @@
 //! Exact segment and rounded pad geometry for an immutable KRT snapshot.
+
+// MinGW auto-import of python3.dll generated direct REL32 calls into python311.dll.
+// ASLR can place the interpreter beyond their signed 2 GiB range. Use the MSVC
+// import library and its local thunks for the Windows extension.
+#[cfg(all(target_os = "windows", not(target_env = "msvc")))]
+compile_error!("Build gloss_core for Windows with --target x86_64-pc-windows-msvc and python3.lib");
+
 use numpy::PyReadonlyArray1;
 use pyo3::{exceptions::PyValueError, prelude::*};
 use std::collections::HashMap;

@@ -1,5 +1,12 @@
 # Architecture du moteur Gloss
 
+## 17 décembre 2026 — Appels de Python depuis gloss_core
+
+Sous Windows x86-64, la cible MSVC passe par la table d’importation de
+`python3.dll`. Le saut indirect accepte une adresse 64 bits, quelle que soit
+la distance entre les modules. La sélection de la bibliothèque et les
+contrôles géométriques restent identiques. Linux conserve sa liaison ELF.
+
 ## 17 décembre 2026 — Cuivre final sur test_rules2
 
 `convergence.complete` enchaîne la finition CMS, le centrage éventuel et

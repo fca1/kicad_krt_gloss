@@ -2,6 +2,10 @@
 
 ## 17 décembre 2026 — Branche test_rules2
 
+Pour Windows, suivre la [compilation MSVC et le contrôle de liaison](reports/NATIVE_WINDOWS_2026_12_17.md).
+Le binaire GNU précédent pouvait arrêter KiCad dès la première sélection.
+Le numéro de version reste 5.8.0. Vérifier l’empreinte du binaire installé.
+
 La [passe finale](reports/FUSIONS_TEST_RULES2_2026_12_17.md) travaille après
 les raccords CMS et le dernier centrage. Elle réunit les droites colinéaires,
 puis cherche les escaliers convertibles en arcs tangents. Les arcs existants
@@ -10,8 +14,8 @@ restent distincts et fixes. Conserver cet ordre dans `convergence.complete`.
 Lire le [bilan CMS](reports/TEST_RULES2_2026_12_17.md). Le plafond de demi-largeur
 et le veto sur les coudes de la [V5.8.0](V5.8.md) ne s’appliquent plus à la
 finition CMS après convergence. La simplification initiale conserve ses critères.
-Les durées du banc sont mesurées en géométrie Python. La durée avec l’accélérateur
-Windows reste à établir.
+Les durées du premier banc CMS ont été mesurées en géométrie Python.
+Le comparatif natif du 17 décembre précède la reconstruction MSVC.
 
 ## 16 décembre 2026 — Gloss 5.8.0, centrage entre pastilles
 

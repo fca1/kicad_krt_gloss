@@ -1,5 +1,12 @@
 # test_rules2 — 17 décembre 2026
 
+## Troisième étape — Chargement de l’accélérateur Windows
+
+Après le plantage signalé sur une sélection unitaire, le rapport de KiCad
+a permis de situer la faute dans l’initialisation de PyO3. Le changement de
+liaison conserve la géométrie du moteur. Le [rapport](../reports/NATIVE_WINDOWS_2026_12_17.md)
+documente les tests sur la même branche de piste sous Windows et Linux.
+
 ## Deuxième étape — Simplification finale
 
 G3.5 précédait les derniers raccords CMS. La recherche d’arcs écartait les
