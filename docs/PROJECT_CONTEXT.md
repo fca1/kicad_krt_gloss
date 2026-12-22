@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
+
+La [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md) reprend les dix cartes et les deux centrages du banc V5.9.0. Les contrôles électriques et les écarts géométriques de Pocat Comms sont documentés séparément.
+
 ## 22 décembre 2026 — V5.9.1 sur test_rules2
 
 La [V5.9.1](V5.9.md) reprend le moteur de `99e17c9` avec KRT 0.24.19. Les mesures de la candidate de la V5.9.0 s’appliquent à ce moteur. Voir le [bilan détaillé](reports/PERFORMANCE_590_2026_12_22.md).

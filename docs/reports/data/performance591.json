@@ -1,0 +1,5931 @@
+{
+  "base": "271b1602deb8f062585cdd57e7c28ceb1444a1cd",
+  "inputs_sha256": {
+    "hifi_dsp_board": {
+      "hifi_dsp_board.kicad_pcb": "0f27359f2a695d57800e7b9aa5a3a4dfbb6fac9b668bca205832a4ea6a46e6aa",
+      "hifi_dsp_board.kicad_pro": "19af0ee5e33a68d4eda95caf0b9d2c13609b0b1309f420130325d739fe9d2cef"
+    },
+    "bancouver40": {
+      "bancouver40.kicad_pcb": "a3a570fe173d4bca844fc99ec3c1a2e3af8395129cd1e6a66265967bc81c6f9f",
+      "bancouver40.kicad_pro": "6c95f1a90cdce508674fe42fa174a29c27e40927853e235a21bdf3ef864b7d99"
+    },
+    "pocat_comms": {
+      "pocat_comms.kicad_pcb": "e932b0624b8975d6c05f9ff26250fa2bcad238ac7c00742da3756372d9562b46",
+      "pocat_comms.kicad_pro": "8bf9596933fed4da921581fbdfef5fad2f1c537abeb4515f2d474977e7747671"
+    },
+    "ember_he": {
+      "ember_he.kicad_pcb": "59230b11c95ef87060f98004478200a86e4583ed7dc57387288bfb7d6a3be078",
+      "ember_he.kicad_pro": "79a0c66f6fc39e59df1abd5d9e0a72ad2d4d86a0c29fbcddcd1527e98d58c7c7"
+    },
+    "icev_wireless": {
+      "icev_wireless.kicad_pcb": "a6c81038a7522886408599a8ad6a29b92e962d7aee32170abfc35a8eea159e58",
+      "icev_wireless.kicad_pro": "b162e4272f9a33174f3cabe8eecd5d10c61092f0d4d9e585ab05c1bee0cd813c"
+    },
+    "nascom_eprom_80bus": {
+      "nascom_eprom_80bus.kicad_pcb": "4c3ff03fe1f0465481273d768ff2617cff87e7d2f17b4f8362c06f93dea925d2",
+      "nascom_eprom_80bus.kicad_pro": "11001c7d528621af1303081fd46ff1f0f15e7dc8b8b9a3b526ea735bcfe4b6fb"
+    },
+    "eez_aux_ps": {
+      "eez_aux_ps.kicad_pcb": "225b19122f4008a47a2ada3e6f0570b7e4185a2fa2ee4988ceba75ddc2aa12e4",
+      "eez_aux_ps.kicad_pro": "4b066eab3ae63deaea77dd1a91353504ee0d7e992fba992aadba643cf4d4ad0e"
+    },
+    "arctyx_nano": {
+      "arctyx_nano.kicad_pcb": "574648cb1d43bdf9c2475b6b94d5369875dd19ded425c615add68d476ea5f670",
+      "arctyx_nano.kicad_pro": "95c7b5896b6d141f6b84e578712678edeb657af83a835dedb3ea84b5bb5e5c85"
+    },
+    "ice4pi": {
+      "ice4pi.kicad_pcb": "9cd694e401bba611884322200bfd6f0576a1fcc27c26bb85e2f6a6a111bf3fb6",
+      "ice4pi.kicad_pro": "7f7cdd0d0bac6c1dc863df9857f097d8b401e33d7fe4a43b8e7af097821b4fda"
+    },
+    "om_flexgrid_rigid": {
+      "om_flexgrid_rigid.kicad_pcb": "e4039062c4ede74c51b600bcb862d41b4fc7d3441b6ae44c7788b0311909af4c",
+      "om_flexgrid_rigid.kicad_pro": "a0b03242094b5b1a3f50ef3cd9fc93e622f150368e2cea51d4be25d2be4652bb"
+    }
+  },
+  "candidate_F_patch_sha256": "239b716ee1aefada049b3c1b78ab753fec32dcef635f2bf5558fc4fc572018a0",
+  "code_manifest_sha256": {
+    "ref591": "5a41ca015f83d168ab59c72cc38f0a1b3391595b21bab5188d5d4ab29c2f3b48",
+    "tryC": "42d362d460028a537c4954671566edeb001446c79c552ab780e133f071e8935f",
+    "tryD": "2cee8c67ae3df81290e321ff5287c4bd28fb0604fa6a5666e4f78c2f349515fc",
+    "tryE": "f33f04cfc5e2bc5e91e5fc41f32cb5192b789d616cf86fe699c563555ac56866",
+    "tryF": "f37cc0a83b8bc3b4a6bfe97872d56bc4b56c805b7ba9e23e1eae48a510a3cf9b"
+  },
+  "series": {
+    "tryC1": {
+      "summary": {
+        "reference_s": 897.9443,
+        "candidate_s": 876.4358,
+        "target_s": 628.561,
+        "gain_pct": 2.395304,
+        "median_gain_pct": 4.342,
+        "same_copper": 16,
+        "faster": 11,
+        "gain30": 0,
+        "drc_equal": 20,
+        "connectivity_equal": 20,
+        "valid": 20
+      },
+      "runs": [
+        {
+          "board": "arctyx_nano",
+          "mode": "I",
+          "reference_s": 20.3431,
+          "candidate_s": 22.0322,
+          "reduction_pct": -8.303,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "reference_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.219147794412,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "arctyx_nano",
+          "mode": "G",
+          "reference_s": 26.9087,
+          "candidate_s": 27.8248,
+          "reduction_pct": -3.405,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "reference_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "I",
+          "reference_s": 29.5973,
+          "candidate_s": 33.6139,
+          "reduction_pct": -13.571,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "G",
+          "reference_s": 32.9793,
+          "candidate_s": 34.9828,
+          "reduction_pct": -6.075,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "I",
+          "reference_s": 23.8955,
+          "candidate_s": 21.1501,
+          "reduction_pct": 11.489,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.601101028418,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284174,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "G",
+          "reference_s": 26.8768,
+          "candidate_s": 21.4075,
+          "reduction_pct": 20.35,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "I",
+          "reference_s": 69.8532,
+          "candidate_s": 74.4929,
+          "reduction_pct": -6.642,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+          "candidate_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+          "reference_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3989.1027809557995,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3989.2132620352954,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "G",
+          "reference_s": 82.7832,
+          "candidate_s": 76.8603,
+          "reduction_pct": 7.155,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "candidate_hash": "fec4b481a3690466ba4fbf175ef367022303ef09a991c7d3f6a6a3163d7754d5",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3990.2709701247413,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "I",
+          "reference_s": 46.403,
+          "candidate_s": 47.6228,
+          "reduction_pct": -2.629,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "G",
+          "reference_s": 52.5546,
+          "candidate_s": 47.4888,
+          "reduction_pct": 9.639,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "I",
+          "reference_s": 84.2743,
+          "candidate_s": 93.1954,
+          "reduction_pct": -10.586,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "reference_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "G",
+          "reference_s": 93.7412,
+          "candidate_s": 89.58,
+          "reduction_pct": 4.439,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "reference_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.086601943973,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "I",
+          "reference_s": 19.3982,
+          "candidate_s": 17.9319,
+          "reduction_pct": 7.559,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "G",
+          "reference_s": 21.9828,
+          "candidate_s": 17.0407,
+          "reduction_pct": 22.482,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "I",
+          "reference_s": 45.4533,
+          "candidate_s": 47.2883,
+          "reduction_pct": -4.037,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "G",
+          "reference_s": 52.948,
+          "candidate_s": 50.7002,
+          "reduction_pct": 4.245,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.52500017694,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176938,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "I",
+          "reference_s": 19.4595,
+          "candidate_s": 19.9853,
+          "reduction_pct": -2.702,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "reference_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "G",
+          "reference_s": 22.1963,
+          "candidate_s": 19.2064,
+          "reduction_pct": 13.47,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "reference_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "I",
+          "reference_s": 58.721,
+          "candidate_s": 54.7409,
+          "reduction_pct": 6.778,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+          "candidate_hash": "b6c7d440819f7b2184e7327f59edeedc6268a780e9d79c3d1a029be5d263f478",
+          "reference_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.728831755113,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 588,
+            "arcs": 0,
+            "mm": 1167.3852045102515,
+            "bends": 373,
+            "jogs": 97,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": false,
+            "gaps": true,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "G",
+          "reference_s": 67.575,
+          "candidate_s": 59.2906,
+          "reduction_pct": 12.26,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3b68684aefcb04b93fa4563173cc9e266b808d28b5930ccd2754819293c3a968",
+          "candidate_hash": "ab46aea72653e6bb689306bcc13cd4d5f32aafff0f281378f0acaff5e452f91f",
+          "reference_metrics": {
+            "segments": 589,
+            "arcs": 0,
+            "mm": 1168.075238505463,
+            "bends": 374,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 594,
+            "arcs": 0,
+            "mm": 1168.4838880449015,
+            "bends": 379,
+            "jogs": 99,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        }
+      ]
+    },
+    "tryD1": {
+      "summary": {
+        "reference_s": 897.9443,
+        "candidate_s": 857.2785,
+        "target_s": 628.561,
+        "gain_pct": 4.528766,
+        "median_gain_pct": 5.454,
+        "same_copper": 16,
+        "faster": 12,
+        "gain30": 0,
+        "drc_equal": 20,
+        "connectivity_equal": 20,
+        "valid": 20
+      },
+      "runs": [
+        {
+          "board": "arctyx_nano",
+          "mode": "I",
+          "reference_s": 20.3431,
+          "candidate_s": 22.1698,
+          "reduction_pct": -8.98,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "reference_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.219147794412,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "arctyx_nano",
+          "mode": "G",
+          "reference_s": 26.9087,
+          "candidate_s": 28.1609,
+          "reduction_pct": -4.654,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "reference_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "I",
+          "reference_s": 29.5973,
+          "candidate_s": 33.9061,
+          "reduction_pct": -14.558,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "G",
+          "reference_s": 32.9793,
+          "candidate_s": 32.6907,
+          "reduction_pct": 0.875,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "I",
+          "reference_s": 23.8955,
+          "candidate_s": 21.0724,
+          "reduction_pct": 11.814,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.601101028418,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284174,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "G",
+          "reference_s": 26.8768,
+          "candidate_s": 20.5537,
+          "reduction_pct": 23.526,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "I",
+          "reference_s": 69.8532,
+          "candidate_s": 71.8267,
+          "reduction_pct": -2.825,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+          "candidate_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+          "reference_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3989.1027809557995,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3989.2132620352954,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "G",
+          "reference_s": 82.7832,
+          "candidate_s": 72.4609,
+          "reduction_pct": 12.469,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "candidate_hash": "fec4b481a3690466ba4fbf175ef367022303ef09a991c7d3f6a6a3163d7754d5",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3990.2709701247413,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "I",
+          "reference_s": 46.403,
+          "candidate_s": 47.7226,
+          "reduction_pct": -2.844,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "G",
+          "reference_s": 52.5546,
+          "candidate_s": 47.6493,
+          "reduction_pct": 9.334,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.3223170895603,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "I",
+          "reference_s": 84.2743,
+          "candidate_s": 92.6723,
+          "reduction_pct": -9.965,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "reference_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "G",
+          "reference_s": 93.7412,
+          "candidate_s": 86.2079,
+          "reduction_pct": 8.036,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "reference_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.086601943973,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "I",
+          "reference_s": 19.3982,
+          "candidate_s": 18.1808,
+          "reduction_pct": 6.276,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "G",
+          "reference_s": 21.9828,
+          "candidate_s": 17.9385,
+          "reduction_pct": 18.398,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "I",
+          "reference_s": 45.4533,
+          "candidate_s": 47.5453,
+          "reduction_pct": -4.603,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "G",
+          "reference_s": 52.948,
+          "candidate_s": 44.8064,
+          "reduction_pct": 15.377,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.52500017694,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176938,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "I",
+          "reference_s": 19.4595,
+          "candidate_s": 20.1927,
+          "reduction_pct": -3.768,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "reference_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "G",
+          "reference_s": 22.1963,
+          "candidate_s": 19.8508,
+          "reduction_pct": 10.567,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "reference_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "I",
+          "reference_s": 58.721,
+          "candidate_s": 56.0008,
+          "reduction_pct": 4.632,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+          "candidate_hash": "83d37767db60bcfc6b615d9b66fb4aa597fb992510bf93b0d784935c5a76c0bd",
+          "reference_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.728831755113,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1168.5626352498814,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "G",
+          "reference_s": 67.575,
+          "candidate_s": 55.6699,
+          "reduction_pct": 17.618,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3b68684aefcb04b93fa4563173cc9e266b808d28b5930ccd2754819293c3a968",
+          "candidate_hash": "4a94d533c916ce012df8f5124bc04ee2bcb73b30caf591384299c20e5eeca24c",
+          "reference_metrics": {
+            "segments": 589,
+            "arcs": 0,
+            "mm": 1168.075238505463,
+            "bends": 374,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 588,
+            "arcs": 0,
+            "mm": 1166.5704358772462,
+            "bends": 373,
+            "jogs": 97,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": true,
+            "gaps": false,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        }
+      ]
+    },
+    "tryE1": {
+      "summary": {
+        "reference_s": 897.9443,
+        "candidate_s": 827.4408,
+        "target_s": 628.561,
+        "gain_pct": 7.851656,
+        "median_gain_pct": 8.34,
+        "same_copper": 18,
+        "faster": 15,
+        "gain30": 0,
+        "drc_equal": 20,
+        "connectivity_equal": 20,
+        "valid": 20
+      },
+      "runs": [
+        {
+          "board": "arctyx_nano",
+          "mode": "I",
+          "reference_s": 20.3431,
+          "candidate_s": 22.7978,
+          "reduction_pct": -12.066,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "reference_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "arctyx_nano",
+          "mode": "G",
+          "reference_s": 26.9087,
+          "candidate_s": 29.9097,
+          "reduction_pct": -11.153,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "reference_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "I",
+          "reference_s": 29.5973,
+          "candidate_s": 33.883,
+          "reduction_pct": -14.48,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900503,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "G",
+          "reference_s": 32.9793,
+          "candidate_s": 33.0327,
+          "reduction_pct": -0.162,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "I",
+          "reference_s": 23.8955,
+          "candidate_s": 18.2979,
+          "reduction_pct": 23.425,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.601101028418,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284174,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "G",
+          "reference_s": 26.8768,
+          "candidate_s": 19.8803,
+          "reduction_pct": 26.032,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "I",
+          "reference_s": 69.8532,
+          "candidate_s": 64.5392,
+          "reduction_pct": 7.607,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+          "candidate_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+          "reference_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3989.1027809557995,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3989.1027809557995,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "G",
+          "reference_s": 82.7832,
+          "candidate_s": 72.954,
+          "reduction_pct": 11.873,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "candidate_hash": "fec4b481a3690466ba4fbf175ef367022303ef09a991c7d3f6a6a3163d7754d5",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3990.2709701247413,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "I",
+          "reference_s": 46.403,
+          "candidate_s": 45.1191,
+          "reduction_pct": 2.767,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "G",
+          "reference_s": 52.5546,
+          "candidate_s": 45.7774,
+          "reduction_pct": 12.896,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "I",
+          "reference_s": 84.2743,
+          "candidate_s": 81.6734,
+          "reduction_pct": 3.086,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "reference_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "G",
+          "reference_s": 93.7412,
+          "candidate_s": 86.0161,
+          "reduction_pct": 8.241,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "reference_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439734,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "I",
+          "reference_s": 19.3982,
+          "candidate_s": 17.7611,
+          "reduction_pct": 8.44,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "G",
+          "reference_s": 21.9828,
+          "candidate_s": 17.4258,
+          "reduction_pct": 20.73,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "I",
+          "reference_s": 45.4533,
+          "candidate_s": 46.0329,
+          "reduction_pct": -1.275,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "G",
+          "reference_s": 52.948,
+          "candidate_s": 45.8076,
+          "reduction_pct": 13.486,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.52500017694,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176938,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "I",
+          "reference_s": 19.4595,
+          "candidate_s": 19.1127,
+          "reduction_pct": 1.782,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "reference_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257004,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "G",
+          "reference_s": 22.1963,
+          "candidate_s": 18.7797,
+          "reduction_pct": 15.393,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "reference_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.78881317755,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "I",
+          "reference_s": 58.721,
+          "candidate_s": 49.6473,
+          "reduction_pct": 15.452,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+          "candidate_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+          "reference_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.728831755113,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.728831755113,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "G",
+          "reference_s": 67.575,
+          "candidate_s": 58.9931,
+          "reduction_pct": 12.7,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3b68684aefcb04b93fa4563173cc9e266b808d28b5930ccd2754819293c3a968",
+          "candidate_hash": "a1d924cfacb485f25b34ba2d35bd686fa4531351ae1654db405d233ad7485334",
+          "reference_metrics": {
+            "segments": 589,
+            "arcs": 0,
+            "mm": 1168.075238505463,
+            "bends": 374,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 594,
+            "arcs": 0,
+            "mm": 1168.3116668322389,
+            "bends": 379,
+            "jogs": 99,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        }
+      ]
+    },
+    "tryF1": {
+      "summary": {
+        "reference_s": 897.9443,
+        "candidate_s": 840.0752,
+        "target_s": 628.561,
+        "gain_pct": 6.44462,
+        "median_gain_pct": 7.49,
+        "same_copper": 17,
+        "faster": 14,
+        "gain30": 0,
+        "drc_equal": 20,
+        "connectivity_equal": 20,
+        "valid": 20
+      },
+      "runs": [
+        {
+          "board": "arctyx_nano",
+          "mode": "I",
+          "reference_s": 20.3431,
+          "candidate_s": 23.1416,
+          "reduction_pct": -13.757,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "reference_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "arctyx_nano",
+          "mode": "G",
+          "reference_s": 26.9087,
+          "candidate_s": 29.7054,
+          "reduction_pct": -10.393,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "reference_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "I",
+          "reference_s": 29.5973,
+          "candidate_s": 32.4434,
+          "reduction_pct": -9.616,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "G",
+          "reference_s": 32.9793,
+          "candidate_s": 31.98,
+          "reduction_pct": 3.03,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "I",
+          "reference_s": 23.8955,
+          "candidate_s": 19.8676,
+          "reduction_pct": 16.856,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.601101028418,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284174,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "G",
+          "reference_s": 26.8768,
+          "candidate_s": 19.6645,
+          "reduction_pct": 26.834,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "I",
+          "reference_s": 69.8532,
+          "candidate_s": 72.7078,
+          "reduction_pct": -4.086,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+          "candidate_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+          "reference_metrics": {
+            "segments": 989,
+            "arcs": 0,
+            "mm": 3989.1027809557995,
+            "bends": 598,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3989.2132620352954,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": false,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "G",
+          "reference_s": 82.7832,
+          "candidate_s": 72.8459,
+          "reduction_pct": 12.004,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "candidate_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "I",
+          "reference_s": 46.403,
+          "candidate_s": 44.4724,
+          "reduction_pct": 4.161,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "G",
+          "reference_s": 52.5546,
+          "candidate_s": 43.6058,
+          "reduction_pct": 17.028,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.32231708956,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "I",
+          "reference_s": 84.2743,
+          "candidate_s": 91.6163,
+          "reduction_pct": -8.712,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "reference_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "G",
+          "reference_s": 93.7412,
+          "candidate_s": 85.4295,
+          "reduction_pct": 8.867,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "reference_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "I",
+          "reference_s": 19.3982,
+          "candidate_s": 17.0173,
+          "reduction_pct": 12.274,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "G",
+          "reference_s": 21.9828,
+          "candidate_s": 16.9969,
+          "reduction_pct": 22.681,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "I",
+          "reference_s": 45.4533,
+          "candidate_s": 42.6746,
+          "reduction_pct": 6.113,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378245,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "G",
+          "reference_s": 52.948,
+          "candidate_s": 42.647,
+          "reduction_pct": 19.455,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.52500017694,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176936,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "I",
+          "reference_s": 19.4595,
+          "candidate_s": 18.4332,
+          "reduction_pct": 5.274,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "reference_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257004,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "G",
+          "reference_s": 22.1963,
+          "candidate_s": 17.9949,
+          "reduction_pct": 18.929,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "reference_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.78881317755,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "I",
+          "reference_s": 58.721,
+          "candidate_s": 60.2961,
+          "reduction_pct": -2.682,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+          "candidate_hash": "05650a9dc247dbc0ac9e1cb6c67a80a0ce3c616ddd706d1ce18e21c1b82dff86",
+          "reference_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.728831755113,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.79385404969,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "G",
+          "reference_s": 67.575,
+          "candidate_s": 56.535,
+          "reduction_pct": 16.337,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3b68684aefcb04b93fa4563173cc9e266b808d28b5930ccd2754819293c3a968",
+          "candidate_hash": "34bd30694e6b4ef3245e9c77ee5f7815096958586548666bb14f08165bc2294b",
+          "reference_metrics": {
+            "segments": 589,
+            "arcs": 0,
+            "mm": 1168.075238505463,
+            "bends": 374,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1168.0012921571956,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        }
+      ]
+    },
+    "tryFU591": {
+      "summary": {
+        "reference_s": 925.5163,
+        "candidate_s": 824.9278,
+        "target_s": 647.8614,
+        "gain_pct": 10.868366,
+        "median_gain_pct": 10.346,
+        "same_copper": 18,
+        "faster": 18,
+        "gain30": 0,
+        "drc_equal": 20,
+        "connectivity_equal": 20,
+        "valid": 20
+      },
+      "runs": [
+        {
+          "board": "arctyx_nano",
+          "mode": "I",
+          "reference_s": 22.7119,
+          "candidate_s": 22.523,
+          "reduction_pct": 0.832,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+          "reference_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 799,
+            "arcs": 0,
+            "mm": 1199.2191477944118,
+            "bends": 524,
+            "jogs": 139,
+            "sharp": 3,
+            "micro": 75,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "arctyx_nano",
+          "mode": "G",
+          "reference_s": 28.7525,
+          "candidate_s": 30.3571,
+          "reduction_pct": -5.581,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+          "reference_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "candidate_metrics": {
+            "segments": 800,
+            "arcs": 0,
+            "mm": 1199.3957556994844,
+            "bends": 525,
+            "jogs": 140,
+            "sharp": 3,
+            "micro": 74,
+            "vias": 127
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 95,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "I",
+          "reference_s": 32.7371,
+          "candidate_s": 32.634,
+          "reduction_pct": 0.315,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.1869002900507,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "bancouver40",
+          "mode": "G",
+          "reference_s": 31.8544,
+          "candidate_s": 32.4401,
+          "reduction_pct": -1.839,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+          "reference_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "candidate_metrics": {
+            "segments": 691,
+            "arcs": 0,
+            "mm": 2552.2697239487015,
+            "bends": 411,
+            "jogs": 93,
+            "sharp": 8,
+            "micro": 64,
+            "vias": 110
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 68,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "I",
+          "reference_s": 26.3211,
+          "candidate_s": 19.9115,
+          "reduction_pct": 24.352,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284183,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6011010284183,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "eez_aux_ps",
+          "mode": "G",
+          "reference_s": 26.4264,
+          "candidate_s": 19.4926,
+          "reduction_pct": 26.238,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+          "reference_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "candidate_metrics": {
+            "segments": 676,
+            "arcs": 0,
+            "mm": 3648.6530548645615,
+            "bends": 378,
+            "jogs": 75,
+            "sharp": 9,
+            "micro": 36,
+            "vias": 128
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 47,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "I",
+          "reference_s": 78.5109,
+          "candidate_s": 70.4782,
+          "reduction_pct": 10.231,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+          "candidate_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3989.2132620352954,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3989.2132620352954,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ember_he",
+          "mode": "G",
+          "reference_s": 81.018,
+          "candidate_s": 73.2851,
+          "reduction_pct": 9.545,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "candidate_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+          "reference_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "candidate_metrics": {
+            "segments": 987,
+            "arcs": 0,
+            "mm": 3990.3814512042372,
+            "bends": 597,
+            "jogs": 112,
+            "sharp": 3,
+            "micro": 33,
+            "vias": 526
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 61,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "I",
+          "reference_s": 53.3546,
+          "candidate_s": 44.2453,
+          "reduction_pct": 17.073,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2191.846710715099,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 39,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "hifi_dsp_board",
+          "mode": "G",
+          "reference_s": 49.2853,
+          "candidate_s": 44.1303,
+          "reduction_pct": 10.46,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+          "reference_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.3223170895603,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "candidate_metrics": {
+            "segments": 774,
+            "arcs": 0,
+            "mm": 2192.3223170895603,
+            "bends": 389,
+            "jogs": 40,
+            "sharp": 1,
+            "micro": 38,
+            "vias": 237
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 54,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "I",
+          "reference_s": 94.857,
+          "candidate_s": 87.9145,
+          "reduction_pct": 7.319,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+          "reference_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 596,
+            "arcs": 0,
+            "mm": 1170.6286956594572,
+            "bends": 358,
+            "jogs": 92,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "ice4pi",
+          "mode": "G",
+          "reference_s": 91.4195,
+          "candidate_s": 86.044,
+          "reduction_pct": 5.88,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+          "reference_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "candidate_metrics": {
+            "segments": 611,
+            "arcs": 0,
+            "mm": 1176.0866019439732,
+            "bends": 373,
+            "jogs": 104,
+            "sharp": 0,
+            "micro": 68,
+            "vias": 107
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 55,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "I",
+          "reference_s": 22.4362,
+          "candidate_s": 17.0527,
+          "reduction_pct": 23.995,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1909.274856605245,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 142,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "icev_wireless",
+          "mode": "G",
+          "reference_s": 20.2444,
+          "candidate_s": 17.0607,
+          "reduction_pct": 15.726,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+          "reference_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "candidate_metrics": {
+            "segments": 933,
+            "arcs": 0,
+            "mm": 1907.1653924639131,
+            "bends": 600,
+            "jogs": 167,
+            "sharp": 2,
+            "micro": 140,
+            "vias": 169
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 97,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "I",
+          "reference_s": 51.535,
+          "candidate_s": 42.5031,
+          "reduction_pct": 17.526,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14548.196797378243,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "nascom_eprom_80bus",
+          "mode": "G",
+          "reference_s": 49.5981,
+          "candidate_s": 43.464,
+          "reduction_pct": 12.368,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+          "reference_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176936,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "candidate_metrics": {
+            "segments": 1226,
+            "arcs": 0,
+            "mm": 14552.525000176936,
+            "bends": 617,
+            "jogs": 147,
+            "sharp": 5,
+            "micro": 13,
+            "vias": 199
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 116,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "I",
+          "reference_s": 21.7954,
+          "candidate_s": 18.0386,
+          "reduction_pct": 17.237,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+          "reference_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 792,
+            "arcs": 0,
+            "mm": 1791.4805318257002,
+            "bends": 570,
+            "jogs": 155,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "om_flexgrid_rigid",
+          "mode": "G",
+          "reference_s": 19.6172,
+          "candidate_s": 18.3639,
+          "reduction_pct": 6.389,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": true,
+          "blocks_same": true,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+          "reference_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "candidate_metrics": {
+            "segments": 793,
+            "arcs": 0,
+            "mm": 1792.7888131775503,
+            "bends": 571,
+            "jogs": 156,
+            "sharp": 4,
+            "micro": 17,
+            "vias": 101
+          },
+          "missing": [
+            0,
+            0
+          ],
+          "selected_nets": 65,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          }
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "I",
+          "reference_s": 58.0386,
+          "candidate_s": 54.1665,
+          "reduction_pct": 6.672,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "bacb04428c5466e63c9d570a67bf8626809ea1e824aba09e0f6868ff400b8ba8",
+          "candidate_hash": "b7f4dcc8cb897d785567053bd4f14c7537952c852afef715e33e69e329e68e29",
+          "reference_metrics": {
+            "segments": 594,
+            "arcs": 0,
+            "mm": 1168.211427642819,
+            "bends": 379,
+            "jogs": 99,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 597,
+            "arcs": 0,
+            "mm": 1170.6323863365494,
+            "bends": 382,
+            "jogs": 98,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": true,
+            "gaps": true,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        },
+        {
+          "board": "pocat_comms",
+          "mode": "G",
+          "reference_s": 65.0027,
+          "candidate_s": 50.8226,
+          "reduction_pct": 21.815,
+          "reference_ok": true,
+          "candidate_ok": true,
+          "tracks_same": false,
+          "blocks_same": false,
+          "connectivity_same": true,
+          "missing_same": true,
+          "drc_same": true,
+          "drc_added": 0,
+          "drc_removed": 0,
+          "reference_hash": "7b9e22c6bda5f6a628495d21354763c2c7d39011bcfddeaeae1c84b2d54505b4",
+          "candidate_hash": "3742badca2d3b35df6c91ffea96e336e1410650ed52a3597d7baf5fbc5267537",
+          "reference_metrics": {
+            "segments": 588,
+            "arcs": 0,
+            "mm": 1166.71666249948,
+            "bends": 373,
+            "jogs": 97,
+            "sharp": 6,
+            "micro": 41,
+            "vias": 108
+          },
+          "candidate_metrics": {
+            "segments": 593,
+            "arcs": 0,
+            "mm": 1167.9591155336868,
+            "bends": 378,
+            "jogs": 98,
+            "sharp": 7,
+            "micro": 41,
+            "vias": 108
+          },
+          "missing": [
+            9,
+            9
+          ],
+          "selected_nets": 69,
+          "quality_equal": {
+            "entries": false,
+            "gaps": false,
+            "corners": true
+          },
+          "clearance": [
+            98,
+            98
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostic_shared_reports": [
+    {
+      "board": "pocat_comms",
+      "mode": "I",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 79,
+      "test_keys": 94,
+      "common_keys": 0,
+      "tracks_same": false,
+      "blocks_same": false,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+      "test_hash": "45f7c4b2385ce045e339294894b753073eba5f815e30d5accc6672c877fee679"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "I",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 79,
+      "test_keys": 109,
+      "common_keys": 0,
+      "tracks_same": false,
+      "blocks_same": false,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+      "test_hash": "f348038de5254691788757e494f891e0efeaaa4ef168cc6bc2691eab31ccc675"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "G",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 76,
+      "test_keys": 93,
+      "common_keys": 0,
+      "tracks_same": false,
+      "blocks_same": false,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "4cd3ce301ae9e41de07f2751141fc4998c56ef4b1cdaa5a2c0d94701a73e2853",
+      "test_hash": "7412caa604b4dfee96dae5dcb143d1a1a1eea40a0236167148cd440690d34aea"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "G",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 76,
+      "test_keys": 91,
+      "common_keys": 0,
+      "tracks_same": false,
+      "blocks_same": false,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "4cd3ce301ae9e41de07f2751141fc4998c56ef4b1cdaa5a2c0d94701a73e2853",
+      "test_hash": "3742badca2d3b35df6c91ffea96e336e1410650ed52a3597d7baf5fbc5267537"
+    },
+    {
+      "board": "ember_he",
+      "mode": "I",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 35,
+      "test_keys": 42,
+      "common_keys": 35,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+      "test_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d"
+    },
+    {
+      "board": "ember_he",
+      "mode": "I",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 35,
+      "test_keys": 42,
+      "common_keys": 35,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+      "test_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d"
+    },
+    {
+      "board": "ember_he",
+      "mode": "G",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 34,
+      "test_keys": 41,
+      "common_keys": 34,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+      "test_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5"
+    },
+    {
+      "board": "ember_he",
+      "mode": "G",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 34,
+      "test_keys": 41,
+      "common_keys": 34,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+      "test_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5"
+    }
+  ],
+  "diagnostic_roundtrip": [
+    {
+      "board": "pocat_comms",
+      "mode": "I",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 96,
+      "test_keys": 125,
+      "common_keys": 96,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "734511e68543dafc51e33fd9b9150b2298c5f14f635d90eddb2fc406ff66dcfb",
+      "test_hash": "734511e68543dafc51e33fd9b9150b2298c5f14f635d90eddb2fc406ff66dcfb"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "I",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 96,
+      "test_keys": 125,
+      "common_keys": 96,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "734511e68543dafc51e33fd9b9150b2298c5f14f635d90eddb2fc406ff66dcfb",
+      "test_hash": "734511e68543dafc51e33fd9b9150b2298c5f14f635d90eddb2fc406ff66dcfb"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "G",
+      "variant": "tryE",
+      "valid": true,
+      "reference_keys": 63,
+      "test_keys": 86,
+      "common_keys": 63,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "95a3183fd218f18fa85036c1ce443508a86d8b4c0c5dae60927723de5ec1dc60",
+      "test_hash": "95a3183fd218f18fa85036c1ce443508a86d8b4c0c5dae60927723de5ec1dc60"
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "G",
+      "variant": "tryF",
+      "valid": true,
+      "reference_keys": 63,
+      "test_keys": 86,
+      "common_keys": 63,
+      "tracks_same": true,
+      "blocks_same": true,
+      "drc_same": true,
+      "connectivity_same": true,
+      "reference_hash": "95a3183fd218f18fa85036c1ce443508a86d8b4c0c5dae60927723de5ec1dc60",
+      "test_hash": "95a3183fd218f18fa85036c1ce443508a86d8b4c0c5dae60927723de5ec1dc60"
+    }
+  ],
+  "baseline_drift": [
+    {
+      "board": "arctyx_nano",
+      "mode": "I",
+      "reference_s": 20.3431,
+      "candidate_s": 22.7119,
+      "reduction_pct": -11.644,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+      "candidate_hash": "96c77636473e98099f8d0a49502d3f4792cfeb243f908fdeaaa0ae9ce9978353",
+      "reference_metrics": {
+        "segments": 799,
+        "arcs": 0,
+        "mm": 1199.2191477944118,
+        "bends": 524,
+        "jogs": 139,
+        "sharp": 3,
+        "micro": 75,
+        "vias": 127
+      },
+      "candidate_metrics": {
+        "segments": 799,
+        "arcs": 0,
+        "mm": 1199.2191477944118,
+        "bends": 524,
+        "jogs": 139,
+        "sharp": 3,
+        "micro": 75,
+        "vias": 127
+      }
+    },
+    {
+      "board": "arctyx_nano",
+      "mode": "G",
+      "reference_s": 26.9087,
+      "candidate_s": 28.7525,
+      "reduction_pct": -6.852,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+      "candidate_hash": "42bedf212da11d32f70a6fa51def468fdaf00d0a192613637db18260c700a6b7",
+      "reference_metrics": {
+        "segments": 800,
+        "arcs": 0,
+        "mm": 1199.3957556994844,
+        "bends": 525,
+        "jogs": 140,
+        "sharp": 3,
+        "micro": 74,
+        "vias": 127
+      },
+      "candidate_metrics": {
+        "segments": 800,
+        "arcs": 0,
+        "mm": 1199.3957556994844,
+        "bends": 525,
+        "jogs": 140,
+        "sharp": 3,
+        "micro": 74,
+        "vias": 127
+      }
+    },
+    {
+      "board": "bancouver40",
+      "mode": "I",
+      "reference_s": 29.5973,
+      "candidate_s": 32.7371,
+      "reduction_pct": -10.608,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+      "candidate_hash": "c0b1adaee434b04d95357273734222e13ce2cfffc6cb99b9b510009d0dd96ed5",
+      "reference_metrics": {
+        "segments": 691,
+        "arcs": 0,
+        "mm": 2552.1869002900507,
+        "bends": 411,
+        "jogs": 93,
+        "sharp": 8,
+        "micro": 64,
+        "vias": 110
+      },
+      "candidate_metrics": {
+        "segments": 691,
+        "arcs": 0,
+        "mm": 2552.1869002900507,
+        "bends": 411,
+        "jogs": 93,
+        "sharp": 8,
+        "micro": 64,
+        "vias": 110
+      }
+    },
+    {
+      "board": "bancouver40",
+      "mode": "G",
+      "reference_s": 32.9793,
+      "candidate_s": 31.8544,
+      "reduction_pct": 3.411,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+      "candidate_hash": "a2b128f012051f313e33ee38861cf30ea7658d4564f098dfeaff36525cb0497e",
+      "reference_metrics": {
+        "segments": 691,
+        "arcs": 0,
+        "mm": 2552.2697239487015,
+        "bends": 411,
+        "jogs": 93,
+        "sharp": 8,
+        "micro": 64,
+        "vias": 110
+      },
+      "candidate_metrics": {
+        "segments": 691,
+        "arcs": 0,
+        "mm": 2552.2697239487015,
+        "bends": 411,
+        "jogs": 93,
+        "sharp": 8,
+        "micro": 64,
+        "vias": 110
+      }
+    },
+    {
+      "board": "eez_aux_ps",
+      "mode": "I",
+      "reference_s": 23.8955,
+      "candidate_s": 26.3211,
+      "reduction_pct": -10.151,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+      "candidate_hash": "3fcb0d0fab41dc5510541ae67f64cc11dc94f3b2a8e35eee67291a4d4051cab6",
+      "reference_metrics": {
+        "segments": 676,
+        "arcs": 0,
+        "mm": 3648.601101028418,
+        "bends": 378,
+        "jogs": 75,
+        "sharp": 9,
+        "micro": 36,
+        "vias": 128
+      },
+      "candidate_metrics": {
+        "segments": 676,
+        "arcs": 0,
+        "mm": 3648.6011010284183,
+        "bends": 378,
+        "jogs": 75,
+        "sharp": 9,
+        "micro": 36,
+        "vias": 128
+      }
+    },
+    {
+      "board": "eez_aux_ps",
+      "mode": "G",
+      "reference_s": 26.8768,
+      "candidate_s": 26.4264,
+      "reduction_pct": 1.676,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+      "candidate_hash": "21ddd56448650cd3569a0e7a4c48820208a7d66fc23963aee2e82b0cadb931a8",
+      "reference_metrics": {
+        "segments": 676,
+        "arcs": 0,
+        "mm": 3648.6530548645615,
+        "bends": 378,
+        "jogs": 75,
+        "sharp": 9,
+        "micro": 36,
+        "vias": 128
+      },
+      "candidate_metrics": {
+        "segments": 676,
+        "arcs": 0,
+        "mm": 3648.6530548645615,
+        "bends": 378,
+        "jogs": 75,
+        "sharp": 9,
+        "micro": 36,
+        "vias": 128
+      }
+    },
+    {
+      "board": "ember_he",
+      "mode": "I",
+      "reference_s": 69.8532,
+      "candidate_s": 78.5109,
+      "reduction_pct": -12.394,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": false,
+      "blocks_same": false,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "70b730165aea15c825b51291125065fd295f4884249ed7e78768787f154af487",
+      "candidate_hash": "804f45c77281aa573a341ff6381e5d5f7dab5029b734eb6809b96e264a75888d",
+      "reference_metrics": {
+        "segments": 989,
+        "arcs": 0,
+        "mm": 3989.1027809557995,
+        "bends": 598,
+        "jogs": 112,
+        "sharp": 3,
+        "micro": 33,
+        "vias": 526
+      },
+      "candidate_metrics": {
+        "segments": 987,
+        "arcs": 0,
+        "mm": 3989.2132620352954,
+        "bends": 597,
+        "jogs": 112,
+        "sharp": 3,
+        "micro": 33,
+        "vias": 526
+      }
+    },
+    {
+      "board": "ember_he",
+      "mode": "G",
+      "reference_s": 82.7832,
+      "candidate_s": 81.018,
+      "reduction_pct": 2.132,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+      "candidate_hash": "ca62c69545800df4447d08f47cd039851cc2b71b8ab3ac7865c2519bbe9cfdd5",
+      "reference_metrics": {
+        "segments": 987,
+        "arcs": 0,
+        "mm": 3990.3814512042372,
+        "bends": 597,
+        "jogs": 112,
+        "sharp": 3,
+        "micro": 33,
+        "vias": 526
+      },
+      "candidate_metrics": {
+        "segments": 987,
+        "arcs": 0,
+        "mm": 3990.3814512042372,
+        "bends": 597,
+        "jogs": 112,
+        "sharp": 3,
+        "micro": 33,
+        "vias": 526
+      }
+    },
+    {
+      "board": "hifi_dsp_board",
+      "mode": "I",
+      "reference_s": 46.403,
+      "candidate_s": 53.3546,
+      "reduction_pct": -14.981,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+      "candidate_hash": "9bd2a69686cc498def4bd7556992a224fc9cf02db02c20bd28f10f9c9a0880b1",
+      "reference_metrics": {
+        "segments": 774,
+        "arcs": 0,
+        "mm": 2191.846710715099,
+        "bends": 389,
+        "jogs": 40,
+        "sharp": 1,
+        "micro": 39,
+        "vias": 237
+      },
+      "candidate_metrics": {
+        "segments": 774,
+        "arcs": 0,
+        "mm": 2191.846710715099,
+        "bends": 389,
+        "jogs": 40,
+        "sharp": 1,
+        "micro": 39,
+        "vias": 237
+      }
+    },
+    {
+      "board": "hifi_dsp_board",
+      "mode": "G",
+      "reference_s": 52.5546,
+      "candidate_s": 49.2853,
+      "reduction_pct": 6.221,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+      "candidate_hash": "e21c6e74acde01bb9f81ee90f70f13b667fc2e060d4995d055e3e8877c6e3b80",
+      "reference_metrics": {
+        "segments": 774,
+        "arcs": 0,
+        "mm": 2192.32231708956,
+        "bends": 389,
+        "jogs": 40,
+        "sharp": 1,
+        "micro": 38,
+        "vias": 237
+      },
+      "candidate_metrics": {
+        "segments": 774,
+        "arcs": 0,
+        "mm": 2192.3223170895603,
+        "bends": 389,
+        "jogs": 40,
+        "sharp": 1,
+        "micro": 38,
+        "vias": 237
+      }
+    },
+    {
+      "board": "ice4pi",
+      "mode": "I",
+      "reference_s": 84.2743,
+      "candidate_s": 94.857,
+      "reduction_pct": -12.557,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+      "candidate_hash": "facb7a9315d5d0d30c4902195574813ef89a31d282e00ce19e87b2b39da6c50a",
+      "reference_metrics": {
+        "segments": 596,
+        "arcs": 0,
+        "mm": 1170.6286956594572,
+        "bends": 358,
+        "jogs": 92,
+        "sharp": 0,
+        "micro": 68,
+        "vias": 107
+      },
+      "candidate_metrics": {
+        "segments": 596,
+        "arcs": 0,
+        "mm": 1170.6286956594572,
+        "bends": 358,
+        "jogs": 92,
+        "sharp": 0,
+        "micro": 68,
+        "vias": 107
+      }
+    },
+    {
+      "board": "ice4pi",
+      "mode": "G",
+      "reference_s": 93.7412,
+      "candidate_s": 91.4195,
+      "reduction_pct": 2.477,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+      "candidate_hash": "70c527a54ceebc27b1f60bab80aca4961fe2167652c5bc28e7aea45fd2fbfdff",
+      "reference_metrics": {
+        "segments": 611,
+        "arcs": 0,
+        "mm": 1176.0866019439732,
+        "bends": 373,
+        "jogs": 104,
+        "sharp": 0,
+        "micro": 68,
+        "vias": 107
+      },
+      "candidate_metrics": {
+        "segments": 611,
+        "arcs": 0,
+        "mm": 1176.0866019439732,
+        "bends": 373,
+        "jogs": 104,
+        "sharp": 0,
+        "micro": 68,
+        "vias": 107
+      }
+    },
+    {
+      "board": "icev_wireless",
+      "mode": "I",
+      "reference_s": 19.3982,
+      "candidate_s": 22.4362,
+      "reduction_pct": -15.661,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+      "candidate_hash": "8f84495015709f9e29f8608b907a42aaf8ab1136246311db43c1d3f97f93573b",
+      "reference_metrics": {
+        "segments": 933,
+        "arcs": 0,
+        "mm": 1909.274856605245,
+        "bends": 600,
+        "jogs": 167,
+        "sharp": 2,
+        "micro": 142,
+        "vias": 169
+      },
+      "candidate_metrics": {
+        "segments": 933,
+        "arcs": 0,
+        "mm": 1909.274856605245,
+        "bends": 600,
+        "jogs": 167,
+        "sharp": 2,
+        "micro": 142,
+        "vias": 169
+      }
+    },
+    {
+      "board": "icev_wireless",
+      "mode": "G",
+      "reference_s": 21.9828,
+      "candidate_s": 20.2444,
+      "reduction_pct": 7.908,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+      "candidate_hash": "fc72e399b7ed6d3e1b44b9134bc81b76a7235229138193ba827d866ec6b65d5b",
+      "reference_metrics": {
+        "segments": 933,
+        "arcs": 0,
+        "mm": 1907.1653924639131,
+        "bends": 600,
+        "jogs": 167,
+        "sharp": 2,
+        "micro": 140,
+        "vias": 169
+      },
+      "candidate_metrics": {
+        "segments": 933,
+        "arcs": 0,
+        "mm": 1907.1653924639131,
+        "bends": 600,
+        "jogs": 167,
+        "sharp": 2,
+        "micro": 140,
+        "vias": 169
+      }
+    },
+    {
+      "board": "nascom_eprom_80bus",
+      "mode": "I",
+      "reference_s": 45.4533,
+      "candidate_s": 51.535,
+      "reduction_pct": -13.38,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+      "candidate_hash": "51acbea595892e854e5a7e2d8ae8416a952e1a7bec9e65f697cf4957eed25a97",
+      "reference_metrics": {
+        "segments": 1226,
+        "arcs": 0,
+        "mm": 14548.196797378243,
+        "bends": 617,
+        "jogs": 147,
+        "sharp": 5,
+        "micro": 13,
+        "vias": 199
+      },
+      "candidate_metrics": {
+        "segments": 1226,
+        "arcs": 0,
+        "mm": 14548.196797378243,
+        "bends": 617,
+        "jogs": 147,
+        "sharp": 5,
+        "micro": 13,
+        "vias": 199
+      }
+    },
+    {
+      "board": "nascom_eprom_80bus",
+      "mode": "G",
+      "reference_s": 52.948,
+      "candidate_s": 49.5981,
+      "reduction_pct": 6.327,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+      "candidate_hash": "c21ec97c007b632445c6688d2cd4dc911bec171985c22e5498ffd9f3e3070070",
+      "reference_metrics": {
+        "segments": 1226,
+        "arcs": 0,
+        "mm": 14552.52500017694,
+        "bends": 617,
+        "jogs": 147,
+        "sharp": 5,
+        "micro": 13,
+        "vias": 199
+      },
+      "candidate_metrics": {
+        "segments": 1226,
+        "arcs": 0,
+        "mm": 14552.525000176936,
+        "bends": 617,
+        "jogs": 147,
+        "sharp": 5,
+        "micro": 13,
+        "vias": 199
+      }
+    },
+    {
+      "board": "om_flexgrid_rigid",
+      "mode": "I",
+      "reference_s": 19.4595,
+      "candidate_s": 21.7954,
+      "reduction_pct": -12.004,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+      "candidate_hash": "a8fdec44e1d07ddc2ebe3d12f55e91afad67156f5ae6e4675f6384f82f3d2d6d",
+      "reference_metrics": {
+        "segments": 792,
+        "arcs": 0,
+        "mm": 1791.4805318257002,
+        "bends": 570,
+        "jogs": 155,
+        "sharp": 4,
+        "micro": 17,
+        "vias": 101
+      },
+      "candidate_metrics": {
+        "segments": 792,
+        "arcs": 0,
+        "mm": 1791.4805318257002,
+        "bends": 570,
+        "jogs": 155,
+        "sharp": 4,
+        "micro": 17,
+        "vias": 101
+      }
+    },
+    {
+      "board": "om_flexgrid_rigid",
+      "mode": "G",
+      "reference_s": 22.1963,
+      "candidate_s": 19.6172,
+      "reduction_pct": 11.62,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": true,
+      "blocks_same": true,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+      "candidate_hash": "6e9cb6702ca7a10ebab11aaff0e113df83cf84143ea07de594fb22535bbfc51d",
+      "reference_metrics": {
+        "segments": 793,
+        "arcs": 0,
+        "mm": 1792.7888131775503,
+        "bends": 571,
+        "jogs": 156,
+        "sharp": 4,
+        "micro": 17,
+        "vias": 101
+      },
+      "candidate_metrics": {
+        "segments": 793,
+        "arcs": 0,
+        "mm": 1792.7888131775503,
+        "bends": 571,
+        "jogs": 156,
+        "sharp": 4,
+        "micro": 17,
+        "vias": 101
+      }
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "I",
+      "reference_s": 58.721,
+      "candidate_s": 58.0386,
+      "reduction_pct": 1.162,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": false,
+      "blocks_same": false,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "7e19c516da0fd239d1de0f593741c0ff108cef4d13125ee1ebfd0f2f005346b7",
+      "candidate_hash": "bacb04428c5466e63c9d570a67bf8626809ea1e824aba09e0f6868ff400b8ba8",
+      "reference_metrics": {
+        "segments": 593,
+        "arcs": 0,
+        "mm": 1167.728831755113,
+        "bends": 378,
+        "jogs": 98,
+        "sharp": 6,
+        "micro": 41,
+        "vias": 108
+      },
+      "candidate_metrics": {
+        "segments": 594,
+        "arcs": 0,
+        "mm": 1168.211427642819,
+        "bends": 379,
+        "jogs": 99,
+        "sharp": 7,
+        "micro": 41,
+        "vias": 108
+      }
+    },
+    {
+      "board": "pocat_comms",
+      "mode": "G",
+      "reference_s": 67.575,
+      "candidate_s": 65.0027,
+      "reduction_pct": 3.807,
+      "reference_ok": true,
+      "candidate_ok": true,
+      "tracks_same": false,
+      "blocks_same": false,
+      "connectivity_same": true,
+      "missing_same": true,
+      "drc_same": true,
+      "drc_added": 0,
+      "drc_removed": 0,
+      "reference_hash": "3b68684aefcb04b93fa4563173cc9e266b808d28b5930ccd2754819293c3a968",
+      "candidate_hash": "7b9e22c6bda5f6a628495d21354763c2c7d39011bcfddeaeae1c84b2d54505b4",
+      "reference_metrics": {
+        "segments": 589,
+        "arcs": 0,
+        "mm": 1168.075238505463,
+        "bends": 374,
+        "jogs": 98,
+        "sharp": 7,
+        "micro": 41,
+        "vias": 108
+      },
+      "candidate_metrics": {
+        "segments": 588,
+        "arcs": 0,
+        "mm": 1166.71666249948,
+        "bends": 373,
+        "jogs": 97,
+        "sharp": 6,
+        "micro": 41,
+        "vias": 108
+      }
+    }
+  ],
+  "batch_seconds": {
+    "tryF1": 319.597,
+    "ref591U591": 349.242,
+    "tryFU591": 314.532
+  }
+}

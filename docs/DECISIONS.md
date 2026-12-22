@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
+
+Ne pas intégrer les variantes de la [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md). Le gain demandé n’est pas atteint et les tracés de Pocat Comms varient entre exécutions. Aucun allègement du DRC.
+
 ## 22 décembre 2026 — V5.9.1 sur test_rules2
 
 La [demande de sortie en V5.9.1](HISTORY/2026-12-22-v591.md) lève la réserve de publication sur `test_rules2`. Le statut reste `testing` et le guide signale les trois écarts de distance de Pocat Comms. Aucun relâchement des critères de contrôle.

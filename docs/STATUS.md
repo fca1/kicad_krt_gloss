@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
+
+La [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md) est close. La meilleure durée cumulée avec les UUID natifs atteint 827,44 s contre 897,94 s, soit 7,85 % de baisse. Aucun changement de version ou déploiement.
+
 ## 22 décembre 2026 — V5.9.1 sur test_rules2
 
 La [V5.9.1](V5.9.md) garde le statut de test. Les 1 218 tests passent sous Windows. Les quatre binaires KRT 0.24.19 ont été vérifiés dans la copie d’installation. La non-régression complète reste ouverte sur Pocat Comms. Aucun déploiement local.

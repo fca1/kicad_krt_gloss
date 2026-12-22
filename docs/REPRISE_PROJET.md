@@ -1,5 +1,9 @@
 # Reprise du projet — KiCad KRT Gloss V5.9.1
 
+## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
+
+La [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md) n’a pas atteint les 30 % supplémentaires demandés. Le moteur de référence reste celui de la V5.9.1 publiée. Les variantes C à F restent hors du produit.
+
 ## 22 décembre 2026 — V5.9.1 sur test_rules2
 
 Lire le [guide V5.9.1](V5.9.md), le [rapport des 20 essais](reports/PERFORMANCE_590_2026_12_22.md) et l’[historique](HISTORY/2026-12-22-v591.md). Le moteur est celui de `99e17c9`. La limite sur Pocat Comms demeure. La publication Git et l’installation dans KiCad sont distinctes.
