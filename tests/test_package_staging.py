@@ -29,9 +29,10 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
     assert (plugin / "convergence.py").is_file()
     assert (plugin / "pad_trials.py").is_file()
     assert (plugin / "drc_groups.py").is_file()
+    assert (plugin / "drc_environment.py").is_file()
     assert (plugin / "retry_gain.py").is_file()
     import re
-    for name in ("README.md", "docs/V5.8.md", "docs/V5.7.md", "docs/V5.6.md", "docs/V5.5.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
+    for name in ("README.md", "docs/V5.9.md", "docs/V5.8.md", "docs/V5.7.md", "docs/V5.6.md", "docs/V5.5.md", "docs/V5.4.md", "docs/V5.3.md", "docs/ARCHITECTURE.md"):
         guide = plugin / name
         for link in re.findall(r"\]\(([^ )]+)", guide.read_text(encoding="utf-8")):
             if ":" not in link:

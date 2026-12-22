@@ -19,12 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Dependencies and KRT 0.24.18
+      - name: Dependencies and KRT 0.24.19
         run: |
           python -m pip install numpy scipy shapely pillow pytest
           so=KRT/rust_router/grid_router-linux-x86_64.so
-          curl -fsSL --retry 3 "https://github.com/drandyhaas/KiCadRoutingTools/releases/download/v0.24.18/grid_router-linux-x86_64.so" -o "$so"
-          echo "69d4e0dd573e5060f366be3096a2ae753581f80300d5be00619292a8b57404ee  $so" | sha256sum -c -
+          curl -fsSL --retry 3 "https://github.com/drandyhaas/KiCadRoutingTools/releases/download/v0.24.19/grid_router-linux-x86_64.so" -o "$so"
+          echo "5e9b46656839f6eebb74b20ff1c93091ee60626ac068ca76063d1cebb51c2775  $so" | sha256sum -c -
       - name: Load the shipped Linux library and compare against Python
         run: |
           python -m pytest -q tests/test_gloss_core_6b.py tests/test_same_net_overlap.py tests/test_gloss_spatial_filters.py tests/test_package_staging.py

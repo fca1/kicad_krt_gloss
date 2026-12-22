@@ -7,7 +7,7 @@ défini dans [`gloss_rules.md`](gloss_rules.md) et sa réalisation dans
 ## État du composant
 
 - Branche de développement : `codex/V3.4.4`
-- Version du plugin `5.9.0`
+- Version du plugin `5.9.1`
 - Étape intégrée : G5 + DRC KiCad 10
 - Portée plugin : branches élémentaires des pistes droites sélectionnées ; les
   autres objets sélectionnent des nets complets ; dialogue sans sélection :

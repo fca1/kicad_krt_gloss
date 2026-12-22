@@ -2,7 +2,7 @@
 
 ## 5.3.0 contract
 
-Configure the private runtime before importing dgloss. Use classes from the same KRT 0.24.18 instance. The compatibility argument `krt_smooth_complete` never disables a search family. Underscore-prefixed keywords are internal.
+Configure the private runtime before importing dgloss. Use classes from the same KRT 0.24.19 instance. The compatibility argument `krt_smooth_complete` never disables a search family. Underscore-prefixed keywords are internal.
 
 `GlossConfig(center_tracks=True)` enables centering. Use `g4_max_passes=1` to match the initial dialog value instead of the Python default of 2. `g5_valid` covers engine certification. The Python engine alone does not run the plugin's native DRC. Native readmission statistics come from the adapter after board validation.
 

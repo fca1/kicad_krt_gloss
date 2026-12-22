@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — V5.9.1 sur test_rules2
+
+La [V5.9.1](V5.9.md) reprend le moteur de `99e17c9` avec KRT 0.24.19. Les mesures de la candidate de la V5.9.0 s’appliquent à ce moteur. Voir le [bilan détaillé](reports/PERFORMANCE_590_2026_12_22.md).
+
 ## 22 décembre 2026 — Mesure locale de la V5.9.0
 
 Sur la branche de mesure, Gloss limite le chargement des bibliothèques standard de KiCad 10.0 sous Windows, anticipe des contrôles DRC indépendants et réutilise des calculs locaux de géométrie. Le [rapport](reports/PERFORMANCE_590_2026_12_22.md) précise les conditions de retour au fonctionnement habituel et les limites des essais.

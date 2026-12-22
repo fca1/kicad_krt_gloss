@@ -2,7 +2,7 @@
 
 ## Contrat V5.3.0
 
-Configurer le runtime privé avant d’importer dgloss. Employer les classes de la même instance KRT 0.24.18. `krt_smooth_complete` reste accepté pour compatibilité sans désactiver de recherche. Les mots-clés commençant par un souligné sont internes.
+Configurer le runtime privé avant d’importer dgloss. Employer les classes de la même instance KRT 0.24.19. `krt_smooth_complete` reste accepté pour compatibilité sans désactiver de recherche. Les mots-clés commençant par un souligné sont internes.
 
 `GlossConfig(center_tracks=True)` active le centrage. Pour reproduire la valeur initiale du dialogue, spécifier `g4_max_passes=1` au lieu du défaut Python de 2. `g5_valid` décrit la certification du moteur. L’appel Python seul n’exécute pas le DRC natif du plugin. Les statistiques de réintégration native sont produites par l’adaptateur après contrôle de la carte.
 

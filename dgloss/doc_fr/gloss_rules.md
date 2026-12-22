@@ -30,7 +30,7 @@ leurs directions individuelles. Les transformations de vias, pads ou jonctions
 peuvent rendre une nouvelle réduction locale possible ; les nets concernés sont
 réexaminés avant la certification finale, indépendamment de l'activation de G4.
 
-## Choix des cycles et finition en 5.9.0
+## Choix des cycles et finition en 5.9.1
 
 Comparer le cuivre retenu après les reprises DRC au dernier état accepté.
 Préférer moins de virages à 90° ou plus, puis le bilan des coudes,
@@ -91,7 +91,7 @@ autre déformation admissible n'existe.
 
 ![Un mouvement continu admissible contourne les obstacles ; un trajet direct qui les traverse est refusé.](../../docs/assets/admissible-corridor.png)
 
-## Règles de la 5.8.0 conservées en 5.9.0
+## Règles de la 5.8.0 conservées en 5.9.1
 
 Avec les vias mobiles activés et le corridor désactivé, un seul via peut
 disparaître si le changement de couche est assuré par le pad traversant

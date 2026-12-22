@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — V5.9.1 sur test_rules2
+
+La [V5.9.1](V5.9.md) garde le statut de test. Les 1 218 tests passent sous Windows. Les quatre binaires KRT 0.24.19 ont été vérifiés dans la copie d’installation. La non-régression complète reste ouverte sur Pocat Comms. Aucun déploiement local.
+
 ## 22 décembre 2026 — Mesure locale de la V5.9.0
 
 La [candidate locale](reports/PERFORMANCE_590_2026_12_22.md) avec KRT 0.24.19 réduit de 33,16 % le temps cumulé sur 20 cas. Connectivité inchangée partout, cuivre identique sur 18 cas. La comparaison DRC reste défavorable sur Pocat Comms en intra. Aucun déploiement.
