@@ -16,7 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 PLUGIN = ROOT / "kicad_krt_gloss"
 KRT = ROOT / "KRT"
-VERSION = "5.9.2"
+VERSION = "5.9.3"
 KRT_VERSION = (KRT / "VERSION").read_text(encoding="utf-8").strip()
 BINARIES = (
     "grid_router-linux-x86_64.so",
@@ -96,12 +96,10 @@ def build(output_dir, *, stage_only=False):
         runtime = plugins / "KRT"
         _copytree(KRT / "py_router", runtime / "py_router")
         (runtime / "kicad_routing_plugin").mkdir(parents=True)
-        shutil.copy2(KRT / "kicad_routing_plugin" / "__init__.py",
-                     runtime / "kicad_routing_plugin" / "__init__.py")
-        shutil.copy2(KRT / "kicad_routing_plugin" / "deps_check.py",
-                     runtime / "kicad_routing_plugin" / "deps_check.py")
-        shutil.copy2(KRT / "kicad_routing_plugin" / "fanout_gui.py",
-                     runtime / "kicad_routing_plugin" / "fanout_gui.py")
+        # fanout_gui imports app_nap unconditionally, even outside macOS.
+        for module in ("__init__.py", "deps_check.py", "fanout_gui.py", "app_nap.py"):
+            shutil.copy2(KRT / "kicad_routing_plugin" / module,
+                         runtime / "kicad_routing_plugin" / module)
         shutil.copy2(KRT / "requirements.txt", runtime / "requirements.txt")
         shutil.copy2(KRT / "LICENSE", runtime / "LICENSE")
         shutil.copy2(KRT / "VERSION", runtime / "VERSION")

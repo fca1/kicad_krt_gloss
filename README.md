@@ -13,8 +13,10 @@ is the result, while the dotted overlay preserves the former path for review.
 
 ## KiCad 10 installation and use
 
-**KiCad KRT Gloss 5.9.2** targets PCB Editor 10.0.x with KRT 0.24.19.
-This test release integrates candidate E on `test_rules2`. Across ten boards
+**KiCad KRT Gloss 5.9.3** targets PCB Editor 10.0.x with KRT 0.24.19.
+This patch includes the missing KRT module required to open the net selection
+dialog on all platforms. It retains the 5.9.2 routing engine (candidate E).
+In the original benchmark on `test_rules2`, across ten boards
 in two modes, cumulative runtime fell by 7.85% from 5.9.1. Fifteen runs were
 faster. DRC and connectivity matched in all 20 runs. Copper differed on
 Pocat Comms and Ember HE in general mode. In intra-component mode on Pocat Comms,

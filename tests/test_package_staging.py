@@ -1,6 +1,8 @@
 """Validate the installation layout without generating a distribution ZIP."""
 import json
 import runpy
+import subprocess
+import sys
 import package_pcm
 
 
@@ -57,6 +59,31 @@ def test_staging_preserves_runtime_and_version_contract(tmp_path, monkeypatch):
         assert not list((plugin / "dgloss").rglob(pattern))
     assert not (plugin / "img_dlg/centering_illustration.png").exists()
 
+
+
+def test_staged_net_selection_panel_import(tmp_path, monkeypatch):
+    """Exercise the dialog's lazy KRT import without an editor or source tree."""
+    monkeypatch.setattr(package_pcm, "_download_binaries", lambda destination: destination.mkdir(parents=True))
+    plugin = package_pcm.build(tmp_path, stage_only=True) / "plugins"
+    # Isolate sys.modules as well as sys.path. Only wx class declarations
+    # are stubbed. All KRT Python imports must resolve inside this package.
+    probe = """
+from pathlib import Path
+import runpy, sys, types
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root))
+import isolated_krt
+isolated_krt.install(root / 'KRT', root / 'unused.so')
+sys.modules['wx'] = types.SimpleNamespace(Panel=object, ScrolledWindow=object,
+                                         OK=1, ICON_INFORMATION=2)
+api = runpy.run_path(str(root / 'dgloss' / 'krt_api.py'))
+panel = api['__getattr__']('NetSelectionPanel')
+assert panel.__name__ == 'NetSelectionPanel'
+module = sys.modules[isolated_krt.NAMESPACE + '.kicad_routing_plugin.app_nap']
+assert Path(module.__file__).resolve() == (
+    root / 'KRT' / 'kicad_routing_plugin' / 'app_nap.py').resolve()
+"""
+    subprocess.run([sys.executable, "-I", "-B", "-c", probe, str(plugin)], check=True)
 
 
 def test_gloss_only_public_contract():
