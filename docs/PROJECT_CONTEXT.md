@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — V5.9.3
+
+La V5.9.3 corrige la distribution de KRT 0.24.19 sans modifier son code ni le moteur de calcul de la candidate E. Voir le [bilan de validation](HISTORY/2026-12-22-v593.md).
+
 ## 22 décembre 2026 — Contrôle graphique sous Linux
 
 Le démarrage du dialogue requiert app_nap.py via fanout_gui.py sur toutes les plateformes. L’enregistrement seul ne suffit pas pour valider cette dépendance. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).

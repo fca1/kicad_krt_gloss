@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — V5.9.3
+
+Distribuer le module app_nap.py sur toutes les plateformes et vérifier le chargement de NetSelectionPanel depuis le paquet isolé. Voir le [bilan de validation](HISTORY/2026-12-22-v593.md).
+
 ## 22 décembre 2026 — Contrôle graphique sous Linux
 
 La validation graphique de la V5.9.2 reste négative. Inclure app_nap.py et contrôler NetSelectionPanel dans le paquet est une proposition à valider. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).

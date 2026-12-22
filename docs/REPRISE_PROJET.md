@@ -1,4 +1,8 @@
-# Reprise du projet — KiCad KRT Gloss V5.9.2
+# Reprise du projet — KiCad KRT Gloss V5.9.3
+
+## 22 décembre 2026 — V5.9.3
+
+La [V5.9.3](V5.9.md) inclut app_nap.py. Garder les imports privés lors de la préparation Windows. Voir le [bilan de validation](HISTORY/2026-12-22-v593.md).
 
 ## 22 décembre 2026 — Contrôle graphique sous Linux
 

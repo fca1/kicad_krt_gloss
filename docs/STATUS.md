@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — V5.9.3
+
+La V5.9.3 corrige le défaut du dialogue. Les 1 223 tests Windows et les essais graphiques Windows et Linux passent. Voir le [bilan de validation](HISTORY/2026-12-22-v593.md).
+
 ## 22 décembre 2026 — Contrôle graphique sous Linux
 
 Le paquet V5.9.2 échoue à l’ouverture du dialogue sous Linux. L’import échoue également sur la copie Windows. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).
