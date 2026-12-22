@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — Contrôle graphique sous Linux
+
+Le démarrage du dialogue requiert app_nap.py via fanout_gui.py sur toutes les plateformes. L’enregistrement seul ne suffit pas pour valider cette dépendance. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).
+
 ## 22 décembre 2026 — Installation locale de la V5.9.2
 
 Le [déploiement Windows](HISTORY/2026-12-22-deploy592.md) utilise le tag V5.9.2, commit `4fba615`, avec KRT 0.24.19. Les anciennes installations actives de Smooth Gloss ont été remplacées. Les autres extensions restent indépendantes.

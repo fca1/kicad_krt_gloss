@@ -1,5 +1,9 @@
 # Reprise du projet — KiCad KRT Gloss V5.9.2
 
+## 22 décembre 2026 — Contrôle graphique sous Linux
+
+La V5.9.2 publiée omet app_nap.py. Le clic sans sélection échoue sous Linux. La copie de test Windows reproduit la même erreur d’import. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).
+
 ## 22 décembre 2026 — Installation locale de la V5.9.2
 
 Sous Windows, le dossier historique `kicad_krt_gloss_v33` contient la V5.9.2. Conserver les imports privés et le nom de classe local. Voir le [contrôle dans PCB Editor](HISTORY/2026-12-22-deploy592.md).

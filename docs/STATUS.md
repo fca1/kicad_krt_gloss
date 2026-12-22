@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — Contrôle graphique sous Linux
+
+Le paquet V5.9.2 échoue à l’ouverture du dialogue sous Linux. L’import échoue également sur la copie Windows. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).
+
 ## 22 décembre 2026 — Installation locale de la V5.9.2
 
 La V5.9.2 remplace la V5.9.0 dans le profil KiCad 10.0. Les 350 fichiers et les préférences ont été vérifiés. Une nouvelle instance isolée de PCB Editor 10.0.8 a enregistré l’action. Les éditeurs déjà ouverts doivent être redémarrés après sauvegarde.

@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — Contrôle graphique sous Linux
+
+La validation graphique de la V5.9.2 reste négative. Inclure app_nap.py et contrôler NetSelectionPanel dans le paquet est une proposition à valider. Voir le [diagnostic et le témoin](HISTORY/2026-12-22-linux-gui592.md).
+
 ## 22 décembre 2026 — Installation locale de la V5.9.2
 
 La [demande de déploiement](HISTORY/2026-12-22-deploy592.md) autorise le remplacement de la version installée. Une seule copie reste détectable. La sauvegarde de retour arrière est hors du profil actif. Aucun éditeur utilisateur fermé.
