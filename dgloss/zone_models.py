@@ -107,6 +107,45 @@ class CachedZoneModel:
         return self._largest_component_id
 
 
+def zone_for_view(pcb, zone):
+    """Offer KRT the exact same zone on an earlier detached copper state.
+
+    One synchronous click holds pads, zones and board outlines fixed. Keep
+    only small stamped models and ask KRT to validate their copper again.
+    The grade and all graph edges are always recomputed.
+    """
+    history = getattr(pcb, "_gloss_fill_history", None)
+    if history is None or not hasattr(krt, "_copper_geo"):
+        return krt.get_zone_model(pcb, zone)
+    key = zone.net_id, zone.layer, id(zone)
+    cache = getattr(pcb, krt._CACHE_ATTR, None)
+    if cache is None:
+        cache = {}
+        setattr(pcb, krt._CACHE_ATTR, cache)
+    current = cache.get(key)
+    if current is not None and krt._model_is_current(pcb, zone, current):
+        return krt.get_zone_model(pcb, zone)
+    rules = getattr(pcb, krt._NC_ATTR, None) or {}
+    # Higher pours may depend on the target net as well.
+    higher = bool(krt._higher_pours(pcb, zone))
+    stamp = (key, krt._static_sig(pcb, zone), tuple(rules.items()),
+             krt.kicad_fill_hole_clearance(pcb),
+             tuple((id(v), krt._copper_geo(v)) for v in pcb.vias
+                   if higher or v.net_id != zone.net_id),
+             tuple((id(s), krt._copper_geo(s)) for s in pcb.segments
+                   if s.layer == zone.layer and (higher or s.net_id != zone.net_id)))
+    previous = history.get(stamp)
+    if previous is not None and krt._model_is_current(pcb, zone, previous):
+        cache[key] = previous
+    model = krt.get_zone_model(pcb, zone)
+    if (type(model) is krt.ZoneFillModel and model.nx * model.ny <= 250000
+            and getattr(model, "_stamped_geo", None) is not None):
+        if len(history) >= 48 and stamp not in history:
+            history.pop(next(iter(history)))
+        history[stamp] = model
+    return model
+
+
 def prepare_zone_models(pcb_data, zones):
     """Prepare only the requested net's models before KRT connectivity queries."""
     for zone in zones:
@@ -131,7 +170,7 @@ def prepare_zone_models(pcb_data, zones):
             except Exception:
                 # A failed broad phase must still try KRT on the full board.
                 pass
-            model = krt.get_zone_model(pcb_data, zone)
+            model = zone_for_view(pcb_data, zone)
         except Exception:
             # KRT connectivity itself catches model-construction failures and
             # falls back to its legacy zone test; do not change that policy here.

@@ -43,11 +43,9 @@ def _octolinear_points(a, b):
 
 
 def _segments_for_points(points, layer, width, net_id):
-    return [Segment(start_x=points[i][0], start_y=points[i][1],
-                    end_x=points[i + 1][0], end_y=points[i + 1][1],
-                    width=width, layer=layer, net_id=net_id)
-            for i in range(len(points) - 1)
-            if math.dist(points[i], points[i + 1]) > FP_EPS_MM]
+    return [Segment(a[0], a[1], b[0], b[1], width, layer, net_id)
+            for a, b in zip(points, points[1:])
+            if math.dist(a, b) > FP_EPS_MM]
 
 
 def _connector_families(a, b, segment, grid_step):

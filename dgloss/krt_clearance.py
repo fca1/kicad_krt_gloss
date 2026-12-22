@@ -88,6 +88,8 @@ def _exact_foreign_hole_distance(pcb, net_id, x1, y1, x2, y2, clearance,
     arrays = (prepared_holes[0] if prepared_holes is not None
               else _foreign_hole_capsules(pcb))
     nid, ax, ay, bx, by, radius, local = arrays
+    if nid.size == 0:
+        return float('inf')
     mask = nid != net_id
     if not mask.any():
         return float('inf')
@@ -152,6 +154,14 @@ class KrtClearanceAdapter:
             board_edge_geometry(pcb_data.board_info, rect_ring=True)
         self._rect = _rectangle_bounds(self.edge_rings, self.edge_outer, self.edge_cutouts)
         self._edge_radius = lru_cache(maxsize=4096)(self._interior_radius)
+        self._inside = lru_cache(maxsize=16384)(
+            lambda x, y: _point_on_board(x, y, self.edge_outer, self.edge_cutouts))
+        if self.edge_rings and not self._rect:
+            pairs = [(a, b) for ring in self.edge_rings
+                     if len(ring) for a, b in zip(ring, (*ring[1:], ring[0]))]
+            if pairs:
+                a, b = np.asarray(pairs, dtype=float).transpose(1, 2, 0)
+                self._edge_boxes = (*np.minimum(a, b), *np.maximum(a, b))
         self.board_bounds = pcb_data.board_info.board_bounds
         self.keepouts = self._collect_keepouts()
         self.via_keepouts = self._collect_keepouts(for_vias=True)
@@ -270,8 +280,18 @@ class KrtClearanceAdapter:
                 if all(math.hypot(u-x, v-y) + required + 1e-6 < radius
                        for u, v in endpoints):
                     return True
-            return (all(_point_on_board(x, y, self.edge_outer, self.edge_cutouts)
-                        for x, y in endpoints) and
+                # A continuous segment cannot leave a board without crossing
+                # an outline. If its expanded box misses every edge, only
+                # the location of one endpoint needs a KRT test.
+                if hasattr(self, "_edge_boxes"):
+                    x0, y0, x1, y1 = self._edge_boxes
+                    margin = required + 1e-6
+                    if not ((x1 >= min(seg.start_x, seg.end_x) - margin) &
+                            (x0 <= max(seg.start_x, seg.end_x) + margin) &
+                            (y1 >= min(seg.start_y, seg.end_y) - margin) &
+                            (y0 <= max(seg.start_y, seg.end_y) + margin)).any():
+                        return self._inside(seg.start_x, seg.start_y)
+            return (all(self._inside(x, y) for x, y in endpoints) and
                     _segment_to_rings_distance(
                         seg.start_x, seg.start_y, seg.end_x, seg.end_y,
                         self.edge_rings) >= required)

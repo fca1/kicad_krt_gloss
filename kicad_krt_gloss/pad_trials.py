@@ -57,3 +57,40 @@ def scan_pair(cli, boards, trials, render, scan):
         finally:
             current.restore(trials)
         return first.result(), pending
+
+
+def parallel_subsets(candidates, trials, boards, render, scan, failed):
+    """These whole-net proposals all derive from the same immutable proposal.
+
+    Generate and verify geometry on the owner thread. Only detached native
+    checks run ahead. Feed their results to the usual decision path in order.
+    """
+    from dgloss.certification import CandidateRejected
+    from itertools import islice
+    import os
+
+    width = min(4, os.cpu_count() or 1)
+    with ThreadPoolExecutor(max_workers=width) as pool:
+        while batch := list(islice(candidates, width)):
+            futures = []
+            for slot, excluded in enumerate(batch):
+                if frozenset(excluded) in failed:
+                    continue
+                try:
+                    if not trials.reject(excluded):
+                        continue
+                except CandidateRejected:
+                    continue
+                if any(step in failed for step in trials.withdrawal_path):
+                    failed.add(frozenset(excluded))
+                    continue
+                path = boards[1].parent.parent / f"subset{slot}" / boards[1].name
+                path.parent.mkdir(exist_ok=True)
+                for suffix in (".kicad_pro", ".kicad_dru"):
+                    src = boards[0].with_suffix(suffix)
+                    if src.is_file():
+                        shutil.copyfile(src, path.with_suffix(suffix))
+                render(boards[0], path)
+                futures.append((excluded, TrialState.capture(trials), path, pool.submit(scan, path)))
+            for rejected, state, path, future in futures:
+                yield rejected, state, path, future.result()

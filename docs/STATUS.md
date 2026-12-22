@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — V5.9.2 sur test_rules2
+
+La V5.9.2 intègre E. Les 1 222 tests Windows passent. Les six binaires préparés concordent avec ceux du banc. Le [bilan des tests](HISTORY/2026-12-22-v592.md) précise les limites de reproductibilité. Aucune installation locale ni archive ZIP.
+
 ## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
 
 La [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md) est close. La meilleure durée cumulée avec les UUID natifs atteint 827,44 s contre 897,94 s, soit 7,85 % de baisse. Aucun changement de version ou déploiement.

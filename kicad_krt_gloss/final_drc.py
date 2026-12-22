@@ -561,6 +561,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
             # A refill can expose a different witness after the first
             # withdrawal. Expand only with newly implicated nets.
             excluded = named
+            ahead = iter(())
             while added and excluded:
                 if passes(excluded, speculate=parallel_pads and excluded == named):
                     added.clear()
@@ -570,11 +571,31 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 if not extra and unresolved and hasattr(trials, "nearby_subsets"):
                     # An unchanged zone can be the sole witness. Grow the
                     # withdrawal from its nearest remaining copper, ties intact.
-                    extra = next((ring - excluded for ring in trials.nearby_subsets(unresolved)
-                                  if ring - excluded), set())
+                    rings = (ring | excluded for ring in trials.nearby_subsets(unresolved)
+                             if ring - excluded)
+                    following = next(rings, None)
+                    extra = following - excluded if following else set()
+                    # Predict only the next few concentric withdrawals. Never
+                    # consume one unless the latest real report requires it.
+                    if (following and following != trials.nets and parallel_pads
+                            and isinstance(trials, NativeTrials)):
+                        trial = next(ahead, None)
+                        if not trial or trial[0] != following:
+                            from .pad_trials import parallel_subsets
+                            from itertools import chain, islice
+                            if hasattr(ahead, 'close'):
+                                ahead.close()
+                            proposals = list(islice(chain([following], rings), 4))
+                            ahead = parallel_subsets((s for s in proposals if s != trials.nets),
+                                                      trials, boards, save_after, scan, failed.copy())
+                            trial = next(ahead, None)
+                        if trial and trial[0] == following:
+                            pending = trial
                 if not extra or excluded | extra == trials.nets:
                     break
                 excluded = excluded | extra
+            if hasattr(ahead, 'close'):
+                ahead.close()
             if added:
                 # A finding names its victim, which need not own the changed
                 # copper. Test complementary halves of the withdrawn set.
@@ -598,16 +619,24 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 # smaller productive set only after fresh G5 and native DRC.
                 from dgloss.certification import CopperClearanceChange, TopologyChange
                 from itertools import chain
-                for excluded in chain(trials.nearby_subsets(added),
-                                      trials.compact_subsets(named)):
-                    if excluded == named:
-                        continue
-                    try:
-                        if passes(excluded) and trials.outcome.stats["nets_changed"]:
+                candidates = (s for s in chain(trials.nearby_subsets(added),
+                                                trials.compact_subsets(named))
+                              if s != named)
+                if isinstance(trials, NativeTrials) and parallel_pads:
+                    from .pad_trials import parallel_subsets
+                    for trial in parallel_subsets(candidates, trials, boards, save_after, scan, failed):
+                        pending = trial
+                        if passes(trial[0]) and trials.outcome.stats["nets_changed"]:
                             added.clear()
                             break
-                    except (CopperClearanceChange, TopologyChange):
-                        continue
+                else:
+                    for excluded in candidates:
+                        try:
+                            if passes(excluded) and trials.outcome.stats["nets_changed"]:
+                                added.clear()
+                                break
+                        except (CopperClearanceChange, TopologyChange):
+                            continue
             # A zone can be the sole witness with no implicated edited
             # net. Seed recovery from the unchanged board as a last resort.
             if added and hasattr(trials, "independent_layers") and passes(trials.nets):
@@ -637,4 +666,7 @@ def certify(source, save_before, save_after, *, trials=None, names=None, paralle
                 trials.outcome._drc_reference = (_reference_key(cli, boards[0]), report.read_bytes())
         if added:
             raise ValueError(rejection_message(added))
+        from .retry_render import NativeRetries
+        if isinstance(save_after, NativeRetries):
+            save_after.verify(*boards)
     return round((perf_counter() - started) * 1000, 1)

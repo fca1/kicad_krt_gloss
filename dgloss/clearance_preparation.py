@@ -134,12 +134,15 @@ def prepared_pad_distance(self, net_id, x1, y1, x2, y2, layer, effective, half_w
 
 def custom_distance(self, custom_bounds, net_id, x1, y1, x2, y2, effective, half_width, best=math.inf):
     """Keep KRT polygon checks identical on native and Python paths."""
+    previous = None
     for foreign_net, pad, bounds in custom_bounds:
         if foreign_net != net_id:
             rule = max(effective, getattr(pad, 'local_clearance', 0.) or 0.,
                        (self.net_clearances or {}).get(foreign_net, effective))
-            query = candidate_bounds(x1, y1, x2, y2, rule+half_width) if bounds else None
-            if query is not None and (bounds[2] < query[0] or bounds[0] > query[2]
+            if rule != previous:
+                query = candidate_bounds(x1, y1, x2, y2, rule+half_width)
+                previous = rule
+            if bounds and query is not None and (bounds[2] < query[0] or bounds[0] > query[2]
                                       or bounds[3] < query[1] or bounds[1] > query[3]):
                 continue
             best = min(best, sweep.polygon_axis_distance(x1, y1, x2, y2, pad.polygons)
@@ -162,30 +165,52 @@ def via_subset(adapter, old, new):
     cache = adapter.__dict__.setdefault('_perf_via_arrays', {})
     if cache.get('segments') is not pcb.segments:
         cache['segments'] = pcb.segments  # retain the revision's objects
-        cache['bounds'] = np.asarray([
-            (min(s.start_x, s.end_x)-s.width/2, min(s.start_y, s.end_y)-s.width/2,
-             max(s.start_x, s.end_x)+s.width/2, max(s.start_y, s.end_y)+s.width/2)
-            for s in pcb.segments]).reshape((-1, 4))
+        raw = np.asarray([(s.start_x, s.start_y, s.end_x, s.end_y, s.width)
+                          for s in pcb.segments], dtype=float).reshape((-1, 5))
+        a, b, x, y, width = raw.T
+        half = width / 2
+        cache['bounds'] = np.array([np.minimum(a, x)-half, np.minimum(b, y)-half,
+                                    np.maximum(a, x)+half, np.maximum(b, y)+half])
+        cache['windows'] = {}
         cache['segment_rules'] = {}
     own = max(adapter.clearance, (adapter.net_clearances or {}).get(old.net_id, adapter.clearance))
     if own not in cache['segment_rules']:
-        rules = np.asarray([
-            adapter.config.stack_clearance(max(own, (adapter.net_clearances or {}).get(s.net_id, adapter.clearance)))
-            for s in pcb.segments])
+        # The KRT stack rule takes the clearance value, not the segment.
+        # Evaluate each distinct input once across revisions of this adapter.
+        lookup = cache.setdefault("stack_rules", {})
+        def stack(value):
+            if value not in lookup:
+                lookup[value] = adapter.config.stack_clearance(value)
+            return lookup[value]
+        if adapter.net_clearances:
+            by_net = {n: stack(max(own, c)) for n, c in adapter.net_clearances.items()}
+            default = stack(max(own, adapter.clearance))
+            rules = np.fromiter((by_net.get(s.net_id, default) for s in pcb.segments),
+                                dtype=float, count=len(pcb.segments))
+        else:
+            rules = np.array([stack(max(own, adapter.clearance))])
         # Outward rounding is identical for every track with one clearance.
         # Keep the vector path for mixed classes.
         cache['segment_rules'][own] = rules[0] if rules.size and (rules == rules[0]).all() else rules
     x0, x1 = sorted((old.x, new.x))
     y0, y1 = sorted((old.y, new.y))
     bounds = cache['bounds']
-    radius = np.maximum(np.maximum(cache['segment_rules'][own], adapter.track_via_limit)
-                        + max(old.size, new.size)/2,
-                        adapter.via_hole_floor + max(old.drill, new.drill)/2)
-    near = ((bounds[:, 2] >= np.nextafter(x0-radius, -np.inf)) &
-            (bounds[:, 0] <= np.nextafter(x1+radius, np.inf)) &
-            (bounds[:, 3] >= np.nextafter(y0-radius, -np.inf)) &
-            (bounds[:, 1] <= np.nextafter(y1+radius, np.inf)))
-    segments = [pcb.segments[i] for i in np.flatnonzero(near)]
+    rules = cache['segment_rules'][own]
+    if np.ndim(rules) == 0:
+        radius = max(max(float(rules), adapter.track_via_limit) + max(old.size, new.size)/2,
+                     adapter.via_hole_floor + max(old.drill, new.drill)/2)
+        box = (math.nextafter(x0-radius, -math.inf), math.nextafter(y0-radius, -math.inf),
+               math.nextafter(x1+radius, math.inf), math.nextafter(y1+radius, math.inf))
+        indices = _window_indices(bounds, box, cache['windows'], 'tracks')
+    else:
+        radius = np.maximum(np.maximum(rules, adapter.track_via_limit)
+                            + max(old.size, new.size)/2,
+                            adapter.via_hole_floor + max(old.drill, new.drill)/2)
+        indices = np.flatnonzero((bounds[2] >= np.nextafter(x0-radius, -np.inf)) &
+                                 (bounds[0] <= np.nextafter(x1+radius, np.inf)) &
+                                 (bounds[3] >= np.nextafter(y0-radius, -np.inf)) &
+                                 (bounds[1] <= np.nextafter(y1+radius, np.inf)))
+    segments = [pcb.segments[i] for i in indices]
     # Drill spacing applies even to same-net vias. Keep both physical envelopes.
     hole = getattr(adapter.config, 'hole_to_hole_clearance', None) or clearance.HOLE_TO_HOLE_CLEARANCE
     if cache.get("vias") is not pcb.vias:
@@ -199,7 +224,9 @@ def via_subset(adapter, old, new):
             for v in pcb.vias])
     query = candidate_bounds(old.x, old.y, new.x, new.y,
                              max(old.size, new.size, old.drill, new.drill)/2)
-    vias = [pcb.vias[i] for i in _near_indices(cache["via_rules"][own], query)]
+    windows = cache["windows"]
+    via_table = cache["via_rules"][own]
+    vias = [pcb.vias[i] for i in _window_indices(via_table.T, query, windows, 'vias')]
     fixed = cache.setdefault("pad_rules", {})
     if own not in fixed:
         items = [(n, pad) for n, pads in pcb.pads_by_net.items() for pad in pads]
@@ -207,10 +234,37 @@ def via_subset(adapter, old, new):
             _pad_envelope(adapter, n, pad, own, hole) for n, pad in items])
     items, table = fixed[own]
     pads = {}
-    for i in _near_indices(table, query):
+    for i in _window_indices(table.T, query, windows, 'pads'):
         net, pad = items[i]
         pads.setdefault(net, []).append(pad)
     return BoardSubset(pcb, segments=segments, vias=vias, pads_by_net=pads)
+
+
+def _window_indices(columns, query, windows, key):
+    """Reuse a local, ordered subset only while the whole query fits.
+
+    Expanding the window affects the shortlist only. Test all four original
+    inequalities against the real outward-rounded box for every candidate.
+    """
+    if query is None:
+        return range(columns.shape[1])
+    x0, y0, x1, y1 = query
+    saved = windows.get(key)
+    owner = columns.base if columns.base is not None else columns
+    if saved is not None and saved[0] is owner:
+        _, left, bottom, right, top, rows = saved
+        if left <= x0 and bottom <= y0 and right >= x1 and top >= y1:
+            return [i for i, a, b, c, d in rows
+                    if c >= x0 and a <= x1 and d >= y0 and b <= y1]
+    left, bottom, right, top = x0 - 1., y0 - 1., x1 + 1., y1 + 1.
+    a, b, c, d = columns
+    near = np.flatnonzero((c >= left) & (a <= right) & (d >= bottom) & (b <= top))
+    if len(near) > 40:
+        return _near_indices(columns.T, query)
+    rows = [(i, *coords) for i, coords in zip(near.tolist(), columns[:, near].T.tolist())]
+    windows[key] = owner, left, bottom, right, top, rows
+    return [i for i, a, b, c, d in rows
+            if c >= x0 and a <= x1 and d >= y0 and b <= y1]
 
 
 def _bounds_table(rows):

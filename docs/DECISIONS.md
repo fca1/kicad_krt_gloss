@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — V5.9.2 sur test_rules2
+
+La [demande explicite de publication](HISTORY/2026-12-22-v592.md) remplace la décision précédente pour E uniquement. La V5.9.2 garde le statut de test. La cible de 30 % n’a pas été atteinte. Les résultats à 10,87 % concernent F avec UUID communs et ne s’appliquent pas à cette version.
+
 ## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
 
 Ne pas intégrer les variantes de la [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md). Le gain demandé n’est pas atteint et les tracés de Pocat Comms varient entre exécutions. Aucun allègement du DRC.

@@ -233,36 +233,46 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             blocked_positions = set()
             neighbors = {}
 
+            def rank(point, candidate):
+                return (calculate_route_length(candidate), len(candidate),
+                        math.hypot(point[0] - old_via.x, point[1] - old_via.y),
+                        point[0], point[1])
+
             def layouts():
+                ordinary = []
                 for point in _candidate_positions(
                         context, anchors[0], anchors[1], (old_via.x, old_via.y)):
                     if pos_key(*point) != via_key:
                         legs = [_segment(anchor, point, segment)
                                 for anchor, segment in zip(anchors, incident)]
-                        yield point, legs, [s for s in legs if s is not None], False
+                        candidate = [s for s in legs if s is not None]
+                        score = rank(point, candidate)
+                        if old_length - score[0] > context.coord.grid_step + 1e-12:
+                            ordinary.append((point, legs, candidate, False, score))
+                # Stable order preserves the original winner on ties.
+                for layout in sorted(ordinary, key=lambda item: item[-1]):
+                    yield layout
+                    if best is not None:
+                        return
                 # Préserver la priorité et les absorptions de la recherche historique.
                 if (best is None and full_chains
                         and (deadline is None or perf_counter() < deadline)):
                     for point, pair in nudges(
                             context, old_via, chains, anchors, net_segments,
                             old_length, deadline, lambda: best is not None):
-                        yield point, [side[0] for side in pair], pair[0] + pair[1], True
+                        candidate = pair[0] + pair[1]
+                        yield point, [side[0] for side in pair], candidate, True, rank(point, candidate)
 
             # All alternatives for this via see the same copper. Close the
             # batch before applying a winner (also on timeout or exception).
             with context.clearance_adapter.stable_copper():
-                for position, legs, candidate, nudge in layouts():
+                for position, legs, candidate, nudge, score in layouts():
                     if deadline is not None and perf_counter() >= deadline:
                         break
                     if nudge and position in blocked_positions:
                         continue
-                    new_length = calculate_route_length(candidate)
-                    if old_length - new_length <= context.coord.grid_step + 1e-12:
+                    if old_length - score[0] <= context.coord.grid_step + 1e-12:
                         continue
-                    score = (new_length, len(candidate),
-                             math.hypot(position[0] - old_via.x,
-                                        position[1] - old_via.y),
-                             position[0], position[1])
                     if best is not None and score >= best[0]:
                         continue
                     if any(calculate_route_length([leg]) <

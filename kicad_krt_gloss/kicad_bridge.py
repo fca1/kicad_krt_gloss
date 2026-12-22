@@ -213,6 +213,11 @@ def width_edges(board_path, rows):
     return edges
 
 
+def rule_snapshot(pcb_data):
+    from .board_adapter import rule_snapshot as capture
+    return capture(pcb_data)
+
+
 def copper_identities():
     """Share KiCad object identities during one Gloss operation."""
     from .board_adapter import copper_identities as session

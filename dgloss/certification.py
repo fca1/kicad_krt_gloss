@@ -61,12 +61,20 @@ class TopologyChange(CandidateRejected):
 def _g5_grade(pcb_data, net_id):
     zones = [zone for zone in (getattr(pcb_data, "zones", None) or [])
              if zone.net_id == net_id]
-    return check_net_connectivity(
+    result = check_net_connectivity(
         net_id,
         [segment for segment in pcb_data.segments if segment.net_id == net_id],
         [via for via in pcb_data.vias if via.net_id == net_id],
         pcb_data.pads_by_net.get(net_id, []), zones, pcb_data=pcb_data,
         return_graph=True, **grade_options(pcb_data, zones))
+    if zones:
+        # Keep the immutable grade and bitmap. KRT may transfer only its
+        # incremental workspace to the next view after validating the rules.
+        from .zone_models import krt
+        release = getattr(krt, "release_fill_models", None)
+        if release is not None:
+            release(pcb_data)
+    return result
 
 
 def _validate_final(context, before_grades, before_length, changes, *, grade):

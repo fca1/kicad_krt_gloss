@@ -16,7 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 PLUGIN = ROOT / "kicad_krt_gloss"
 KRT = ROOT / "KRT"
-VERSION = "5.9.1"
+VERSION = "5.9.2"
 KRT_VERSION = (KRT / "VERSION").read_text(encoding="utf-8").strip()
 BINARIES = (
     "grid_router-linux-x86_64.so",
@@ -54,7 +54,7 @@ def build(output_dir, *, stage_only=False):
         plugins = stage / "plugins"
         plugins.mkdir()
         for name in ("__init__.py", "action_plugin.py", "board_adapter.py", "kicad_bridge.py",
-                     "final_drc.py", "drc_environment.py", "drc_groups.py", "retry_gain.py", "pad_trials.py", "convergence.py", "guarded_smd.py", "guarded_arcs.py",
+                     "final_drc.py", "drc_environment.py", "drc_groups.py", "retry_gain.py", "retry_render.py", "pad_trials.py", "convergence.py", "guarded_smd.py", "guarded_arcs.py",
                      "final_geometry.py",
                      "drc_witnesses.py", "file_finish.py",
                      "debug_overlay.py", "gloss_visualization.py", "runtime.py", "selection.py",

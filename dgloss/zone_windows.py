@@ -80,7 +80,10 @@ def grade_options(pcb, zones):
         view = views.get(id(zone))
         if view is not None:
             try:
-                local = krt.get_zone_model(view, zone)
+                from .zone_models import zone_for_view
+                local = (zone_for_view(view, zone)
+                         if getattr(view, "_gloss_fill_history", None) is not None
+                         else krt.get_zone_model(view, zone))
                 if local is not None:
                     return local
             except Exception:

@@ -362,6 +362,13 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                         protect_diff_pairs=gloss_config.protect_diff_pairs, **run_kwargs)
                 gloss_config = replace(gloss_config, budget_seconds=max(
                     0., deadline - perf_counter()))
+                # This synchronous operation never writes design rules. KRT
+                # otherwise rereads the same project stamp for every zone.
+                # Work on a private view, and reject any drift before apply.
+                from .kicad_bridge import rule_snapshot
+                pcb_data, verify_rules = rule_snapshot(pcb_data)
+                pcb_data = copy(pcb_data)
+                pcb_data._gloss_fill_history = {}
                 initial_data = copy(pcb_data)
                 results = []
                 outcome = run_final_gloss(
@@ -390,6 +397,7 @@ class KiCadKrtGlossPlugin(pcbnew.ActionPlugin if pcbnew is not None else object)
                     self._unchanged(append_log, "Cuivre inchangé.")
                 else:
                     phase("Application du cuivre…")
+                    verify_rules()
                     KICAD.apply_outcome(board, results, outcome)
                     KICAD.refresh()
                 summary[:0] = _summary(initial_data.nets, logged_net_ids, stats,

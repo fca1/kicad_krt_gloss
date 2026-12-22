@@ -1,4 +1,8 @@
-# Reprise du projet — KiCad KRT Gloss V5.9.1
+# Reprise du projet — KiCad KRT Gloss V5.9.2
+
+## 22 décembre 2026 — V5.9.2 sur test_rules2
+
+La [V5.9.2](V5.9.md) intègre la candidate E de la [campagne sur dix cartes](reports/PERFORMANCE_591_2026_12_22.md). Le gain mesuré avec les UUID natifs est de 7,85 %. Consulter les [contrôles de publication](HISTORY/2026-12-22-v592.md) et les réserves sur Pocat Comms et Ember HE.
 
 ## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
 

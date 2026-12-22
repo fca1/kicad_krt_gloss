@@ -15,6 +15,34 @@ def blocked_edges(adapter, candidates):
         return set()
     first = next(iter(candidates.values()))[0]
     layer, net = first.layer, first.net_id
+    from . import native_geometry
+    if native_geometry.core is not None and hasattr(adapter, "copper_data_stats"):
+        # Same Rust track index as connector_clears. Only a clear conflict
+        # can eliminate a route; retain NumPy at the numerical boundary.
+        index = native_geometry.tracks(adapter, layer)
+        base = adapter._effective_clearance(net, layer)
+        uncertain = {}
+        rejected = set()
+        for key, chain in candidates.items():
+            for s in chain:
+                if s.net_id != net or s.layer != layer:
+                    continue
+                half = s.width / 2
+                d = index._exact_foreign_segment_distance(
+                    net, (s.start_x, s.start_y, s.end_x, s.end_y), base, half)
+                limit = base + half - FP_EPS_MM
+                if d < limit - 1e-10:
+                    rejected.add(key)
+                    break
+                if not d > limit + 1e-10:
+                    uncertain[key] = chain
+        if not uncertain:
+            return rejected
+        return rejected | _blocked_array(adapter, uncertain, layer, net)
+    return _blocked_array(adapter, candidates, layer, net)
+
+
+def _blocked_array(adapter, candidates, layer, net):
     arrays, bounds = adapter._prepared_copper(layer)
     nid, ax, ay, bx, by, half = arrays
     if not nid.size:

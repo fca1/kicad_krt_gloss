@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — V5.9.2 sur test_rules2
+
+La [V5.9.2](V5.9.md) utilise le moteur E et KRT 0.24.19. Elle réutilise des calculs de géométrie et de zones et anticipe des contrôles DRC sur copies. Le DRC de KiCad conserve la décision finale. Le [rapport comparatif](reports/PERFORMANCE_591_2026_12_22.md) sépare les mesures avec UUID natifs des diagnostics à rapports communs.
+
 ## 22 décembre 2026 — Deuxième recherche de gain sur la V5.9.1
 
 La [campagne sur la V5.9.1](reports/PERFORMANCE_591_2026_12_22.md) reprend les dix cartes et les deux centrages du banc V5.9.0. Les contrôles électriques et les écarts géométriques de Pocat Comms sont documentés séparément.

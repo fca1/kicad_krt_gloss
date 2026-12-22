@@ -74,22 +74,34 @@ def tracks(adapter, layer):
     cache = adapter._copper_batch.setdefault("_native_tracks", {})
     if layer not in cache:
         arrays, _ = adapter._prepared_copper(layer, need_bounds=False)
-        cache[layer] = _index(arrays[0], arrays[1:], adapter, False)
+        # KRT has just checked the revision, including in-place layer edits.
+        # Its per-layer arrays are replaced, never edited, on invalidation.
+        # Keep one index per layer, keyed by the actual tuple, never its id.
+        recent = adapter.__dict__.setdefault("_last_track_indexes", {})
+        hit = recent.get(layer)
+        if hit is None or hit[0] is not arrays:
+            hit = recent[layer] = arrays, _index(arrays[0], arrays[1:], adapter, False)
+        cache[layer] = hit[1]
     else:
         # A native index hit reuses the same copper without asking NumPy again.
         adapter.copper_data_stats["reuses"] += 1
     return cache[layer]
 
 
-def check(adapter, segments):
+def _checks():
+    # Resolve after krt_clearance finishes loading (circular imports).
     from .clearance_preparation import finish_segment, early_segment, custom_distance
     from .krt_api import FP_EPS_MM
+    return finish_segment, early_segment, custom_distance, FP_EPS_MM
+
+
+def check(adapter, segments):
     first = segments[0]
     net, layer = first.net_id, first.layer
-    if any(s.net_id != net or s.layer != layer for s in segments):
-        return None
-    pad_index = pads(adapter, layer)
-    custom = adapter._native_custom[layer]
+    if len(segments) > 1:
+        for s in segments:
+            if s.net_id != net or s.layer != layer:
+                return None
     certificates = adapter._copper_batch.setdefault("certificates", {})
     pending = []
     for s in segments:
@@ -102,6 +114,12 @@ def check(adapter, segments):
             pending.append((key, s))
     if not pending:
         return True
+    pad_index = pads(adapter, layer)
+    custom = adapter._native_custom[layer]
+    checks = adapter.__dict__.get('_native_checks')
+    if checks is None:
+        checks = adapter._native_checks = _checks()
+    finish_segment, early_segment, custom_distance, FP_EPS_MM = checks
     effective = adapter._effective_clearance(net, layer)
     results = pad_index.early_segment(tracks(adapter, layer), net,
         [(key[3:], s.width / 2) for key, s in pending], effective, FP_EPS_MM)

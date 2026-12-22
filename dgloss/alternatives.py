@@ -189,6 +189,7 @@ def candidates(context, nets, move_vias, deadline, stats):
 
         seen = set()
         via_checks = {}
+        boundaries = {}
         for edit in proposals():
             if perf_counter() >= deadline:
                 return
@@ -218,10 +219,14 @@ def candidates(context, nets, move_vias, deadline, stats):
                     continue
             if not context.thermal_contacts.allows(edit.new, edit.moved):
                 continue
-            ids = {id(s) for s in edit.old}
-            outside = [s for s in tracks if id(s) not in ids]
+            # Tracks stay fixed for this enumeration. Neighbour vectors
+            # depend on the exact removed tracks, layer and anchor only.
+            if signature[0] not in boundaries:
+                ids = set(signature[0])
+                boundaries[signature[0]] = [s for s in tracks if id(s) not in ids], {}
+            outside, neighbors = boundaries[signature[0]]
             if any(
-                _creates_boundary_right_angle(t, pt, outside)
+                _creates_boundary_right_angle(t, pt, outside, neighbors)
                 for t in edit.new
                 for pt in ends(t)
                 if pt in edit.anchors

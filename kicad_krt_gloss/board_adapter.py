@@ -385,6 +385,26 @@ def render_native_outcome(source, target, names, results, outcome):
     io.SaveBoard(str(target), detached)
 
 
+def rule_snapshot(pcb_data):
+    """Snapshot the native provider only for a single detached Gloss run."""
+    from copy import copy
+    live = getattr(pcb_data, "live_rules_provider", None)
+    if not callable(live):
+        return pcb_data, lambda: None
+    original = live()
+    if not isinstance(original, dict) or not original:
+        return pcb_data, lambda: None
+    rules = original.copy()
+    view = copy(pcb_data)
+    view.live_rules_provider = rules.copy
+
+    def verify():
+        if rules != live():
+            raise ValueError("KiCad design rules changed during Gloss")
+
+    return view, verify
+
+
 def check_board(board, pcb_data, config, results, outcome):
     import pcbnew
     from .final_drc import certify
@@ -402,6 +422,9 @@ def check_board(board, pcb_data, config, results, outcome):
         render_native_outcome(source, target, names, results, outcome)
 
     names = {net: obj.name for net, obj in pcb_data.nets.items()}
+    if _new_ids.get() is not None:
+        from .retry_render import NativeRetries
+        after = NativeRetries(names, results, outcome, after)
     prior = vars(outcome).pop("_before_transfers", None)
     stats = dict(outcome.stats) if prior else None
     outcome.stats["native_drc_ms"] = certify(

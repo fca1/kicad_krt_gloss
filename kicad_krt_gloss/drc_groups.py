@@ -138,18 +138,38 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
         render(boards[0], path)
         return path, TrialState.capture(trials)
 
+    # Each worker owns a separate PCB, project and report. Never reuse
+    # a directory while a speculative CLI still holds its files.
+    draining = {}
+    def free_slot():
+        for slot, future in list(draining.items()):
+            if future.done():
+                future.result()
+                del draining[slot]
+        slot = 0
+        while slot in draining:
+            slot += 1
+        return slot
+
     def check(batches):
         # KRT and pcbnew stay on the calling thread. Only detached CLI files
         # run concurrently, in distinct folders with the original project.
         nonlocal winner, accepted, failures
         pending = []
         try:
-            for slot, batch in enumerate(batches):
+            reserved = set()
+            for batch in batches:
                 ids = accepted.union(*(piece for _, piece in batch))
+                slot = free_slot()
+                while slot in reserved or slot in draining:
+                    slot += 1
                 candidate = prepare(ids, slot)
                 if candidate:
+                    reserved.add(slot)
                     path, state = candidate
-                    pending.append((ids, path, state, pool.submit(scan, path)))
+                    future = pool.submit(scan, path)
+                    draining[slot] = future
+                    pending.append((ids, path, state, future))
             for ids, path, state, future in pending:
                 state.restore(trials)
                 if not differences(future.result(), path):
@@ -161,8 +181,9 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
             return False
         finally:
             winner.restore(trials)
-            for _, _, _, future in pending:
-                future.result()
+            # A winner changes the base immediately. Let any remaining
+            # independent native work finish while G5 prepares the next one.
+            # Never consume its certificate for a different base.
 
     def assemble(batch, seed):
         # Tentative only. Keep the edits that can coexist according to G5
@@ -182,26 +203,25 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
         return assemble(batch[mid:], assemble(batch[:mid], seed))
 
     def grow(batch):
-        if stop_at is not None and perf_counter() >= stop_at:
-            return
-        if not batch:
-            return
-        # The left descendants are tried on this same winner if their
-        # ancestors fail. A right child must wait for the new certified base.
-        # check consumes DRC reports in the original depth-first order.
-        target = accepted.union(*(piece for _, piece in batch))
-        if target <= accepted:
-            return
-        chain = [batch]
-        while len(chain) < workers and len(chain[-1]) > 1:
-            left = chain[-1]
-            chain.append(left[:len(left) // 2])
-        check(chain)
-        if target <= accepted or len(batch) == 1:
-            return
-        mid = len(batch) // 2
-        grow(batch[:mid])
-        grow(batch[mid:])
+        # Traverse in preorder. Predict failures only until the first win.
+        # Keep the stack for each such win, so later siblings are always
+        # retried on the new base, never granted a sibling certificate.
+        stack = [batch] if batch else []
+        while stack and (stop_at is None or perf_counter() < stop_at):
+            window, resume = [], {}
+            while stack and len(window) < workers:
+                part = stack.pop()
+                target = accepted.union(*(piece for _, piece in part))
+                if target <= accepted:
+                    continue
+                if target not in attempted and target not in resume:
+                    resume[target] = stack.copy()
+                    window.append(part)
+                if len(part) > 1:
+                    mid = len(part) // 2
+                    stack.extend((part[mid:], part[:mid]))
+            if window and check(window):
+                stack = resume[accepted]
 
     workers = min(4, os.cpu_count() or 1)
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -264,6 +284,8 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
                 i += len(batch)
             if skipped or i >= len(ranked):
                 break
+    for future in draining.values():
+        future.result()
     excluded, layers, blocks = plan(accepted)
     trials.outcome.stats.update(
         recovery_marginal_skipped=skipped,

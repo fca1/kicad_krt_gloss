@@ -60,8 +60,15 @@ def segment_clear(adapter, seg, effective):
         vias = [v for v in board.vias if v.drill > 0]
         cached = adapter._via_drills = (board.vias, vias, np.asarray([
             (v.x, v.y, v.drill / 2, (v.size-v.drill)/2, v.net_id)
-            for v in vias]).reshape((-1, 5)).T)
-    _, vias, (x, y, radius, ring, net) = cached
+            for v in vias]).reshape((-1, 5)).T, {})
+    _, vias, (x, y, radius, ring, net), eligibility = cached
+    # This term of the original mask is independent of the candidate's
+    # position. If all annuli cover the drill floor, there is no such pair.
+    if rule <= effective:
+        if effective not in eligibility:
+            eligibility[effective] = bool((ring + effective < floor).any())
+        if not eligibility[effective]:
+            return True
     ax, ay, bx, by = seg.start_x, seg.start_y, seg.end_x, seg.end_y
     reach = radius + floor + seg.width / 2
     if rule > effective:

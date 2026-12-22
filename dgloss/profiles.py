@@ -18,12 +18,15 @@ EPS = 1e-9
 
 
 def octile(a, b):
-    small, large = sorted(abs(x - y) for x, y in zip(a, b))
+    small, large = abs(a[0] - b[0]), abs(a[1] - b[1])
+    if small > large:
+        small, large = large, small
     return large + (sqrt(2) - 1) * small
 
 
 def direction(a, b):
-    return tuple((v > u) - (v < u) for u, v in zip(a, b))
+    return ((b[0] > a[0]) - (b[0] < a[0]),
+            (b[1] > a[1]) - (b[1] < a[1]))
 
 
 def bends(points):
