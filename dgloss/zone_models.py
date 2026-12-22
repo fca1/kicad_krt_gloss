@@ -74,7 +74,11 @@ def seed_zone_updates(source, target):
         cache = {}
         setattr(target, krt._CACHE_ATTR, cache)
     for key, model in models.items():
-        if type(model) is krt.ZoneFillModel and getattr(model, "_stamped_ids", None) is not None:
+        # KRT 0.24.19 stamps both identity and geometry. KRT itself still
+        # validates the copper and rebuilds any model it cannot update.
+        if type(model) is krt.ZoneFillModel and (
+                getattr(model, "_stamped_geo", None) is not None or
+                getattr(model, "_stamped_ids", None) is not None):
             cache.setdefault(key, model)
 
 

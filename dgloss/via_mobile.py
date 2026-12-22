@@ -128,20 +128,27 @@ def _direction_from(anchor, segment):
                  for value in (dx, dy))
 
 
-def _creates_boundary_right_angle(candidate, anchor, outside):
+def _creates_boundary_right_angle(candidate, anchor, outside, neighbors=None):
     if candidate is None:
         return False
-    direction = _direction_from(anchor, candidate)
-    for sibling in outside:
-        if sibling.layer != candidate.layer:
-            continue
+    # Sibling directions at a fixed anchor cannot change while the layouts
+    # for a single via are being scored. Retain the exact (unrounded) anchor
+    # for direction computations and KRT's rounded key for incidence.
+    slot = candidate.layer, tuple(anchor)
+    directions = neighbors.get(slot) if neighbors is not None else None
+    if directions is None:
         key = pos_key(*anchor)
-        if key not in (pos_key(sibling.start_x, sibling.start_y),
-                       pos_key(sibling.end_x, sibling.end_y)):
-            continue
-        if _right_angle(direction, _direction_from(anchor, sibling)):
-            return True
-    return False
+        directions = tuple(
+            _direction_from(anchor, sibling) for sibling in outside
+            if sibling.layer == candidate.layer
+            and key in (pos_key(sibling.start_x, sibling.start_y),
+                        pos_key(sibling.end_x, sibling.end_y)))
+        if neighbors is not None:
+            neighbors[slot] = directions
+    if not directions:
+        return False
+    direction = _direction_from(anchor, candidate)
+    return any(_right_angle(direction, other) for other in directions)
 
 
 def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
@@ -224,6 +231,7 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
             best = None
             before_grade = None
             blocked_positions = set()
+            neighbors = {}
 
             def layouts():
                 for point in _candidate_positions(
@@ -260,8 +268,8 @@ def move_mobile_vias(context, results, *, net_ids, stage="G3.1",
                     if any(calculate_route_length([leg]) <
                            context.coord.grid_step - 1e-9 for leg in candidate):
                         continue
-                    if (_creates_boundary_right_angle(legs[0], anchors[0], outside) or
-                            _creates_boundary_right_angle(legs[1], anchors[1], outside)):
+                    if (_creates_boundary_right_angle(legs[0], anchors[0], outside, neighbors) or
+                            _creates_boundary_right_angle(legs[1], anchors[1], outside, neighbors)):
                         continue
                     if candidate and not context.clearance_adapter.connector_clears(candidate):
                         continue

@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — Mesure locale de la V5.9.0
+
+Mesurer séparément le passage de la V5.9.0 d’origine à la candidate et les modifications de Gloss à KRT 0.24.19 constant. Exclure les rejeux de rapports DRC du chronométrage. Conserver la candidate sur sa branche de travail tant que [les écarts de Pocat Comms](reports/PERFORMANCE_590_2026_12_22.md) empêchent de valider la non-régression complète.
+
 ## 17 décembre 2026 — Version V5.9.0
 
 La [correction explicite de l’utilisateur](HISTORY/2026-12-17-v590.md)

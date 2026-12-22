@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — Mesure locale de la V5.9.0
+
+Sur la branche de mesure, Gloss limite le chargement des bibliothèques standard de KiCad 10.0 sous Windows, anticipe des contrôles DRC indépendants et réutilise des calculs locaux de géométrie. Le [rapport](reports/PERFORMANCE_590_2026_12_22.md) précise les conditions de retour au fonctionnement habituel et les limites des essais.
+
 ## V5.9.0 — 17 décembre 2026
 
 La [V5.9.0](V5.9.md) est la version de `test_rules2` issue de V5.8.0.

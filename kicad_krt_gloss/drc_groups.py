@@ -184,15 +184,26 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
     def grow(batch):
         if stop_at is not None and perf_counter() >= stop_at:
             return
-        # A failed group says nothing about either half, including when G5
-        # refuses it before a native board is rendered.
-        if not batch or check([batch]) or len(batch) == 1:
+        if not batch:
+            return
+        # The left descendants are tried on this same winner if their
+        # ancestors fail. A right child must wait for the new certified base.
+        # check consumes DRC reports in the original depth-first order.
+        target = accepted.union(*(piece for _, piece in batch))
+        if target <= accepted:
+            return
+        chain = [batch]
+        while len(chain) < workers and len(chain[-1]) > 1:
+            left = chain[-1]
+            chain.append(left[:len(left) // 2])
+        check(chain)
+        if target <= accepted or len(batch) == 1:
             return
         mid = len(batch) // 2
         grow(batch[:mid])
         grow(batch[mid:])
 
-    workers = min(2, os.cpu_count() or 1)
+    workers = min(4, os.cpu_count() or 1)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         safe = [p for p in parts if not p[1] & risk]
         try:
@@ -236,11 +247,18 @@ def grouped(trials, names, reports, failed, boards, render, scan, differences, *
                 if marginal and failures >= MARGINAL_FAILURE_LIMIT:
                     skipped = len(ranked) - i
                     break
-                # Deux premiers essais indépendants restent parallèles. Après
-                # un refus marginal, ne plus lancer un second CLI à l'avance.
-                width = (min(1 if failures else workers, MARGINAL_FAILURE_LIMIT - failures)
-                         if marginal else workers)
+                # Never evaluate a marginal proposal beyond the failure cap.
+                width = min(workers, MARGINAL_FAILURE_LIMIT - failures) if marginal else workers
                 batch = [b for score, b in ranked[i:i+width] if score[0] == marginal]
+                # Do not let speculative work mark a future superset as
+                # attempted if an earlier proposal wins. Keep the original
+                # pair (one after a marginal failure) for overlapping edits.
+                original = 1 if marginal and failures else 2
+                for j in range(original, len(batch)):
+                    if any((earlier[0][1] - accepted) <= batch[j][0][1]
+                           for earlier in batch[:j]):
+                        batch = batch[:j]
+                        break
                 if check(batch):
                     break
                 i += len(batch)

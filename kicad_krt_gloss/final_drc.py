@@ -88,32 +88,35 @@ def cli_path():
 def run_drc(cli, board, *, deadline=None):
     if deadline is None:
         deadline = _deadline.get()
-    remaining = None if deadline is None else deadline - perf_counter() - _DRC_CLEANUP_SECONDS
-    if remaining is not None and remaining <= 0:
-        raise TimeoutError("Gloss DRC budget exhausted")
-    report = board.with_suffix(".json")
-    subprocess.run(
-        [
-            cli,
-            "pcb",
-            "drc",
-            "--format",
-            "json",
-            "--units",
-            "mm",
-            "--severity-all",
-            "--all-track-errors",
-            "--refill-zones",
-            "-o",
-            str(report),
-            str(board),
-        ],
-        # KiCad runs without a console. Avoid opening one for every DRC.
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        capture_output=True,
-        check=True,
-        **({"timeout": remaining} if remaining is not None else {}),
-    )
+    from .drc_environment import drc_environment
+    with drc_environment(cli, board) as options:
+        remaining = None if deadline is None else deadline - perf_counter() - _DRC_CLEANUP_SECONDS
+        if remaining is not None and remaining <= 0:
+            raise TimeoutError("Gloss DRC budget exhausted")
+        report = board.with_suffix(".json")
+        subprocess.run(
+            [
+                cli,
+                "pcb",
+                "drc",
+                "--format",
+                "json",
+                "--units",
+                "mm",
+                "--severity-all",
+                "--all-track-errors",
+                "--refill-zones",
+                "-o",
+                str(report),
+                str(board),
+            ],
+            # KiCad runs without a console. Avoid opening one for every DRC.
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            capture_output=True,
+            check=True,
+            **options,
+            **({"timeout": remaining} if remaining is not None else {}),
+        )
     data = json.loads(report.read_text(encoding="utf-8"))
     if not data["kicad_version"].startswith("10.0."):
         raise RuntimeError("Track Gloss V2 requires the KiCad 10.0 DRC")

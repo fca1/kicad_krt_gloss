@@ -60,8 +60,12 @@ def pads(adapter, layer):
     cache = adapter.__dict__.setdefault("_native_pads", {})
     if layer not in cache:
         ids, *columns, custom = _foreign_pad_arrays(adapter.pcb, layer)
-        # Custom polygons require KRT's complete polygon predicate.
-        cache[layer] = None if custom else _index(ids, columns, adapter, True)
+        from .clearance_preparation import polygon_bounds
+        # The regular array excludes custom polygons. Keep these separately
+        # for the same KRT predicate used on the pure Python path.
+        adapter.__dict__.setdefault("_native_custom", {})[layer] = [
+            (net, pad, polygon_bounds(pad.polygons)) for net, pad in custom]
+        cache[layer] = _index(ids, columns, adapter, True)
     return cache[layer]
 
 
@@ -69,7 +73,7 @@ def tracks(adapter, layer):
     # This dict belongs to stable_copper(), never to the adapter lifetime.
     cache = adapter._copper_batch.setdefault("_native_tracks", {})
     if layer not in cache:
-        arrays, _ = adapter._prepared_copper(layer)
+        arrays, _ = adapter._prepared_copper(layer, need_bounds=False)
         cache[layer] = _index(arrays[0], arrays[1:], adapter, False)
     else:
         # A native index hit reuses the same copper without asking NumPy again.
@@ -78,15 +82,14 @@ def tracks(adapter, layer):
 
 
 def check(adapter, segments):
-    from .clearance_preparation import finish_segment, early_segment
+    from .clearance_preparation import finish_segment, early_segment, custom_distance
     from .krt_api import FP_EPS_MM
     first = segments[0]
     net, layer = first.net_id, first.layer
     if any(s.net_id != net or s.layer != layer for s in segments):
         return None
     pad_index = pads(adapter, layer)
-    if pad_index is None:
-        return None
+    custom = adapter._native_custom[layer]
     certificates = adapter._copper_batch.setdefault("certificates", {})
     pending = []
     for s in segments:
@@ -106,7 +109,12 @@ def check(adapter, segments):
         if verdict is None:
             ok = early_segment(adapter, s)
         else:
-            ok = verdict and finish_segment(adapter, s, effective)
+            ok = verdict
+            if ok and custom:
+                half = s.width / 2
+                ok = custom_distance(adapter, custom, net, *key[3:], effective, half) >= (
+                    effective + half - FP_EPS_MM)
+            ok = ok and finish_segment(adapter, s, effective)
         certificates[key] = ok
         if not ok:
             return False

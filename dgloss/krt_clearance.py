@@ -178,19 +178,26 @@ class KrtClearanceAdapter:
         finally:
             self._copper_batch = previous
 
-    def _prepared_copper(self, layer):
+    def _prepared_copper(self, layer, *, need_bounds=True):
         batch = getattr(self, "_copper_batch", None)
         if batch is None:
             return None
         if layer in batch:
             self.copper_data_stats["reuses"] += 1
-            return batch[layer]
-        arrays = _foreign_seg_arrays(self.pcb, layer)
-        _nid, ax, ay, bx, by, half = arrays
-        bounds = (np.minimum(ax, bx) - half, np.maximum(ax, bx) + half,
-                  np.minimum(ay, by) - half, np.maximum(ay, by) + half)
+            arrays, bounds = batch[layer]
+            if bounds is not None or not need_bounds:
+                return batch[layer]
+        else:
+            arrays = _foreign_seg_arrays(self.pcb, layer)
+            self.copper_data_stats["builds"] += 1
+        # The native index builds its own envelopes. Only a later Python
+        # fallback in this same copper revision needs the NumPy bounds.
+        bounds = None
+        if need_bounds:
+            _nid, ax, ay, bx, by, half = arrays
+            bounds = (np.minimum(ax, bx) - half, np.maximum(ax, bx) + half,
+                      np.minimum(ay, by) - half, np.maximum(ay, by) + half)
         batch[layer] = arrays, bounds
-        self.copper_data_stats["builds"] += 1
         return batch[layer]
 
     def _uncached_pad_distance(self, net_id, x1, y1, x2, y2, layer, effective, half_width):

@@ -1,4 +1,8 @@
-# État au 17 décembre 2026
+# État au 22 décembre 2026
+
+## 22 décembre 2026 — Mesure locale de la V5.9.0
+
+La [candidate locale](reports/PERFORMANCE_590_2026_12_22.md) avec KRT 0.24.19 réduit de 33,16 % le temps cumulé sur 20 cas. Connectivité inchangée partout, cuivre identique sur 18 cas. La comparaison DRC reste défavorable sur Pocat Comms en intra. Aucun déploiement.
 
 ## V5.9.0 — publication de test_rules2
 

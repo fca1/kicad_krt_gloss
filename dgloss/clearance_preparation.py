@@ -129,6 +129,11 @@ def prepared_pad_distance(self, net_id, x1, y1, x2, y2, layer, effective, half_w
             distance = np.where((np.abs(lx) <= ix[near]) & (np.abs(ly) <= iy[near]), 0., distance)
         distance = np.maximum(0., distance-radius[near])
         best = float(np.min(distance-(rules[near]-effective)))
+    return custom_distance(self, custom_bounds, net_id, x1, y1, x2, y2, effective, half_width, best)
+
+
+def custom_distance(self, custom_bounds, net_id, x1, y1, x2, y2, effective, half_width, best=math.inf):
+    """Keep KRT polygon checks identical on native and Python paths."""
     for foreign_net, pad, bounds in custom_bounds:
         if foreign_net != net_id:
             rule = max(effective, getattr(pad, 'local_clearance', 0.) or 0.,
@@ -164,9 +169,12 @@ def via_subset(adapter, old, new):
         cache['segment_rules'] = {}
     own = max(adapter.clearance, (adapter.net_clearances or {}).get(old.net_id, adapter.clearance))
     if own not in cache['segment_rules']:
-        cache['segment_rules'][own] = np.asarray([
+        rules = np.asarray([
             adapter.config.stack_clearance(max(own, (adapter.net_clearances or {}).get(s.net_id, adapter.clearance)))
             for s in pcb.segments])
+        # Outward rounding is identical for every track with one clearance.
+        # Keep the vector path for mixed classes.
+        cache['segment_rules'][own] = rules[0] if rules.size and (rules == rules[0]).all() else rules
     x0, x1 = sorted((old.x, new.x))
     y0, y1 = sorted((old.y, new.y))
     bounds = cache['bounds']

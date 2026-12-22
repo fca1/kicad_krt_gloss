@@ -1,5 +1,9 @@
 # Reprise du projet — KiCad KRT Gloss V5.9.0
 
+## 22 décembre 2026 — Mesure locale de la V5.9.0
+
+La branche locale `codex/gloss-590-perf` part de `601b2dd` et utilise KRT 0.24.19. Lire le [rapport de performance](reports/PERFORMANCE_590_2026_12_22.md) avant toute reprise. Le point ouvert concerne trois écarts de clearance sur Pocat Comms en intra. La version installée reste inchangée.
+
 ## 17 décembre 2026 — Branche test_rules2
 
 Lire le [guide V5.9.0](V5.9.md), l’[état](STATUS.md) et
