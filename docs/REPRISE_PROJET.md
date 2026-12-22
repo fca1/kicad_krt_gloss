@@ -1,5 +1,9 @@
 # Reprise du projet — KiCad KRT Gloss V5.9.2
 
+## 22 décembre 2026 — Installation locale de la V5.9.2
+
+Sous Windows, le dossier historique `kicad_krt_gloss_v33` contient la V5.9.2. Conserver les imports privés et le nom de classe local. Voir le [contrôle dans PCB Editor](HISTORY/2026-12-22-deploy592.md).
+
 ## 22 décembre 2026 — V5.9.2 sur test_rules2
 
 La [V5.9.2](V5.9.md) intègre la candidate E de la [campagne sur dix cartes](reports/PERFORMANCE_591_2026_12_22.md). Le gain mesuré avec les UUID natifs est de 7,85 %. Consulter les [contrôles de publication](HISTORY/2026-12-22-v592.md) et les réserves sur Pocat Comms et Ember HE.

@@ -1,5 +1,9 @@
 # Journal des décisions
 
+## 22 décembre 2026 — Installation locale de la V5.9.2
+
+La [demande de déploiement](HISTORY/2026-12-22-deploy592.md) autorise le remplacement de la version installée. Une seule copie reste détectable. La sauvegarde de retour arrière est hors du profil actif. Aucun éditeur utilisateur fermé.
+
 ## 22 décembre 2026 — V5.9.2 sur test_rules2
 
 La [demande explicite de publication](HISTORY/2026-12-22-v592.md) remplace la décision précédente pour E uniquement. La V5.9.2 garde le statut de test. La cible de 30 % n’a pas été atteinte. Les résultats à 10,87 % concernent F avec UUID communs et ne s’appliquent pas à cette version.

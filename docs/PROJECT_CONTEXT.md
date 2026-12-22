@@ -1,5 +1,9 @@
 # Smooth Gloss KRT
 
+## 22 décembre 2026 — Installation locale de la V5.9.2
+
+Le [déploiement Windows](HISTORY/2026-12-22-deploy592.md) utilise le tag V5.9.2, commit `4fba615`, avec KRT 0.24.19. Les anciennes installations actives de Smooth Gloss ont été remplacées. Les autres extensions restent indépendantes.
+
 ## 22 décembre 2026 — V5.9.2 sur test_rules2
 
 La [V5.9.2](V5.9.md) utilise le moteur E et KRT 0.24.19. Elle réutilise des calculs de géométrie et de zones et anticipe des contrôles DRC sur copies. Le DRC de KiCad conserve la décision finale. Le [rapport comparatif](reports/PERFORMANCE_591_2026_12_22.md) sépare les mesures avec UUID natifs des diagnostics à rapports communs.

@@ -1,5 +1,9 @@
 # État au 22 décembre 2026
 
+## 22 décembre 2026 — Installation locale de la V5.9.2
+
+La V5.9.2 remplace la V5.9.0 dans le profil KiCad 10.0. Les 350 fichiers et les préférences ont été vérifiés. Une nouvelle instance isolée de PCB Editor 10.0.8 a enregistré l’action. Les éditeurs déjà ouverts doivent être redémarrés après sauvegarde.
+
 ## 22 décembre 2026 — V5.9.2 sur test_rules2
 
 La V5.9.2 intègre E. Les 1 222 tests Windows passent. Les six binaires préparés concordent avec ceux du banc. Le [bilan des tests](HISTORY/2026-12-22-v592.md) précise les limites de reproductibilité. Aucune installation locale ni archive ZIP.
